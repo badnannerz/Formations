@@ -1,0 +1,118 @@
+{
+  "def": {
+    "detected_hz": 659.54,
+    "offset_s": 15.7,
+    "root_midi": 76,
+    "sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731",
+    "source": "ironroot-mountains-hq.mp3",
+    "tonality_score": 0.46752
+  },
+  "def-1": {
+    "notes": 4,
+    "sha256": "7456073f82e86a78f76dcd554fc3eaadbb362119d50d087bd9ce424fc73bfea8",
+    "step_s": 0.122
+  },
+  "def-10": {
+    "notes": 6,
+    "sha256": "9a797d5b068e4d7c07b09497daa0ffc25a960f4df20b2d2e204776f5887aefca",
+    "step_s": 0.104
+  },
+  "def-2": {
+    "notes": 4,
+    "sha256": "9c3b36c3433d58d142e7b096d526b290259606f388df350cc83d6871ef111bb2",
+    "step_s": 0.12
+  },
+  "def-3": {
+    "notes": 4,
+    "sha256": "17b897269bf4c1bdd8cbdaeebaf514fd35b61aaa320592fed07f2c178331768c",
+    "step_s": 0.118
+  },
+  "def-4": {
+    "notes": 4,
+    "sha256": "adf7523f91bca3338d18f394a94ee8ae2d4188f7996bdfa33c9da26ff7765ba4",
+    "step_s": 0.11599999999999999
+  },
+  "def-5": {
+    "notes": 4,
+    "sha256": "d2f5b8948ba3fceffc4c815c7ca05ecb407e414bfc156f77ba84d71939b4154a",
+    "step_s": 0.114
+  },
+  "def-6": {
+    "notes": 5,
+    "sha256": "25d427e719f6bdec449a201d8e109ee5beb3b15291f3ba0c319f90fc4058074c",
+    "step_s": 0.112
+  },
+  "def-7": {
+    "notes": 5,
+    "sha256": "7ad41a88f44f9cd7521dc2a93fb136693346941f2fdf49fe84f84233a06f17cf",
+    "step_s": 0.11
+  },
+  "def-8": {
+    "notes": 5,
+    "sha256": "b9c7e4f1be9ac1eae73419ea36cbc355f623b64caea6faa52489198edc32ebb9",
+    "step_s": 0.108
+  },
+  "def-9": {
+    "notes": 6,
+    "sha256": "4437275ec4ee5f76ce493d07751d42e98e6a6d4cf72f76dadbaaf3cf732df834",
+    "step_s": 0.106
+  },
+  "off": {
+    "detected_hz": 393.201,
+    "offset_s": 13.1,
+    "root_midi": 67,
+    "sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c",
+    "source": "confluence-valley-hq.mp3",
+    "tonality_score": 0.49944
+  },
+  "off-1": {
+    "notes": 4,
+    "sha256": "01871d81d3f02848e70683a8dc9e41567d4c6fb034d3545f31cd540c71649f26",
+    "step_s": 0.0655
+  },
+  "off-10": {
+    "notes": 6,
+    "sha256": "11df438b2d7b9371ee1144c2c508e285bbd5ea3a6990db79626ffdaa29e3ba96",
+    "step_s": 0.052000000000000005
+  },
+  "off-2": {
+    "notes": 4,
+    "sha256": "671915308b4203225290ec16c0cc78add5428f1ad301a41cabf5560da016172b",
+    "step_s": 0.064
+  },
+  "off-3": {
+    "notes": 4,
+    "sha256": "fa9442c1e379bde6c098d85b355dcffccee2a769064f533cad098625afa9f7f8",
+    "step_s": 0.0625
+  },
+  "off-4": {
+    "notes": 4,
+    "sha256": "fb2c970513339fc99149b775f87c4743e0f5aedd5dbaa2923fbc7948d39fa511",
+    "step_s": 0.061000000000000006
+  },
+  "off-5": {
+    "notes": 4,
+    "sha256": "0143201e7a1b7302ce2f43126d43a14ecdcf1b960e4394dd2f03964318d7a2a1",
+    "step_s": 0.059500000000000004
+  },
+  "off-6": {
+    "notes": 5,
+    "sha256": "b5cb5408e95723ab4b513d014572476e92df3290f47670846f3e67f8f60d8ab4",
+    "step_s": 0.058
+  },
+  "off-7": {
+    "notes": 5,
+    "sha256": "d15d05947ae1b4511ed9b4fbe6cae71f206282d901ba2228e9d8a430a67645a6",
+    "step_s": 0.0565
+  },
+  "off-8": {
+    "notes": 5,
+    "sha256": "b8ec4a883e7d69143c9a980abb473e792450956764549d5727f6fb95acfb1b8c",
+    "step_s": 0.05500000000000001
+  },
+  "off-9": {
+    "notes": 6,
+    "sha256": "d0474a7245757dab91e66a4112ed4e385a902c4d741b9818572150e1f83f2f29",
+    "step_s": 0.053500000000000006
+  }
+}
