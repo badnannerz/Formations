@@ -22,7 +22,7 @@ const entries=[
 ['Symmetry',2,1,'A mirrored full formation takes 15% less damage during each recruit’s first incoming attack.','M48 9V87M14 70L30 24 41 70ZM82 70L66 24 55 70ZM14 70L30 58 41 70M82 70L66 58 55 70'],
 ['Centroid',3,2,'If the full formation is deployed, other recruits gain 8% attack and health from its center.','M48 11L84 77H12ZM48 11V55M12 77L48 55 84 77M48 48A7 7 0 1 0 48 62A7 7 0 1 0 48 48'],
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
-['Gradient',0,2,'Passive: the lowest-corner member of the longest ladder shares its shape ability with the other members, strongest toward the nearest. No color, base stats or taunt copied.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
+['Gradient',0,2,'Passive: the lowest-corner member of the longest ladder shares its shape ability only with that ladder. Longer ladders grant more total sharing (3s: 100/50%; 5s: 100/75/50/25%; 7s: 100/80/60/45/30/20%). No color, base stats or taunt copied.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
 ['Congruence',0,1,'Passive: same-color formation members gain 6% attack.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
 ['Arc',5,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
 ['Orbit',2,1,'Circles and Moons grant adjacent allies 10% faster action timing for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M18 70C-2 38 75 0 84 32C94 65 22 93 18 70M48 37A11 11 0 1 0 48 59A11 11 0 1 0 48 37'],
@@ -44,7 +44,7 @@ const activeRoster=roster.filter(a=>activeIds.has(a.id));
 const passiveIds=new Set(['tessellation','gradient','congruence']);
 const passive=a=>!!a&&passiveIds.has(a.id);
 const tessellationRate=c=>.03+.007*Math.max(1,Math.min(10,c));
-const gradientRates=n=>n===3?[1,.5]:n===4?[.75,.5,.25]:n===5?[.60,.40,.30,.20]:n===6?[.50,.35,.28,.22,.15]:n===7?[.45,.35,.25,.20,.15,.10]:[];
+const gradientRates=n=>n===3?[1,.5]:n===4?[1,.65,.35]:n===5?[1,.75,.50,.25]:n===6?[1,.80,.60,.40,.20]:n===7?[1,.80,.60,.45,.30,.20]:[];
 function gradientShares(b){
  const groups=f77Combos(b,false,true).groups.filter(g=>/^(Ascending|Descending) corner ladder$/i.test(g.name)&&g.ix.length>=3);
  if(!groups.length)return [];
@@ -179,7 +179,7 @@ p241Health=function(u,team){return health07(u,team)+borrowed(u,d=>health07(d,[])
 p241Armor=function(u,team){return !share(u)?armor07(u,team):Math.min(.60,armor07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===2?p241Tier(d,[.10,.15,.20]):armor07(d,[])));};
 p241Guard=function(u){return !share(u)?guard07(u):Math.min(.85,guard07(u)+borrowed(u,d=>guard07(d)));};
 p241Vamp=function(u,team){return !share(u)?vamp07(u,team):Math.min(.60,vamp07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===6?p241Tier(d,[.10,.15,.20]):vamp07(d,[])));};
-p241Retaliation=function(team,u){return Math.min(1,retal07(team,u)+borrowed(u,d=>retal07([],d)));};
+p241Retaliation=function(team,u){return !share(u)?retal07(team,u):Math.min(1,retal07(team,u)+borrowed(u,d=>retal07([],d)));};
 p241Extra=function(u,team,n){
  const r=extra07(u,team,n),d=share(u);if(!d||!p245Native(d)||p241Corner(d)!==5)return r;
  const add=2*n*d.rate,hits=r.allyHits+add,ally=hits?(r.ally*r.allyHits+p241Tier(d,P255_RATE)*add)/hits:0;
