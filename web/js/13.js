@@ -153,7 +153,7 @@ editFive('7-build',{target:[[10,0,2],[1,4],[4,12],[7,1],[9,1]],lesson:'Create a 
 editFive('8-build',{target:[[10,0,3],[9,1,2],[1,4],[4,12],[7,1]],lesson:'Forge a Platinum Red Star, a Gold Blue Ninja Star, Purple Circle, Astral Square and Blue Lightning Bolt. Match all five slots.',intro:'Complete the final five-slot crafting workshop.'});
 editFive('8-reflection',{board:[[6,0],[2,0],[4,0],[2,0],[4,0]],target:[[2,0],[4,0],[6,0],[4,0],[2,0]],lesson:'Sunny: Arrange a five-recruit skip-two pyramid, 2–4–6–4–2, then Flip the line. Notice how geometry stays intact while combat roles change.',intro:'Rebuild and flip a five-recruit pyramid.'});
 editFive('8-platinum',{goals:[['win','Win the battle'],['fullPlatinum','Win with five Platinum recruits'],['oneArcane','Activate an Arcane formation']],lesson:'Fuse three Gold Black Squares into one Platinum defender. Field five Platinum recruits, with an Arcane formation for mastery.'});
-const spec=(id,n)=>{const useLegacy=Number(n??(f77?.g?.settings?.journey===id?f77.g.settings.shapes:0))===7;
+const spec=(id,n)=>{if(!id)return null;const useLegacy=Number(n??(f77?.g?.settings?.journey===id?f77?.g?.settings?.shapes:0))===7;
  const e=useLegacy?(legacySevenEncounters.find(x=>x.id===id)||legacySevenEncounters.find(x=>'ng-'+x.id===id)):null;
  if(e){const actual=id.startsWith('ng-')?{...e,id,requires:e.requires?'ng-'+e.requires:undefined,ng:true,...(!e.single?{ai:2,max:10,tier:6}: {})}:e;const a=legacySevenAreas[e.area-1];return {...a,...actual,region:a.name,regionId:e.area};}
  const current=encounters.find(x=>x.id===id)||endSpecs.find(x=>x.id===id);return current?{...areas[current.area-1],...current,region:areas[current.area-1].name,regionId:current.area}:null;};
