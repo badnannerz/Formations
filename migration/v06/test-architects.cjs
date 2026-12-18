@@ -12,6 +12,7 @@ const out=await page.evaluate(()=>{
  check('8 per family',new Set(A.roster.map(a=>a.family)).size===4&&A.roster.every(a=>A.roster.filter(b=>b.family===a.family).length===8));
  const draft=game(),p=draft.p[0],all=draft.p.flatMap(x=>x.architect06.offers);
  check('eight players four unique offers',draft.p.length===8&&all.length===32&&new Set(all).size===32);
+ check('every seat receives one of each family',draft.p.every(x=>new Set(x.architect06.offers.map(id=>A.roster.find(a=>a.id===id).family)).size===4));
  check('CPU offers valid',draft.p.slice(1).every(x=>x.architect06.offers.includes(x.architect06.chosen)));
  check('cannot recruit before selection',!f77Action(draft,0,{act:'ready'}));
  check('cannot select other offer',!f77Action(draft,0,{act:'architectchoose',id:draft.p[1].architect06.offers[0]}));
