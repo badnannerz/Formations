@@ -1,6 +1,6 @@
 /* Confirmed local recruit feedback. No simulation, saves or network changes. */
 (()=>{
- const pending=new WeakMap(),cache=new Map(),voices=new Set();let serial=0;
+ const pending=new WeakMap(),cache=new Map(),voices=window.FormationsSampleVoices||(window.FormationsSampleVoices=new Set());let serial=0;
  const role=u=>p245Off(u)?'off':'def';
  const file=u=>'sfx/recruit/'+role(u)+'-'+p241Corner(u)+'.wav';
  function load(u){
@@ -64,5 +64,5 @@
   return ok;
  };
  f77Render=function(){const r=render.apply(this,arguments);if(f77)finish(f77);return r;};
- window.FormationsRecruitFeedback=Object.freeze({role,file});
+ window.FormationsRecruitFeedback=Object.freeze({role,file,preview:(corner,defensive=false)=>{const u={sh:F83_CORNERS.indexOf(corner)};if(u.sh<0)return;u.flip245=p245Off(u)===defensive;sound(u)}});
 })();

@@ -1,7 +1,7 @@
 /* Milestone 11: local UI sounds and reward cues; no mechanics or saved state. */
 (()=>{
  const names=new Set(['select-merge','select-add','select-trim','select-split','merge','add','trim','split','gold','platinum','formation','architect','victory']);
- const cache=new Map(),voices=new Set(),pending=new WeakMap();let last={name:'',at:0};
+ const cache=new Map(),voices=window.FormationsSampleVoices||(window.FormationsSampleVoices=new Set()),pending=new WeakMap();let last={name:'',at:0};
  const audible=()=>av.sfx&&!document.hidden&&ac&&ac.state==='running'&&sfxBus;
  const file=name=>'sfx/reward/'+name+'.wav';
  function load(name){
@@ -70,5 +70,5 @@
   if(id==='victory'&&f77&&screen==='Formations'){cue('victory');return;}
   return oldFx.apply(this,arguments);
  };
- window.FormationsRewardAudio=Object.freeze({classify,file,names:Object.freeze([...names]),last:()=>({...last})});
+ window.FormationsRewardAudio=Object.freeze({classify,file,preview:name=>cue(name,true),names:Object.freeze([...names]),last:()=>({...last})});
 })();

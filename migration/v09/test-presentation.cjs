@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});await page.waitForFunction(()=>!!window.FormationsPresentation);
+ const settings=()=>page.locator('.r315-home').getByRole('button',{name:'Settings',exact:true}).click();
+ await settings();
+ const m=page.getByRole('slider',{name:'Music level'}),e=page.getByRole('slider',{name:'Effects level'});
+ assert.equal(await m.inputValue(),'100');assert.equal(await e.inputValue(),'100');
+ await m.fill('35');await e.fill('65');assert.deepEqual(await page.evaluate(()=>[av.musicMix,av.effectsMix]),[35,65]);
+ const saved=await page.evaluate(()=>JSON.parse(FormationsSave.getItem('rooted-pure:rooted-av-v1')));
+ assert.equal(saved.musicMix,35);assert.equal(saved.effectsMix,65);
+ const theme=page.getByLabel('Arena appearance');await theme.selectOption('grove');
+ await page.reload({waitUntil:'load'});await settings();assert.equal(await m.inputValue(),'35');assert.equal(await e.inputValue(),'65');assert.equal(await theme.inputValue(),'grove');
+ await page.evaluate(()=>{av.sfx=false;persistAV()});
+ await page.locator('#f12-sound-preview').click();assert.equal(await page.locator('.f12-preview-grid button').count(),13);
+ await page.getByRole('button',{name:'Offensive Circle',exact:true}).click();assert.match(await page.locator('.f12-preview-status').textContent(),/muted/);
+ await page.screenshot({path:'recruit-sound-preview-390.png',animations:'disabled'});
+ await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('.f12-dialog').evaluate(el=>getComputedStyle(el).animationName),'none');
+ await page.locator('.f12-close').click();await page.getByRole('button',{name:'Reset mix'}).click();
+ assert.deepEqual(await page.evaluate(()=>[av.musicMix,av.effectsMix]),[100,100]);
+ await theme.selectOption('original');assert.equal(await page.evaluate(()=>document.documentElement.dataset.r320Arena),'original');
+ assert.equal(errors.length,0,errors.join('\n'));
+ console.log('Presentation: independent mix settings, save/reload, original/Grove preference, 13 preview choices, mute, reset and reduced-motion passed');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

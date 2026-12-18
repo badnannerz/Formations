@@ -69,6 +69,7 @@ jobs:
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-layout.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-combat.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-rewards.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-presentation.cjs
       - name: Verify Android web preparation
         run: |
           python3 mobile/prepare.py web mobile/www

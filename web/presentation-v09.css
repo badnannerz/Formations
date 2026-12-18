@@ -1,0 +1,29 @@
+/* Shared Grove presentation tokens. No recruitment grid or tile dimensions. */
+:root{
+ --f12-ink:#e6f0e8;--f12-muted:#b6cbbd;--f12-gold:#e7ce95;
+ --f12-panel:#101f1a;--f12-line:#567462;--f12-accent:#a4d69f;
+ --f12-heading:Georgia,'Times New Roman',serif;--f12-body:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+#panel .r315-menu,#panel .r315-page,.f12-dialog{font-family:var(--f12-body);color:var(--f12-ink)}
+#panel .r315-brand h1,#panel .r315-page h2,.f12-dialog h2{font-family:var(--f12-heading);color:var(--f12-gold)}
+#panel .r315-page label,#panel .r315-page small{color:var(--f12-muted)}
+#panel .r315-page button:focus-visible,.f12-dialog button:focus-visible,.f12-mixer input:focus-visible{outline:2px solid var(--f12-accent)!important;outline-offset:2px}
+html[data-r320-arena=grove] :is(.f86dialog,#p278-exit,.a08-tutorial-result){background:var(--f12-panel)!important;color:var(--f12-ink)!important;border-color:var(--f12-line)!important}
+html[data-r320-arena=grove] :is(.f86dialog,#p278-exit,.a08-tutorial-result) :is(h2,h3){color:var(--f12-gold);font-family:var(--f12-heading)}
+.f12-mixer{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #6c90734d}
+.f12-mix-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:13px}
+.f12-mix-row input{grid-column:1/-1;width:100%;accent-color:var(--f12-accent);min-height:25px}
+.f12-mix-row output{font-variant-numeric:tabular-nums;color:var(--f12-gold)}
+.f12-mix-actions{display:flex;flex-wrap:wrap;gap:6px}
+.f12-mix-actions button{flex:1 1 120px;min-height:40px}
+.f12-dialog{box-sizing:border-box;width:min(92vw,520px);max-height:85dvh;overflow:auto;background:var(--f12-panel);border:1px solid var(--f12-line);border-radius:12px;padding:16px}
+.f12-dialog::backdrop{background:#030908bd}
+.f12-dialog p{line-height:1.4;color:var(--f12-muted)}
+.f12-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.f12-dialog button{min-height:44px;background:#1b3529;color:var(--f12-ink);border:1px solid var(--f12-line);border-radius:7px;padding:6px;font-size:14px}
+.f12-dialog .f12-close{width:100%;margin-top:8px}
+.f12-preview-status{min-height:1.3em;margin:8px 0 0}
+.r315-page:not([hidden]),.f12-dialog[open]{animation:f12-enter .16s ease-out both}
+@keyframes f12-enter{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}
+.quiet-motion .r315-page,.quiet-motion .f12-dialog{animation:none!important}
+@media(prefers-reduced-motion:reduce){.r315-page,.f12-dialog{animation:none!important}}
