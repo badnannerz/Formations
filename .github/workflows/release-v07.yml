@@ -1,0 +1,88 @@
+name: Release Formations v0.7
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, v0.7-formation-passives]
+    paths:
+      - '.github/workflows/release-v07.yml'
+      - 'migration/v07/release.py'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: formations-v07-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify release
+        run: |
+          set -euo pipefail
+          python3 migration/v07/release.py web
+          grep -q 'Formations v0.7</title>' web/index.html
+          for f in web/js/*.js web/sw.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs web
+          sed 's/v0\\.5/v0\\.6/g' migration/v05/test-offline.cjs > /tmp/test-offline-v07.cjs
+          node migration/v07/test-offline.generated.cjs web
+          sed 's/v0\.6/v0.7/g' migration/v06/test-performance.cjs > /tmp/test-performance-v07.cjs
+          node /tmp/test-performance-v07.cjs web
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web > /tmp/formations-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-ai-round2.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-armor.cjs
+      - name: Verify Android web preparation
+        run: |
+          python3 mobile/prepare.py web mobile/www
+          for f in mobile/www/js/*.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs mobile/www
+      - name: Package itch-ready web build
+        run: |
+          mkdir -p output
+          (cd web && zip -q -r ../output/Formations-v0.7-itch.zip .)
+          unzip -tq output/Formations-v0.7-itch.zip
+          (cd output && sha256sum Formations-v0.7-itch.zip > SHA256SUMS-web.txt)
+      - name: Publish generated source
+        if: github.ref == 'refs/heads/main'
+        id: publish
+        run: |
+          git add web
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Release Formations v0.7: 3s/5s focus, Architect mastery and accessibility foundation"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.7-itch
+          path: output/*
+          if-no-files-found: error
+      - name: Publish web prerelease
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ steps.publish.outputs.sha }}
+        run: |
+          if gh release view v0.7 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v0.7 output/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v0.7 output/* --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --prerelease --title 'Formations v0.7' --notes-file RELEASE-0.7.md
+          fi
+      - name: Build Android from published source
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref main
