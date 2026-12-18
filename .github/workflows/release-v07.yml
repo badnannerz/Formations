@@ -28,8 +28,8 @@ jobs:
           grep -q 'Formations v0.7</title>' web/index.html
           for f in web/js/*.js web/sw.js; do node --check "$f"; done
           node migration/v03/test-save.cjs web
-          sed 's/v0\\.5/v0\\.6/g' migration/v05/test-offline.cjs > /tmp/test-offline-v07.cjs
-          node migration/v07/test-offline.generated.cjs web
+          python3 -c "from pathlib import Path; Path('/tmp/test-offline-v07.cjs').write_text(Path('migration/v05/test-offline.cjs').read_text().replace('v0'+chr(92)+'.5','v0'+chr(92)+'.7'))"
+          node /tmp/test-offline-v07.cjs web
           sed 's/v0\.6/v0.7/g' migration/v06/test-performance.cjs > /tmp/test-performance-v07.cjs
           node /tmp/test-performance-v07.cjs web
           npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
