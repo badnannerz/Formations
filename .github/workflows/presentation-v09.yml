@@ -26,6 +26,10 @@ jobs:
       - name: Generate and verify release
         run: |
           set -euo pipefail
+          command -v ffmpeg
+          python3 -m venv /tmp/formations-dsp
+          /tmp/formations-dsp/bin/pip install --disable-pip-version-check numpy==2.2.6
+          /tmp/formations-dsp/bin/python migration/v09/recruit-audio.py web
           python3 migration/v09/release.py web
           grep -q 'Formations v0.9</title>' web/index.html
           for f in web/js/*.js web/sw.js; do node --check "$f"; done
@@ -50,6 +54,7 @@ jobs:
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-armor.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-recruits.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-purchase.cjs
       - name: Verify Android web preparation
         run: |
           python3 mobile/prepare.py web mobile/www
