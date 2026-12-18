@@ -2,6 +2,8 @@
 (()=>{
 'use strict';
 const isBeginner=g=>g?.settings?.beginner08===true;
+const oldTap=f91Tap;
+f91Tap=function(z,i){if(f77?.g?.settings?.beginner08&&z==='shop'&&!f86View()?.me?.ready){return f86Send({act:'buy',i});}return oldTap(z,i);};
 const oldNew=f89New,oldShop=f77Shop,oldRound=f89Round,oldAction=f77Action,oldPlan=f123CPUPlan,oldRender=f77Render;
 const colors=[0,1,3];
 const unit=(g,c,co)=>({id:++g.uid,sh:F83_CORNERS.indexOf(c),co,n:1,lv:1,...f86Base(1,1,co),flip245:false});
@@ -16,7 +18,7 @@ f89New=function(settings,humans=1,seed){
  g.p.forEach(p=>{p.tierCap=2;p.cpuLevel=0;delete p.architect06;});
  // The first shop teaches three distinct shapes and colors; all players have the same funds.
  g.p[0].shop=[unit(g,1,0),unit(g,2,3),unit(g,3,1),unit(g,1,0)];
- g.p.forEach(p=>p.gold=9);
+ g.p.forEach((p,i)=>{p.gold=9;if(i>=g.humans)p.hp=50;});
  return g;
 };
 f89Round=function(g){const r=oldRound(g);if(isBeginner(g)&&g.round===1)g.p.forEach(p=>p.gold=9);return r;};
