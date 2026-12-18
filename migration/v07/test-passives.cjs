@@ -131,10 +131,17 @@ const out=await page.evaluate(()=>{
 });
 assert.deepEqual(await page.locator('#f124arena option').evaluateAll(xs=>xs.map(x=>Number(x.value))),[2,3,4,8]);
 assert.equal(await page.locator('#f124arena').inputValue(),'4');
+assert.deepEqual(await page.locator('#f183shapes option').evaluateAll(xs=>xs.map(x=>Number(x.value))),[3,5]);
+assert.equal(await page.locator('#f183shapes').inputValue(),'3');
+const focus=await page.evaluate(()=>[3,5,7].map(shapes=>f89New({shapes,hp:100,arena:4,difficulty:1,architects06:true},0,101).settings.shapes));
+assert.deepEqual(focus,[3,5,5]);
+assert.ok(await page.evaluate(()=>FormationsArchitects.activeRoster.every(a=>Number.isInteger(FormationsArchitects.complexity07[a.id])&&FormationsArchitects.complexity07[a.id]>=1&&FormationsArchitects.complexity07[a.id]<=5)));
+
 await page.evaluate(()=>f77Start('cpu',{shapes:3,hp:100,arena:4,difficulty:1,speed:0,flipEnabled:true,architects06:true}));
 const legend=page.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
 const dialog=page.locator('#architect06-dialog');await dialog.waitFor({state:'visible'});
 assert.equal(await dialog.locator('[data-choice]').count(),4);
+assert.equal(await dialog.locator('[data-choice] .a07-complexity').count(),4);
 await page.screenshot({path:'architect-selection.png'});
 await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
 assert.ok(await page.locator('.a07-avatar').isVisible());
@@ -167,6 +174,7 @@ await page.screenshot({path:'architect-arena.png'});
 await page.evaluate(()=>{f77Stop();f77Start('cpu',{shapes:3,hp:100,arena:8,difficulty:1,speed:0,flipEnabled:true,architects06:true});});
 await dialog.waitFor({state:'visible'});
 assert.equal(await dialog.locator('[data-choice]').count(),2);
+assert.equal(await dialog.locator('[data-choice] .a07-complexity').count(),2);
 await page.screenshot({path:'architect-selection-eight.png'});
 await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
 assert.equal(errors.length,0,errors.join('\n'));
