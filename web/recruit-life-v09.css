@@ -107,3 +107,24 @@ html body #panel .f91board .f86shoprow .f86tile>svg{
  html body #panel .f91board .f86shoprow .f86tile>b{font-size:10px!important}
  html body #panel .f91board .f189title>.f134controls{flex:0 1 auto!important}
 }
+
+/* Battle-only polish. No permanent new panels or recruitment size changes. */
+.f10-readable .f86tile{position:relative;padding-bottom:7px!important}
+.f10-readable .f10-unit-health{position:absolute;bottom:2px;left:8%;right:8%;height:3px;border-radius:3px;background:#080e13;box-shadow:0 0 0 1px #ffffff30;overflow:hidden;pointer-events:none}
+.f10-readable .f10-unit-health:after{content:'';display:block;height:100%;width:var(--f10-hp);background:var(--unit,#a0dfb3);border-radius:3px}
+.f10-readable .f10-outcome{position:absolute;z-index:15;left:50%;bottom:12%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;max-width:100%}
+.f10-readable .f10-result{font-size:clamp(10px,2.8vw,17px);font-weight:900;line-height:1.05;white-space:nowrap;padding:2px 4px;border-radius:4px;background:#071013e8;color:#fff;text-shadow:0 1px 2px #000;box-shadow:0 0 0 1px #ffffff30;animation:f10-label var(--f10-ms,160ms) ease-out both}
+.f10-readable .f10-hit{color:#fff0df}
+.f10-readable .f10-splash{color:#ffd0a0}
+.f10-readable .f10-counter{color:#ffe2a2}
+.f10-readable .f10-block{color:#9edcff}
+.f10-readable .f10-heal,.f10-readable .f10-buff,.f10-readable .f10-revive{color:#a4ffd0}
+.f10-readable .f10-ko{color:#fff;background:#8f333d;border:1px solid #ff9b94;font-size:clamp(10px,2.6vw,15px)}
+.f10-readable [data-f10-impact="block"]>svg{filter:drop-shadow(0 0 4px #8ed8ff) drop-shadow(0 0 6px #8ed8ff)}
+.f10-readable [data-f10-impact="ko"]>svg{animation:f10-ko var(--f10-ms,160ms) ease-out both}
+.f10-readable [data-f10-impact="heal"]>svg,.f10-readable [data-f10-impact="revive"]>svg{filter:drop-shadow(0 0 5px #8dffc1)}
+@keyframes f10-label{0%{opacity:.9;transform:translateY(3px)}35%,100%{opacity:1;transform:translateY(0)}}
+@keyframes f10-ko{0%{opacity:1;transform:scale(1)}35%{opacity:1;transform:scale(1.08)}100%{opacity:.45;transform:scale(.88)}}
+.f10-readable.f10-static :is(.f10-result,.f86tile>svg,.attacking,.hit){animation:none!important}
+.f10-readable.f10-static :is(.f78projectile,.p291-burst,.p241-fx){display:none!important}
+@media(prefers-reduced-motion:reduce){.f10-readable :is(.f10-result,.f86tile>svg,.attacking,.hit){animation:none!important}.f10-readable :is(.f78projectile,.p291-burst,.p241-fx){display:none!important}}
