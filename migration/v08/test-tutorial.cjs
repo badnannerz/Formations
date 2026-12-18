@@ -19,6 +19,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    for(let j=0;j<count;j++){
     await p.locator('.f86 [data-zone="shop"]').first().click();
     await p.waitForFunction(n=>f77.g.p[0].gold===n,(i===4?15:9)-3*(j+1));
+    if(i===4&&j===2)await p.locator('[data-p219-fuse]').click();
    }
   }
   assert.ok(await p.evaluate(()=>FormationsTutorial.lessons[f77.g.settings.tutorial08].goal(f77.g.p[0])));
