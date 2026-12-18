@@ -22,8 +22,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }
  await play.click();await p.locator('#a08-quick').click();
  const legend=p.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
- assert.ok(await p.evaluate(()=>f77?.g?.settings.shapes===3&&f77.g.settings.arena===4&&f77.g.settings.hp===100&&f77.g.settings.difficulty===0));
+ assert.ok(await p.evaluate(()=>f77?.g?.settings.shapes===3&&f77.g.settings.arena===4&&f77.g.settings.hp===100&&f77.g.settings.difficulty===0&&f77.g.settings.beginner08===true));
  await p.evaluate(()=>f77Title());
  assert.ok(await p.locator('#a08-play').isVisible());
- console.log('Quick match starts a real Easy 3s Arena; home, custom settings and back navigation passed');
+ console.log('Beginner Arena starts a real Easy 3s Arena; home, custom settings and back navigation passed');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
