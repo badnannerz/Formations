@@ -1,4 +1,4 @@
-name: Build Formations Android v0.5
+name: Build Formations Android v0.6
 on:
   workflow_dispatch:
 permissions:
@@ -49,30 +49,30 @@ jobs:
       - name: Validate packaged assets and APK signature
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.5-debug.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.5-debug.apk
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.5-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.6-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.6-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.6-debug.apk
           python3 - <<'PY'
           import zipfile
           from pathlib import Path
-          with zipfile.ZipFile('output/Formations-v0.5-debug.apk') as z:
+          with zipfile.ZipFile('output/Formations-v0.6-debug.apk') as z:
               for f in Path('www').rglob('*'):
                   if f.is_file():
                       assert z.read('assets/public/'+f.relative_to('www').as_posix())==f.read_bytes(), f
               assert z.testzip() is None
           PY
-          sha256sum output/Formations-v0.5-debug.apk > output/SHA256SUMS.txt
+          sha256sum output/Formations-v0.6-debug.apk > output/SHA256SUMS-android.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.5-debug
+          name: Formations-v0.6-debug
           path: mobile/output/*
           if-no-files-found: error
       - name: Publish test-only prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.5-android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v0.5-android output/* --clobber --repo "$GITHUB_REPOSITORY"
+          if gh release view v0.6-android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v0.6-android output/* --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v0.5-android output/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.5 Android test build' --notes 'Debug-signed sideload APK for device testing only. Not a Google Play release. Bundled offline gameplay. Export progress before uninstalling or replacing a debug build signed with a different key.'
+            gh release create v0.6-android output/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.6 Android test build' --notes 'Debug-signed sideload APK for device testing only. Not a Google Play release. Bundled offline gameplay. Export progress before uninstalling or replacing a debug build signed with a different key.'
           fi
