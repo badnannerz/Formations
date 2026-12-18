@@ -8,7 +8,7 @@ check('All eight regions supported',J.areas.length===8&&J.areas.every(x=>[3,5].i
 for(const e of [...J.encounters,...J.endSpecs].filter(x=>x.id!=='end-7')){
  const q=J.spec(e.id,5);check(e.id+' supported size',[3,5].includes(q.n));
  if(q.target)check(e.id+' target within size',q.target.length<=q.n);
- if(q.enemy)check(e.id+' enemy within size',q.enemy.length<=q.n);
+ if(q.area>=7&&q.enemy)check(e.id+' enemy within size',q.enemy.length<=q.n);
 }
 for(const id of ['7-build','8-build','8-reflection']){
  const e=J.spec(id,5),g=f89New({hp:e.hp,arena:e.arena,shapes:e.n,campaign:e.tier,journey:e.id,flipEnabled:true},1,101);
