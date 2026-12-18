@@ -1,0 +1,77 @@
+name: Publish verified Formations v0.10.1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v101.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: formations-v101-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact tested payload
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          p=Path('web')
+          assert 'Formations v0.10.1</title>' in (p/'index.html').read_text()
+          sw=(p/'sw.js').read_text()
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={f.relative_to(p).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob('*') if f.is_file() and f!=p/'sw.js'}
+          assert hashes==actual
+          assert len(list((p/'sfx/recruit').glob('*.wav')))==20
+          assert len(list((p/'sfx/reward').glob('*.wav')))==13
+          assert not list(p.rglob('*.zip'))
+          print('Exact verified web payload:',len(actual),'hashed assets')
+          PY
+          for f in web/js/*.js web/sw.js; do node --check "$f"; done
+          python3 beta/summarize.py --self-test
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web mobile/www
+          node migration/v03/test-save.cjs mobile/www
+      - name: Package itch-ready web
+        run: |
+          mkdir -p output
+          (cd web && zip -q -r ../output/Formations-v0.10.1-itch.zip .)
+          unzip -tq output/Formations-v0.10.1-itch.zip
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('output/Formations-v0.10.1-itch.zip') as z:
+              assert 'index.html' in z.namelist()
+              assert not any(x.endswith('.zip') for x in z.namelist())
+          PY
+          (cd output && sha256sum Formations-v0.10.1-itch.zip > SHA256SUMS-web.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.10.1-itch
+          path: web/
+          if-no-files-found: error
+      - name: Publish direct web download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.10.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.10.1" --jq .object.sha)" = "$GITHUB_SHA"
+            gh release upload v0.10.1 output/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v0.10.1 output/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.10.1' --notes-file RELEASE-0.10.1.md
+          fi
+      - name: Dispatch Android from same release source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref main
