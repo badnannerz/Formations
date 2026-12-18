@@ -1,0 +1,37 @@
+name: Verify accessible main menu
+on:
+  push:
+    branches: [v0.8-accessibility]
+    paths: ['web/js/18.js','migration/v08/**','.github/workflows/accessibility-v08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: accessibility-v08
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check web/js/18.js
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web >/tmp/formations-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-menu.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
+          python3 mobile/prepare.py web /tmp/formations-mobile
+          node --check /tmp/formations-mobile/js/18.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-screenshots
+          path: menu-*.png
+          if-no-files-found: ignore
