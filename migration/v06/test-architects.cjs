@@ -61,6 +61,11 @@ const out=await page.evaluate(()=>{
  p2.board=[];p2.tier=2;check('Arc locked T2',A.choices(p2,3,g.round).length===0);
  p2.architect06.chosen='dilation';p2.tier=2;p2.gold=10;p2.shop=[make(g,3,0,2)];check('Dilation cannot bypass gold mod gate',A.choices(p2,3,g.round).length===0);
  p2.architect06.chosen='radius';p2.board=[make(g,1,0,3)];p2.shop=[];p2.tier=4;p2.gold=20;check('Radius cannot bypass platinum mod gate',A.choices(p2,3,g.round).length===0);p2.tier=5;check('Radius platinum cost 12',A.choices(p2,3,g.round)[0].cost===12);
+ // Ready must spend an eligible combat fee before finishing, and ordinary
+ // planner yields must never expose earmarked gold as spent.
+ const cpu=game(4),cp=cpu.p[1];cp.architect06.chosen='quadrant';cp.cpuStyle06='formation';cpu.round=6;cp.roundNow=6;cp.tier=3;cp.gold=9;cp.board=[make(cpu,4,0,2),make(cpu,8,1,2),make(cpu,4,3,2)];cp.shop=[];
+ let steps=0;for(const _ of f123CPUPlan(cpu,1)){if(++steps>300)throw Error('CPU test runaway');check('CPU yield nonnegative gold '+steps,cp.gold>=0);}
+ check('CPU activates useful combat power',cp.architect06.used===cpu.round&&cp.architect06.effect?.id==='quadrant'&&cp.architect06.spent===2);
  // Verify combat powers cannot leak into non-Architect fights.
  const a=[make(g,4,0,2),make(g,7,1,2),make(g,10,3,2)],b=[make(g,4,4,2),make(g,7,2,2),make(g,10,5,2)];
  const base=f172Fight(a,b,202),again=f172Fight(a,b,202);check('ordinary Lab deterministic',JSON.stringify(base)===JSON.stringify(again));

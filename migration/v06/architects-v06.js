@@ -148,10 +148,10 @@ function incoming(u,d,kind,source){if(!battle||!source||source.battleSide===u.ba
 function spiral(u){return u.f148ActionID===1&&mod(u).spiral?1:0;}
 window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers};
 // CPU uses affordable powers opportunistically, with formation-specific combat triggers.
-function cpuPower(g,side,late=false){
+function cpuPower(g,side,late=false,preview=false){
  const p=g.p[side],a=byId[p.architect06?.chosen];if(!a)return false;
  const opts=choices(p,g.settings.shapes,g.round);if(!opts.length)return false;
- const b=active(p,g.settings.shapes),op=f89Opponent(g,side),enemy=op?g.p[op.i].prev:[],target=p.evoFocus06?.focus;
+ const b=active(p,g.settings.shapes),op=f89Opponent(g,side),enemy=op?g.p[op.i].prev:[],target=p.evoFocus06?.focus??([...p.board,...p.shop].filter(u=>normal(u)&&primary.includes(u.co)).sort((x,y)=>p.board.filter(z=>z.co===y.co&&corners(z)===1).length-p.board.filter(z=>z.co===x.co&&corners(z)===1).length)[0]?.co);
  const combat=!['arc'].includes(a.id)&&['Formation','Combat'].includes(a.family);
  if(combat!==late)return false;
  let best=null;
@@ -167,18 +167,48 @@ function cpuPower(g,side,late=false){
   else if(a.id==='origin')v=p.cpuStyle06==='platinum'?3:0;
   else if(a.id==='apex')v=p.tier>=3&&p.gold>=5?2:0;
   else if(a.id==='lattice')v=p.gold>=5&&x.ids.length===2?1:0;
-  else if(a.id==='section')v=u&&target===u.co&&corners(u)===2?3:0;
-  else if(a.id==='radius')v=u&&p.board.includes(u)&&u.lv>=2&&p.gold>=o.cost?2:0;
+  else if(a.id==='section'&&u){const half=corners(u)/2,matching=p.board.filter(y=>y!==u&&y.co===u.co&&corners(y)===half&&y.lv===1).length;v=normal(u)&&matching>=1?3+matching:(normal(u)&&half===1&&target===u.co&&p.cpuStyle06==='platinum'?2:0);}
+  else if(a.id==='radius'&&u&&b.includes(u)){const trial=p.board.map(y=>y===u?fresh(y,corners(y)+2):y),pow=arr=>{const t=active({board:arr},g.settings.shapes);return f99ArmyPower(t,f77Combos(t,false,true)).total;};v=(pow(trial)-pow(p.board))/Math.max(1,pow(p.board))*12-.5;}
   else if(a.id==='prism'||a.id==='eclipse')v=u&&p.board.includes(u)&&b.filter(y=>y.co===x.color).length>=2?2:0;
   else if(['axis','chord','homothety'].includes(a.id)&&u){const other=p.board.find(y=>y.id===x.other),i=p.board.indexOf(u),j=p.board.indexOf(other);if(i>=0&&j>=0){const trial=p.board.slice();if(a.id==='axis'){trial[i]=fresh(u,corners(other));trial[j]=fresh(other,corners(u));}else if(a.id==='chord'){trial[i]=fresh(u,corners(u),other.co);trial[j]=fresh(other,corners(other),u.co);}else trial[i]=fresh(u,corners(other));const pow=b=>{const t=active({board:b},g.settings.shapes);return f99ArmyPower(t,f77Combos(t,false,true)).total;};v=(pow(trial)-pow(p.board))/Math.max(1,pow(p.board))*10-.4;}}
   if(v>0&&(!best||v>best.v))best={o,v};
  }
  // Do not starve normal recruitment for cosmetic or temporary effects.
  if(!best||(!late&&b.length<g.settings.shapes&&a.id!=='intersection'&&a.id!=='fractal'&&p.gold-best.o.cost<3))return false;
- return execute(g,side,{args:best.o.args});
+ return preview?best:execute(g,side,{args:best.o.args});
 }
-const action=f77Action;f77Action=function(g,side,m){if(m.act==='ready'&&marked(g.p[side])&&(side>=g.humans||g.p[side].auto)&&!g.p[side].ready)cpuPower(g,side,true);return action(g,side,m);};
-f123CPUPlan=function*(g,side){const p=g.p[side];if(marked(p)&&(side>=g.humans||p.auto)){if(!p.architect06.chosen)chosen(g,side,p.architect06.offers[0]);if(cpuPower(g,side,false))yield;}yield* oldPlan(g,side);};
+// A combat specialist can earmark its fee before the normal planner spends it.
+// Hide the earmark only during an individual synchronous generator step; the UI,
+// save checkpoints and network snapshots always see the player's actual gold.
+let budget=null;
+const action=f77Action;
+f77Action=function(g,side,m){
+ const p=g.p[side];
+ if(m.act==='ready'&&marked(p)&&(side>=g.humans||p.auto)&&!p.ready){
+  if(budget?.p===p&&budget.held){p.gold+=budget.held;budget.held=0;}
+  if(!cpuPower(g,side,true))cpuPower(g,side,false);
+ }
+ return action(g,side,m);
+};
+f123CPUPlan=function*(g,side){
+ const p=g.p[side];let reserve=0;
+ if(marked(p)&&(side>=g.humans||p.auto)){
+  if(!p.architect06.chosen)chosen(g,side,p.architect06.offers[0]);
+  if(cpuPower(g,side,false))yield;
+  const option=cpuPower(g,side,true,true);
+  // Only reserve after the active army is full and the ability has useful targets.
+  // Keep at least 3g for a purchase or a combination of cheaper ordinary actions.
+  if(g.round>=4&&active(p,g.settings.shapes).length===g.settings.shapes&&option&&p.gold>=option.o.cost+3&&option.v>=.15)reserve=option.o.cost;
+ }
+ const iter=oldPlan(g,side);
+ for(;;){
+  const prev=budget,held=Math.min(p.gold,reserve);budget={p,held};p.gold-=held;
+  let result;try{result=iter.next();}finally{p.gold+=budget.held;budget=prev;}
+  if(result.done)return;
+  if(p.architect06?.used===g.round||p.ready)reserve=0;
+  yield result.value;
+ }
+};
 // UI
 const style=document.createElement('style');style.textContent='#architect06-dialog{width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#101e1a;color:#ecf4ed;border:1px solid #7aa690;border-radius:13px;padding:14px;box-sizing:border-box}#architect06-dialog::backdrop{background:#000b}#architect06-dialog h2{margin:0 0 8px;font-size:clamp(19px,5vw,27px)}#architect06-dialog p{font-size:14px;line-height:1.4}#architect06-dialog button{min-height:40px;color:#ecf4ed;background:#233e35;border:1px solid #729b87;border-radius:8px;padding:8px;font:inherit}#architect06-dialog button:disabled{opacity:.45}#architect06-dialog .a06-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#architect06-dialog .a06-card{text-align:left;display:grid;gap:5px;justify-items:center}#architect06-dialog .a06-card svg{width:60px;height:60px}#architect06-dialog .a06-card small{font-size:12px;line-height:1.3}#architect06-dialog .a06-opts{display:grid;gap:5px;max-height:50dvh;overflow:auto}#architect06-dialog .a06-opts button{text-align:left;font-size:14px}#architect06-dialog .a06-rec{padding:8px;border:1px solid #537263;border-radius:8px;margin:8px 0}#architect06-dialog .a06-recipe-art{display:flex;gap:8px;align-items:center;justify-content:center}#architect06-dialog .a06-recipe-art span{display:grid;justify-items:center;font-size:12px}#architect06-dialog .a06-recipe-art svg{width:48px;height:48px}.a06-power{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}.a06-power svg{width:31px;height:31px}.a06-power button{min-height:32px}.a06-relevant{outline:2px dashed #c5a3f0!important;outline-offset:-2px}@media(orientation:landscape) and (max-height:450px){#architect06-dialog .a06-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#architect06-dialog .a06-card svg{width:42px;height:42px}#architect06-dialog .a06-card small{font-size:11px}}';document.head.append(style);
 let modal=null,shownDraft='';
