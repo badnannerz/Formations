@@ -84,7 +84,12 @@ function draft(g){
 f89New=function(settings,humans=1,seed){
  if(!settings?.campaign&&!settings?.journey){let n=arenaSize(settings?.arena);if(humans>n)n=humans<=3?3:humans<=4?4:8;settings={...settings,arena:n,shapes:playableSize07(settings?.shapes??3)};}else if(!settings?.journey){settings={...settings,shapes:playableSize07(settings?.shapes??5)};}
  const g=oldNew(settings,humans,seed),use=settings?.architects06??enabled;
- if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;
+ const lesson=settings?.journey&&window.p294Journey?.spec(settings.journey,g.settings.shapes);
+ if(lesson&&(lesson.architect||lesson.architectDraft)){
+  g.settings.architects06=true;
+  if(lesson.architectDraft)draft(g);
+  else g.p.forEach((p,i)=>{const id=i===0?lesson.architect:lesson.rivalArchitects?.[i-1];if(!id||!byId[id])return;p.architect06={offers:[id],chosen:id,used:0,recipes:[],spent:0,...(i===0&&lesson.architectRecipe?{tutorialRecipe:lesson.architectRecipe}:{})};});
+ }else if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;
  return g;
 };
 f89Round=function(g){for(const p of g.p){if(marked(p)){delete p.architect06.effect;delete p.architect06.spectrum;delete p.architect06.discount;}}return oldRound(g);};
@@ -141,14 +146,15 @@ function execute(g,side,m){
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
  case 'homothety':p.board[i]=fresh(u,corners(other));break;
- case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245),d=pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
+ case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245),d=(g.settings.journey&&st.tutorialRecipe&&pool.find(x=>x.key===st.tutorialRecipe))||pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round};
  }
  if(p.auto||side>=g.humans)f119AutoFuse(g,p);
  return true;
 }
+function journeySatisfied(g,side){const e=g.settings.journey&&window.p294Journey?.spec(g.settings.journey,g.settings.shapes),p=g.p[side],st=p?.architect06,a=byId[st?.chosen];if(!e?.requireArchitect)return true;if(!a||a.id!==e.architect)return false;return passive(a)?modifiers(p,g.settings.shapes,g.round).size>=(e.architectMin||1):st.used===g.round;}
 function chosen(g,side,id){const p=g.p[side],st=p?.architect06;if(g.phase!=='recruit'||p.ready||!st||st.chosen||!st.offers.includes(id)||!byId[id])return false;st.chosen=id;return true;}
-f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose')return chosen(g,side,m.id);if(m.act==='architectpower')return execute(g,side,m);if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
+f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose'){const ok=chosen(g,side,m.id);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='architectpower'){const ok=execute(g,side,m);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='ready'&&side===0&&g.settings.journey&&!journeySatisfied(g,side)){const e=window.p294Journey?.spec(g.settings.journey,g.settings.shapes);if(e?.requireArchitect){toast('Sunny: Tap your Architect portrait and complete its objective before Ready.');return false;}}if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
 f89Name=function(g,i){const name=oldName(g,i),a=byId[g.p[i]?.architect06?.chosen];return a?name+' · '+a.name:name;};
 f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=passive(byId[a?.chosen])&&g.p[row.i].tier>=byId[a.chosen].tier?a.chosen:a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=passive(byId[other.chosen])&&g.p[v.other.i].tier>=byId[other.chosen].tier?other.chosen:other.effect?.round===g.round?other.effect.id:null;}return v;};
 // Battle effects are scoped to a single actual Arena fight, never saved on recruits.
@@ -483,6 +489,7 @@ function decorateArena(){
    btn.onclick=()=>{const live=f86View();if(!live?.me?.architect06)return;live.me.architect06.chosen?powerUI(live):chooseUI(live);};
   }
  }
+ if(a&&v.phase==='recruit'&&v.settings.journey&&!p.architect06.tutorialSeen&&p.architect06.offers.length===1&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend')){shownDraft=v.id;powerUI(v);}
  if(!a){if(v.phase==='recruit'&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
  if(v.phase!=='recruit')return;
  if(a.id==='arc'&&st.recipes.length){const recipes=st.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean);document.querySelectorAll('.f86 [data-zone="shop"]').forEach(el=>{const u=p.shop[+el.dataset.i];if(!u)return;const relevant=recipes.some(d=>corners(u)===d[4]||corners(u)===d[5]||u.co===d[2]&&corners(u)===d[3]&&p245Flip(u)===!!d[7]);el.classList.toggle('a06-relevant',relevant);if(relevant)el.title=(el.title||'')+' · Arcane blueprint match';});}
@@ -501,5 +508,5 @@ f171LabRender=function(){
 };
 const labAction07=p192Action;
 p192Action=function(act){const [kind,side,n]=act.split(',');if(kind==='size'&&![3,5].includes(+n))return;return labAction07(act);};
-window.FormationsArchitects={complexity07,complexityLabel07,playableSize07,roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
+window.FormationsArchitects={journeySatisfied,complexity07,complexityLabel07,playableSize07,roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
 })();
