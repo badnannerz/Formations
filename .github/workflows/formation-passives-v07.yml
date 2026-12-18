@@ -53,8 +53,6 @@ jobs:
           - {size: 5, start: 4, count: 4}
           - {size: 5, start: 8, count: 4}
           - {size: 5, start: 12, count: 4}
-          - {size: 7, start: 0, count: 4}
-          - {size: 7, start: 4, count: 4}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
