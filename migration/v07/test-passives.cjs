@@ -137,7 +137,32 @@ const dialog=page.locator('#architect06-dialog');await dialog.waitFor({state:'vi
 assert.equal(await dialog.locator('[data-choice]').count(),4);
 await page.screenshot({path:'architect-selection.png'});
 await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
-assert.ok(await page.locator('.a06-power').isVisible());
+assert.ok(await page.locator('.a07-avatar').isVisible());
+assert.equal(await page.locator('.a07-avatar svg').count(),1);
+for(const viewport of [{width:390,height:844},{width:792,height:360},{width:1280,height:720}]){
+ await page.setViewportSize(viewport);await page.evaluate(()=>f77Render());
+ const dims=await page.evaluate(()=>{
+  const icon=document.querySelector('.a07-avatar'),parent=icon.parentElement,head=parent.parentElement;
+  const selectors=['.f86','.f89head','.f86top','.f89standings','.f86shop','.f86shoprow','.f86controls','.f86bottom','.f132armytitle','.f91board'];
+  const nodes=[parent,head,...selectors.map(s=>document.querySelector(s)).filter(Boolean)];
+  const snapshot=()=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height];});
+  const withIcon=snapshot(),text=document.createTextNode('YOU');
+  icon.replaceWith(text);const withoutIcon=snapshot();text.replaceWith(icon);
+  const maxShift=Math.max(...withIcon.flatMap((r,i)=>r.map((v,j)=>Math.abs(v-withoutIcon[i][j]))));
+  const r=icon.getBoundingClientRect(),art=icon.querySelector('svg').getBoundingClientRect();
+  return {maxShift,iconWidth:r.width,artWidth:art.width,headerWidth:head.getBoundingClientRect().width};
+ });
+ assert.ok(dims.maxShift<=1,'Architect portrait changes existing layout '+JSON.stringify({viewport,dims}));
+ assert.ok(dims.iconWidth>0&&dims.artWidth>0,'missing portrait');
+ await page.locator('.a07-avatar').click();
+ await dialog.waitFor({state:'visible'});
+ assert.ok(await dialog.locator('.a07-detail-portrait svg').isVisible());
+ await dialog.locator('[data-close]').click();
+ await dialog.waitFor({state:'detached'});
+ await page.screenshot({path:'architect-arena-'+viewport.width+'.png'});
+ console.log('LAYOUT '+JSON.stringify({viewport,dims}));
+}
+await page.setViewportSize({width:390,height:844});await page.evaluate(()=>f77Render());
 await page.screenshot({path:'architect-arena.png'});
 await page.evaluate(()=>{f77Stop();f77Start('cpu',{shapes:3,hp:100,arena:8,difficulty:1,speed:0,flipEnabled:true,architects06:true});});
 await dialog.waitFor({state:'visible'});
@@ -145,6 +170,6 @@ assert.equal(await dialog.locator('[data-choice]').count(),2);
 await page.screenshot({path:'architect-selection-eight.png'});
 await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
 assert.equal(errors.length,0,errors.join('\n'));
-console.log('RESULT '+JSON.stringify({...out,ui:['four choice dialog','selection','power bar'],errors}));
+console.log('RESULT '+JSON.stringify({...out,ui:['four choice dialog','selection','compact portrait','portrait power dialog','zero layout shift at three viewports'],errors}));
 await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
