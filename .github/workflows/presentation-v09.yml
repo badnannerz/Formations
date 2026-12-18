@@ -30,7 +30,7 @@ jobs:
           grep -q 'Formations v0.9</title>' web/index.html
           for f in web/js/*.js web/sw.js; do node --check "$f"; done
           node migration/v03/test-save.cjs web
-          python3 -c "from pathlib import Path; Path('/tmp/test-offline-v09.cjs').write_text(Path('migration/v05/test-offline.cjs').read_text().replace('v0'+chr(92)+'.5','v0'+chr(92)+'.8'))"
+          python3 -c "from pathlib import Path; Path('/tmp/test-offline-v09.cjs').write_text(Path('migration/v05/test-offline.cjs').read_text().replace('v0'+chr(92)+'.5','v0'+chr(92)+'.9'))"
           node /tmp/test-offline-v09.cjs web
           sed 's/v0\.6/v0.9/g' migration/v06/test-performance.cjs > /tmp/test-performance-v09.cjs
           node /tmp/test-performance-v09.cjs web
