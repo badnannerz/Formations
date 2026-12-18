@@ -15,7 +15,7 @@ The "go" framework: advance the next milestone, verify it, commit a checkpoint, 
 8. [x] Interface clarity: short tooltips, actionable formation feedback, touch usability.
 
 ## Phase 3 — presentation
-9. [ ] Recruit identity and animation. Initial motion verified in run 50387128346; extended purchase role outline and soundtrack-sampled arpeggios pending verification and listening feedback.
+9. [x] Recruit identity and animation. Initial motion verified in run 50387128346; extended purchase role outline, 20 soundtrack-sampled arpeggios, 1,320 SVG/combat comparisons, reduced motion, offline and Android preparation passed in run 50389458694. Subjective listening feedback remains open for final audio mix.
 10. [ ] Combat readability and satisfaction.
 11. [ ] Fusion, formation, Architect and victory reward feedback. Include distinct subtle crafting tool selection cues and successful merge, add, trim and split sounds; prioritize sampled soundtrack timbres and fading echoes; audition before final mix.
 12. [ ] Consistent Grove aesthetic, sound, typography and transitions.
@@ -32,4 +32,4 @@ The "go" framework: advance the next milestone, verify it, commit a checkpoint, 
 19. [ ] Store submission readiness and synchronized release.
 
 ## Handoff — current checkpoint
-Main: v0.8 web released, Android debug APK published from the same source. Main release verification 50386377563; Android run 50386543358. Direct itch upload and Cloudflare remain unverified. Presentation branch v0.9-presentation: milestone 9 initial recruit identity verified, extended role-specific purchase effects and audio candidate pending. All eleven tutorial exercises and eight prior milestones passed; Beginner Arena simple simulated player won 3/12 games, real novice feedback needed. Preserve Custom Arena, 3s/5s, 16 Architects, music, saves and multiplayer. Next: verify the extended milestone 9 purchase cues before marking it complete or proceeding to milestone 10. v0.9 candidate is not a public release.
+Main: v0.8 web released, Android debug APK published from the same source. Main release verification 50386377563; Android run 50386543358. Direct itch upload and Cloudflare remain unverified. Presentation branch v0.9-presentation: milestone 9 completed automated verification (50389458694), with final subjective audio audition still open. All eleven tutorial exercises and nine milestones passed; Beginner Arena simple simulated player won 3/12 games, real novice feedback needed. Preserve Custom Arena, 3s/5s, 16 Architects, music, saves and multiplayer. Next: milestone 10 combat readability and satisfaction; solicit listening feedback and refine the sampled audio as needed in milestones 11–12. v0.9 candidate is not a public release.
