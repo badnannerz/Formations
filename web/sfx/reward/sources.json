@@ -1,0 +1,170 @@
+{
+  "add": {
+    "duration_s": 2.3,
+    "notes": [
+      0,
+      5,
+      7,
+      12
+    ],
+    "offset_s": 13.1,
+    "sha256": "d294a3c627714b7f0b6d1f0e13905f2cd6bd516c12586884333cf72bcbd0ca37",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "architect": {
+    "duration_s": 2.8,
+    "notes": [
+      0,
+      5,
+      12,
+      17
+    ],
+    "offset_s": 15.7,
+    "sha256": "5b5f68995f98051436e1572d634dd4e2a0a06c9416366812513636088a317628",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "formation": {
+    "duration_s": 2.7,
+    "notes": [
+      0,
+      7,
+      12,
+      16,
+      12
+    ],
+    "offset_s": 15.7,
+    "sha256": "01b23f1b4bbeff301b4ad5056fb45b12e5ba159693e49d9e47366e746d90a7c5",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "gold": {
+    "duration_s": 3.0,
+    "notes": [
+      0,
+      4,
+      7,
+      12,
+      19
+    ],
+    "offset_s": 13.1,
+    "sha256": "a0a1475dcdfa271db4e11064c8c2023326e0affa1bf2dde66f3161021504edd6",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "merge": {
+    "duration_s": 2.3,
+    "notes": [
+      0,
+      7,
+      12,
+      12
+    ],
+    "offset_s": 15.7,
+    "sha256": "a40351149added8f9beb5d1c71e1a44ad3ee81b1a6cb1c77333c26a43a32e67c",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "platinum": {
+    "duration_s": 3.2,
+    "notes": [
+      0,
+      7,
+      12,
+      16,
+      19,
+      24
+    ],
+    "offset_s": 13.1,
+    "sha256": "c2aeef4459be39f81ae046abc6880a8867841b9d94690a016596ae7b2051c19d",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "select-add": {
+    "duration_s": 1.15,
+    "notes": [
+      0,
+      5
+    ],
+    "offset_s": 13.1,
+    "sha256": "aa2ce1d083a25bbdf0bd9616d2b86f3e541278fc6c6078be4b4e7cb9a9d96f92",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "select-merge": {
+    "duration_s": 1.15,
+    "notes": [
+      0,
+      7
+    ],
+    "offset_s": 15.7,
+    "sha256": "34e8d8d6fcd7b3be0ee69c6cb6b8c7d869c86db5ac64079a70a9e496078e2f0d",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "select-split": {
+    "duration_s": 1.15,
+    "notes": [
+      0,
+      12
+    ],
+    "offset_s": 15.7,
+    "sha256": "23e75af5ac7570b70cc60a0772d4cc77c48474b37131fd897f302af9bd04d4a6",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "select-trim": {
+    "duration_s": 1.15,
+    "notes": [
+      7,
+      0
+    ],
+    "offset_s": 13.1,
+    "sha256": "72d12725d9de3418b94320eafcf35a86f346f68f669da50d76e308620d839fce",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "split": {
+    "duration_s": 2.5,
+    "notes": [
+      0,
+      12,
+      -5,
+      7
+    ],
+    "offset_s": 15.7,
+    "sha256": "e4bf6923532dde10510d4cc9774c034abc12cd6358a3fdf592e9c4ee61816dc6",
+    "source": "ironroot-mountains-hq.mp3",
+    "source_sha256": "f4f33d1028b1b1a9599d0536f9115cd383ee48d804c69a56e7ad95b68bf41731"
+  },
+  "trim": {
+    "duration_s": 2.1,
+    "notes": [
+      12,
+      7,
+      5,
+      0
+    ],
+    "offset_s": 13.1,
+    "sha256": "a7846136ce7fa731852df655c1234eeb331d740a39dfcad898aa7bcf6bf0e80f",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  },
+  "victory": {
+    "duration_s": 3.2,
+    "notes": [
+      0,
+      4,
+      7,
+      12,
+      16,
+      19,
+      24
+    ],
+    "offset_s": 13.1,
+    "sha256": "86c27bcace293a5fbdd6cccce90a9ff4ad7378e6edbd1ce79a4d0c159548f9dd",
+    "source": "confluence-valley-hq.mp3",
+    "source_sha256": "46a348e48dad85d5666236fd9e12e9e4ef63dcae9e0b82926a4b220b4642241c"
+  }
+}
