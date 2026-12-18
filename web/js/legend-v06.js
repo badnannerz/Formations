@@ -90,7 +90,7 @@ function open(start=0,first=false){
 function button(parent,cls=''){if(!parent||parent.querySelector('[data-f06-legend]'))return;const b=document.createElement('button');b.type='button';b.dataset.f06Legend='';b.className=cls;b.textContent='Legend';b.title='Illustrated quick guide';b.onclick=()=>open();parent.append(b);}
 function decorate(){button(document.querySelector('.r315-home'),'r315-link');button(document.querySelector('.r315-menu [aria-label="Arena"] .r315-actions'),'r315-link');button(document.querySelector('.r315-menu [aria-label="Collection"] .r315-actions'),'r315-link');}
 const title=f77Title;f77Title=function(){const r=title();decorate();return r;};
-const render=f77Render;f77Render=function(){const r=render();if(!f77)return r;let v;try{v=f86View()}catch(_){return r;}if(!v||v.settings?.journey||v.settings?.campaign)return r;const bar=document.querySelector('#panel .top');button(bar);if(v.phase==='recruit'&&!seen&&!dialog&&!document.querySelector('.f86overlay'))open(0,true);return r;};
+const render=f77Render;f77Render=function(){const r=render();if(!f77)return r;let v;try{v=f86View()}catch(_){return r;}if(!v||v.settings?.journey||v.settings?.campaign||v.settings?.tutorial08||v.settings?.beginner08)return r;const bar=document.querySelector('#panel .top');button(bar);if(v.phase==='recruit'&&!seen&&!dialog&&!document.querySelector('.f86overlay'))open(0,true);return r;};
 decorate();
 window.FormationsLegend={open,topics:pages.map(x=>x.title),isSeen:()=>seen};
 })();
