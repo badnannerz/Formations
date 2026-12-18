@@ -1,0 +1,30 @@
+name: Test illustrated Legend and Arc tier catalogue
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['migration/v06/legend-v06.js','migration/v06/arc-discovery-v06.js','migration/v06/test-legend.cjs','.github/workflows/legend-v06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cp -a web web-v06
+          python3 migration/v06/migrate.py web-v06
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web-v06 > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-legend.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legend-screenshots
+          path: legend-*.png
+          if-no-files-found: ignore
