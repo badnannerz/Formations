@@ -1,0 +1,32 @@
+name: Profile Arena and platinum circle strategies
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['migration/v06/arena-profile.cjs', '.github/workflows/profile-arena.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arena:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [normal, rush, flex]
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/arena-profile.cjs ${{ matrix.policy }} ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arena-${{ matrix.policy }}-${{ matrix.shard }}
+          path: arena-*.json
+          if-no-files-found: error
