@@ -7,7 +7,7 @@ const entries=[
 ['Fractal',5,2,'Create an identical normal copy of an owned normal recruit.','M48 12L85 78H11ZM48 12L66 45H30ZM30 45L48 78H11ZM66 45L85 78H48Z'],
 ['Lattice',2,1,'Refresh while keeping one or two selected shop recruits.','M25 15V81M48 15V81M71 15V81M15 25H81M15 48H81M15 71H81'],
 ['Origin',2,1,'Refresh with two guaranteed normal Circles.','M48 15A33 33 0 1 0 48 81A33 33 0 1 0 48 15M48 36A12 12 0 1 0 48 60A12 12 0 1 0 48 36'],
-['Apex',2,2,'Refresh with a normal recruit of the highest unlocked corner count.','M10 77L48 13 86 77ZM24 77L48 38 72 77M38 77L48 61 58 77'],
+['Apex',1,2,'Refresh with a normal recruit of the highest unlocked corner count.','M10 77L48 13 86 77ZM24 77L48 38 72 77M38 77L48 61 58 77'],
 ['Horizon',1,1,'Discount your next shop upgrade this round by 3g, minimum 1g.','M9 56H87M19 65H77M29 74H67M25 56A23 23 0 0 1 71 56M48 12V22M19 25L27 33M77 25L69 33'],
 ['Intersection',5,1,'Buy two selected normal shop recruits together for 5g.','M37 13A28 28 0 1 0 37 69A28 28 0 1 0 37 13M59 27A28 28 0 1 0 59 83A28 28 0 1 0 59 27'],
 ['Prism',2,1,'Recolor a normal recruit to a primary; secondary colors cost 3g at T3.','M48 12L82 36 69 78H27L14 36ZM48 12V56M14 36L48 56 82 36M48 56V78'],
@@ -18,21 +18,21 @@ const entries=[
 ['Axis',2,1,'Exchange shapes of two normal owned recruits; retain their colors.','M48 10V86M13 29H35V66H13ZM72 24L87 66H57ZM21 14H74L66 8M74 14L66 20M74 82H21L29 76M21 82L29 88'],
 ['Chord',2,1,'Exchange colors of two normal owned recruits; retain their shapes.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M21 24L75 72M21 19A5 5 0 1 0 21 29A5 5 0 1 0 21 19M75 67A5 5 0 1 0 75 77A5 5 0 1 0 75 67'],
 ['Homothety',3,2,'Make a normal owned recruit match the shape of another owned recruit.','M48 10L86 48 48 86 10 48ZM48 29L67 48 48 67 29 48ZM10 48H29M67 48H86M48 10V29M48 67V86'],
-['Tessellation',2,1,'Same-shape formation members gain 12% maximum health for the next battle.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
+['Tessellation',0,1,'Passive: same-shape formation members gain 5.2–11.5% maximum health, increasing with corner count.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
 ['Symmetry',2,1,'A mirrored full formation takes 15% less damage during each recruit’s first incoming attack.','M48 9V87M14 70L30 24 41 70ZM82 70L66 24 55 70ZM14 70L30 58 41 70M82 70L66 58 55 70'],
 ['Centroid',3,2,'If the full formation is deployed, other recruits gain 8% attack and health from its center.','M48 11L84 77H12ZM48 11V55M12 77L48 55 84 77M48 48A7 7 0 1 0 48 62A7 7 0 1 0 48 48'],
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
-['Gradient',2,2,'Ladder formation members gain 12% attack and health for the next battle.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
-['Congruence',2,1,'Same-color formation members gain 15% attack for the next battle.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
-['Arc',5,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
+['Gradient',0,2,'Passive: the lowest-corner member of the longest ladder shares its shape ability only with that ladder. Longer ladders grant more total sharing (3s: 100/50%; 5s: 100/75/50/25%). No color, base stats or taunt copied.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
+['Congruence',0,1,'Passive: same-color formation members gain 6% attack.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
+['Arc',3,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
 ['Orbit',2,1,'Circles and Moons grant adjacent allies 10% faster action timing for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M18 70C-2 38 75 0 84 32C94 65 22 93 18 70M48 37A11 11 0 1 0 48 59A11 11 0 1 0 48 37'],
-['Vector',2,1,'One deployed recruit acts 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
+['Vector',1,1,'Select one deployed recruit to act 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
 ['Tangent',2,2,'One deployed recruit gains 25 percentage points armor penetration on its first attack.','M48 29A28 28 0 1 0 48 85A28 28 0 1 0 48 29M8 29H88M48 9V29'],
-['Secant',3,3,'Your army deals 15% extra damage to enemy Gold and Platinum recruits for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M7 78L89 18M25 65L35 72M61 24L71 31'],
-['Ray',2,1,'Red recruits deal 25% more direct damage on their first attack.','M20 48H85M20 48L79 13M20 48L79 83M20 40A8 8 0 1 0 20 56A8 8 0 1 0 20 40M58 39L85 48 58 57'],
+['Secant',0,3,'Passive: your army deals 8% extra damage to enemy Gold and Platinum recruits.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M7 78L89 18M25 65L35 72M61 24L71 31'],
+['Ray',0,1,'Passive: Red recruits deal 15% more direct damage on their first attack.','M20 48H85M20 48L79 13M20 48L79 83M20 40A8 8 0 1 0 20 56A8 8 0 1 0 20 40M58 39L85 48 58 57'],
 ['Wavefront',2,1,'Blue recruits deal 25% extra splash damage for the next battle.','M14 74Q14 14 74 14M26 78Q26 26 78 26M39 82Q39 39 82 39M53 84Q53 53 84 53M65 84Q65 65 84 65'],
 ['Spiral',2,2,'Yellow recruits gain one extra half-strength hit on their first attack.','M48 48C48 35 67 34 67 48C67 70 29 73 25 48C19 10 83 8 87 48C92 93 14 99 9 48'],
-['Quadrant',2,1,'Squares and Octagons take 15% less damage for the next battle.','M29 12H67L84 29V67L67 84H29L12 67V29ZM48 12V84M12 48H84M30 30H66V66H30Z'],
+['Quadrant',0,1,'Passive: Squares and Octagons take 8% less damage.','M29 12H67L84 29V67L67 84H29L12 67V29ZM48 12V84M12 48H84M30 30H66V66H30Z'],
 ['Pentagram',2,2,'Pentagons gain 5 percentage points extra penetration per successive hit, up to 25 points.','M48 9L85 36 71 80H25L11 36ZM48 9L71 80 11 36H85L25 80Z']
 ];
 const families=['Recruitment','Crafting','Formation','Combat'],palette=[['#111e1b','#8edcba'],['#211b13','#ebc88a'],['#1c1728','#c1acee'],['#261619','#f0a3a3']];
@@ -41,6 +41,23 @@ const roster=entries.map(([name,cost,tier,desc,path],i)=>({id:name.toLowerCase()
 // to resolve already-saved selections and to re-enable future Architects.
 const activeIds=new Set(['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant']);
 const activeRoster=roster.filter(a=>activeIds.has(a.id));
+const complexity07={spectrum:2,apex:1,horizon:2,intersection:1,prism:2,eclipse:2,dilation:3,section:4,tessellation:1,gradient:4,congruence:1,arc:5,vector:2,secant:1,ray:1,quadrant:1};
+const complexityLabel07=a=>{const n=complexity07[a.id]||3;return n<=2?'Beginner':n===3?'Intermediate':'Advanced';};
+const complexityMarkup07=a=>{const n=complexity07[a.id]||3;return '<small class="a07-complexity" aria-label="Complexity '+n+' out of 5, '+complexityLabel07(a)+'"><span aria-hidden="true">'+('●'.repeat(n)+'○'.repeat(5-n))+'</span> '+complexityLabel07(a)+' · '+n+'/5</small>';};
+// Preserve existing saves and authored Journey encounter geometry. Only new ordinary Arenas use 3/5.
+const playableSize07=n=>Number(n)===3?3:5;
+// Keep discovery catalogue metadata in sync with the authoritative action price.
+FormationsArcDiscovery.cost=byId.arc.cost;
+const passiveIds=new Set(['tessellation','gradient','congruence','secant','ray','quadrant']);
+const passive=a=>!!a&&passiveIds.has(a.id);
+const tessellationRate=c=>.045+.007*Math.max(1,Math.min(10,c));
+const gradientRates=n=>n===3?[1,.5]:n===4?[1,.65,.35]:n===5?[1,.75,.50,.25]:n===6?[1,.80,.60,.40,.20]:n===7?[1,.80,.60,.45,.30,.20]:[];
+function gradientShares(b){
+ const groups=f77Combos(b,false,true).groups.filter(g=>/^(Ascending|Descending) corner ladder$/i.test(g.name)&&g.ix.length>=3);
+ if(!groups.length)return [];
+ const g=groups.slice().sort((a,b)=>b.ix.length-a.ix.length||a.ix[0]-b.ix[0])[0],members=g.ix.map(i=>b[i]).sort((x,y)=>corners(x)-corners(y)),donor=members[0];
+ return members.slice(1).map((u,i)=>({u,donor,rate:gradientRates(members.length)[i]}));
+}
 const arenaSize=n=>[2,3,4,8].includes(Number(n))?Number(n):4;
 const marked=p=>!!p?.architect06,active=(p,n)=>f183Active(p.board,n),corners=u=>F83_CORNERS[u.sh],tierOK=(p,u)=>p.tier>=([0,1,3,5][u.lv]||99),capacity=p=>p219Capacity(p)-p.board.length;
 const normal=u=>u?.lv===1,primary=[0,1,3],secondary=[2,4,5],maxShape=p=>F112_SHAPE_WEIGHTS[p.tier].length;
@@ -65,9 +82,14 @@ function draft(g){
  });
 }
 f89New=function(settings,humans=1,seed){
- if(!settings?.campaign&&!settings?.journey){let n=arenaSize(settings?.arena);if(humans>n)n=humans<=3?3:humans<=4?4:8;settings={...settings,arena:n};}
+ if(!settings?.campaign&&!settings?.journey){let n=arenaSize(settings?.arena);if(humans>n)n=humans<=3?3:humans<=4?4:8;settings={...settings,arena:n,shapes:playableSize07(settings?.shapes??3)};}else if(!settings?.journey){settings={...settings,shapes:playableSize07(settings?.shapes??5)};}
  const g=oldNew(settings,humans,seed),use=settings?.architects06??enabled;
- if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;
+ const lesson=settings?.journey&&window.p294Journey?.spec(settings.journey,g.settings.shapes);
+ if(lesson&&(lesson.architect||lesson.architectDraft)){
+  g.settings.architects06=true;
+  if(lesson.architectDraft)draft(g);
+  else g.p.forEach((p,i)=>{const id=i===0?lesson.architect:lesson.rivalArchitects?.[i-1];if(!id||!byId[id])return;p.architect06={offers:[id],chosen:id,used:0,recipes:[],spent:0,...(i===0&&lesson.architectRecipe?{tutorialRecipe:lesson.architectRecipe}:{})};});
+ }else if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;
  return g;
 };
 f89Round=function(g){for(const p of g.p){if(marked(p)){delete p.architect06.effect;delete p.architect06.spectrum;delete p.architect06.discount;}}return oldRound(g);};
@@ -78,7 +100,7 @@ f77Upgrade=function(p){const raw=oldUpgrade(p);return p.architect06?.discount===
 const label=u=>F77_CO[u.co]+' '+p245Name(u)+(u.lv===2?' · Gold':u.lv===3?' · Platinum':'');
 function choices(p,n,round){
  const state=p.architect06,a=byId[state?.chosen],out=[];
- if(!a||p.ready||p.hp<=0||state.used===round||p.tier<a.tier)return out;
+ if(!a||passive(a)||p.ready||p.hp<=0||state.used===round||p.tier<a.tier)return out;
  const add=(name,args={},cost=a.cost)=>{if(p.gold>=cost)out.push({name,args,cost});};
  const b=p.board,s=p.shop,own=b.map((u,i)=>({u,i,z:'party'})),all=[...own,...s.map((u,i)=>({u,i,z:'shop'}))],dep=active(p,n),space=capacity(p),pairs=(arr,fn)=>{for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)fn(arr[i],arr[j]);};
  const ref=x=>(x.z==='shop'?'Shop ':'Army ')+(x.i+1)+' · '+label(x.u),arg=x=>({z:x.z,id:x.u.id}),both=(x,y)=>({id:x.u.id,other:y.u.id});
@@ -124,54 +146,240 @@ function execute(g,side,m){
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
  case 'homothety':p.board[i]=fresh(u,corners(other));break;
- case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245),d=pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
+ case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245),d=(g.settings.journey&&st.tutorialRecipe&&pool.find(x=>x.key===st.tutorialRecipe))||pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round};
  }
  if(p.auto||side>=g.humans)f119AutoFuse(g,p);
  return true;
 }
+function journeySatisfied(g,side){const e=g.settings.journey&&window.p294Journey?.spec(g.settings.journey,g.settings.shapes),p=g.p[side],st=p?.architect06,a=byId[st?.chosen];if(!e?.requireArchitect)return true;if(!a||a.id!==e.architect)return false;return passive(a)?modifiers(p,g.settings.shapes,g.round).size>=(e.architectMin||1):st.used===g.round;}
 function chosen(g,side,id){const p=g.p[side],st=p?.architect06;if(g.phase!=='recruit'||p.ready||!st||st.chosen||!st.offers.includes(id)||!byId[id])return false;st.chosen=id;return true;}
-f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose')return chosen(g,side,m.id);if(m.act==='architectpower')return execute(g,side,m);if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
+f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose'){const ok=chosen(g,side,m.id);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='architectpower'){const ok=execute(g,side,m);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='ready'&&side===0&&g.settings.journey&&!journeySatisfied(g,side)){const e=window.p294Journey?.spec(g.settings.journey,g.settings.shapes);if(e?.requireArchitect){toast('Sunny: Tap your Architect portrait and complete its objective before Ready.');return false;}}if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
 f89Name=function(g,i){const name=oldName(g,i),a=byId[g.p[i]?.architect06?.chosen];return a?name+' · '+a.name:name;};
-f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=other.effect?.round===g.round?other.effect.id:null;}return v;};
+f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=passive(byId[a?.chosen])&&g.p[row.i].tier>=byId[a.chosen].tier?a.chosen:a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=passive(byId[other.chosen])&&g.p[v.other.i].tier>=byId[other.chosen].tier?other.chosen:other.effect?.round===g.round?other.effect.id:null;}return v;};
 // Battle effects are scoped to a single actual Arena fight, never saved on recruits.
 let battle=null;
 function modifiers(p,n,round){
- const b=active(p,n),a=p.architect06?.effect,out=new Map();if(!a||a.round!==round)return out;
+ const b=active(p,n),chosen=byId[p.architect06?.chosen],a=passive(chosen)?(p.tier>=chosen.tier?{id:chosen.id,round}:null):p.architect06?.effect,out=new Map();if(!a||a.round!==round)return out;
  const set=(u,key,val)=>{if(!u)return;const r=out.get(u.id)||{};r[key]=Math.max(r[key]||0,val);out.set(u.id,r);};
  const groups=()=>f77Combos(b,false,true).groups;
  const match=(regex,key,val)=>{for(const g of groups().filter(g=>regex.test(g.name)))for(const i of g.ix)set(b[i],key,val);};
  switch(a.id){
- case 'tessellation':match(/^Same shape$/i,'hp',.12);break;
+ case 'tessellation':for(const g of groups().filter(g=>/^Same shape$/i.test(g.name)))for(const i of g.ix)set(b[i],'hp',tessellationRate(corners(b[i])));break;
  case 'symmetry':if(b.length===n&&b.every((u,i)=>u.sh===b[b.length-1-i].sh))b.forEach(u=>set(u,'openGuard',.15));break;
  case 'centroid':if(b.length===n)b.forEach((u,i)=>{if(i!==(b.length-1)/2){set(u,'atk',.08);set(u,'hp',.08);}});break;
  case 'perimeter':if(b.length>=2)for(const u of [b[0],b[b.length-1]]){set(u,'atk',.15);set(u,'openGuard',.1);}break;
- case 'gradient':match(/^(Ascending|Descending) corner ladder$/i,'atk',.12);match(/^(Ascending|Descending) corner ladder$/i,'hp',.12);break;
- case 'congruence':match(/^Same color$/i,'atk',.15);break;
+ case 'gradient':for(const {u,donor,rate} of gradientShares(b))out.set(u.id,{share:{sh:donor.sh,lv:donor.lv,flip245:!!donor.flip245,rate}});break;
+ case 'congruence':match(/^Same color$/i,'atk',.06);break;
  case 'orbit':b.forEach((u,i)=>{if([1,2].includes(corners(u))){set(b[i-1],'speed',.1);set(b[i+1],'speed',.1);}});break;
  case 'vector':set(b.find(u=>u.id===a.target),'speed',.15);break;
  case 'tangent':set(b.find(u=>u.id===a.target),'pen',.25);break;
- case 'secant':b.forEach(u=>set(u,'bane',.15));break;
- case 'ray':b.filter(u=>u.co===0).forEach(u=>set(u,'ray',.25));break;
+ case 'secant':b.forEach(u=>set(u,'bane',.08));break;
+ case 'ray':b.filter(u=>u.co===0).forEach(u=>set(u,'ray',.15));break;
  case 'wavefront':b.filter(u=>u.co===1).forEach(u=>set(u,'splash',.25));break;
  case 'spiral':b.filter(u=>u.co===3).forEach(u=>set(u,'spiral',1));break;
- case 'quadrant':b.filter(u=>[4,8].includes(corners(u))).forEach(u=>set(u,'guard',.15));break;
+ case 'quadrant':b.filter(u=>[4,8].includes(corners(u))).forEach(u=>set(u,'guard',.08));break;
  case 'pentagram':b.filter(u=>corners(u)===5).forEach(u=>set(u,'multiPen',.05));break;
  }
  return out;
 }
-const mod=u=>battle?.mods.get(u.id)||{};
+const mod=u=>battle?.mods.get(u?.id)||{};
+const share=u=>mod(u).share;
+const borrowed=(u,fn)=>{const d=share(u);return d?d.rate*fn(d):0;};
+const damage07=p241Damage,health07=p241Health,armor07=p241Armor,guard07=p241Guard,vamp07=p241Vamp,retal07=p241Retaliation,extra07=p241Extra,collateral07=p241Collateral,moon07=p241MoonRefresh;
+p241Damage=function(u,team){return damage07(u,team)+borrowed(u,d=>damage07(d,[])+(p245Native(d)&&p241Corner(d)===3&&d.lv===3&&u.f148Actions===1&&u.f148Cycle===0?.15:0));};
+p241Health=function(u,team){return health07(u,team)+borrowed(u,d=>health07(d,[]));};
+p241Armor=function(u,team){return !share(u)?armor07(u,team):Math.min(.60,armor07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===2?p241Tier(d,[.10,.15,.20]):armor07(d,[])));};
+p241Guard=function(u){return !share(u)?guard07(u):Math.min(.85,guard07(u)+borrowed(u,d=>guard07(d)));};
+p241Vamp=function(u,team){return !share(u)?vamp07(u,team):Math.min(.60,vamp07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===6?p241Tier(d,[.10,.15,.20]):vamp07(d,[])));};
+p241Retaliation=function(team,u){return !share(u)?retal07(team,u):Math.min(1,retal07(team,u)+borrowed(u,d=>retal07([],d)));};
+p241Extra=function(u,team,n){
+ const r=extra07(u,team,n),d=share(u);if(!d||!p245Native(d)||p241Corner(d)!==5)return r;
+ const add=2*n*d.rate,hits=r.allyHits+add,ally=hits?(r.ally*r.allyHits+p241Tier(d,P255_RATE)*add)/hits:0;
+ return {...r,allyHits:hits,allyCount:Math.ceil(hits),ally,count:r.own+Math.ceil(hits)};
+};
+p241Collateral=function(u,v,enemies){const r=collateral07(u,v,enemies),d=share(u);return !d?r:[...r,...collateral07(d,v,enemies).map(([x,k])=>[x,k*d.rate])];};
+p241MoonRefresh=function(u){const r=moon07(u),d=share(u);if(!d||!p245Native(d)||p241Corner(d)!==2||d.lv!==3||u.h<=0||u.h>u.max*.5||u.gradientMoonUsed07)return r;u.gradientMoonUsed07=true;u.armor+=u.max*.20*d.rate;return true;};
+
 function scopedFight(g,run){if(!g.settings?.architects06)return run(g);const old=battle,mods=new Map();for(const p of g.p)for(const [id,m] of modifiers(p,g.settings.shapes,g.round))mods.set(id,m);battle={mods,opening:new Map(),q:0};try{return run(g)}finally{battle=old;}}
 const init=p241Init;p241Init=function(boards){init(boards);if(!battle)return;for(const u of boards.flat()){const m=mod(u);if(m.hp){u.max*=1+m.hp;u.h=u.max;u.unitHP=u.max/u.startStack;}if(m.atk){u.fullA*=1+m.atk;f117Refresh(u);}}};
-const next=f131Next;f131Next=function(u,after){const speed=mod(u).speed;if(!speed)return next(u,after);const v=Math.floor(after*(1+speed)),t=next(u,v);return Math.max(after+1,Math.ceil(t/(1+speed)));};
-const pen=p242Pen;p242Pen=function(u,type=p242Native(u)){const m=mod(u),extra=(u.f148ActionID===1?m.pen||0:0)+Math.min(.25,(m.multiPen||0)*(battle?.q||0));const base=pen(u,type);return extra?Math.min(.95,base+extra):base;};
-const damage=f97Damage;f97Damage=function(u,v,raw,kind,q=0){if(!battle)return damage(u,v,raw,kind,q);const m=mod(u),prev=battle.q;battle.q=q;try{const r=damage(u,v,raw*(1+(kind==='direct'&&u.f148ActionID===1?m.ray||0:0)+(kind==='splash'?m.splash||0:0)),kind,q);return r;}finally{battle.q=prev;}};
-function incoming(u,d,kind,source){if(!battle||!source||source.battleSide===u.battleSide)return d;const a=mod(source),v=mod(u);if(u.lv>=2)d*=1+(a.bane||0);if(v.guard)d*=1-v.guard;if(v.openGuard&&kind==='direct'){const k=source.id+':'+source.f148ActionID;if(!battle.opening.has(u.id))battle.opening.set(u.id,k);if(battle.opening.get(u.id)===k)d*=1-v.openGuard;}return d;}
+const next=f131Next;f131Next=function(u,after){const speed=(mod(u).speed||0)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===1?p241Tier(d,[.20,.30,.40]):0);if(!speed)return next(u,after);const v=Math.floor(after*(1+speed)),t=next(u,v);return Math.max(after+1,Math.ceil(t/(1+speed)));};
+const pen=p242Pen;p242Pen=function(u,type=p242Native(u)){const m=mod(u),extra=(u.f148ActionID===1?m.pen||0:0)+Math.min(.25,(m.multiPen||0)*(battle?.q||0));const base=pen(u,type),shared=borrowed(u,d=>p245Native(d)&&p241Corner(d)===5||p245Flip(d)&&[4,8].includes(p241Corner(d))?p241Tier(d,[.10,.15,.20]):0);return extra||shared?Math.min(.95,base+extra+shared):base;};
+const damage=f97Damage;f97Damage=function(u,v,raw,kind,q=0){if(!battle)return damage(u,v,raw,kind,q);const m=mod(u),prev=battle.q;battle.q=q;try{const r=damage(u,v,raw*(1+(kind==='direct'&&u.f148ActionID===1?m.ray||0:0)+(kind==='splash'?m.splash||0:0)),kind,q);if(q>0)r.amount*=1-borrowed(v,d=>p245Flip(d)&&p241Corner(d)===5?p241Tier(d,[.10,.15,.20]):0);return r;}finally{battle.q=prev;}};
+function incoming(u,d,kind,source){if(!battle||!source||source.battleSide===u.battleSide)return d;const a=mod(source),v=mod(u);if(u.lv>=2)d*=1+(a.bane||0);if(v.guard)d*=1-v.guard;const pierce=kind==='direct'?borrowed(source,x=>p245Flip(x)&&p241Corner(x)===8?p241Tier(x,[.35,.50,.65]):0):0;if(pierce){const guard=p241Guard(u),native=p245Flip(source)&&p241Corner(source)===8?p241Tier(source,[.35,.50,.65]):0,remaining=guard*(1-native);d*=1+remaining*pierce/Math.max(.05,1-remaining);}if(v.openGuard&&kind==='direct'){const k=source.id+':'+source.f148ActionID;if(!battle.opening.has(u.id))battle.opening.set(u.id,k);if(battle.opening.get(u.id)===k)d*=1-v.openGuard;}return d;}
 function spiral(u){return u.f148ActionID===1&&mod(u).spiral?1:0;}
 window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers};
+// v0.7 candidate: CPU strategy only. architectAI07=false reproduces legacy AI.
+const ai07=g=>g.settings.architectAI07!==false;
+// Independent toggle lets the paired study compare the same rules and first-pass AI.
+const ai07b=g=>ai07(g)&&g.settings.architectAI07b!==false;
+function tierValue07b(g,p,b){
+ const raw=oldUpgrade(p),n=g.settings.shapes,net=raw-2;
+ if(!Number.isFinite(raw)||raw<4||p.gold<net||b.length<n||p.hp<22)return 0;
+ const golds=p.board.filter(u=>u.lv===2),normals=p.board.filter(normal);
+ const gate=p.tier===1&&normals.some(u=>fusion07(u,p.board)>=2)||p.tier===3&&golds.some(u=>fusion07(u,p.board)>=2);
+ const spare=p.gold-net;
+ if(gate)return 8;
+ if(spare>=3&&g.round>=3)return 5;
+ if(p.tier===5&&g.round>=12&&golds.length>=Math.ceil(n/2)&&spare>=1)return 3;
+ return 0;
+}
+function arcNeeds07b(p,b){
+ const recipes=(p.architect06?.recipes||[]).map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),out=[];
+ for(const d of recipes){
+  const anchors=b.filter(u=>u.co===d[2]&&corners(u)===d[3]&&!!p245Flip(u)===!!d[7]).sort((a,b)=>b.lv-a.lv);
+  if(!anchors.length)continue;
+  const rest=b.filter(u=>u!==anchors[0]),needed=[];
+  for(const c of [d[4],d[5]]){const i=rest.findIndex(u=>corners(u)===c);if(i<0)needed.push(c);else rest.splice(i,1);}
+  out.push({key:d[0],anchor:anchors[0],needed});
+ }
+ return out;
+}
+function arcValue07b(g,p,o,b){
+ const n=g.settings.shapes,space=capacity(p);
+ if(space<1||p.gold<o.cost)return 0;
+ if(b.length<n)return 5; // Discovery itself is a normal recruit at the ordinary purchase price.
+ const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);
+ if(!pool.length)return 0;
+ const known=arcNeeds07b(p,p.board);
+ if(known.some(x=>x.needed.length<=1))return 0; // Finish the existing recipe before discovering another.
+ if(p.gold<o.cost+3||p.board.filter(u=>u.lv>=2).length>=n&&p.gold<o.cost+6)return 0;
+ if(p.shop.some(u=>normal(u)&&fusion07(u,p.board)>=2))return 0;
+ const stock=[...p.board,...p.shop],scores=pool.map(d=>{
+  const rest=stock.slice();let found=0;
+  for(const c of d.companions){const i=rest.findIndex(q=>corners(q)===c);if(i>=0){found++;rest.splice(i,1);}}
+  return found===2?1:found===1?.30:0;
+ });
+ const chance=scores.reduce((s,x)=>s+x,0)/scores.length;
+ if(p.hp<22&&chance<.55)return 0;
+ return chance>=.45?2+chance*4:0;
+}
+function sectionValue07b(g,p,u,o,b,target){
+ if(!u||capacity(p)<1)return 0;
+ const n=g.settings.shapes,half=corners(u)/2;
+ const same=p.board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q));
+ const shop=p.shop.filter(q=>q.co===u.co&&corners(q)===half&&normal(q));
+ const onBench=!b.some(q=>q.id===u.id);
+ if(!normal(u))return 0; // Evolved splits are a separate, expensive decision; keep the evolved army intact.
+ if(p.tier>=2&&same.length>=1&&(onBench||b.length<n||same.length>=2||p.gold>=o.cost+3))return 6+same.length;
+ if(p.tier>=2&&shop.length&&p.gold>=o.cost+3&&capacity(p)>=2&&(onBench||b.length<n))return 4;
+ if(half===1&&u.co===target&&p.cpuStyle06==='platinum'&&p.tier>=2&&onBench&&p.gold>=o.cost+3)return 2;
+ return 0;
+}
+// Reward actual passive coverage and progress toward a known Arcane recipe.
+// Do not count the same borrowed aura twice or let the optimizer use reserves as combat units.
+function affinity07b(g,p,b){
+ const n=g.settings.shapes,id=p.architect06?.chosen,a=b.slice(0,n),base=affinity07(id,b,n);
+ if(id==='arc'){
+  const known=arcNeeds07b(p,a),owned=arcNeeds07b(p,b);
+  return known.reduce((s,x)=>s+(x.needed.length===0?8:x.needed.length===1?2:.5),0)+owned.reduce((s,x)=>s+(x.needed.length===0?2:x.needed.length===1?.5:0),0);
+ }
+ if(id==='tessellation'){
+  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same shape$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
+  return base*.55+[...ids].reduce((s,i)=>s+1.5*tessellationRate(corners(a[i]))/.07*(1+.3*(a[i].lv-1)),0);
+ }
+ if(id==='gradient'){
+  return base*.45+gradientShares(a).reduce((s,x)=>s+x.rate*(1+.2*(x.donor.lv-1))*2,0);
+ }
+ if(id==='congruence'){
+  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same color$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
+  return base*.55+[...ids].reduce((s,i)=>s+1+.4*(a[i].lv-1),0);
+ }
+ return base;
+}
+function archTactical07b(g,side,buy=false){
+ const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
+ if(!ai07b(g)||p.ready||p.hp<=0||!['arc','tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
+ if(p.tier<byId[id].tier||id==='arc'&&!p.architect06.recipes.length)return false;
+ const b=p.board,base=affinity07b(g,p,b),pool=[],raw=army07(b,n);
+ const consider=(arr,m,cost)=>{const delta=affinity07b(g,p,arr)-base;if(delta>.05)pool.push({arr,m,cost,delta});};
+ for(let i=0;i<b.length;i++)for(let j=0;j<Math.min(n,b.length);j++)if(i!==j){const arr=b.slice();arr.splice(j,0,arr.splice(i,1)[0]);consider(arr,{act:'move',i,j},0);}
+ if(buy&&capacity(p)>0)for(let i=0;i<p.shop.length;i++){
+  const u=p.shop[i],cost=f102Cost(u);if(p.gold<cost+(b.length>=n?1:0))continue;if(id==='arc'&&b.length>=n&&!arcNeeds07b(p,b).some(x=>x.needed.includes(corners(u))))continue;
+  for(let j=0;j<=Math.min(n-1,b.length);j++){const arr=b.slice();arr.splice(j,0,u);consider(arr,{act:'buyat',i,j},cost);}
+ }
+ pool.sort((a,b)=>b.delta-a.delta||a.cost-b.cost);let best=null;
+ for(const c of pool.slice(0,8)){const pow=army07(c.arr,n),change=(pow-raw)/Math.max(1,raw),gain=change+.065*c.delta-.014*c.cost;
+  const min=id==='arc'?.96:.92;
+  if(pow>=raw*min&&gain>.025&&(!best||gain>best.gain))best={...c,gain};
+ }
+ return !!best&&f77Action(g,side,best.m);
+}
+function fusionMove07b(g,side){
+ const p=g.p[side],b=p.board,n=g.settings.shapes;if(!ai07b(g)||p.ready||p.tier<2)return false;
+ const keys=new Set(b.filter(u=>u.lv<3&&u.co!==10&&p.tier>=(u.lv===2?4:2)).map(u=>[u.sh,u.co,u.lv].join(':')));
+ for(const key of keys){
+  const [sh,co,lv]=key.split(':').map(Number),matching=b.filter(u=>u.sh===sh&&u.lv===lv&&(u.co===co||u.co===10));
+  if(matching.length<3)continue;
+  const ids=matching.slice(0,3).map(u=>u.id);
+  // Choose a contiguous location near the existing pieces, using only legal moves.
+  const start=Math.min(b.length-3,...ids.map(id=>b.findIndex(u=>u.id===id)));
+  for(let k=0;k<3;k++){const i=p.board.findIndex(u=>u.id===ids[k]),j=start+k;if(i>=0&&i!==j&&f77Action(g,side,{act:'move',i,j}))return true;}
+ }
+ return false;
+}
+function affinity07(id,b,n){
+ const a=b.slice(0,n);if(!a.length)return 0;
+ if(id==='ray')return a.reduce((v,u)=>v+(u.co===0?u.lv:0),0);
+ if(id==='quadrant')return a.reduce((v,u)=>v+([4,8].includes(corners(u))?u.lv:0),0);
+ let score=0;
+ for(let i=0;i+1<a.length;i++){
+  const x=a[i],y=a[i+1],step=corners(y)-corners(x);
+  if(id==='tessellation'&&x.sh===y.sh)score++;
+  if(id==='congruence'&&(x.co===y.co||x.co===10||y.co===10))score++;
+  if(id==='gradient'&&step)score+=.2;
+  if(i+2<a.length){const z=a[i+2],v=[x,y,z],next=corners(z)-corners(y);
+   if(id==='tessellation'&&v.every(u=>u.sh===x.sh))score+=3;
+   if(id==='congruence'&&f148Tribe(v)>=0)score+=3;
+   if(id==='gradient'&&step&&step===next)score+=3;
+  }
+ }
+ return score;
+}
+function army07(b,n){const a=active({board:b},n);return a.length?f99ArmyPower(a,f77Combos(a,false,true)).total:0;}
+function fusion07(u,board){return !u||u.lv>=3?0:board.filter(v=>v!==u&&v.id!==u.id&&v.sh===u.sh&&v.lv===u.lv&&(v.co===u.co||v.co===10||u.co===10)).length;}
+function archOrder07(g,side,buy=false){
+ const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
+ if(!ai07(g)||p.ready||p.hp<=0||!['tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
+ const b=p.board,base=affinity07(id,b,n),candidates=[];
+ const consider=(arr,m,cost)=>{const delta=affinity07(id,arr,n)-base;if(delta>.01)candidates.push({arr,m,cost,delta});};
+ for(let i=0;i<b.length;i++)for(let j=0;j<Math.min(n,b.length);j++)if(i!==j){const arr=b.slice();arr.splice(j,0,arr.splice(i,1)[0]);consider(arr,{act:'move',i,j},0);}
+ if(buy&&b.length>=n&&capacity(p)>0&&p.gold>=5)for(let i=0;i<p.shop.length;i++){const u=p.shop[i],cost=f102Cost(u);if(p.gold<cost+2)continue;for(let j=0;j<n;j++){const arr=b.slice();arr.splice(j,0,u);consider(arr,{act:'buyat',i,j},cost);}}
+ if(!candidates.length)return false;
+ candidates.sort((a,b)=>b.delta-a.delta||a.cost-b.cost);
+ const raw=army07(b,n);let best=null;
+ for(const c of candidates.slice(0,6)){const pow=army07(c.arr,n),gain=(pow-raw)/Math.max(1,raw)+.055*c.delta-.012*c.cost;if(pow>=raw*.95&&gain>.025&&(!best||gain>best.gain))best={...c,gain};}
+ return !!best&&f77Action(g,side,best.m);
+}
+function utility07(g,p,a,o,b,target,enemy){
+ const x=o.args,u=[...p.board,...p.shop].find(u=>u.id===x.id),n=g.settings.shapes,space=capacity(p),shop=p.shop,board=p.board;
+ const focus=q=>q&&(q.co===target||q.co===10),matching=q=>fusion07(q,board);
+ switch(a.id){
+ case 'horizon':return ai07b(g)?tierValue07b(g,p,b):Number.isFinite(oldUpgrade(p))&&p.gold>=oldUpgrade(p)-2?6:0;
+ case 'spectrum':{const c=x.color,stock=shop.filter(q=>q.co===c&&normal(q)),need=board.filter(q=>q.co===c&&q.lv<3).reduce((v,q)=>v+1+matching(q),0);return p.gold>=o.cost+5&&!stock.some(q=>matching(q)>0)&&need>0&&(c===target||need>=3)?Math.min(5,1+need):0;}
+ case 'apex':return p.tier>=3&&p.gold>=o.cost+3&&!shop.some(q=>corners(q)===maxShape(p))&&(b.length>=n||p.hp<30)&&(p.cpuStyle06!=='platinum'||b.some(q=>q.lv===3))?2:0;
+ case 'intersection':{const picks=shop.filter(q=>x.ids.includes(q.id));if(picks.length!==2)return 0;const v=picks.reduce((v,q)=>v+Math.min(2,matching(q))+(focus(q)?1:0),0);return b.length<n?4+v:v>=2?1+v:0;}
+ case 'prism':case 'eclipse':{
+  if(!u)return 0;const next=fresh(u,corners(u),x.color),before=matching(u),after=matching(next);
+  if(after>=2&&after>before&&space>=Number(x.z==='shop')&&p.gold>=o.cost+(x.z==='shop'?3:0))return 5+after;
+  if(a.id==='prism'&&after===1&&before===0&&focus(next)&&p.gold>=o.cost+(x.z==='shop'?3:0))return 2;
+  if(x.z==='party'&&b.includes(u)&&a.id==='eclipse'&&!b.some(q=>q.co===x.color)&&b.length===n){const raw=army07(board,n);return (army07(board.map(q=>q===u?next:q),n)-raw)/Math.max(1,raw)>.12?2:0;}
+  return 0;
+ }
+ case 'dilation':{if(p.gold<o.cost+3)return 0;const useful=shop.filter(q=>corners(q)<10&&f102Cost(q)<=p.gold-o.cost&&(matching(fresh(q,corners(q)+1))>matching(q)||corners(q)>=7&&p.cpuStyle06!=='platinum'));return useful.length>=2&&space>=2&&p.gold>=o.cost+6?2+useful.length:0;}
+ case 'section':{if(ai07b(g))return sectionValue07b(g,p,u,o,b,target);if(!u||!normal(u))return 0;const half=corners(u)/2,match=board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q)).length;return match>=1&&p.tier>=2?5+match:half===1&&focus(u)&&p.cpuStyle06==='platinum'&&p.tier>=2?2:0;}
+ case 'arc':{
+  if(ai07b(g))return arcValue07b(g,p,o,b);
+  if(b.length<n||p.gold<o.cost+3||space<1)return 0;const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);if(!pool.length)return 0;
+  const chance=pool.filter(d=>{const rest=board.slice(),i=rest.findIndex(q=>corners(q)===d.companions[0]);if(i<0)return false;rest.splice(i,1);return rest.some(q=>corners(q)===d.companions[1]);}).length/pool.length;
+  return chance>=.25&&(!p.architect06.recipes.length||chance>=.5)&&p.hp>=20?chance*5:0;
+ }
+ default:return null;
+ }
+}
 // CPU uses affordable powers opportunistically, with formation-specific combat triggers.
 function cpuPower(g,side,late=false,preview=false){
- const p=g.p[side],a=byId[p.architect06?.chosen];if(!a)return false;
+ const p=g.p[side],a=byId[p.architect06?.chosen];if(!a||p.architect06.used===g.round)return false;
  const opts=choices(p,g.settings.shapes,g.round);if(!opts.length)return false;
  const b=active(p,g.settings.shapes),op=f89Opponent(g,side),enemy=op?g.p[op.i].prev:[],target=p.evoFocus06?.focus??([...p.board,...p.shop].filter(u=>normal(u)&&primary.includes(u.co)).sort((x,y)=>p.board.filter(z=>z.co===y.co&&corners(z)===1).length-p.board.filter(z=>z.co===x.co&&corners(z)===1).length)[0]?.co);
  const combat=!['arc'].includes(a.id)&&['Formation','Combat'].includes(a.family);
@@ -193,11 +401,24 @@ function cpuPower(g,side,late=false,preview=false){
   else if(a.id==='radius'&&u&&b.includes(u)){const trial=p.board.map(y=>y===u?fresh(y,corners(y)+2):y),pow=arr=>{const t=active({board:arr},g.settings.shapes);return f99ArmyPower(t,f77Combos(t,false,true)).total;};v=(pow(trial)-pow(p.board))/Math.max(1,pow(p.board))*12-.5;}
   else if(a.id==='prism'||a.id==='eclipse')v=u&&p.board.includes(u)&&b.filter(y=>y.co===x.color).length>=2?2:0;
   else if(['axis','chord','homothety'].includes(a.id)&&u){const other=p.board.find(y=>y.id===x.other),i=p.board.indexOf(u),j=p.board.indexOf(other);if(i>=0&&j>=0){const trial=p.board.slice();if(a.id==='axis'){trial[i]=fresh(u,corners(other));trial[j]=fresh(other,corners(u));}else if(a.id==='chord'){trial[i]=fresh(u,corners(u),other.co);trial[j]=fresh(other,corners(other),u.co);}else trial[i]=fresh(u,corners(other));const pow=b=>{const t=active({board:b},g.settings.shapes);return f99ArmyPower(t,f77Combos(t,false,true)).total;};v=(pow(trial)-pow(p.board))/Math.max(1,pow(p.board))*10-.4;}}
+  if(ai07(g)){
+   if(combat){
+    const temp={...p,architect06:{...p.architect06,effect:{id:a.id,target:x.id??null,round:g.round}}},mm=modifiers(temp,g.settings.shapes,g.round);
+    const weight=q=>[0,1,2.8,6][q.lv]||1,total=b.reduce((s,q)=>s+weight(q),0);
+    v=b.reduce((s,q)=>s+weight(q)*Object.values(mm.get(q.id)||{}).reduce((x,y)=>x+y,0),0)/Math.max(1,total);
+    if(a.id==='secant'){const totalEnemy=(enemy||[]).reduce((s,q)=>s+weight(q),0),evolved=(enemy||[]).filter(q=>q.lv>=2).reduce((s,q)=>s+weight(q),0);v*=evolved/Math.max(1,totalEnemy);}
+    if(ai07b(g)&&a.id==='vector'){const unit=b.find(q=>q.id===x.id);if(unit){const stats=f117Stats(unit,unit.n),weighted=(stats.a*f112ColorAtk(unit)*p209DPS(unit));const all=b.reduce((s,q)=>s+f117Stats(q,q.n).a*f112ColorAtk(q)*p209DPS(q),0);v=.15*weighted/Math.max(1,all);if(p.hp>35&&p.gold<=1&&p.shop.some(q=>normal(q)&&fusion07(q,p.board)>=2))v=0;}}
+    if(o.cost>0&&v<.025+o.cost*.009)v=0;
+   }else {const next=utility07(g,p,a,o,b,target,enemy);if(next!==null)v=next;}
+  }
   if(v>0&&(!best||v>best.v))best={o,v};
  }
  // Do not starve normal recruitment for cosmetic or temporary effects.
- if(!best||(!late&&b.length<g.settings.shapes&&a.id!=='intersection'&&a.id!=='fractal'&&p.gold-best.o.cost<3))return false;
- return preview?best:execute(g,side,{args:best.o.args});
+ if(!best||(!late&&b.length<g.settings.shapes&&a.id!=='intersection'&&a.id!=='fractal'&&!(ai07b(g)&&a.id==='arc')&&p.gold-best.o.cost<3))return false;
+ if(preview)return best;
+ const ok=execute(g,side,{args:best.o.args});
+ if(ok&&ai07(g)&&a.id==='horizon'&&p.gold>=f77Upgrade(p))f77Action(g,side,{act:'tier'});
+ return ok;
 }
 // A combat specialist can earmark its fee before the normal planner spends it.
 // Hide the earmark only during an individual synchronous generator step; the UI,
@@ -208,7 +429,8 @@ f77Action=function(g,side,m){
  const p=g.p[side];
  if(m.act==='ready'&&marked(p)&&(side>=g.humans||p.auto)&&!p.ready){
   if(budget?.p===p&&budget.held){p.gold+=budget.held;budget.held=0;}
-  if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop')execute(g,side,{args:best.o.args});}}
+  if(ai07b(g)){for(let k=0;k<2;k++)if(!archTactical07b(g,side,false))break;}else if(ai07(g)&&p.architect06.used!==g.round)archOrder07(g,side,false);
+  if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop'&&(!ai07b(g)||a!=='arc'||active(p,g.settings.shapes).length<g.settings.shapes||arcValue07b(g,p,best.o,active(p,g.settings.shapes))>=4)){execute(g,side,{args:best.o.args});if(ai07b(g)&&a==='arc')archTactical07b(g,side,false);}}}
  }
  return action(g,side,m);
 };
@@ -217,10 +439,11 @@ f123CPUPlan=function*(g,side){
  if(marked(p)&&(side>=g.humans||p.auto)){
   if(!p.architect06.chosen)chosen(g,side,p.architect06.offers[0]);
   if(cpuPower(g,side,false))yield;
+  if(ai07b(g)&&g.round>=3){if(['section','prism','eclipse','intersection','arc'].includes(p.architect06.chosen)){for(let k=0;k<3;k++){if(!fusionMove07b(g,side))break;yield;}}for(let k=0;k<2;k++){if(!archTactical07b(g,side,true))break;yield;}}else if(ai07(g)&&p.architect06.used!==g.round&&g.round>=3&&archOrder07(g,side,true))yield;
   const option=cpuPower(g,side,true,true);
   // Only reserve after the active army is full and the ability has useful targets.
   // Keep at least 3g for a purchase or a combination of cheaper ordinary actions.
-  if(g.round>=4&&active(p,g.settings.shapes).length===g.settings.shapes&&option&&p.gold>=option.o.cost+3&&option.v>=.15)reserve=option.o.cost;
+  if(g.round>=4&&active(p,g.settings.shapes).length===g.settings.shapes&&option&&p.gold>=option.o.cost+3&&option.v>=(ai07b(g)?.055:ai07(g)?.04:.15))reserve=option.o.cost;
  }
  const iter=oldPlan(g,side);
  for(;;){
@@ -232,20 +455,60 @@ f123CPUPlan=function*(g,side){
  }
 };
 // UI
-const style=document.createElement('style');style.textContent='#architect06-dialog{width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#101e1a;color:#ecf4ed;border:1px solid #7aa690;border-radius:13px;padding:14px;box-sizing:border-box}#architect06-dialog::backdrop{background:#000b}#architect06-dialog h2{margin:0 0 8px;font-size:clamp(19px,5vw,27px)}#architect06-dialog p{font-size:14px;line-height:1.4}#architect06-dialog button{min-height:40px;color:#ecf4ed;background:#233e35;border:1px solid #729b87;border-radius:8px;padding:8px;font:inherit}#architect06-dialog button:disabled{opacity:.45}#architect06-dialog .a06-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#architect06-dialog .a06-card{text-align:left;display:grid;gap:5px;justify-items:center}#architect06-dialog .a06-card svg{width:60px;height:60px}#architect06-dialog .a06-card small{font-size:12px;line-height:1.3}#architect06-dialog .a06-opts{display:grid;gap:5px;max-height:50dvh;overflow:auto}#architect06-dialog .a06-opts button{text-align:left;font-size:14px}#architect06-dialog .a06-rec{padding:8px;border:1px solid #537263;border-radius:8px;margin:8px 0}#architect06-dialog .a06-recipe-art{display:flex;gap:8px;align-items:center;justify-content:center}#architect06-dialog .a06-recipe-art span{display:grid;justify-items:center;font-size:12px}#architect06-dialog .a06-recipe-art svg{width:48px;height:48px}.a06-power{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}.a06-power svg{width:31px;height:31px}.a06-power button{min-height:32px}.a06-relevant{outline:2px dashed #c5a3f0!important;outline-offset:-2px}@media(orientation:landscape) and (max-height:450px){#architect06-dialog .a06-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#architect06-dialog .a06-card svg{width:42px;height:42px}#architect06-dialog .a06-card small{font-size:11px}}';document.head.append(style);
+const style=document.createElement('style');style.textContent='#architect06-dialog{width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#101e1a;color:#ecf4ed;border:1px solid #7aa690;border-radius:13px;padding:14px;box-sizing:border-box}#architect06-dialog::backdrop{background:#000b}#architect06-dialog h2{margin:0 0 8px;font-size:clamp(19px,5vw,27px)}#architect06-dialog p{font-size:14px;line-height:1.4}#architect06-dialog button{min-height:40px;color:#ecf4ed;background:#233e35;border:1px solid #729b87;border-radius:8px;padding:8px;font:inherit}#architect06-dialog button:disabled{opacity:.45}#architect06-dialog .a06-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#architect06-dialog .a06-card{text-align:left;display:grid;gap:5px;justify-items:center}#architect06-dialog .a06-card svg{width:60px;height:60px}#architect06-dialog .a06-card small{font-size:12px;line-height:1.3}#architect06-dialog .a06-opts{display:grid;gap:5px;max-height:50dvh;overflow:auto}#architect06-dialog .a06-opts button{text-align:left;font-size:14px}#architect06-dialog .a06-rec{padding:8px;border:1px solid #537263;border-radius:8px;margin:8px 0}#architect06-dialog .a06-recipe-art{display:flex;gap:8px;align-items:center;justify-content:center}#architect06-dialog .a06-recipe-art span{display:grid;justify-items:center;font-size:12px}#architect06-dialog .a06-recipe-art svg{width:48px;height:48px}.a06-power{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}.a06-power svg{width:31px;height:31px}.a06-power button{min-height:32px}.a06-relevant{outline:2px dashed #c5a3f0!important;outline-offset:-2px}@media(orientation:landscape) and (max-height:450px){#architect06-dialog .a06-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#architect06-dialog .a06-card svg{width:42px;height:42px}#architect06-dialog .a06-card small{font-size:11px}}';style.textContent += '.f86 button.a07-avatar{all:unset;display:inline-block;position:relative;vertical-align:baseline;font:inherit;line-height:inherit;cursor:pointer;box-sizing:border-box}.f86 button.a07-avatar:focus-visible{outline:2px solid #ffe4a0;outline-offset:2px;border-radius:4px}.a07-avatar-spacer{visibility:hidden}.a07-avatar-art{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100%,24px);height:24px;display:grid;place-items:center;pointer-events:none}.a07-avatar-art svg{display:block;width:100%;height:auto;max-height:24px;border-radius:4px}.a07-avatar-ready .a07-avatar-art svg{box-shadow:0 0 0 1px #9fd5a5}.a07-avatar-question{font:inherit;color:#f8d48b}.a07-detail-portrait{display:flex;gap:12px;align-items:center}.a07-detail-portrait svg{width:64px;height:64px;flex:none}.a07-detail-portrait p{margin:4px 0}';style.textContent += '#architect06-dialog .a07-complexity{display:block;color:#d3e9dc;font-size:11px;white-space:normal}#architect06-dialog .a07-complexity span{letter-spacing:.08em;color:#a9d6bd}';document.head.append(style);
 let modal=null,shownDraft='';
 function dialog(title,body){if(modal){modal.close();modal.remove();modal=null;}const d=document.createElement('dialog');modal=d;d.id='architect06-dialog';d.setAttribute('aria-label',title);d.innerHTML='<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">'+esc(title)+'</h2><button data-close aria-label="Close">✕</button></div>'+body;document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();if(modal===d)modal=null;},{once:true});d.addEventListener('keydown',e=>e.stopPropagation());d.showModal();return d;}
-function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>'+(st.offers.length===2?'Two different random families.':'One choice from each family: Recruitment, Crafting, Formation and Combat.')+' All offers are unique across contestants.</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+a.cost+'g · T'+a.tier+'</small><small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});}
-function powerUI(v){const p=v.me,a=byId[p.architect06?.chosen];if(!a)return;const opts=choices(p,v.settings.shapes,v.round),d=dialog(a.name,'<p>'+esc(a.desc)+'</p><p>'+(!opts.length?'Unavailable: check gold, tier, capacity or round usage.':'Choose how to use your power:')+'</p><div class="a06-opts">'+opts.map((o,i)=>'<button data-use="'+i+'">'+esc(o.name)+' · '+o.cost+'g</button>').join('')+'</div>');d.querySelectorAll('[data-use]').forEach(x=>x.onclick=()=>{const o=opts[+x.dataset.use];d.close();f86Send({act:'architectpower',args:o.args});});}
+function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>'+(st.offers.length===2?'Two different random families.':'One choice from each family: Recruitment, Crafting, Formation and Combat.')+' All offers are unique across contestants.</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+(passive(a)?'Passive':a.cost===0?'Free':a.cost+'g')+' · T'+a.tier+'</small>'+complexityMarkup07(a)+'<small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});}
+function powerUI(v){
+ const p=v.me,a=byId[p.architect06?.chosen];if(!a)return;
+ const recruit=v.phase==='recruit',opts=recruit?choices(p,v.settings.shapes,v.round):[];
+ const state=passive(a)?(p.tier<a.tier?'Unlocks at Tier '+a.tier:modifiers(p,v.settings.shapes,v.round).size?'Passive active':'Passive · formation not matched'):p.tier<a.tier?'Unlocks at Tier '+a.tier:p.architect06.used===v.round?'Power used this round':!recruit?'Available during recruitment':opts.length?'Choose how to use your power:':'Unavailable: check gold, capacity or round usage.';
+ const d=dialog(a.name,'<div class="a07-detail-portrait">'+portrait(a)+'<div><b>'+esc(a.family)+' · '+(passive(a)?'Passive · Free':a.cost+'g')+' · T'+a.tier+'</b>'+complexityMarkup07(a)+'<p>'+esc(a.desc)+'</p></div></div><p>'+esc(state)+'</p><div class="a06-opts">'+opts.map((o,i)=>'<button data-use="'+i+'">'+esc(o.name)+' · '+(o.cost===0?'Free':o.cost+'g')+'</button>').join('')+'</div>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+p.architect06.recipes.length+')</button>':''));
+ d.querySelectorAll('[data-use]').forEach(x=>x.onclick=()=>{const o=opts[+x.dataset.use];d.close();f86Send({act:'architectpower',args:o.args});});
+ d.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));
+}
 function recipeStatus(p,n,d){const b=active(p,n),matches=x=>x.co===d[2]&&corners(x)===d[3]&&p245Flip(x)===!!d[7],progress=arr=>{const a=arr.find(matches);const remaining=arr.filter(x=>x!==a);const one=remaining.find(x=>corners(x)===d[4]);const two=remaining.find(x=>x!==one&&corners(x)===d[5]);return [+!!a,+!!one,+!!two];};return {deployed:progress(b),owned:progress(p.board)};}
 function blueprint(v){const p=v.me,rs=p.architect06.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),d=dialog('Arcane blueprints',rs.length?rs.map(r=>{const q=recipeStatus(p,v.settings.shapes,r),u=f171Unit(r[3],r[2],1,1);u.flip245=!!r[7];return '<div class="a06-rec"><b>'+esc(r[1])+'</b><p>'+q.deployed.reduce((a,b)=>a+b,0)+'/3 deployed · '+q.owned.reduce((a,b)=>a+b,0)+'/3 owned</p><div class="a06-recipe-art"><span>'+f77Shape(u)+esc(label(u))+'</span>'+[r[4],r[5]].map(c=>'<span>'+f77Shape(f171Unit(c,0,1,1))+esc(P245_NAMES[c][0])+' · any color</span>').join('')+'</div><p>'+esc(p271Detail(r[0],r[6]))+'</p></div>';}).join(''):'<p>Use Arcane Discovery at tier 3 or later to reveal an anchor and its recipe.</p>');return d;}
-function decorateMenu(){const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects (experimental)</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);root.append(l);}
-function decorateArena(){if(!f77)return;let v;try{v=f86View()}catch(_){return;}const p=v?.me,st=p?.architect06;if(!st||!v||v.phase!=='recruit')return;const bar=document.querySelector('.f86 > .f86top')||document.querySelector('#panel .top');if(!bar)return;bar.querySelector('.a06-power')?.remove();const row=document.createElement('div');row.className='a06-power';const a=byId[st.chosen];if(!a){row.innerHTML='<button data-choose>Choose Architect</button>';row.querySelector('button').onclick=()=>chooseUI(v);bar.append(row);if(shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
- const opts=choices(p,v.settings.shapes,v.round);row.innerHTML=portrait(a)+'<b>'+a.name+'</b><button data-power '+(!opts.length?'disabled':'')+'>'+(st.used===v.round?'Power used':p.tier<a.tier?'Unlock T'+a.tier:'Power · '+a.cost+'g'+(['radius','section','prism'].includes(a.id)?'+':''))+'</button>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+st.recipes.length+')</button>':'');if(v.other?.architectPower){const tip=document.createElement('small');tip.textContent='Rival power: '+(byId[v.other.architectPower]?.name||v.other.architectPower);row.append(tip);}row.querySelector('[data-power]').onclick=()=>powerUI(v);row.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));bar.append(row);
+function decorateMenu(){const select=document.querySelector('#f183shapes');if(select){const was=select.value||String(f77Settings.shapes??3);select.querySelector('option[value="7"]')?.remove();select.value=String(playableSize07(was));f77Settings.shapes=+select.value;const info=Array.from(document.querySelectorAll('.r315-menu small,.f86setup small')).find(x=>x.textContent.includes('7s 150'));if(info)info.textContent=info.textContent.replace(/\s*\/\s*7s 150/,'');}const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects (experimental)</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);root.append(l);}
+function decorateArena(){
+ if(!f77)return;let v;try{v=f86View()}catch(_){return;}
+ const p=v?.me,st=p?.architect06;if(!st||!v||v.phase==='over')return;
+ const bar=document.querySelector('.f86 .f89head .f86top')||document.querySelector('.f86 > .f86top')||document.querySelector('.f86 .f86top');
+ if(!bar)return;
+ const a=byId[st.chosen],label=bar.querySelector(':scope > b');
+ // Reuse the exact existing YOU label footprint, rather than adding a flex child
+ // or a new header row. The hidden text still establishes the original dimensions.
+ if(label){
+  let btn=label.querySelector('.a07-avatar');
+  if(!btn){
+   const node=[...label.childNodes].find(x=>x.nodeType===3&&x.textContent.trimEnd().endsWith('YOU'));
+   if(node){const raw=node.textContent;node.textContent=raw.trimEnd().slice(0,-3);btn=document.createElement('button');btn.type='button';btn.className='a06-power a07-avatar';btn.innerHTML='<span class="a07-avatar-spacer" aria-hidden="true">YOU</span><span class="a07-avatar-art" aria-hidden="true"></span>';label.append(btn);}
+  }
+  if(btn){
+   const ready=a&&(passive(a)?p.tier>=a.tier&&modifiers(p,v.settings.shapes,v.round).size>0:v.phase==='recruit'&&choices(p,v.settings.shapes,v.round).length>0);
+   btn.querySelector('.a07-avatar-art').innerHTML=a?portrait(a):'<span class="a07-avatar-question">?</span>';
+   btn.classList.toggle('a07-avatar-ready',!!ready);btn.title=a?a.name+' · '+(passive(a)?'Passive':a.cost+'g')+' · Tier '+a.tier:'Choose Architect';btn.setAttribute('aria-label',a?'Your Architect: '+a.name+'. View ability':'Choose Architect');
+   btn.onclick=()=>{const live=f86View();if(!live?.me?.architect06)return;live.me.architect06.chosen?powerUI(live):chooseUI(live);};
+  }
+ }
+ if(a&&v.phase==='recruit'&&v.settings.journey&&!p.architect06.tutorialSeen&&p.architect06.offers.length===1&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend')){shownDraft=v.id;powerUI(v);}
+ if(!a){if(v.phase==='recruit'&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
+ if(v.phase!=='recruit')return;
  if(a.id==='arc'&&st.recipes.length){const recipes=st.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean);document.querySelectorAll('.f86 [data-zone="shop"]').forEach(el=>{const u=p.shop[+el.dataset.i];if(!u)return;const relevant=recipes.some(d=>corners(u)===d[4]||corners(u)===d[5]||u.co===d[2]&&corners(u)===d[3]&&p245Flip(u)===!!d[7]);el.classList.toggle('a06-relevant',relevant);if(relevant)el.title=(el.title||'')+' · Arcane blueprint match';});}
 }
 f77Title=function(){const r=oldTitle();decorateMenu();return r;};
 f77Render=function(){const r=oldRender();decorateArena();return r;};
 window.addEventListener('formations-legend-closed',decorateArena);decorateMenu();
-window.FormationsArchitects={roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus};
+const labRender07=f171LabRender;
+f171LabRender=function(){
+ f172Save();
+ for(let i=0;i<f172Teams.length;i++)if(f172Teams[i].length>5){f172Teams[i]=f172Teams[i].slice(0,5);f172Invalidate();}
+ f171LabBoard=f172Teams[f172Side];
+ const r=labRender07();
+ document.querySelectorAll('#fg171 [data-p192^="size,"],#fg171 [data-fg175-size]').forEach(btn=>{const size=Number((btn.dataset.p192||btn.dataset.fg175Size).split(',').at(-1));if(![3,5].includes(size))btn.remove();});
+ return r;
+};
+const labAction07=p192Action;
+p192Action=function(act){const [kind,side,n]=act.split(',');if(kind==='size'&&![3,5].includes(+n))return;return labAction07(act);};
+window.FormationsArchitects={journeySatisfied,complexity07,complexityLabel07,playableSize07,roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
 })();
