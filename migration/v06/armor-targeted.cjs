@@ -5,7 +5,11 @@ const {chromium}=require('playwright'),fs=require('node:fs');
  const page=await browser.newPage({viewport:{width:960,height:540},serviceWorkers:'block'});
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});await page.waitForFunction(()=>!!window.FormationsArchitects);
  const result=await page.evaluate(({variant,size})=>{
- if(variant!=='control'){
+ if(variant==='selective'){
+  for(let l=1;l<=3;l++){F110_ROLE[l].hit[1]*=[0,1,1.15,1.40][l];F110_ROLE[l].hit[3]*=[0,1.15,1.15,1][l];F110_ROLE[l].hit[5]*=1.10;}
+  const old=p196PurpleScale;p196PurpleScale=(u,n)=>old(u,n)*(u.co===4?.94:1);
+  const oldDamage=p241Damage;p241Damage=(u,team)=>oldDamage(u,team)+p241Aura(team,u,3,[.05,.05,.05],.20);
+ }else if(variant!=='control'){
   const boost=variant==='moderate'?1.25:1.50,orange=variant==='moderate'?1.05:1.10,purple=variant==='moderate'?.96:.92;
   for(let l=1;l<=3;l++){F110_ROLE[l].hit[1]*=boost;F110_ROLE[l].hit[5]*=orange;}
   const old=p196PurpleScale;p196PurpleScale=(u,n)=>old(u,n)*(u.co===4?purple:1);
