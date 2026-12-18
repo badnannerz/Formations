@@ -74,7 +74,7 @@ function draw(){
  main.querySelector('[data-full-guide]')?.addEventListener('click',()=>{dialog.close();f171Open();});
 }
 function open(start=0,first=false){
- if(dialog?.open)return;index=Math.max(0,Math.min(pages.length-1,start));previousFocus=document.activeElement;
+ if(dialog)return;index=Math.max(0,Math.min(pages.length-1,start));previousFocus=document.activeElement;
  const d=document.createElement('dialog');dialog=d;d.id='f06-legend';d.setAttribute('aria-labelledby','f06l-title');
  d.innerHTML='<style>'+css+'</style><div class="f06l-shell"><header><b>LEGEND</b><small data-tag></small><span style="flex:1"></span><button data-close aria-label="Close Legend">✕</button></header><div class="f06l-progress"><i data-progress></i></div><div class="f06l-body"></div><footer><button data-prev aria-label="Previous page">← Back</button><select aria-label="Jump to Legend topic">'+pages.map((p,i)=>'<option value="'+i+'">'+(i+1)+'. '+p.title+'</option>').join('')+'</select><span class="f06l-count" data-count></span><button data-next>Next →</button></footer></div>';
  document.body.append(d);draw();
@@ -83,13 +83,13 @@ function open(start=0,first=false){
  d.querySelector('[data-close]').onclick=()=>d.close();
  d.querySelector('select').onchange=e=>{index=+e.target.value;draw();};
  d.addEventListener('keydown',e=>{e.stopPropagation();if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){e.preventDefault();if(index<pages.length-1){index++;draw();}}if(e.key==='ArrowLeft'){e.preventDefault();if(index>0){index--;draw();}}});
- d.addEventListener('close',()=>{if(first)markSeen();d.remove();dialog=null;if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});},{once:true});
- d.showModal();d.querySelector('[data-next]').focus({preventScroll:true});
+ d.addEventListener('close',()=>{if(first)markSeen();d.remove();dialog=null;if(!document.querySelector('#fg171')&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});},{once:true});
+ d.showModal();if(first)markSeen();d.querySelector('[data-next]').focus({preventScroll:true});
 }
 function button(parent,cls=''){if(!parent||parent.querySelector('[data-f06-legend]'))return;const b=document.createElement('button');b.type='button';b.dataset.f06Legend='';b.className=cls;b.textContent='Legend';b.title='Illustrated quick guide';b.onclick=()=>open();parent.append(b);}
 function decorate(){button(document.querySelector('.r315-home'),'r315-link');button(document.querySelector('.r315-menu [aria-label="Arena"] .r315-actions'),'r315-link');button(document.querySelector('.r315-menu [aria-label="Collection"] .r315-actions'),'r315-link');}
 const title=f77Title;f77Title=function(){const r=title();decorate();return r;};
-const render=f77Render;f77Render=function(){const r=render();if(!f77)return r;let v;try{v=f86View()}catch(_){return r;}if(!v||v.settings?.journey||v.settings?.campaign)return r;const bar=document.querySelector('#panel .top');button(bar);if(v.phase==='recruit'&&!seen&&!dialog?.open&&!document.querySelector('.f86overlay'))open(0,true);return r;};
+const render=f77Render;f77Render=function(){const r=render();if(!f77)return r;let v;try{v=f86View()}catch(_){return r;}if(!v||v.settings?.journey||v.settings?.campaign)return r;const bar=document.querySelector('#panel .top');button(bar);if(v.phase==='recruit'&&!seen&&!dialog&&!document.querySelector('.f86overlay'))open(0,true);return r;};
 decorate();
 window.FormationsLegend={open,topics:pages.map(x=>x.title),isSeen:()=>seen};
 })();
