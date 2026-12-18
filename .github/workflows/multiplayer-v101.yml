@@ -1,0 +1,100 @@
+name: Verify Formations v0.10.1 multiplayer Grove
+on:
+  workflow_dispatch:
+  push:
+    branches: [v0.10-multiplayer-polish]
+    paths:
+      - '.github/workflows/multiplayer-v101.yml'
+      - 'migration/v10/**'
+      - 'web/**'
+      - 'mobile/**'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: formations-v09-presentation-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and verify release
+        run: |
+          set -euo pipefail
+          python3 migration/v10/release-multiplayer.py web
+          grep -q 'Formations v0.10.1</title>' web/index.html
+          for f in web/js/*.js web/sw.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs web
+          python3 -c "from pathlib import Path; Path('/tmp/test-offline-v09.cjs').write_text(Path('migration/v05/test-offline.cjs').read_text().replace('v0'+chr(92)+'.5','v0'+chr(92)+'.10'+chr(92)+'.1'))"
+          node /tmp/test-offline-v09.cjs web
+          sed 's/v0\.6/v0.10.1/g' migration/v06/test-performance.cjs > /tmp/test-performance-v09.cjs
+          node /tmp/test-performance-v09.cjs web
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web > /tmp/formations-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-menu.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-beginner.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-tutorial.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-advanced.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-clarity.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-ai-round2.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-armor.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-recruits.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-purchase.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-layout.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-combat.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-rewards.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-presentation.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-fullscreen-freeze.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-attack-polish.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-playtest.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-multiplayer.cjs
+      - name: Verify Android web preparation
+        run: |
+          python3 mobile/prepare.py web mobile/www
+          for f in mobile/www/js/*.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs mobile/www
+      - name: Package itch-ready web build
+        run: |
+          mkdir -p output
+          (cd web && zip -q -r ../output/Formations-v0.10.1-itch.zip .)
+          unzip -tq output/Formations-v0.10.1-itch.zip
+          (cd output && sha256sum Formations-v0.10.1-itch.zip > SHA256SUMS-web.txt)
+      - name: Checkpoint generated candidate source
+        run: |
+          git add web
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Materialize verified v0.10.1 recruit presentation candidate"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.10.1-candidate
+          path: output/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.10.1-itch
+          path: web/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recruit-screenshots
+          path: recruit-*.png
+          if-no-files-found: ignore
