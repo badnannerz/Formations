@@ -17,7 +17,7 @@ const assert=require('node:assert/strict');
   const original={power:f99ArmyPower,combos:f77Combos,preview:f120Preview,fight:f89PairFight};
   wrap('armyPower',original.power,x=>f99ArmyPower=x);wrap('combos',original.combos,x=>f77Combos=x);wrap('fusionPreview',original.preview,x=>f120Preview=x);
   const g=f89New({shapes:3,hp:100,arena:4,difficulty:1,speed:0,flipEnabled:true},1,seed);
-  const p=g.p[0],circle=F83_CORNERS.indexOf(1),moon=F83_CORNERS.indexOf(2),scope=['shape','color','shape+color'];
+  const p=g.p[0];if(policy==='normal')p.auto=true;const circle=F83_CORNERS.indexOf(1),moon=F83_CORNERS.indexOf(2),scope=['shape','color','shape+color'];
   let focus=null,platinumRound=null,platinumHP=null,afterWins=0,afterBattles=0,preWins=0,preBattles=0,adjusted=0,merged=0,rolls=0,tiers=0,cpuSteps=0,cpuMs=0,cpuMax=0,battleMs=0;
   const log=[], act=m=>f77Action(g,0,m), active=b=>f183Active(b,3), pow=b=>f99ArmyPower(active(b),f77Combos(active(b),false,true)).total;
   const sig=()=>p.board.map(u=>[u.id,u.sh,u.co,u.lv,u.n,+!!u.flip245].join(':')).join('|');
@@ -57,15 +57,16 @@ const assert=require('node:assert/strict');
    for(let k=0;k<14;k++){let best=null;const before=pow(p.board),old=anchor();if(!old)break;
     const consider=(b,m,cost)=>{if(!b.some(u=>u.lv===3)||b.length<Math.min(3,p.board.length))return;const v=pow(b)-before-2*cost;if(v>0.01&&(!best||v>best.v))best={m,v};};
     // Prefer combat-effective buys; keep the platinum anchor.
-    for(const [i,u] of p.shop.entries())if(p.gold>=f102Cost(u)){
-     if(p.board.length<p219Capacity(p))for(let j=0;j<=Math.min(3,p.board.length);j++){const b=p.board.slice();b.splice(j,0,u);consider(b,{act:'buyat',i,j},f102Cost(u));}
+    for(const [i,u] of p.shop.entries()){
+     if(p.gold>=f102Cost(u)&&p.board.length<p219Capacity(p))for(let j=0;j<=Math.min(3,p.board.length);j++){const b=p.board.slice();b.splice(j,0,u);consider(b,{act:'buyat',i,j},f102Cost(u));}
+     if(p.board.length>=3)for(let sell=0;sell<p.board.length;sell++){const donor=p.board[sell];if(donor.lv===3||p.gold+f106Sell(donor)<f102Cost(u))continue;const after=p.board.filter((_,j)=>j!==sell);for(let j=0;j<=Math.min(3,after.length);j++){const b=after.slice();b.splice(j,0,u);consider(b,[{act:'sell',i:sell},{act:'buyat',i,j}],f102Cost(u)-f106Sell(donor));}}
     }
     if(flex){const i=p.board.indexOf(old);
      for(const delta of [-1,1]){const u=p244Adjusted(p,'party',i,delta);if(u){const b=p.board.slice();b[i]=u;consider(b,{act:'adjustshape',z:'party',i,delta,unit:old.id,stance:!!p.flip245,shape:old.sh},p259AdjustCost(delta,old));}}
      for(const [j,u] of p.shop.entries())for(const s of scope){const r=window.p218Test?.mergeOffer(p,i,j,s);if(!r)continue;const b=p.board.slice();b[i]=r.u;consider(b,{act:'shoparmymerge',i,j,scope:s},r.cost);}
      for(let j=0;j<p.board.length;j++)if(j!==i)for(const s of scope){const u=f121Merge(p,'party',i,j,'add',s);if(!u)continue;const b=p.board.slice();b[i]=u;b.splice(j,1);consider(b,{act:'partycombine',i,j,scope:s,op:'add'},f111MergeCost(s,old,p.board[j]));}
     }
-    if(best&&act(best.m)){if(best.m.act==='adjustshape')adjusted++;if(best.m.act.includes('merge')||best.m.act==='partycombine')merged++;continue;}
+    if(best){const actions=Array.isArray(best.m)?best.m:[best.m];let ok=true;for(const m of actions){if(!act(m)){ok=false;break;}if(m.act==='adjustshape')adjusted++;if(m.act.includes('merge')||m.act==='partycombine')merged++;}if(ok){const preview=f120Preview(p.board);if(preview.length<p.board.length&&pow(preview)>=pow(p.board))fuse();continue;}}
     if(p.tier<6&&g.round>=F102_AI_ROUND[p.tier]&&p.gold>=f77Upgrade(p)&&act({act:'tier'})){tiers++;continue;}
     if(p.gold>=4&&act({act:'roll'})){rolls++;continue;}break;
    }order();
