@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const p=await browser.newPage({viewport:{width:792,height:360},serviceWorkers:'block'});
  await p.goto('http://127.0.0.1:8765/',{waitUntil:'load'});await p.waitForFunction(()=>!!window.FormationsTutorial);
  await p.evaluate(()=>{f77Start('cpu',{shapes:5,arena:4,hp:125,architects06:false});p290Write();f77Title();});
+ const legend=p.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
  const saved=await p.evaluate(()=>p290Read().g.id);
  await p.locator('#a08-play').click();await p.locator('#a08-training').click();
  const ready=p.locator('.f86 [data-command="ready"]');
@@ -11,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await p.evaluate(()=>f77.g.settings.tutorial08),i);
   assert.ok(await ready.isDisabled());
   assert.ok(!(await p.locator('#f06-legend').isVisible()));
-  assert.ok(await p.evaluate(()=>!p290Eligible()&&p290Read().g.id===undefined||!p290Eligible()));
+  assert.ok(await p.evaluate(()=>!p290Eligible()));
   assert.equal(await p.evaluate(()=>p290Read().g.id),saved);
   if(i===1){assert.ok(await p.evaluate(()=>f86Send({act:'move',i:1,j:0})));}else{
    const count=i===4?5:3;
