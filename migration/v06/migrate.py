@@ -51,6 +51,17 @@ for name in ('legend-v06.js','arc-discovery-v06.js'):
     (root/'js'/name).write_text((Path(__file__).resolve().parent/name).read_text())
 edit('index.html','<script src="js/evolution-v06.js"></script>','<script src="js/evolution-v06.js"></script>\n<script src="js/arc-discovery-v06.js"></script>\n<script src="js/legend-v06.js"></script>')
 
+# Optional Architects Arena.
+(root/'js/architects-v06.js').write_text((Path(__file__).resolve().parent/'architects-v06.js').read_text())
+edit('index.html','<script src="js/legend-v06.js"></script>','<script src="js/legend-v06.js"></script>\n<script src="js/architects-v06.js"></script>')
+# Arena captures its fight function before extensions load; scope Architect effects at the actual pair boundary.
+edit('js/engine.js','const r=f89PairFight(sub);','const r=window.FormationsArchitectCombat?window.FormationsArchitectCombat.fight(sub,f89PairFight):f89PairFight(sub);')
+edit('js/engine.js','if(!u||u.h<=0)return 0;const shapeGuard=', 'if(!u||u.h<=0)return 0;if(window.FormationsArchitectCombat)d=window.FormationsArchitectCombat.incoming(u,d,kind,source);const shapeGuard=')
+edit('js/engine.js','count=nativeCount+(borrow.prism?3:Number(borrow.extra>0)),ratio=', 'count=nativeCount+(borrow.prism?3:Number(borrow.extra>0))+(window.FormationsArchitectCombat?.spiral(u)||0),ratio=')
+edit('js/engine.js','const stillBorrow=f104Borrow(u,boards[turn]),borrowHit=q>=nativeCount;', 'const stillBorrow=f104Borrow(u,boards[turn]),architectExtra=!!window.FormationsArchitectCombat?.spiral(u)&&q===count-1,borrowHit=q>=nativeCount&&!architectExtra;')
+edit('js/engine.js','shapeHit=q>=baseNative&&!borrowHit,shapeRatio=shapeHit?', 'shapeHit=q>=baseNative&&!borrowHit,shapeRatio=architectExtra?.5:shapeHit?')
+edit('js/legend-v06.js','d.remove();dialog=null;', "d.remove();dialog=null;window.dispatchEvent(new Event('formations-legend-closed'));")
+
 # Rebuild the complete, versioned offline manifest. Slice Blob rather than allocating
 # an entire audio ArrayBuffer on each range request. Installation integrity is unchanged.
 template=(Path(__file__).resolve().parents[1]/'v05'/'sw-template.js').read_text()
