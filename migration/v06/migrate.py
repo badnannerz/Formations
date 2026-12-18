@@ -46,6 +46,11 @@ document.addEventListener('visibilitychange',f06ScheduleLayer);f06ScheduleLayer(
 edit('index.html','<script src="js/accessibility.js"></script>','<script src="js/accessibility.js"></script>\n<script src="js/evolution-v06.js"></script>')
 edit('js/07.js','return fuse(g,q);','return window.f06EvolutionScope ? window.f06EvolutionScope(p,()=>fuse(g,q)) : fuse(g,q);')
 
+# Illustrated Legend and tier-aware Arc recipe catalogue.
+for name in ('legend-v06.js','arc-discovery-v06.js'):
+    (root/'js'/name).write_text((Path(__file__).resolve().parent/name).read_text())
+edit('index.html','<script src="js/evolution-v06.js"></script>','<script src="js/evolution-v06.js"></script>\n<script src="js/arc-discovery-v06.js"></script>\n<script src="js/legend-v06.js"></script>')
+
 # Rebuild the complete, versioned offline manifest. Slice Blob rather than allocating
 # an entire audio ArrayBuffer on each range request. Installation integrity is unchanged.
 template=(Path(__file__).resolve().parents[1]/'v05'/'sw-template.js').read_text()
