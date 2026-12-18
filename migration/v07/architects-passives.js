@@ -24,7 +24,7 @@ const entries=[
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
 ['Gradient',0,2,'Passive: the lowest-corner member of the longest ladder shares its shape ability only with that ladder. Longer ladders grant more total sharing (3s: 100/50%; 5s: 100/75/50/25%; 7s: 100/80/60/45/30/20%). No color, base stats or taunt copied.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
 ['Congruence',0,1,'Passive: same-color formation members gain 6% attack.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
-['Arc',5,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
+['Arc',3,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
 ['Orbit',2,1,'Circles and Moons grant adjacent allies 10% faster action timing for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M18 70C-2 38 75 0 84 32C94 65 22 93 18 70M48 37A11 11 0 1 0 48 59A11 11 0 1 0 48 37'],
 ['Vector',1,1,'Select one deployed recruit to act 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
 ['Tangent',2,2,'One deployed recruit gains 25 percentage points armor penetration on its first attack.','M48 29A28 28 0 1 0 48 85A28 28 0 1 0 48 29M8 29H88M48 9V29'],
@@ -41,6 +41,8 @@ const roster=entries.map(([name,cost,tier,desc,path],i)=>({id:name.toLowerCase()
 // to resolve already-saved selections and to re-enable future Architects.
 const activeIds=new Set(['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant']);
 const activeRoster=roster.filter(a=>activeIds.has(a.id));
+// Keep discovery catalogue metadata in sync with the authoritative action price.
+FormationsArcDiscovery.cost=byId.arc.cost;
 const passiveIds=new Set(['tessellation','gradient','congruence','secant','ray','quadrant']);
 const passive=a=>!!a&&passiveIds.has(a.id);
 const tessellationRate=c=>.03+.007*Math.max(1,Math.min(10,c));
