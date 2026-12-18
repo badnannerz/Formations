@@ -1,0 +1,45 @@
+name: Unified armor comparison tournament
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['migration/v06/armor-balance.cjs','.github/workflows/armor-balance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tournament:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [old, unified]
+        config:
+          - {size: 3, level: 1, suite: shapes}
+          - {size: 3, level: 2, suite: shapes}
+          - {size: 3, level: 3, suite: shapes}
+          - {size: 5, level: 2, suite: shapes}
+          - {size: 7, level: 2, suite: shapes}
+          - {size: 3, level: 2, suite: colors}
+          - {size: 5, level: 2, suite: colors}
+          - {size: 3, level: 2, suite: platinum}
+          - {size: 3, level: 2, suite: support}
+          - {size: 5, level: 2, suite: support}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/armor-web
+          cp -a web /tmp/armor-web/baseline
+          cp -a web /tmp/armor-web/candidate
+          python3 migration/v06/migrate.py /tmp/armor-web/candidate
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory /tmp/armor-web > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/armor-balance.cjs ${{ matrix.variant }} ${{ matrix.config.size }} ${{ matrix.config.level }} ${{ matrix.config.suite }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balance-${{ matrix.variant }}-${{ matrix.config.size }}-${{ matrix.config.level }}-${{ matrix.config.suite }}
+          path: balance-*.json
