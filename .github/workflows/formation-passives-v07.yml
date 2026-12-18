@@ -2,7 +2,11 @@ name: Verify passive Formation and Combat Architects
 on:
   push:
     branches: [v0.7-formation-passives]
+    paths: ['migration/v07/architects-passives.js', 'migration/v07/balance-ai-round2.cjs', '.github/workflows/formation-passives-v07.yml']
   workflow_dispatch:
+concurrency:
+  group: architect-balance-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -24,6 +28,7 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-ai-round2.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-armor.cjs
       - uses: actions/upload-artifact@v4
         if: always()
