@@ -30,6 +30,7 @@ jobs:
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-menu.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-beginner.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-tutorial.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v08/test-advanced.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-focus.cjs
           python3 mobile/prepare.py web /tmp/formations-mobile
