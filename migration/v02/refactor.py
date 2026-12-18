@@ -28,7 +28,8 @@ s=re.sub(r'<script\b([^>]*)>(.*?)</script>',extract,s,flags=re.S)
 import shutil
 for p in root.glob('*.mp3'):
  if p.resolve()!=(out/p.name).resolve():shutil.copy2(p,out/p.name)
-paths=sorted(p for p in out.rglob('*') if p.is_file())
+paths=sorted(p for p in out.rglob('*') if p.is_file() and p.suffix in ('.html','.js'))
 manifest=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(out))+'\n' for p in paths)
-assert hashlib.sha256(manifest.encode()).hexdigest()=='cb1e4eb5ce9e6a5def9891ab1a40a95a2eb3f8a453d93808381ae345d94e428e',manifest
-print('Formations v0.2: all output checksums verified')
+assert hashlib.sha256(manifest.encode()).hexdigest()=='1455894e4afdc7c166168a56dd96027a0643acfccd96bed515f21392a6a4696e',manifest
+assert {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob('*.mp3')}=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.mp3')}
+print('Formations v0.2: exact code verified and source audio retained')

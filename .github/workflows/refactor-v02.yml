@@ -18,8 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate and verify standalone files
         run: |
-          if test -f web/js/42-formations-multiplayer-back.js; then exit 0; fi
-          python3 migration/v02/refactor.py web web-v02
+          if grep -q 'formations-first-paint' web/index.html; then exit 0; fi
+          if test -f web/js/42-formations-multiplayer-back.js; then
+            cp -a web web-v02
+          else
+            python3 migration/v02/refactor.py web web-v02
+          fi
+          python3 migration/v02/startup.py web-v02
           for f in web-v02/js/*.js; do node --check "$f"; done
           rm -rf web
           mv web-v02 web
@@ -29,5 +34,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Release Formations v0.2: source cleanup and multiplayer Back"
+          git commit -m "Release Formations v0.2.1: clean startup and first-visit Back"
           git push origin HEAD:main
