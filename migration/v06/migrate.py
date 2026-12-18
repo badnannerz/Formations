@@ -83,6 +83,7 @@ for filename,old,new in json.loads("[[\"js/engine.js\",\"// Coefficients are pro
 edit('js/engine.js','${Array.from({length:7},(_,i)=>`<option value="${i+2}">${i+2} contestants${i===0?\' · duel\':\'\'}</option>`).join(\'\')}','${[2,3,4,8].map(n=>`<option value="${n}">${n} contestants${n===2?\' · duel\':\'\'}</option>`).join(\'\')}')
 edit('js/engine.js',"$('f124arena').value=f124Arena(f77Settings.arena);","$('f124arena').value=[2,3,4,8].includes(Number(f77Settings.arena))?Number(f77Settings.arena):4;")
 edit('js/engine.js','Choose 2–8 contestants (default 4)','Choose 2, 3, 4 or 8 contestants (default 4)')
+edit('js/engine.js','Choose 2–8 contestants.','Choose 2, 3, 4 or 8 contestants.')
 
 # Rebuild the complete, versioned offline manifest. Slice Blob rather than allocating
 # an entire audio ArrayBuffer on each range request. Installation integrity is unchanged.
