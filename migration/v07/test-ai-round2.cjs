@@ -20,6 +20,8 @@ const checks=await page.evaluate(()=>{
  const d=P261_ARC.find(x=>x[0]===p.architect06.recipes[0]);p.board=[make(d[3],d[2]),make(d[4],1),make(d[5],3)];p.board[0].flip245=!!d[7];
  check('Arc recognizes complete recipe',A.arcNeeds07b(p,p.board).some(x=>x.needed.length===0));
  p.board.pop();check('Arc recognizes missing companion',A.arcNeeds07b(p,p.board).some(x=>x.needed.length===1));
+ p.board.push(make(4,3));p.gold=10;check('Arc protects existing recipe investment',A.arcValue07b(g,p,{cost:3},p.board)===0);
+ p.architect06.chosen='apex';p.architect06.used=0;p.gold=1;check('Apex refresh costs one gold',A.choices(p,3,g.round)[0]?.cost===1);
  p.architect06.chosen='section';p.architect06.used=0;p.tier=2;p.gold=6;
  const donor=make(2,0);p.board=[make(1,0),make(3,1),make(4,3),donor];
  check('Section identifies reserve fusion target',A.sectionValue07b(g,p,donor,{cost:3},p.board.slice(0,3),0)>0);
