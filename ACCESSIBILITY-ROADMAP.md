@@ -4,14 +4,14 @@ The "go" framework: advance the next milestone, verify it, commit a checkpoint, 
 
 ## Phase 1 — foundation
 1. [x] Focus on 3s and 5s; Architect complexity labels and compact portrait; adapt Journey worlds 7–8 to Architect trials. Candidate regressions passed (229 Journey focus checks, 1,343 armor checks).
-2. [ ] Final Architect balance: Apex 1g, Tessellation 5.2–11.5% HP, Arc 3g with more restrained CPU. Regression passed; final balance study running at https://github.com/badnannerz/Formations/actions/runs/50381139314.
-3. [ ] Stable v0.7 release: verify web, saves, offline cache, performance and Android prep, then merge and publish synchronized itch-ready web ZIP and debug APK. Release preflight: https://github.com/badnannerz/Formations/actions/runs/50381432999. Direct itch upload and store submission are separate external steps.
+2. [x] Final Architect balance: Apex 1g, Tessellation 5.2–11.5% HP, Arc 3g with more restrained CPU. Regression passed; final balance study running at https://github.com/badnannerz/Formations/actions/runs/50381139314.
+3. [x] Stable v0.7 release: verify web, saves, offline cache, performance and Android prep, then merge and publish synchronized itch-ready web ZIP and debug APK. Release preflight: https://github.com/badnannerz/Formations/actions/runs/50381432999. Direct itch upload and store submission are separate external steps.
 
 ## Phase 2 — accessibility
-4. [ ] Main menu: clear Play, Journey, Multiplayer, Lab and Settings; reduce steps to first battle.
-5. [ ] Beginner Arena: forgiving guided 3s with limited mechanics.
-6. [ ] Interactive tutorial: recruit, position, color, shape, formation, fusion.
-7. [ ] Progressive complexity: evolution, advanced colors, Architects, Flip, Arcane. Experienced players may skip.
+4. [x] Main menu: clear Play, Journey, Multiplayer, Lab and Settings; reduce steps to first battle.
+5. [x] Beginner Arena: forgiving guided 3s with limited mechanics.
+6. [x] Interactive tutorial: recruit, position, color, shape, formation, fusion.
+7. [x] Progressive complexity: evolution, advanced colors, Architects, Flip, Arcane. Experienced players may skip.
 8. [ ] Interface clarity: short tooltips, actionable formation feedback, touch usability.
 
 ## Phase 3 — presentation
@@ -31,5 +31,5 @@ The "go" framework: advance the next milestone, verify it, commit a checkpoint, 
 18. [ ] Community outreach, soft launch, monetization review, iOS preparation.
 19. [ ] Store submission readiness and synchronized release.
 
-## Handoff
-Current candidate branch: v0.7-formation-passives. Released main baseline remains v0.6 until release workflow completes. Candidate Architect source is migration/v07/architects-passives.js; release.py materializes it into web/js/architects-v06.js and rebuilds hashes. Journey edits are already in web/js/13.js. Do not run the old v0.6 migration over a materialized release. Preserve old saves and music. The Android APK is debug signed, not a Play Store release. Continue with milestone 3 verification and then milestone 4, not another open-ended balance pass.
+## Handoff — current checkpoint
+Released main: v0.7, verified web ZIP and debug APK. Development branch: v0.8-accessibility. Menu, Beginner Arena and all eleven tutorial exercises verified by run 50385216906. Beginner simulation: 3/12 wins with a simple recruit-only player; real novice testing remains important. Interface clarity code and test are committed; milestone 8 awaits verification. New scripts are web/js/beginner-v08.js, tutorial-v08.js and clarity-v08.js, loaded at the end of index.html. Tutorial progress keys are included in save backups. Keep 3s/5s, preserve full Custom Arena and existing saves. For v0.8 release, update versions and service worker asset manifest/hashes, use a new release workflow (do not rerun v06/v07 migration), synchronize web and Android packages. Direct itch upload and Cloudflare deployment not verified. Next: verify milestone 8, checkpoint v0.8, then milestone 9 recruit identity and animation. Avoid introducing major mechanics.
