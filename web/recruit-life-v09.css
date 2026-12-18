@@ -1,0 +1,39 @@
+/* Living geometry: animate only the silhouette inside visible recruitment tiles.
+   Rank, stats, corner labels, color identifiers and touch targets stay fixed. */
+.f86tile > svg[data-f09-life] {
+ --f09-rise: 1.35px; --f09-angle: 2.5deg; --f09-scale: 1.035;
+ --f09-duration: 4.2s; --f09-delay: 0s;
+}
+.f86tile > svg[data-f09-flip="1"] { --f09-rise: .65px; --f09-angle: 1.2deg; --f09-scale: 1.015; --f09-duration: 5.8s; }
+svg[data-f09-phase="1"] { --f09-delay: -.7s!important; }
+svg[data-f09-phase="2"] { --f09-delay: -1.4s!important; }
+svg[data-f09-phase="3"] { --f09-delay: -2.1s!important; }
+svg[data-f09-phase="4"] { --f09-delay: -2.8s!important; }
+svg[data-f09-life="breathe"] { --f09-motion: f09-breathe; }
+svg[data-f09-life="float"] { --f09-motion: f09-float; }
+svg[data-f09-life="lean"] { --f09-motion: f09-lean; }
+svg[data-f09-life="brace"] { --f09-motion: f09-brace; }
+svg[data-f09-life="step"] { --f09-motion: f09-step; }
+svg[data-f09-life="sway"] { --f09-motion: f09-sway; }
+svg[data-f09-life="flick"] { --f09-motion: f09-flick; }
+svg[data-f09-life="settle"] { --f09-motion: f09-settle; }
+svg[data-f09-life="pivot"] { --f09-motion: f09-pivot; }
+svg[data-f09-life="shimmer"] { --f09-motion: f09-shimmer; }
+:is(.f86tile[data-zone="shop"],.f86tile[data-zone="party"],.f86tile[data-zone="held"]):not(.f86fuseflash):not(.f86dead):not(.formflash) > svg[data-f09-life] > g[fill][stroke] {
+ transform-box:view-box;transform-origin:24px 24px;
+ animation-name:var(--f09-motion);animation-duration:var(--f09-duration);
+ animation-timing-function:ease-in-out;animation-delay:var(--f09-delay);
+ animation-iteration-count:2;animation-fill-mode:none;
+}
+@keyframes f09-breathe { 0%,100%{transform:none} 50%{transform:scale(var(--f09-scale))} }
+@keyframes f09-float { 0%,100%{transform:none} 50%{transform:translateY(calc(-1 * var(--f09-rise)))} }
+@keyframes f09-lean { 0%,100%{transform:none} 35%{transform:rotate(var(--f09-angle))} 70%{transform:rotate(calc(-1 * var(--f09-angle)))} }
+@keyframes f09-brace { 0%,100%{transform:none} 50%{transform:scaleY(.975) translateY(.5px)} }
+@keyframes f09-step { 0%,100%{transform:none} 35%{transform:translateY(calc(-1 * var(--f09-rise))) rotate(var(--f09-angle))} 65%{transform:translateY(calc(-.5 * var(--f09-rise)))} }
+@keyframes f09-sway { 0%,100%{transform:none} 35%{transform:translateX(calc(-.6 * var(--f09-rise)))} 70%{transform:translateX(calc(.6 * var(--f09-rise)))} }
+@keyframes f09-flick { 0%,42%,67%,100%{transform:none} 54%{transform:translateY(calc(-1 * var(--f09-rise))) rotate(calc(-1 * var(--f09-angle)))} }
+@keyframes f09-settle { 0%,100%{transform:none} 50%{transform:translateY(.45px) scale(.985)} }
+@keyframes f09-pivot { 0%,100%{transform:none} 45%{transform:rotate(var(--f09-angle)) scale(var(--f09-scale))} }
+@keyframes f09-shimmer { 0%,100%{transform:none} 30%,70%{transform:scale(var(--f09-scale))} 50%{transform:scale(1.01)} }
+.quiet-motion svg[data-f09-life] > g[fill][stroke], .f88drag svg[data-f09-life] > g[fill][stroke] { animation:none!important; }
+@media(prefers-reduced-motion:reduce){ svg[data-f09-life] > g[fill][stroke] { animation:none!important; } }
