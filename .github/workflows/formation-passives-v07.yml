@@ -23,6 +23,7 @@ jobs:
           python3 -m http.server 8765 --directory web-v07 >/tmp/formations-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-passives.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-ai-round2.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-armor.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -40,10 +41,22 @@ jobs:
           - {size: 3, start: 4, count: 4}
           - {size: 3, start: 8, count: 4}
           - {size: 3, start: 12, count: 4}
+          - {size: 3, start: 16, count: 4}
+          - {size: 3, start: 20, count: 4}
+          - {size: 3, start: 24, count: 4}
+          - {size: 3, start: 28, count: 4}
+          - {size: 3, start: 32, count: 4}
+          - {size: 3, start: 36, count: 4}
+          - {size: 3, start: 40, count: 4}
+          - {size: 3, start: 44, count: 4}
           - {size: 5, start: 0, count: 4}
+          - {size: 5, start: 4, count: 4}
+          - {size: 5, start: 8, count: 4}
+          - {size: 5, start: 12, count: 4}
           - {size: 7, start: 0, count: 4}
+          - {size: 7, start: 4, count: 4}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,10 +69,10 @@ jobs:
           /tmp/arena-profile/node_modules/.bin/playwright install chromium
           python3 -m http.server 8765 --directory web-v07 >/tmp/formations-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/balance-passives.cjs ${{ matrix.size }} ${{ matrix.start }} ${{ matrix.count }}
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/balance-ai-round2.cjs ${{ matrix.size }} ${{ matrix.start }} ${{ matrix.count }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: passive-balance-${{ matrix.size }}-${{ matrix.start }}
-          path: passive-balance-*.json
+          name: ai-round2-${{ matrix.size }}-${{ matrix.start }}
+          path: ai-round2-*.json
           if-no-files-found: error
