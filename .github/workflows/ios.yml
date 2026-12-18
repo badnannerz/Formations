@@ -1,0 +1,62 @@
+name: Build Formations iOS v0.9
+on:
+  workflow_dispatch:
+  push:
+    branches: [v0.9-ios]
+    paths:
+      - '.github/workflows/ios.yml'
+      - 'mobile/**'
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Xcode toolchain and bundle game
+        run: |
+          xcodebuild -version
+          python3 prepare.py
+          node ../migration/v03/test-save.cjs www
+          for f in www/js/*.js; do node --check "$f"; done
+          npm install --no-audit --no-fund
+          npx cap add ios --packagemanager SPM
+          python3 configure-ios.py
+          npx cap sync ios
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          for f in Path('www').rglob('*'):
+              if f.is_file():
+                  assert (Path('ios/App/App/public')/f.relative_to('www')).read_bytes()==f.read_bytes(), f
+          print('Exact native web payload verified.')
+          PY
+      - name: Compile unsigned iOS Simulator app
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/formations-ios" CODE_SIGNING_ALLOWED=NO build
+          mkdir -p output
+          app="$RUNNER_TEMP/formations-ios/Build/Products/Debug-iphonesimulator/App.app"
+          test -f "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist"
+          ditto -c -k --sequesterRsrc --keepParent "$app" output/Formations-v0.9-iOS-simulator.zip
+      - name: Compile unsigned iPhone device app
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/formations-device" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/formations-device/Build/Products/Release-iphoneos/App.app"
+          test -f "$app/Info.plist"
+          ditto -c -k --sequesterRsrc --keepParent "$app" output/Formations-v0.9-iOS-unsigned.zip
+          (cd output && shasum -a 256 *.zip > SHA256SUMS-ios.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.9-iOS-unsigned
+          path: mobile/output/*
+          if-no-files-found: error
