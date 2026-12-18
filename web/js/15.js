@@ -25,7 +25,7 @@ function describe(b){
  const arc=c.groups.filter(g=>g.arcane),grand=c.groups.filter(g=>g.grand),forms=c.groups.filter(g=>g.name!=='Freestyle'&&!g.arcane).sort((a,z)=>f159Rank(z)-f159Rank(a)||z.ix.length-a.ix.length);
  const kind=tags[0][1]>=.42?tags[0][0]:arc.length?'arcane':'mixed';
  const labels={heal:'heals through damage',counter:'punishes attackers with retaliation',wall:'soaks hits behind tough recruits',splash:'hits several enemies at once',links:'shares powers between neighbors',burst:'hits hard and fast',arcane:'uses special Arcane powers',mixed:'mixes attack and defense'};
- let summary=(p.mix>=.70?'Mostly physical':p.mix<=.30?'Mostly magical':'Mixed damage')+'; '+labels[kind]+'.';
+ let summary='Armor '+Math.round(p.armor)+' · '+Math.round(p.pen*100)+'% penetration; '+labels[kind]+'.';
  if(tags[1][1]>=.56&&tags[1][0]!==kind)summary+=' Also '+labels[tags[1][0]]+'.';
  const key=arc[0]?.name||grand[0]?.name||(forms[0]?f95Label(forms[0]):'');
  if(key)summary+=' '+key+(arc.length>1?' + '+(arc.length-1)+' more Arcane':'')+' active.';
@@ -47,11 +47,11 @@ function counterIdeas(a,v){
  const t=a.t||{},pr=a.profile;
  if(a.kind==='heal'||a.healing>.12){if(cap>=3)add('wound',(p.tier<3?'Black support (Tier 3+)':'Black support')+' to cut their healing');add('burst','Red Circles or Triangles to burst down a target');}
  if(a.kind==='counter'||a.counter>.45){if(cap>=3)add('guard',(p.tier<3?'White support (Tier 3+)':'White support')+' to protect against retaliation');add('splash',can(7)?'Blue Lightning Bolts for damage across the line':'Blue recruits for splash damage');}
- if(a.kind==='wall'||pr.pr-pr.mr>8||pr.mr-pr.pr>8){if(pr.pr>pr.mr+7)add('magic','Triangles or Moons for magic damage against physical armor');else if(pr.mr>pr.pr+7)add('physical',can(5)?'Physical Pentagons to punch through magic-heavy defense':'Red Circles for physical damage');else add('pen',can(5)?'Pentagons for physical armor penetration':'Red Circles for focused damage');if(cap>=2)add('orange','Orange recruits for repeated hits and physical penetration');}
+ if(a.kind==='wall'||pr.armor>=22){add('pen',can(5)?'Pentagons for armor penetration':'Red Circles for focused damage');if(cap>=2)add('orange','Orange recruits for repeated hits and armor penetration');}
  if(a.kind==='links'||a.kind==='splash'||(t.support||0)>.5){add('splash',can(7)?'Blue Lightning Bolts to pressure the whole line':'Blue recruits for splash damage');if(can(4))add('square','Squares to shield and toughen your team');}
- if(a.kind==='burst'){if(pr.mix>=.65&&can(4))add('physicaldef','Squares for physical armor and extra health');else if(pr.mix<=.35)add('magicdef','Moons for magic resistance and nearby armor');else if(can(4))add('square','Squares for extra health and protection');if(cap>=3&&pr.mix<.65)add('heal',(p.tier<3?'White support (Tier 3+)':'White support')+' for sustain');}
- if(pr.mix>=.70&&can(4))add('physicaldef','Squares for physical resistance');if(pr.mix<=.30)add('magicdef','Moons for magic resistance');
- if(pr.pr>pr.mr+6)add('magic','Triangles for magic damage');else if(pr.mr>pr.pr+6)add('physical','Circles for physical damage');
+ if(a.kind==='burst'){if(can(4))add('square','Squares for extra health and armor');add('moon','Moons for nearby shields');if(cap>=3)add('heal',(p.tier<3?'White support (Tier 3+)':'White support')+' for sustain');}
+ if(pr.pen<.20&&can(4))add('square','Squares for armor and health');
+ if(pr.armor>=22)add('pen','Offensive shapes and multihits for armor penetration');
  if(can(3))add('triangle','Triangles next to your strongest damage dealers');if(cap>=2)add('splash','Blue or Purple splash damage');else add('splash','Blue splash damage');
  return ideas.slice(0,2).map(x=>x.text);
 }

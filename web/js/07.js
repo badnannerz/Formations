@@ -4,7 +4,7 @@ function p219Capacity(p){return f183Limit(p?.combatSlots)+4;}
 'use strict';
 const fuse=f119AutoFuse, action=f77Action, render=f77Render, optimize=f127Optimize;
 let defer=null;
-function preview(p){const q={board:p.board.slice()},g={uid:Math.max(0,...q.board.map(u=>u.id)),round:0};return fuse(g,q);}
+function preview(p){const q={board:p.board.slice()},g={uid:Math.max(0,...q.board.map(u=>u.id)),round:0};return window.f06EvolutionScope ? window.f06EvolutionScope(p,()=>fuse(g,q)) : fuse(g,q);}
 function key(p){return p.board.map(u=>[u.id,u.sh,u.co,u.lv,u.n,+!!u.flip245].join(':')).join('|');}
 f119AutoFuse=function(g,p){
  if(defer&&defer.g===g&&defer.p===p){p.fusionEvents=[];p.fuseFlashIds=[];p.lastAutoFuse='';return [];}

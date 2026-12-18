@@ -12,6 +12,7 @@ function drums(at,kind,strength){if(!drumBus)return;const g=ac.createGain();g.co
  if(kind==='kick'){src.connect(g);src.onended=()=>{src.disconnect();g.disconnect()};}g.gain.exponentialRampToValueAtTime(.0001,at+dur);src.start(at);src.stop(at+dur+.015);
 }
 function musicLayer(){const state=cabinetThemes137.formations,media=state.media,active=activeBattle()&&av.music&&media&&!media.paused&&!media.ended; if(!ac||ac.state!=='running'||!master){if(media&&!state.source)media.volume=av.volume/100*(active?.42:.36);wasBattle=false;return;}
+ if(!active&&!drumBus)return;
  const now=ac.currentTime;if(!drumBus||drumContext!==ac){drumContext=ac;drumBus=ac.createGain();drumBus.gain.value=0;drumBus.connect(master);noise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.22),ac.sampleRate);const n=noise.getChannelData(0);let seed=123456;for(let i=0;i<n.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;n[i]=seed/2147483648-1;}lastScheduled=-1;}
  if(active&&!wasBattle){battleStart=now;lastScheduled=-1;lastMedia=-1;}
  if(state.gain)state.gain.gain.setTargetAtTime(active?.94:.8,now,.28);
@@ -22,7 +23,9 @@ function musicLayer(){const state=cabinetThemes137.formations,media=state.media,
  // Schedule from measured media time, not a free-running timer. Subdivisions follow adjacent recorded beats.
  const start=Math.max(t+.008*rate,lastScheduled+.0001),end=t+.145*rate;for(let i=0;i<beats.length;i++){const b=beats[i],next=beats[i+1]??b+.59,half=(b+next)/2;for(const [pos,sub] of [[b,0],[half,1]]){if(pos<start||pos>end)continue;const at=now+(pos-t)/rate,fade=Math.min(1,.35+pos/9,Math.max(.12,(189.72-pos)/12));if(!sub){drums(at,'kick',fade*(i%2===0?1:.66));if(i%2===1)drums(at,'snare',fade*.85);}else if(now-battleStart>1)drums(at,'hat',fade*.8);lastScheduled=pos;}}
 }
-setInterval(musicLayer,48);
+let f06LayerTimer=0;
+function f06ScheduleLayer(){clearTimeout(f06LayerTimer);f06LayerTimer=0;if(document.hidden)return;f06LayerTimer=setTimeout(()=>{musicLayer();f06ScheduleLayer();},cabinetTheme137()==='formations'&&av.music?48:250);}
+document.addEventListener('visibilitychange',f06ScheduleLayer);f06ScheduleLayer();
 // Each unflipped Arcane recipe inherits a shape-family motif and its own anchor color and name.
 const names=new Map(P261_ARC.filter(d=>!d[7]).map(d=>[d[1],d]));
 const recipes=e=>(e?.groups||[]).flat().map(g=>({g,d:names.get(g.name)})).filter(x=>x.d);
