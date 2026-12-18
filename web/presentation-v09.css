@@ -27,3 +27,21 @@ html[data-r320-arena=grove] :is(.f86dialog,#p278-exit,.a08-tutorial-result) :is(
 @keyframes f12-enter{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}
 .quiet-motion .r315-page,.quiet-motion .f12-dialog{animation:none!important}
 @media(prefers-reduced-motion:reduce){.r315-page,.f12-dialog{animation:none!important}}
+
+.f12-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f12-confirm-actions .primary{border-color:#bba369;background:#334535;color:#fff1c3}
+.f12-confirm h2{font-size:clamp(18px,4.5vw,24px)}
+/* Ice is an outer border and stationary label, never a tint on the shapes. */
+html body #panel .f91board .f86shoprow.f12-frozen{
+ position:relative;border:2px solid #a1e6ff!important;outline:1px solid #5aacc9;outline-offset:1px;
+ background:#183947!important;box-shadow:none!important;isolation:isolate;
+}
+html body #panel .f91board .f86shoprow.f12-frozen>.f86tile{
+ border-color:#b6ecff!important;box-shadow:none!important;
+}
+.f12-frozen .f86tile>svg[data-f09-life]>g[fill][stroke]{animation:none!important}
+.f12-frozen .f86tile,.f12-frozen .f86tile>svg{transition:none!important}
+.f12-ice-label{position:absolute;right:5px;top:3px;z-index:6;padding:2px 6px;border-radius:4px;background:#143647;color:#ddf7ff;border:1px solid #8fd5f1;font-size:9px;font-weight:800;letter-spacing:.07em;pointer-events:none}
+html body #panel .f91board [data-command="freeze"][aria-pressed="true"]{
+ color:#dcf7ff!important;border:1px solid #9de3ff!important;background:#204759!important;box-shadow:none!important;text-shadow:none!important;
+}

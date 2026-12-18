@@ -16,7 +16,7 @@ if 'Formations v0.8</title>' in title:
     edit('js/release-ui.js','formations-offline-v0.8','formations-offline-v0.9')
     edit('sw.js','formations-offline-v0.8','formations-offline-v0.9')
 assert 'Formations v0.9</title>' in (web/'index.html').read_text()
-assert all((web/'js'/f).is_file() for f in ['beginner-v08.js','tutorial-v08.js','clarity-v08.js','recruit-life-v09.js','recruit-feedback-v09.js','combat-readability-v09.js','reward-audio-v09.js','presentation-v09.js'])
+assert all((web/'js'/f).is_file() for f in ['beginner-v08.js','tutorial-v08.js','clarity-v08.js','recruit-life-v09.js','recruit-feedback-v09.js','combat-readability-v09.js','reward-audio-v09.js','presentation-v09.js','fullscreen-freeze-v09.js'])
 assert (web/'recruit-life-v09.css').is_file() and (web/'presentation-v09.css').is_file()
 assert len(list((web/'sfx'/'recruit').glob('*.wav')))==20
 assert len(list((web/'sfx'/'reward').glob('*.wav')))==13

@@ -66,8 +66,9 @@
   const training=button('Learn to play',()=>window.FormationsTutorial?.nextStart());training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · skip anytime'));
   if(refs.solo){
    const quick=button('Beginner Arena',()=>{
-    if(p290Read()&&!confirm('Start a new Beginner Arena? This replaces your saved Arena.'))return;
-    f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,speed:0,beginner08:true,architects06:false,flipEnabled:false});
+    const begin=()=>f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,speed:0,beginner08:true,architects06:false,flipEnabled:false});
+    if(p290Read())return window.FormationsConfirm.ask('Start a new Beginner Arena?','This replaces your saved Arena. Your Journey and collection progress are kept.','Start new Arena',begin);
+    begin();
    },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
   }
   const advanced=button('Next steps',()=>window.FormationsTutorial?.advancedStart());advanced.id='a08-advanced';pages.play.actions.append(advanced,make('small','a08-note','Six optional lessons · colors, Platinum, Architects, Flip and Arcane'));
