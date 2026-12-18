@@ -1,0 +1,50 @@
+name: Release Formations v0.5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'migration/v05/**'
+      - '.github/workflows/release-v05.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: formations-v05-release
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and verify
+        run: |
+          if grep -q 'Formations v0.5</title>' web/index.html; then exit 0; fi
+          cp -a web web-v05
+          python3 migration/v05/migrate.py web-v05
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root=Path('web-v05')
+          paths=sorted(p for p in root.rglob('*') if p.suffix in ('.html','.js','.css') and p.name!='sw.js')
+          manifest=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(root))+'\n' for p in paths)
+          assert hashlib.sha256(manifest.encode()).hexdigest()=='60f51ec83fa208fb71b3b539fa933e1e319206695b1cf1fcdc6625d4b6597779'
+          assert all(p.read_bytes()==(Path('web')/p.name).read_bytes() for p in root.glob('*.mp3'))
+          PY
+          for f in web-v05/js/*.js web-v05/sw.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs web-v05
+          node migration/v05/test-offline.cjs web-v05
+          rm -rf web
+          mv web-v05 web
+      - name: Publish verified files
+        run: |
+          git add web
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Release Formations v0.5: accessible controls and Arena defaults"
+          git push origin HEAD:main
+      - name: Build Android from published source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref main

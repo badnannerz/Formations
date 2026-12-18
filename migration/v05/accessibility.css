@@ -1,0 +1,11 @@
+/* Accessible settings are opt-in; board geometry and drag targets stay unchanged. */
+.formation-color-badge{display:none!important}
+html[data-color-labels="1"] .formation-color-badge{display:inline!important}
+.formation-accessibility{display:grid;gap:8px;border:1px solid #547569;border-radius:8px;padding:8px;min-width:0;margin:8px 0}
+.formation-accessibility legend{padding:0 6px;color:#cce5d8;font-weight:700}
+.formation-accessibility button{min-height:44px;white-space:normal;touch-action:manipulation}
+.formation-accessibility small{white-space:normal;line-height:1.4}
+html[data-large-menu="1"] .r315-menu .r315-controls,html[data-large-menu="1"] .r315-menu .r315-actions,html[data-large-menu="1"] .r315-menu .r315-home{font-size:1.12em;line-height:1.4}
+html[data-large-menu="1"] .r315-menu .r315-controls button,html[data-large-menu="1"] .r315-menu .r315-controls select,html[data-large-menu="1"] .r315-menu .r315-actions button,html[data-large-menu="1"] .r315-menu .r315-home button{font-size:clamp(16px,2.4vmin,22px)!important;min-height:44px;white-space:normal;touch-action:manipulation}
+html[data-large-menu="1"] .r315-menu .r315-controls small{font-size:14px!important;line-height:1.35}
+@media (pointer:coarse){.r315-menu .r315-page .r315-back,#formations-mp-back,#fs-close{min-height:44px;touch-action:manipulation}.r315-menu select,.r315-menu input{font-size:16px}}

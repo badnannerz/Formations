@@ -6,11 +6,9 @@ output=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else root/'www'
 assert source!=output and source.is_dir()
 if output.exists(): shutil.rmtree(output)
 shutil.copytree(source,output)
+assert "Formations v0.5</title>" in (output/"index.html").read_text()
 def edit(p,a,b):
     f=output/p;s=f.read_text();assert s.count(a)==1,(p,a,s.count(a));f.write_text(s.replace(a,b))
-edit('index.html','Formations v0.3</title>','Formations v0.4.1</title>')
-edit('js/18.js',"'r315-ver','v0.3'","'r315-ver','v0.4.1'")
-edit('js/engine.js',"F171_VERSION='0.3 Pure'","F171_VERSION='0.4.1 Pure'")
 edit('js/release-ui.js',"let offline='Offline not prepared';","let offline='Offline ready · bundled in app';")
 edit('js/release-ui.js',"async function prepare(){if(!('serviceWorker'in navigator))", "async function prepare(){offline='Offline ready · bundled in app';return;} async function unusedWebCache(){if(!('serviceWorker'in navigator))")
 edit('js/release-ui.js','Prepare offline / protect storage','Check offline status')
