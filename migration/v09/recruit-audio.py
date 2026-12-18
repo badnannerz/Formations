@@ -68,3 +68,53 @@ for role,name in [('off','confluence-valley-hq.mp3'),('def','ironroot-mountains-
 assert len({v['sha256'] for k,v in manifest.items() if '-' in k})==20
 (out/'sources.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('20 soundtrack-sampled stereo arpeggios generated; original hashes, peak headroom, unique cues and fade tails verified')
+
+# A related family of crafting and reward motifs from the same sampled timbres.
+reward=web/'sfx'/'reward';reward.mkdir(parents=True,exist_ok=True)
+sources={r:sample(n,r) for r,n in [('off','confluence-valley-hq.mp3'),('def','ironroot-mountains-hq.mp3')]}
+# source, semitone motif, spacing, echo spacing, decay, length
+patterns={
+ 'select-merge':('def',[0,7],.050,.13,.38,1.15),
+ 'select-add':('off',[0,5],.045,.12,.38,1.15),
+ 'select-trim':('off',[7,0],.045,.12,.38,1.15),
+ 'select-split':('def',[0,12],.065,.15,.38,1.15),
+ 'merge':('def',[0,7,12,12],.078,.16,.55,2.3),
+ 'add':('off',[0,5,7,12],.060,.137,.58,2.3),
+ 'trim':('off',[12,7,5,0],.050,.13,.49,2.1),
+ 'split':('def',[0,12,-5,7],.084,.19,.57,2.5),
+ 'gold':('off',[0,4,7,12,19],.085,.17,.62,3.0),
+ 'platinum':('off',[0,7,12,16,19,24],.088,.19,.64,3.2),
+ 'formation':('def',[0,7,12,16,12],.075,.18,.59,2.7),
+ 'architect':('def',[0,5,12,17],.095,.20,.61,2.8),
+ 'victory':('off',[0,4,7,12,16,19,24],.10,.19,.63,3.2)
+}
+rmeta={}
+for name,(role,ints,step,echo,decay,duration) in patterns.items():
+    x,hz,root,meta=sources[role]
+    dry=np.zeros((round(rate*duration),2))
+    for i,k in enumerate(ints):
+        pitch=root*2**(k/12)/hz
+        length=min(.20 if name.startswith('select-') else .30,(len(x)-2)/(rate*pitch))
+        n=max(32,int(length*rate));t=np.arange(n)/rate
+        y=np.interp(np.arange(n)*pitch,np.arange(len(x)),x)
+        env=np.minimum(1,t/.009)*np.exp(-t/.13)*np.clip((length-t)/.045,0,1)
+        gain=.85**i
+        pan=np.array([1,.47] if i%2==0 else [.47,1]) if name=='split' else np.array([1,1])
+        start=round(i*step*rate);dry[start:start+n]+=y[:,None]*env[:,None]*gain*pan
+    mix=dry*.75;wet=dry.copy()
+    for i in range(1,9):
+        d=round(rate*echo*i)
+        if d>=len(dry):break
+        wet=(wet+np.roll(wet,1,axis=0)+np.roll(wet,2,axis=0))/3;wet[:2]=0
+        mix[d:]+=wet[:-d,::-1]*(decay**i)*np.array([1,.7] if i%2 else [.7,1])
+    for i,ms in enumerate([31,53,79,113,173,241,317]):
+        d=round(rate*ms/1000);mix[d:]+=dry[:-d,::-1]*(.14*.8**i)
+    n=round(rate*.28);mix[-n:]*=np.linspace(1,0,n)[:,None]
+    mix*= (.32 if name.startswith('select-') else .48)/max(np.max(np.abs(mix)),1e-8)
+    pcm=np.round(mix*32767).astype('<i2');p=reward/(name+'.wav')
+    with wave.open(str(p),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(rate);w.writeframes(pcm.tobytes())
+    assert 1000<np.max(np.abs(pcm))<16000 and np.max(np.abs(pcm[-1]))==0
+    rmeta[name]={'source':meta['source'],'source_sha256':meta['sha256'],'offset_s':meta['offset_s'],'sha256':sha(p),'notes':ints,'duration_s':duration}
+assert len({x['sha256'] for x in rmeta.values()})==len(patterns)
+(reward/'sources.json').write_text(json.dumps(rmeta,indent=2,sort_keys=True)+'\n')
+print('13 crafting and reward soundtrack cues generated; unique, unclipped, fading stereo assets verified')

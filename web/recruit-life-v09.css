@@ -128,3 +128,9 @@ html body #panel .f91board .f86shoprow .f86tile>svg{
 .f10-readable.f10-static :is(.f10-result,.f86tile>svg,.attacking,.hit){animation:none!important}
 .f10-readable.f10-static :is(.f78projectile,.p291-burst,.p241-fx){display:none!important}
 @media(prefers-reduced-motion:reduce){.f10-readable :is(.f10-result,.f86tile>svg,.attacking,.hit){animation:none!important}.f10-readable :is(.f78projectile,.p291-burst,.p241-fx){display:none!important}}
+
+/* Brief reward accents on existing headings; no layout changes. */
+.f11-reward-pulse{animation:f11-reward-pulse .66s ease-out both}
+@keyframes f11-reward-pulse{0%,100%{filter:none}30%{filter:drop-shadow(0 0 6px #e4d699)}}
+.quiet-motion .f11-reward-pulse{animation:none!important}
+@media(prefers-reduced-motion:reduce){.f11-reward-pulse{animation:none!important}}
