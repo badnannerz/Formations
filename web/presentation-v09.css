@@ -64,3 +64,5 @@ html body #panel .f91board [data-command="freeze"][aria-pressed="true"]{
 .quiet-motion .f13-attack-layer{display:none!important}
 .quiet-motion :is(.f13-thrust,.f13-brace){animation:none!important}
 @media(prefers-reduced-motion:reduce){.f13-attack-layer{display:none!important}:is(.f13-thrust,.f13-brace){animation:none!important}}
+
+.f14-metrics label{display:flex;align-items:center;gap:10px;padding:10px 0}.f14-metrics input{accent-color:#9ed8a5;width:22px;height:22px}.f14-metrics>button{display:block;width:100%;margin-top:6px}

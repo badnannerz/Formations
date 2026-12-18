@@ -6,7 +6,7 @@ output=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else root/'www'
 assert source!=output and source.is_dir()
 if output.exists(): shutil.rmtree(output)
 shutil.copytree(source,output)
-assert "Formations v0.9</title>" in (output/"index.html").read_text()
+assert "Formations v0.10</title>" in (output/"index.html").read_text()
 def edit(p,a,b):
     f=output/p;s=f.read_text();assert s.count(a)==1,(p,a,s.count(a));f.write_text(s.replace(a,b))
 edit('js/release-ui.js',"let offline='Offline not prepared';","let offline='Offline ready · bundled in app';")
