@@ -2,7 +2,7 @@ name: Verify passive Formation and Combat Architects
 on:
   push:
     branches: [v0.7-formation-passives]
-    paths: ['migration/v07/architects-passives.js', 'migration/v07/balance-ai-round2.cjs', '.github/workflows/formation-passives-v07.yml']
+    paths: ['migration/v07/architects-passives.js', 'migration/v07/balance-ai-round2.cjs', 'migration/v07/test-focus.cjs', 'web/js/13.js', '.github/workflows/formation-passives-v07.yml']
   workflow_dispatch:
 concurrency:
   group: architect-balance-${{ github.ref }}
