@@ -17,3 +17,18 @@ Same-shape tests use identical primary-color armies, all ten shapes and both ori
 ## Targeted experiment
 Run: https://github.com/badnannerz/Formations/actions/runs/50359062525
 Control versus moderate (Blue direct +25%, Orange direct +5%, Purple damage -4%, extra Triangle neighbor aura +5 percentage points) and strong (+50%, +10%, -8%, +10pp). Temporary runtime experiments, not production tuning. Includes primary/secondary pairwise comparisons across Normal/Gold/Platinum, mixed support replacement and Triangle substitution across 3s/5s/7s.
+
+## Targeted results and selected tuning
+Control, moderate and strong: 9 jobs x 3,552 battles = 31,968. Selective: 3 jobs x 3,552 = 10,656. All completed.
+Selective run: https://github.com/badnannerz/Formations/actions/runs/50359451357
+Selected values: Blue direct unchanged Normal, +15% Gold, +40% Platinum; Yellow direct per hit +15% Normal and Gold, unchanged Platinum; Orange +10% direct per hit all evolutions; Purple -6% direct/splash; Triangle neighbor aura +5 percentage points (separate cap .20, original cap .40). No HP, armor, pen, or base evolution adjustments.
+Gold results among each color's own group (primaries or secondaries):
+| Color | 3s control -> selective | 5s | 7s |
+|---|---:|---:|---:|
+| Red | 80.2 -> 64.6 | 69.8 -> 52.1 | 45.8 -> 43.8 |
+| Blue | 46.9 -> 40.6 | 50.0 -> 56.3 | 65.6 -> 64.6 |
+| Yellow | 22.9 -> 44.8 | 30.2 -> 41.7 | 38.5 -> 41.7 |
+| Green | 56.3 -> 53.1 | 65.6 -> 62.5 | 70.8 -> 69.8 |
+| Purple | 67.7 -> 55.2 | 58.3 -> 43.8 | 60.4 -> 43.8 |
+| Orange | 26.0 -> 41.7 | 26.0 -> 43.8 | 18.8 -> 36.5 |
+Blue remains format-sensitive; 7s Green and Normal Blue remain strong. Do not infer overall Arena win rates. Same-color group comparisons do not represent mixed support teams or shop costs. Casal wins roughly 90–98% of matched mixed-team replacement tests and needs separate investigation. Brown mixed-team results warrant no change. Selection is a provisional candidate, not a published balance release.

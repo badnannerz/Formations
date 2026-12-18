@@ -71,6 +71,13 @@ for filename,old,new in PATCHES:
     assert old in source, ('unified armor',filename,old[:100])
     path.write_text(source.replace(old,new))
 
+# Apply the selective combat balance variant tested against unified-armor control.
+for filename,old,new in json.loads("[[\"js/engine.js\",\"// Coefficients are provisional; similar action budgets to existing secondaries.\",\"// v0.6: evolution-specific color tuning, verified in paired combat tests.\\nfor(let l=1;l<=3;l++){F110_ROLE[l].hit[1]*=[0,1,1.15,1.40][l];F110_ROLE[l].hit[3]*=[0,1.15,1.15,1][l];F110_ROLE[l].hit[5]*=1.10;}\\n// Coefficients are provisional; similar action budgets to existing secondaries.\"],[\"js/engine.js\",\"function p196PurpleScale(u,n){return u.co===4?([1,.700,.748,.828][u.lv]??1):1;}\",\"function p196PurpleScale(u,n){return u.co===4?([1,.700,.748,.828][u.lv]??1)*.94:1;}\"],[\"js/engine.js\",\"+p241Aura(team,u,3,[.10,.15,.20],.40);}\",\"+p241Aura(team,u,3,[.10,.15,.20],.40)+p241Aura(team,u,3,[.05,.05,.05],.20);}\"],[\"js/engine.js\",\"Wave · 100% attack; 25% splash per neighbor (47.5% Gold / 51.67% Platinum; radius increases)\",\"Wave · 100/126.5/196% direct attack; 25/47.5/51.67% splash per target; radius increases\"],[\"js/engine.js\",\"Flurry · two 75% hits; retarget on defeat\",\"Flurry · 2/4/6 hits at 86.25/86.25/75% attack; retarget on defeat\"],[\"js/engine.js\",\"Barrage · three 70% hits; retarget on defeat; evolved armor penetration\",\"Barrage · 3/6/9 hits at 77% attack; retarget on defeat; armor penetration\"],[\"js/engine.js\",\"nearby damage +10/15/20%; Platinum first action +15%.\",\"nearby damage +15/20/25%; Platinum first action +15%.\"],[\"js/engine.js\",\"Purple direct and splash damage (including flat strike bonuses) are scaled in every Pure army; v2.69 reduces the previous multipliers by 20%.\",\"Purple direct and splash damage (including flat strike bonuses) are scaled in every Pure army; v0.6 reduces the previous multipliers by an additional 6%.\"]]"):
+    path=root/filename
+    source=path.read_text()
+    assert source.count(old)==1, ('selective combat tuning',filename,old[:100],source.count(old))
+    path.write_text(source.replace(old,new))
+
 # Rebuild the complete, versioned offline manifest. Slice Blob rather than allocating
 # an entire audio ArrayBuffer on each range request. Installation integrity is unchanged.
 template=(Path(__file__).resolve().parents[1]/'v05'/'sw-template.js').read_text()

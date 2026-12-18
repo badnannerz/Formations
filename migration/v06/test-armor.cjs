@@ -16,6 +16,11 @@ const out=await page.evaluate(()=>{
  check('Olive retaliation penetration',p323CounterMitigation(unit(5,20),square).pen>=p242Pen(unit(5,20)));
  const profile=p244Profile([red,moon,square]);check('CPU profile armor and pen only',Object.keys(profile).sort().join(',')==='armor,pen'&&Number.isFinite(p244Counter([triangle],profile,100)));
  const g=f89New({shapes:3,hp:100,arena:4,difficulty:1,architects06:true},1,404),p=g.p[0];p.architect06.chosen='tangent';p.tier=2;p.gold=10;p.board=[unit(3,0),unit(4,1),unit(5,3)];const opts=FormationsArchitects.choices(p,3,g.round);check('Tangent still usable',opts.length===3&&f77Action(g,0,{act:'architectpower',args:opts[0].args}));
+ check('Blue tier-specific tuning',eq(F110_ROLE[1].hit[1],1)&&eq(F110_ROLE[2].hit[1],1.265)&&eq(F110_ROLE[3].hit[1],1.96));
+ check('Yellow tier-specific tuning',eq(F110_ROLE[1].hit[3],.8625)&&eq(F110_ROLE[2].hit[3],.8625)&&eq(F110_ROLE[3].hit[3],.75));
+ check('Orange tuning',eq(F110_ROLE[1].hit[5],.77)&&eq(F110_ROLE[3].hit[5],.77));
+ check('Purple tuning',eq(p196PurpleScale(unit(5,4,2),3),.748*.94));
+ const tri=unit(3,0,2),ally=unit(4,0,2);check('Triangle aura tuning',eq(p241Damage(ally,[tri,ally]),.20));
  const rows=[];
  for(const n of [3,5,7]){
   const a=Array.from({length:n},(_,i)=>unit((i*2+2)%10+1,[0,6,3,7,1,8,12][i],2)),b=Array.from({length:n},(_,i)=>unit((i*3+3)%10+1,[4,2,5,21,9,11,20][i],2));
