@@ -111,6 +111,12 @@ const out=await page.evaluate(()=>{
  const g=game(4),p2=g.p[0];p2.architect06.chosen='arc';p2.tier=3;p2.gold=5;p2.board=Array.from({length:p219Capacity(p2)},()=>make(g,1,0));
  check('full Arc rejects without spending',A.choices(p2,3,g.round).length===0&&!f77Action(g,0,{act:'architectpower',args:{}})&&p2.gold===5);
  p2.board=[];p2.tier=2;check('Arc locked T2',A.choices(p2,3,g.round).length===0);
+ p2.tier=3;p2.gold=2;check('Arc requires at least 3g',A.choices(p2,3,g.round).length===0&&!f77Action(g,0,{act:'architectpower',args:{}})&&p2.gold===2);
+ p2.gold=3;check('Arc catalogue and action both 3g',FormationsArcDiscovery.cost===3&&A.choices(p2,3,g.round).length===1&&A.choices(p2,3,g.round)[0].cost===3);
+ check('Arc spends exactly 3g and creates one recruit',f77Action(g,0,{act:'architectpower',args:{}})&&p2.gold===0&&p2.board.length===1&&p2.architect06.recipes.length===1&&p2.architect06.spent===3);
+ p2.gold=3;check('Arc once per round',!f77Action(g,0,{act:'architectpower',args:{}})&&p2.gold===3);
+ p2.architect06.used=0;
+
  p2.architect06.chosen='dilation';p2.tier=2;p2.gold=10;p2.shop=[make(g,3,0,2)];check('Dilation cannot bypass gold mod gate',A.choices(p2,3,g.round).length===0);
  p2.architect06.chosen='radius';p2.board=[make(g,1,0,3)];p2.shop=[];p2.tier=4;p2.gold=20;check('Radius cannot bypass platinum mod gate',A.choices(p2,3,g.round).length===0);p2.tier=5;check('Radius platinum cost 12',A.choices(p2,3,g.round)[0].cost===12);
  // Ready must spend an eligible combat fee before finishing, and ordinary
