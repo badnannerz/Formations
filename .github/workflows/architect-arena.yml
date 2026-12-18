@@ -2,7 +2,7 @@ name: Play complete Architect CPU Arenas
 on:
   push:
     branches: [v0.6-performance]
-    paths: ['migration/v06/architect-arena.cjs','.github/workflows/architect-arena.yml']
+    paths: ['migration/v06/architect-arena.cjs','.github/workflows/architect-arena.yml','migration/v06/architects-v06.js']
   workflow_dispatch:
 permissions:
   contents: read

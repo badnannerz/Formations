@@ -186,7 +186,7 @@ f77Action=function(g,side,m){
  const p=g.p[side];
  if(m.act==='ready'&&marked(p)&&(side>=g.humans||p.auto)&&!p.ready){
   if(budget?.p===p&&budget.held){p.gold+=budget.held;budget.held=0;}
-  if(!cpuPower(g,side,true))cpuPower(g,side,false);
+  if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop')execute(g,side,{args:best.o.args});}}
  }
  return action(g,side,m);
 };
