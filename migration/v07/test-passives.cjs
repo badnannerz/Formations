@@ -34,6 +34,7 @@ const out=await page.evaluate(()=>{
  check('optional disabled',!f89New({...settings,architects06:false},1,101).p[0].architect06);
  check('campaign excluded',!f89New({...settings,campaign:1},1,101).p[0].architect06);
  const effects=[];
+ const vector=game(4),vp=vector.p[0];vp.architect06.chosen='vector';vp.tier=1;vp.gold=0;vp.board=[make(vector,2,0)];check('Vector requires 1g',A.choices(vp,3,vector.round).length===0);vp.gold=1;check('Vector costs exactly 1g',A.choices(vp,3,vector.round)[0].cost===1);check('Vector activation',f77Action(vector,0,{act:'architectpower',args:{id:vp.board[0].id}})&&vp.gold===0&&A.modifiers(vp,3,vector.round).get(vp.board[0].id).speed===.15);
  const grad=game(4),gp=grad.p[0];gp.architect06.chosen='gradient';gp.tier=2;
  const close=(x,y)=>Math.abs(x-y)<1e-8;
  for(const [n,rates] of [[3,[1,.5]],[5,[1,.75,.5,.25]],[7,[1,.8,.6,.45,.3,.2]]]){
@@ -116,7 +117,7 @@ const out=await page.evaluate(()=>{
  // planner yields must never expose earmarked gold as spent.
  const cpu=game(4),cp=cpu.p[1];cp.architect06.chosen='quadrant';cp.cpuStyle06='formation';cpu.round=6;cp.roundNow=6;cp.tier=3;cp.gold=9;cp.board=[make(cpu,4,0,2),make(cpu,8,1,2),make(cpu,4,3,2)];cp.shop=[];
  let steps=0;for(const _ of f123CPUPlan(cpu,1)){if(++steps>300)throw Error('CPU test runaway');check('CPU yield nonnegative gold '+steps,cp.gold>=0);}
- check('CPU activates useful combat power',cp.architect06.used===cpu.round&&cp.architect06.effect?.id==='quadrant'&&cp.architect06.spent===2);
+ check('CPU Quadrant is free and automatic',cp.architect06.spent===0&&A.modifiers(cp,3,cpu.round).size>0);
  // Verify combat powers cannot leak into non-Architect fights.
  const a=[make(g,4,0,2),make(g,7,1,2),make(g,10,3,2)],b=[make(g,4,4,2),make(g,7,2,2),make(g,10,5,2)];
  const base=f172Fight(a,b,202),again=f172Fight(a,b,202);check('ordinary Lab deterministic',JSON.stringify(base)===JSON.stringify(again));
