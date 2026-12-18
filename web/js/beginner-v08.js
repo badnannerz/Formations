@@ -36,12 +36,12 @@ f123CPUPlan=function*(g,side){
  const p=g.p[side];if(!p||p.ready||p.hp<=0)return;
  const act=m=>f77Action(g,side,m);
  // A forgiving opponent: recruit first, then occasionally upgrade. No counter-scanning or advanced crafting.
- const target=g.round===1?2:3;
+ const target=g.round<7?2:3;
  while(p.board.length<target&&p.gold>=3&&p.shop.length){
   if(!act({act:'buy',i:Math.floor(f77Rand(g)*p.shop.length)}))break;yield;
  }
  if(g.round>=3&&p.tier<2&&p.board.length>=3&&p.gold>=f77Upgrade(p)){if(act({act:'tier'}))yield;}
- if(p.tier===2&&g.round>=4&&p.gold>=3&&p.board.length<p219Capacity(p)){
+ if(p.tier===2&&g.round>=12&&p.gold>=3&&p.board.length<p219Capacity(p)){
   const i=p.shop.findIndex(u=>p.board.filter(q=>q.lv===u.lv&&q.sh===u.sh&&q.co===u.co).length>=1);
   if(i>=0&&act({act:'buy',i})){f119AutoFuse(g,p);yield;}
  }
