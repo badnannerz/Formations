@@ -200,6 +200,111 @@ function spiral(u){return u.f148ActionID===1&&mod(u).spiral?1:0;}
 window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers};
 // v0.7 candidate: CPU strategy only. architectAI07=false reproduces legacy AI.
 const ai07=g=>g.settings.architectAI07!==false;
+// Independent toggle lets the paired study compare the same rules and first-pass AI.
+const ai07b=g=>ai07(g)&&g.settings.architectAI07b!==false;
+function tierValue07b(g,p,b){
+ const raw=oldUpgrade(p),n=g.settings.shapes,net=raw-2;
+ if(!Number.isFinite(raw)||raw<4||p.gold<net||b.length<n||p.hp<22)return 0;
+ const golds=p.board.filter(u=>u.lv===2),normals=p.board.filter(normal);
+ const gate=p.tier===1&&normals.some(u=>fusion07(u,p.board)>=2)||p.tier===3&&golds.some(u=>fusion07(u,p.board)>=2);
+ const spare=p.gold-net;
+ if(gate)return 8;
+ if(spare>=3&&g.round>=3)return 5;
+ if(p.tier===5&&g.round>=12&&golds.length>=Math.ceil(n/2)&&spare>=1)return 3;
+ return 0;
+}
+function arcNeeds07b(p,b){
+ const recipes=(p.architect06?.recipes||[]).map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),out=[];
+ for(const d of recipes){
+  const anchors=b.filter(u=>u.co===d[2]&&corners(u)===d[3]&&!!p245Flip(u)===!!d[7]).sort((a,b)=>b.lv-a.lv);
+  if(!anchors.length)continue;
+  const rest=b.filter(u=>u!==anchors[0]),needed=[];
+  for(const c of [d[4],d[5]]){const i=rest.findIndex(u=>corners(u)===c);if(i<0)needed.push(c);else rest.splice(i,1);}
+  out.push({key:d[0],anchor:anchors[0],needed});
+ }
+ return out;
+}
+function arcValue07b(g,p,o,b){
+ const n=g.settings.shapes,space=capacity(p);
+ if(space<1||p.gold<o.cost)return 0;
+ if(b.length<n)return 5; // Discovery itself is a normal recruit at the ordinary purchase price.
+ const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);
+ if(!pool.length)return 0;
+ const known=arcNeeds07b(p,p.board);
+ if(known.some(x=>x.needed.length===0)||known.some(x=>x.needed.length===1)&&p.gold<o.cost+3)return 0;
+ const stock=[...p.board,...p.shop],scores=pool.map(d=>{
+  const rest=stock.slice();let found=0;
+  for(const c of d.companions){const i=rest.findIndex(q=>corners(q)===c);if(i>=0){found++;rest.splice(i,1);}}
+  return found===2?1:found===1?.30:0;
+ });
+ const chance=scores.reduce((s,x)=>s+x,0)/scores.length;
+ if(p.hp<22&&chance<.55)return 0;
+ return chance>=.26&&(p.gold>=o.cost+3||space>=2&&chance>=.55)?2+chance*4:0;
+}
+function sectionValue07b(g,p,u,o,b,target){
+ if(!u||capacity(p)<1)return 0;
+ const n=g.settings.shapes,half=corners(u)/2;
+ const same=p.board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q));
+ const shop=p.shop.filter(q=>q.co===u.co&&corners(q)===half&&normal(q));
+ const onBench=!b.some(q=>q.id===u.id);
+ if(!normal(u))return 0; // Evolved splits are a separate, expensive decision; keep the evolved army intact.
+ if(p.tier>=2&&same.length>=1&&(onBench||b.length<n||same.length>=2||p.gold>=o.cost+3))return 6+same.length;
+ if(p.tier>=2&&shop.length&&p.gold>=o.cost+3&&capacity(p)>=2&&(onBench||b.length<n))return 4;
+ if(half===1&&u.co===target&&p.cpuStyle06==='platinum'&&p.tier>=2&&onBench&&p.gold>=o.cost+3)return 2;
+ return 0;
+}
+// Reward actual passive coverage and progress toward a known Arcane recipe.
+// Do not count the same borrowed aura twice or let the optimizer use reserves as combat units.
+function affinity07b(g,p,b){
+ const n=g.settings.shapes,id=p.architect06?.chosen,a=b.slice(0,n),base=affinity07(id,b,n);
+ if(id==='arc'){
+  const known=arcNeeds07b(p,a),owned=arcNeeds07b(p,b);
+  return known.reduce((s,x)=>s+(x.needed.length===0?8:x.needed.length===1?2:.5),0)+owned.reduce((s,x)=>s+(x.needed.length===0?2:x.needed.length===1?.5:0),0);
+ }
+ if(id==='tessellation'){
+  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same shape$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
+  return base*.55+[...ids].reduce((s,i)=>s+1.5*tessellationRate(corners(a[i]))/.07*(1+.3*(a[i].lv-1)),0);
+ }
+ if(id==='gradient'){
+  return base*.45+gradientShares(a).reduce((s,x)=>s+x.rate*(1+.2*(x.donor.lv-1))*2,0);
+ }
+ if(id==='congruence'){
+  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same color$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
+  return base*.55+[...ids].reduce((s,i)=>s+1+.4*(a[i].lv-1),0);
+ }
+ return base;
+}
+function archTactical07b(g,side,buy=false){
+ const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
+ if(!ai07b(g)||p.ready||p.hp<=0||!['arc','tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
+ if(p.tier<byId[id].tier||id==='arc'&&!p.architect06.recipes.length)return false;
+ const b=p.board,base=affinity07b(g,p,b),pool=[],raw=army07(b,n);
+ const consider=(arr,m,cost)=>{const delta=affinity07b(g,p,arr)-base;if(delta>.05)pool.push({arr,m,cost,delta});};
+ for(let i=0;i<b.length;i++)for(let j=0;j<Math.min(n,b.length);j++)if(i!==j){const arr=b.slice();arr.splice(j,0,arr.splice(i,1)[0]);consider(arr,{act:'move',i,j},0);}
+ if(buy&&capacity(p)>0)for(let i=0;i<p.shop.length;i++){
+  const u=p.shop[i],cost=f102Cost(u);if(p.gold<cost+(b.length>=n?1:0))continue;
+  for(let j=0;j<=Math.min(n-1,b.length);j++){const arr=b.slice();arr.splice(j,0,u);consider(arr,{act:'buyat',i,j},cost);}
+ }
+ pool.sort((a,b)=>b.delta-a.delta||a.cost-b.cost);let best=null;
+ for(const c of pool.slice(0,8)){const pow=army07(c.arr,n),change=(pow-raw)/Math.max(1,raw),gain=change+.065*c.delta-.014*c.cost;
+  const min=id==='arc'?.88:.92;
+  if(pow>=raw*min&&gain>.025&&(!best||gain>best.gain))best={...c,gain};
+ }
+ return !!best&&f77Action(g,side,best.m);
+}
+function fusionMove07b(g,side){
+ const p=g.p[side],b=p.board,n=g.settings.shapes;if(!ai07b(g)||p.ready||p.tier<2)return false;
+ const keys=new Set(b.filter(u=>u.lv<3&&u.co!==10&&p.tier>=(u.lv===2?4:2)).map(u=>[u.sh,u.co,u.lv].join(':')));
+ for(const key of keys){
+  const [sh,co,lv]=key.split(':').map(Number),matching=b.filter(u=>u.sh===sh&&u.lv===lv&&(u.co===co||u.co===10));
+  if(matching.length<3)continue;
+  const ids=matching.slice(0,3).map(u=>u.id);
+  // Choose a contiguous location near the existing pieces, using only legal moves.
+  const start=Math.min(b.length-3,...ids.map(id=>b.findIndex(u=>u.id===id)));
+  for(let k=0;k<3;k++){const i=p.board.findIndex(u=>u.id===ids[k]),j=start+k;if(i>=0&&i!==j&&f77Action(g,side,{act:'move',i,j}))return true;}
+ }
+ return false;
+}
 function affinity07(id,b,n){
  const a=b.slice(0,n);if(!a.length)return 0;
  if(id==='ray')return a.reduce((v,u)=>v+(u.co===0?u.lv:0),0);
@@ -237,7 +342,7 @@ function utility07(g,p,a,o,b,target,enemy){
  const x=o.args,u=[...p.board,...p.shop].find(u=>u.id===x.id),n=g.settings.shapes,space=capacity(p),shop=p.shop,board=p.board;
  const focus=q=>q&&(q.co===target||q.co===10),matching=q=>fusion07(q,board);
  switch(a.id){
- case 'horizon':return Number.isFinite(oldUpgrade(p))&&p.gold>=oldUpgrade(p)-2?6:0;
+ case 'horizon':return ai07b(g)?tierValue07b(g,p,b):Number.isFinite(oldUpgrade(p))&&p.gold>=oldUpgrade(p)-2?6:0;
  case 'spectrum':{const c=x.color,stock=shop.filter(q=>q.co===c&&normal(q)),need=board.filter(q=>q.co===c&&q.lv<3).reduce((v,q)=>v+1+matching(q),0);return p.gold>=o.cost+5&&!stock.some(q=>matching(q)>0)&&need>0&&(c===target||need>=3)?Math.min(5,1+need):0;}
  case 'apex':return p.tier>=3&&p.gold>=o.cost+3&&!shop.some(q=>corners(q)===maxShape(p))&&(b.length>=n||p.hp<30)&&(p.cpuStyle06!=='platinum'||b.some(q=>q.lv===3))?2:0;
  case 'intersection':{const picks=shop.filter(q=>x.ids.includes(q.id));if(picks.length!==2)return 0;const v=picks.reduce((v,q)=>v+Math.min(2,matching(q))+(focus(q)?1:0),0);return b.length<n?4+v:v>=2?1+v:0;}
@@ -249,8 +354,9 @@ function utility07(g,p,a,o,b,target,enemy){
   return 0;
  }
  case 'dilation':{if(p.gold<o.cost+3)return 0;const useful=shop.filter(q=>corners(q)<10&&f102Cost(q)<=p.gold-o.cost&&(matching(fresh(q,corners(q)+1))>matching(q)||corners(q)>=7&&p.cpuStyle06!=='platinum'));return useful.length>=2&&space>=2&&p.gold>=o.cost+6?2+useful.length:0;}
- case 'section':{if(!u||!normal(u))return 0;const half=corners(u)/2,match=board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q)).length;return match>=1&&p.tier>=2?5+match:half===1&&focus(u)&&p.cpuStyle06==='platinum'&&p.tier>=2?2:0;}
+ case 'section':{if(ai07b(g))return sectionValue07b(g,p,u,o,b,target);if(!u||!normal(u))return 0;const half=corners(u)/2,match=board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q)).length;return match>=1&&p.tier>=2?5+match:half===1&&focus(u)&&p.cpuStyle06==='platinum'&&p.tier>=2?2:0;}
  case 'arc':{
+  if(ai07b(g))return arcValue07b(g,p,o,b);
   if(b.length<n||p.gold<o.cost+3||space<1)return 0;const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);if(!pool.length)return 0;
   const chance=pool.filter(d=>{const rest=board.slice(),i=rest.findIndex(q=>corners(q)===d.companions[0]);if(i<0)return false;rest.splice(i,1);return rest.some(q=>corners(q)===d.companions[1]);}).length/pool.length;
   return chance>=.25&&(!p.architect06.recipes.length||chance>=.5)&&p.hp>=20?chance*5:0;
@@ -288,13 +394,14 @@ function cpuPower(g,side,late=false,preview=false){
     const weight=q=>[0,1,2.8,6][q.lv]||1,total=b.reduce((s,q)=>s+weight(q),0);
     v=b.reduce((s,q)=>s+weight(q)*Object.values(mm.get(q.id)||{}).reduce((x,y)=>x+y,0),0)/Math.max(1,total);
     if(a.id==='secant'){const totalEnemy=(enemy||[]).reduce((s,q)=>s+weight(q),0),evolved=(enemy||[]).filter(q=>q.lv>=2).reduce((s,q)=>s+weight(q),0);v*=evolved/Math.max(1,totalEnemy);}
+    if(ai07b(g)&&a.id==='vector'){const unit=b.find(q=>q.id===x.id);if(unit){const stats=f117Stats(unit,unit.n),weighted=(stats.a*f112ColorAtk(unit)*p209DPS(unit));const all=b.reduce((s,q)=>s+f117Stats(q,q.n).a*f112ColorAtk(q)*p209DPS(q),0);v=.15*weighted/Math.max(1,all);if(p.hp>35&&p.gold<=1&&p.shop.some(q=>normal(q)&&fusion07(q,p.board)>=2))v=0;}}
     if(o.cost>0&&v<.025+o.cost*.009)v=0;
    }else {const next=utility07(g,p,a,o,b,target,enemy);if(next!==null)v=next;}
   }
   if(v>0&&(!best||v>best.v))best={o,v};
  }
  // Do not starve normal recruitment for cosmetic or temporary effects.
- if(!best||(!late&&b.length<g.settings.shapes&&a.id!=='intersection'&&a.id!=='fractal'&&p.gold-best.o.cost<3))return false;
+ if(!best||(!late&&b.length<g.settings.shapes&&a.id!=='intersection'&&a.id!=='fractal'&&!(ai07b(g)&&a.id==='arc')&&p.gold-best.o.cost<3))return false;
  if(preview)return best;
  const ok=execute(g,side,{args:best.o.args});
  if(ok&&ai07(g)&&a.id==='horizon'&&p.gold>=f77Upgrade(p))f77Action(g,side,{act:'tier'});
@@ -309,8 +416,8 @@ f77Action=function(g,side,m){
  const p=g.p[side];
  if(m.act==='ready'&&marked(p)&&(side>=g.humans||p.auto)&&!p.ready){
   if(budget?.p===p&&budget.held){p.gold+=budget.held;budget.held=0;}
-  if(ai07(g)&&p.architect06.used!==g.round)archOrder07(g,side,false);
-  if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop')execute(g,side,{args:best.o.args});}}
+  if(ai07b(g)){for(let k=0;k<2;k++)if(!archTactical07b(g,side,false))break;}else if(ai07(g)&&p.architect06.used!==g.round)archOrder07(g,side,false);
+  if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop'&&(!ai07b(g)||a!=='arc'||active(p,g.settings.shapes).length<g.settings.shapes||arcValue07b(g,p,best.o,active(p,g.settings.shapes))>=4)){execute(g,side,{args:best.o.args});if(ai07b(g)&&a==='arc')archTactical07b(g,side,false);}}}
  }
  return action(g,side,m);
 };
@@ -319,11 +426,11 @@ f123CPUPlan=function*(g,side){
  if(marked(p)&&(side>=g.humans||p.auto)){
   if(!p.architect06.chosen)chosen(g,side,p.architect06.offers[0]);
   if(cpuPower(g,side,false))yield;
-  if(ai07(g)&&p.architect06.used!==g.round&&g.round>=3&&archOrder07(g,side,true))yield;
+  if(ai07b(g)&&g.round>=3){if(['section','prism','eclipse','intersection','arc'].includes(p.architect06.chosen)){for(let k=0;k<3;k++){if(!fusionMove07b(g,side))break;yield;}}for(let k=0;k<2;k++){if(!archTactical07b(g,side,true))break;yield;}}else if(ai07(g)&&p.architect06.used!==g.round&&g.round>=3&&archOrder07(g,side,true))yield;
   const option=cpuPower(g,side,true,true);
   // Only reserve after the active army is full and the ability has useful targets.
   // Keep at least 3g for a purchase or a combination of cheaper ordinary actions.
-  if(g.round>=4&&active(p,g.settings.shapes).length===g.settings.shapes&&option&&p.gold>=option.o.cost+3&&option.v>=(ai07(g)?.04:.15))reserve=option.o.cost;
+  if(g.round>=4&&active(p,g.settings.shapes).length===g.settings.shapes&&option&&p.gold>=option.o.cost+3&&option.v>=(ai07b(g)?.055:ai07(g)?.04:.15))reserve=option.o.cost;
  }
  const iter=oldPlan(g,side);
  for(;;){
@@ -378,5 +485,5 @@ function decorateArena(){
 f77Title=function(){const r=oldTitle();decorateMenu();return r;};
 f77Render=function(){const r=oldRender();decorateArena();return r;};
 window.addEventListener('formations-legend-closed',decorateArena);decorateMenu();
-window.FormationsArchitects={roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares};
+window.FormationsArchitects={roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
 })();
