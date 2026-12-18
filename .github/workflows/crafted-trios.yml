@@ -1,0 +1,27 @@
+name: Search crafted gold teams against platinum stars
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['migration/v06/crafted-trios.cjs','.github/workflows/crafted-trios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matchups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/crafted-trios.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crafted-trios
+          path: crafted-trios.json
+          if-no-files-found: error
