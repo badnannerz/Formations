@@ -7,7 +7,7 @@ const entries=[
 ['Fractal',5,2,'Create an identical normal copy of an owned normal recruit.','M48 12L85 78H11ZM48 12L66 45H30ZM30 45L48 78H11ZM66 45L85 78H48Z'],
 ['Lattice',2,1,'Refresh while keeping one or two selected shop recruits.','M25 15V81M48 15V81M71 15V81M15 25H81M15 48H81M15 71H81'],
 ['Origin',2,1,'Refresh with two guaranteed normal Circles.','M48 15A33 33 0 1 0 48 81A33 33 0 1 0 48 15M48 36A12 12 0 1 0 48 60A12 12 0 1 0 48 36'],
-['Apex',2,2,'Refresh with a normal recruit of the highest unlocked corner count.','M10 77L48 13 86 77ZM24 77L48 38 72 77M38 77L48 61 58 77'],
+['Apex',1,2,'Refresh with a normal recruit of the highest unlocked corner count.','M10 77L48 13 86 77ZM24 77L48 38 72 77M38 77L48 61 58 77'],
 ['Horizon',1,1,'Discount your next shop upgrade this round by 3g, minimum 1g.','M9 56H87M19 65H77M29 74H67M25 56A23 23 0 0 1 71 56M48 12V22M19 25L27 33M77 25L69 33'],
 ['Intersection',5,1,'Buy two selected normal shop recruits together for 5g.','M37 13A28 28 0 1 0 37 69A28 28 0 1 0 37 13M59 27A28 28 0 1 0 59 83A28 28 0 1 0 59 27'],
 ['Prism',2,1,'Recolor a normal recruit to a primary; secondary colors cost 3g at T3.','M48 12L82 36 69 78H27L14 36ZM48 12V56M14 36L48 56 82 36M48 56V78'],
@@ -18,7 +18,7 @@ const entries=[
 ['Axis',2,1,'Exchange shapes of two normal owned recruits; retain their colors.','M48 10V86M13 29H35V66H13ZM72 24L87 66H57ZM21 14H74L66 8M74 14L66 20M74 82H21L29 76M21 82L29 88'],
 ['Chord',2,1,'Exchange colors of two normal owned recruits; retain their shapes.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M21 24L75 72M21 19A5 5 0 1 0 21 29A5 5 0 1 0 21 19M75 67A5 5 0 1 0 75 77A5 5 0 1 0 75 67'],
 ['Homothety',3,2,'Make a normal owned recruit match the shape of another owned recruit.','M48 10L86 48 48 86 10 48ZM48 29L67 48 48 67 29 48ZM10 48H29M67 48H86M48 10V29M48 67V86'],
-['Tessellation',0,1,'Passive: same-shape formation members gain 3.7–10% maximum health, increasing with corner count.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
+['Tessellation',0,1,'Passive: same-shape formation members gain 5.2–11.5% maximum health, increasing with corner count.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
 ['Symmetry',2,1,'A mirrored full formation takes 15% less damage during each recruit’s first incoming attack.','M48 9V87M14 70L30 24 41 70ZM82 70L66 24 55 70ZM14 70L30 58 41 70M82 70L66 58 55 70'],
 ['Centroid',3,2,'If the full formation is deployed, other recruits gain 8% attack and health from its center.','M48 11L84 77H12ZM48 11V55M12 77L48 55 84 77M48 48A7 7 0 1 0 48 62A7 7 0 1 0 48 48'],
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
@@ -50,7 +50,7 @@ const playableSize07=n=>Number(n)===3?3:5;
 FormationsArcDiscovery.cost=byId.arc.cost;
 const passiveIds=new Set(['tessellation','gradient','congruence','secant','ray','quadrant']);
 const passive=a=>!!a&&passiveIds.has(a.id);
-const tessellationRate=c=>.03+.007*Math.max(1,Math.min(10,c));
+const tessellationRate=c=>.045+.007*Math.max(1,Math.min(10,c));
 const gradientRates=n=>n===3?[1,.5]:n===4?[1,.65,.35]:n===5?[1,.75,.50,.25]:n===6?[1,.80,.60,.40,.20]:n===7?[1,.80,.60,.45,.30,.20]:[];
 function gradientShares(b){
  const groups=f77Combos(b,false,true).groups.filter(g=>/^(Ascending|Descending) corner ladder$/i.test(g.name)&&g.ix.length>=3);
@@ -242,7 +242,9 @@ function arcValue07b(g,p,o,b){
  const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);
  if(!pool.length)return 0;
  const known=arcNeeds07b(p,p.board);
- if(known.some(x=>x.needed.length===0)||known.some(x=>x.needed.length===1)&&p.gold<o.cost+3)return 0;
+ if(known.some(x=>x.needed.length<=1))return 0; // Finish the existing recipe before discovering another.
+ if(p.gold<o.cost+3||p.board.filter(u=>u.lv>=2).length>=n&&p.gold<o.cost+6)return 0;
+ if(p.shop.some(u=>normal(u)&&fusion07(u,p.board)>=2))return 0;
  const stock=[...p.board,...p.shop],scores=pool.map(d=>{
   const rest=stock.slice();let found=0;
   for(const c of d.companions){const i=rest.findIndex(q=>corners(q)===c);if(i>=0){found++;rest.splice(i,1);}}
@@ -250,7 +252,7 @@ function arcValue07b(g,p,o,b){
  });
  const chance=scores.reduce((s,x)=>s+x,0)/scores.length;
  if(p.hp<22&&chance<.55)return 0;
- return chance>=.26&&(p.gold>=o.cost+3||space>=2&&chance>=.55)?2+chance*4:0;
+ return chance>=.45?2+chance*4:0;
 }
 function sectionValue07b(g,p,u,o,b,target){
  if(!u||capacity(p)<1)return 0;
@@ -293,12 +295,12 @@ function archTactical07b(g,side,buy=false){
  const consider=(arr,m,cost)=>{const delta=affinity07b(g,p,arr)-base;if(delta>.05)pool.push({arr,m,cost,delta});};
  for(let i=0;i<b.length;i++)for(let j=0;j<Math.min(n,b.length);j++)if(i!==j){const arr=b.slice();arr.splice(j,0,arr.splice(i,1)[0]);consider(arr,{act:'move',i,j},0);}
  if(buy&&capacity(p)>0)for(let i=0;i<p.shop.length;i++){
-  const u=p.shop[i],cost=f102Cost(u);if(p.gold<cost+(b.length>=n?1:0))continue;
+  const u=p.shop[i],cost=f102Cost(u);if(p.gold<cost+(b.length>=n?1:0))continue;if(id==='arc'&&b.length>=n&&!arcNeeds07b(p,b).some(x=>x.needed.includes(corners(u))))continue;
   for(let j=0;j<=Math.min(n-1,b.length);j++){const arr=b.slice();arr.splice(j,0,u);consider(arr,{act:'buyat',i,j},cost);}
  }
  pool.sort((a,b)=>b.delta-a.delta||a.cost-b.cost);let best=null;
  for(const c of pool.slice(0,8)){const pow=army07(c.arr,n),change=(pow-raw)/Math.max(1,raw),gain=change+.065*c.delta-.014*c.cost;
-  const min=id==='arc'?.88:.92;
+  const min=id==='arc'?.96:.92;
   if(pow>=raw*min&&gain>.025&&(!best||gain>best.gain))best={...c,gain};
  }
  return !!best&&f77Action(g,side,best.m);
