@@ -63,6 +63,7 @@
   if(refs.lab)linkNode(refs.lab,'Formation Lab',home);
   home.append(button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
   const intro=make('p','a08-intro','Recruit shapes, arrange your army, and watch them battle.');pages.play.root.insertBefore(intro,pages.play.controls);
+  const training=button('Learn to play',()=>window.FormationsTutorial?.nextStart());training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · skip anytime'));
   if(refs.solo){
    const quick=button('Beginner Arena',()=>{
     if(p290Read()&&!confirm('Start a new Beginner Arena? This replaces your saved Arena.'))return;
