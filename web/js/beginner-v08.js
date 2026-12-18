@@ -4,7 +4,10 @@
 const isBeginner=g=>g?.settings?.beginner08===true;
 const oldTap=f91Tap;
 f91Tap=function(z,i){if(f77?.g?.settings?.beginner08&&z==='shop'&&!f86View()?.me?.ready){return f86Send({act:'buy',i});}return oldTap(z,i);};
-const oldNew=f89New,oldShop=f77Shop,oldRound=f89Round,oldAction=f77Action,oldPlan=f123CPUPlan,oldRender=f77Render;
+const oldNew=f89New,oldShop=f77Shop,oldRound=f89Round,oldAction=f77Action,oldPlan=f123CPUPlan,oldRender=f77Render,oldSlots=r346ShopSlots;
+// Opening inventory has four recruits even though ordinary Tier 1 has three slots.
+// Keep the opening fourth slot allocated after purchases; never hide an available recruit.
+r346ShopSlots=function(v,p){return v?.settings?.beginner08?Math.max(oldSlots(v,p),p.shop.length,v.round===1?4:0):oldSlots(v,p);};
 const colors=[0,1,3];
 const unit=(g,c,co)=>({id:++g.uid,sh:F83_CORNERS.indexOf(c),co,n:1,lv:1,...f86Base(1,1,co),flip245:false});
 f77Shop=function(g,p,kept=[]){

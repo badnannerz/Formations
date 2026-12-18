@@ -134,3 +134,24 @@ html body #panel .f91board .f86shoprow .f86tile>svg{
 @keyframes f11-reward-pulse{0%,100%{filter:none}30%{filter:drop-shadow(0 0 6px #e4d699)}}
 .quiet-motion .f11-reward-pulse{animation:none!important}
 @media(prefers-reduced-motion:reduce){.f11-reward-pulse{animation:none!important}}
+
+/* Beginner inventory is all visible, including the fourth opening recruit.
+   A compact header/hold row frees the full width for large shop silhouettes. */
+html body #panel .f91board.a08-beginner>.f86shop{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"keeper hold" "recruits recruits"!important;
+ grid-template-rows:auto minmax(94px,1fr)!important;gap:4px!important;min-height:144px!important;
+}
+html body #panel .f91board.a08-beginner .f86shop>.f86keeper{
+ grid-area:keeper;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;min-height:36px!important;gap:6px!important;padding:3px 7px!important;
+}
+html body #panel .f91board.a08-beginner .f86shop>.f86keeper>svg{width:30px!important;height:30px!important;max-height:30px!important;flex:none!important}
+html body #panel .f91board.a08-beginner .f86shop>.f86hold{
+ grid-area:hold;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;min-height:36px!important;padding:2px 5px!important;gap:5px!important;
+}
+html body #panel .f91board.a08-beginner .f86hold>.f86tile{min-height:50px!important;max-width:90px}
+html body #panel .f91board.a08-beginner .f86hold>.f86tile>svg{width:28px!important;height:28px!important;flex:none!important}
+html body #panel .f91board.a08-beginner .f86shoprow{
+ grid-area:recruits;grid-template-columns:repeat(var(--count),minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;min-height:94px!important;
+}
+html body #panel .f91board.a08-beginner .f86shoprow .f86tile>svg{flex:0 0 auto!important;width:min(83%,72px)!important;height:auto!important;aspect-ratio:1;max-height:66px!important}
