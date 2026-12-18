@@ -1,0 +1,48 @@
+name: Materialize Formations v0.3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'migration/v03/**'
+      - '.github/workflows/release-v03.yml'
+permissions:
+  contents: write
+concurrency:
+  group: formations-v03-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and generate
+        run: |
+          if grep -q 'Formations v0.3</title>' web/index.html; then exit 0; fi
+          base64 -d migration/v03/source.b64 > /tmp/v03.zip
+          echo '1d44b79932961e77da7fda099c34955bdba25dbcaab87baaa77d51a464f51045  /tmp/v03.zip' | sha256sum -c -
+          python3 -m zipfile -e /tmp/v03.zip migration/v03
+          cp -a web web-v03
+          python3 migration/v03/migrate.py web-v03
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root=Path('web-v03')
+          paths=sorted(p for p in root.rglob('*') if p.suffix in ('.html','.js') and p.name!='sw.js')
+          manifest=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(root))+'\n' for p in paths)
+          assert hashlib.sha256(manifest.encode()).hexdigest()=='24e4cefe1d08b8d201c603cb2718707345b7a50e93607c8f5b46efe853dbfbc0'
+          assert all(p.read_bytes()==(Path('web')/p.name).read_bytes() for p in root.glob('*.mp3'))
+          PY
+          for f in web-v03/js/*.js web-v03/sw.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs web-v03
+          node migration/v03/test-offline.cjs web-v03
+          rm -rf web
+          mv web-v03 web
+      - name: Publish verified files
+        run: |
+          git add web migration/v03
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Release Formations v0.3: saves and offline caching"
+          git push origin HEAD:main
