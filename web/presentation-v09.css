@@ -45,3 +45,22 @@ html body #panel .f91board .f86shoprow.f12-frozen>.f86tile{
 html body #panel .f91board [data-command="freeze"][aria-pressed="true"]{
  color:#dcf7ff!important;border:1px solid #9de3ff!important;background:#204759!important;box-shadow:none!important;text-shadow:none!important;
 }
+
+/* Localized shape motion; no whole-card lunging or large flashing layers. */
+.f13-modern .f78projectile{display:none!important}
+.f13-modern .f86tile.attacking,.f13-modern .f86tile.hit{animation:none!important}
+.f13-attack-layer{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:hidden}
+.f13-trail{stroke:var(--f13-color);stroke-dasharray:100;filter:drop-shadow(0 0 2px #f8ecd7);animation:f13-trail var(--f13-ms) ease-out both}
+.f13-fine{stroke:#fff2d8;stroke-dasharray:100;animation:f13-trail var(--f13-ms) ease-out both}
+.f13-impact{stroke:var(--f13-color)}
+.f13-block-contact{stroke:#a6e2ff}
+.f13-contact{animation:f13-contact var(--f13-ms) linear both}
+.f13-thrust{animation:f13-thrust var(--f13-ms) ease-in-out both!important}
+.f13-brace{animation:f13-brace var(--f13-ms) ease-in-out both!important}
+@keyframes f13-trail{0%{stroke-dashoffset:100;opacity:0}20%{opacity:1}54%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes f13-contact{0%,30%{opacity:0}52%{opacity:1}100%{opacity:0}}
+@keyframes f13-thrust{0%,100%{transform:none}34%{transform:translate(calc(-.25 * var(--f13-x)),calc(-.25 * var(--f13-y)))}55%{transform:translate(var(--f13-x),var(--f13-y)) scale(1.04)}}
+@keyframes f13-brace{0%,100%{transform:none}30%{transform:scale(.96)}55%{transform:translate(var(--f13-x),var(--f13-y)) scale(1.02)}}
+.quiet-motion .f13-attack-layer{display:none!important}
+.quiet-motion :is(.f13-thrust,.f13-brace){animation:none!important}
+@media(prefers-reduced-motion:reduce){.f13-attack-layer{display:none!important}:is(.f13-thrust,.f13-brace){animation:none!important}}

@@ -2,7 +2,7 @@ name: Verify Formations recruit life v0.9
 on:
   workflow_dispatch:
   push:
-    branches: [v0.9-presentation]
+    branches: [v0.9-presentation, v0.9-attack-polish]
     paths:
       - '.github/workflows/presentation-v09.yml'
       - 'migration/v09/**'
@@ -12,7 +12,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: formations-v09-presentation
+  group: formations-v09-presentation-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   release:
@@ -71,6 +71,7 @@ jobs:
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-rewards.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-presentation.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-fullscreen-freeze.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v09/test-attack-polish.cjs
       - name: Verify Android web preparation
         run: |
           python3 mobile/prepare.py web mobile/www
@@ -89,7 +90,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Materialize verified v0.9 recruit presentation candidate"
-            git push origin HEAD:v0.9-presentation
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - uses: actions/upload-artifact@v4
         with:
