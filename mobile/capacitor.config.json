@@ -1,0 +1,14 @@
+{
+  "appId": "com.badnannerz.formations",
+  "appName": "Formations",
+  "webDir": "www",
+  "backgroundColor": "#030908",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
