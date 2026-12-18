@@ -70,6 +70,7 @@
     f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,speed:0,beginner08:true,architects06:false,flipEnabled:false});
    },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
   }
+  const advanced=button('Next steps',()=>window.FormationsTutorial?.advancedStart());advanced.id='a08-advanced';pages.play.actions.append(advanced,make('small','a08-note','Six optional lessons · colors, Platinum, Architects, Flip and Arcane'));
   const custom=button('Custom Arena',()=>show('arena'));custom.id='a08-custom';pages.play.actions.append(custom,make('small','a08-note','Choose army size, difficulty and Architects.'));
   if(refs.speed){linkNode(refs.speed,'Speed Formations',pages.play.actions);pages.play.actions.append(make('small','a08-note','A timed alternative to Arena.'));}
   if(refs.journey)pages.play.actions.append(button('Learn in Journey',()=>refs.journey.click()));
