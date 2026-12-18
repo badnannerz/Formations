@@ -15,7 +15,7 @@ The "go" framework: advance the next milestone, verify it, commit a checkpoint, 
 8. [x] Interface clarity: short tooltips, actionable formation feedback, touch usability.
 
 ## Phase 3 — presentation
-9. [x] Recruit identity and animation. Initial motion verified in run 50387128346; extended purchase role outline, 20 soundtrack-sampled arpeggios, 1,320 SVG/combat comparisons, reduced motion, offline and Android preparation passed in run 50389458694. Subjective listening feedback remains open for final audio mix.
+9. [x] Recruit identity and animation. Initial motion verified in run 50387128346; extended purchase role outline, 20 soundtrack-sampled arpeggios, 1,320 SVG/combat comparisons, reduced motion, offline and Android preparation passed in run 50389458694. Subjective listening feedback remains open for final audio mix. User-reported portrait army compression: explicit layout areas, minimum recruit art sizes, compact formation strip, and short-landscape two-column layout pending regression verification.
 10. [ ] Combat readability and satisfaction.
 11. [ ] Fusion, formation, Architect and victory reward feedback. Include distinct subtle crafting tool selection cues and successful merge, add, trim and split sounds; prioritize sampled soundtrack timbres and fading echoes; audition before final mix.
 12. [ ] Consistent Grove aesthetic, sound, typography and transitions.

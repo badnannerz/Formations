@@ -54,3 +54,56 @@ svg[data-f09-life="shimmer"] { --f09-motion: f09-shimmer; }
 .quiet-motion .f09-recruit-cue,.quiet-motion .f09-cue-sweep,.quiet-motion .f09-tip{animation:none!important}
 .quiet-motion .f09-cue-shine{display:none}
 @media(prefers-reduced-motion:reduce){.f09-recruit-cue,.f09-cue-sweep,.f09-tip{animation:none!important}.f09-cue-shine{display:none}}
+
+/* Give each section its own grid area. Hidden optional crafting tools must
+   never shift the deployed army into a toolbar-height grid track. */
+html body #panel .f86.f91board:has(>.p219-army){
+ grid-template-areas:"head" "shop" "controls" "tools" "title" "army" "formations" "bottom"!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:max-content minmax(112px,1fr) max-content max-content max-content minmax(174px,1.25fr) max-content max-content!important;
+ gap:4px!important;align-content:start!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+html body #panel .f91board>:is(.f89head,.f86top){grid-area:head}
+html body #panel .f91board>.f86shop{grid-area:shop;min-height:112px}
+html body #panel .f91board>.f86controls{grid-area:controls}
+html body #panel .f91board>.f91modes{grid-area:tools}
+html body #panel .f91board>.f189title{grid-area:title}
+html body #panel .f91board>.p219-army{grid-area:army;min-height:174px!important}
+html body #panel .f91board>.f99strip{
+ grid-area:formations;align-self:start;min-height:0!important;height:auto!important;
+ grid-template: auto / minmax(0,1fr)!important;padding:3px 5px!important;
+}
+html body #panel .f91board>.f99strip .f99active{min-height:30px!important}
+html body #panel .f91board>.f86bottom{grid-area:bottom;min-height:42px}
+html body #panel .f91board .p219-army>.f86party:not(.p219-bench){
+ min-height:108px!important;flex:1 0 108px!important;
+}
+html body #panel .f91board .p219-army>.p219-bench{
+ flex:0 0 49px!important;height:49px!important;max-width:430px!important;width:100%!important;
+}
+html body #panel .f91board .p219-army>.p219-bench .f86tile>svg{
+ flex:none!important;width:min(70%,34px)!important;height:auto!important;max-height:32px!important;
+}
+html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile>svg{
+ flex:0 0 auto!important;width:min(83%,76px)!important;height:auto!important;aspect-ratio:1;
+ max-height:76px!important;
+}
+html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile>b{
+ font-size:clamp(10px,2.7vw,14px)!important;
+}
+html body #panel .f91board .f86shoprow .f86tile>svg{
+ flex:0 1 auto!important;width:min(83%,72px)!important;height:auto!important;max-height:70%!important;
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){
+ html body #panel .f86.f91board:has(>.p219-army){
+  grid-template-areas:"head head" "controls title" "shop army" "tools tools" "formations formations" "bottom bottom"!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+  grid-template-rows:max-content max-content minmax(174px,1fr) max-content max-content max-content!important;
+ }
+ html body #panel .f91board>.f86shop{
+  grid-template-columns:minmax(32px,.55fr) minmax(0,6fr) minmax(35px,.65fr)!important;gap:2px!important;
+ }
+ html body #panel .f91board .f86shoprow{gap:2px!important;padding:2px!important}
+ html body #panel .f91board .f86shoprow .f86tile>b{font-size:10px!important}
+ html body #panel .f91board .f189title>.f134controls{flex:0 1 auto!important}
+}
