@@ -1,6 +1,21 @@
 
 (()=>{
  const previous=f77Title;
+ const css=document.createElement('style');css.id='a08-menu-style';css.textContent=`
+.a08-menu .r315-home{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;width:min(100%,440px);align-items:center}
+.a08-menu .r315-home[hidden]{display:none!important}
+.a08-menu .r315-home .r315-link{width:100%;min-height:44px!important;line-height:1.15;font-size:clamp(15px,2.2vw,22px);letter-spacing:.015em}
+.a08-menu .r315-link.a08-primary{min-height:48px!important;padding:9px 16px!important;background:#183e2d!important;border:1px solid #77ad86!important;border-radius:8px!important;color:#f2ffdf!important;font-weight:700;font-size:clamp(20px,3vw,28px);width:100%;text-align:left;box-shadow:0 4px 18px #0005!important}
+.a08-menu .r315-link.a08-primary:before{content:none}
+.a08-menu .r315-home .a08-primary,.a08-menu .r315-home .a08-resume,.a08-menu .r315-home #fs-warning{grid-column:1/-1}
+.a08-menu .a08-intro{color:#c9dfd0;line-height:1.4;font-size:14px;margin:0 0 12px;max-width:360px}
+.a08-menu .a08-note{display:block;color:#abc5b3;font-size:12px;line-height:1.3;margin:1px 0 9px 22px}
+.a08-menu .r315-link:focus-visible,.a08-menu .r315-back:focus-visible{outline:2px solid #dcfbb5!important;outline-offset:2px;border-radius:4px!important}
+.a08-menu .r315-brand h1{font-size:clamp(30px,9.5vw,80px);letter-spacing:.10em;max-width:100%}
+.a08-menu .r315-body{box-sizing:border-box}
+@media(orientation:portrait){.a08-menu .r315-home{width:min(100%,440px);grid-template-columns:minmax(0,1fr);gap:4px}.a08-menu .r315-home .r315-link{font-size:20px}.a08-menu .r315-brand h1{font-size:clamp(30px,10vw,76px)}}
+@media(orientation:landscape) and (max-height:440px){.a08-menu .r315-brand h1{font-size:clamp(30px,6vw,48px)}.a08-menu .r315-home{gap:0 18px}.a08-menu .r315-home .r315-link{min-height:40px!important}.a08-menu .r315-home .a08-primary{min-height:44px!important}.a08-menu .a08-intro{margin-bottom:5px}.a08-menu .a08-note{margin-bottom:4px}}
+`;document.head.append(css);
  const arenaThemeKey='rooted-arena-theme-v1';
  let arenaTheme='original';try{if(FormationsSave.getItem(arenaThemeKey)==='grove')arenaTheme='grove';}catch(e){}
  document.documentElement.dataset.r320Arena=arenaTheme;
@@ -10,7 +25,7 @@
   if(!setup||menu.classList.contains('r315-menu'))return;
   const existing=[...setup.children];
   const closeButton=$('closeModal'), fullButton=$('panel').querySelector('.top [data-fullscreen24]');
-  menu.classList.add('r315-menu');menu.dataset.page='home';
+  menu.classList.add('r315-menu','a08-menu');menu.dataset.page='home';
   const make=(tag,cls,html='')=>{const n=document.createElement(tag);n.className=cls;if(html)n.innerHTML=html;return n};
   const art=make('div','r315-art',window.p294Journey.titleArt());art.setAttribute('aria-hidden','true');
   const corner=make('div','r315-corner');
@@ -22,7 +37,7 @@
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
-  page('arena','Arena');page('library','Collection');page('settings','Settings');
+  page('play','Play');page('arena','Arena');page('library','Collection');page('settings','Settings');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;parent.append(node);return node;}
   // Preserve the original live controls and handlers; only relocate them.
@@ -40,12 +55,29 @@
    else if(n.tagName==='BUTTON')pages.settings.controls.append(n);
    else pages.arena.controls.append(n);
   }
+  // A short, descriptive home menu. Preserve all original action nodes and handlers.
+  const play=button('Play',()=>show('play'),'r315-link a08-primary');play.id='a08-play';home.append(play);
+  if(refs.resume){linkNode(refs.resume,'Continue Arena',home).classList.add('a08-resume');if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
   if(refs.journey)linkNode(refs.journey,'Journey',home);
-  if(refs.resume){const label=refs.resume.textContent;linkNode(refs.resume,label,home);if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
-  home.append(button('Arena',()=>show('arena')));
-  if(refs.speed)linkNode(refs.speed,'Speed Formations',home);
+  const multi=button(friendOpen52()?'Multiplayer · connected':'Multiplayer',()=>friendMenu52());multi.id='standalone-room';home.append(multi);
   if(refs.lab)linkNode(refs.lab,'Formation Lab',home);
   home.append(button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
+  const intro=make('p','a08-intro','Recruit shapes, arrange your army, and watch them battle.');pages.play.root.insertBefore(intro,pages.play.controls);
+  if(refs.solo){
+   const quick=button('Quick match',()=>{
+    // Use the existing Arena start handler, including any save-replacement confirmation.
+    const values={f183shapes:3,f124arena:4,f89hp:100,f77difficulty:0,f77speed:0};
+    const before=Object.fromEntries(Object.keys(values).map(id=>[id,$(id)?.value]));
+    const previousSettings={...f77Settings};
+    for(const [id,value] of Object.entries(values))if($(id))$(id).value=String(value);
+    refs.solo.click();
+    // Do not leave the custom settings changed if the player cancels.
+    if(!f77){for(const [id,value] of Object.entries(before))if($(id)&&value!==undefined)$(id).value=value;f77Settings=previousSettings;}
+   },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','3 recruits · 4 contestants · Easy CPU'));
+  }
+  const custom=button('Custom Arena',()=>show('arena'));custom.id='a08-custom';pages.play.actions.append(custom,make('small','a08-note','Choose army size, difficulty and Architects.'));
+  if(refs.speed){linkNode(refs.speed,'Speed Formations',pages.play.actions);pages.play.actions.append(make('small','a08-note','A timed alternative to Arena.'));}
+  if(refs.journey)pages.play.actions.append(button('Learn in Journey',()=>refs.journey.click()));
   if(refs.solo)linkNode(refs.solo,'Play vs CPU',pages.arena.actions);
   if(refs.friend)linkNode(refs.friend,'Play vs Friend',pages.arena.actions);
   if(refs.book)linkNode(refs.book,'Formation Book',pages.library.actions);
@@ -58,7 +90,9 @@
   const themeSelect=theme.querySelector('select');themeSelect.value=arenaTheme;themeSelect.onchange=()=>setArenaTheme(themeSelect.value);pages.settings.controls.append(theme);
   setup.replaceChildren(home,...Object.values(pages).map(p=>p.root));
   body.append(brand,setup);menu.replaceChildren(art,corner,body,version);
-  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show('home');}});
+  // Custom Arena is nested under Play, including keyboard Back.
+  pages.arena.root.querySelector('.r315-back').onclick=()=>show('play');
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show(menu.dataset.page==='arena'?'play':'home');}});
   show('home',false);
  }
  f77Title=function(){previous();decorate();};
