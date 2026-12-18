@@ -1,8 +1,8 @@
 from pathlib import Path
 import re,struct,zlib
 p=Path('android/app/build.gradle');s=p.read_text()
-s,n=re.subn(r'\bversionCode\s*=?\s*\d+', 'versionCode 4',s);assert n==1
-s,n=re.subn(r'\bversionName\s*=?\s*["\x27][^"\x27]+["\x27]', 'versionName "0.4.0"',s);assert n==1
+s,n=re.subn(r'\bversionCode\s*=?\s*\d+', 'versionCode 5',s);assert n==1
+s,n=re.subn(r'\bversionName\s*=?\s*["\x27][^"\x27]+["\x27]', 'versionName "0.4.1"',s);assert n==1
 p.write_text(s)
 p=Path('android/app/src/main/AndroidManifest.xml');s=p.read_text()
 for attr in ['icon','roundIcon']:
@@ -24,3 +24,9 @@ def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',64,64,8,2,0,0,0))+chunk(b'IDAT',zlib.compress((b'\x00'+bytes([3,9,8])*64)*64))+chunk(b'IEND',b'')
 for p in res.rglob('splash.png'):p.write_bytes(png)
 print('Version, provisional launcher icon and black splash configured.')
+
+# Replace the generated activity with the native immersive activity.
+activity=Path('android/app/src/main/java/com/badnannerz/formations/MainActivity.java')
+assert activity.is_file(),activity
+activity.write_text(Path('MainActivity.java').read_text())
+print('Immersive activity configured.')
