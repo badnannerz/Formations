@@ -20,3 +20,5 @@ Gold fusion tier 2, gold modification tier 3, platinum fusion tier 3 or 4, plati
 ## Higher-price experiment
 https://github.com/badnannerz/Formations/actions/runs/50336947765
 Experimental tier 4 platinum gate plus gold trim/add 3/5, platinum trim/add 5/9, gold+normal merge fee 4, gold+gold 3, platinum+normal 8, platinum+gold 7, platinum+platinum 6. Shape+color adds 2 for evolved merges. Normal prices and split fees unchanged. Test-only. Compare with identical seeds above; no results assumed until workflow completes.
+
+Completed pricing result: normal adaptive CPU 3/6 Arena victories, platinum-rushing CPU 5/6, compared with 2/6 and 6/6 using tier 4 gates and original prices. Both policies faced three normal CPU opponents under the same rules. All six rushes reached platinum; mean acquisition round 10.17 (unchanged from gate-only sample). All 12 boundary checks passed in both jobs. Small paired-seed sample; not a direct head-to-head or conclusive parity result. No production changes.
