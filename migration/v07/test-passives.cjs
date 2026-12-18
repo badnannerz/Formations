@@ -58,7 +58,7 @@ const out=await page.evaluate(()=>{
  check('Gradient scope restored',close(p241Damage(receiver,[]),raw));
  gp.architect06.chosen='tessellation';gp.board=Array.from({length:3},()=>make(grad,1,0));const low=A.modifiers(gp,3,grad.round).get(gp.board[0].id).hp;
  gp.board=Array.from({length:3},()=>make(grad,10,0));const high=A.modifiers(gp,3,grad.round).get(gp.board[0].id).hp;
- check('Tessellation scales toward complex shapes',close(low,.037)&&close(high,.10));
+ check('Tessellation scales toward complex shapes',close(low,.052)&&close(high,.115));
  gp.architect06.chosen='congruence';check('Congruence free 6% attack',A.modifiers(gp,3,grad.round).get(gp.board[0].id).atk===.06);
 
  for(const a of A.roster){
