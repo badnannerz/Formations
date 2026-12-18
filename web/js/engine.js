@@ -288,7 +288,7 @@ let cabinetActive137='';
 // Journey music can be overridden per world without changing battle music.
 const journeyMusic311={default:'hub',worlds:{0:'hub',1:'journey',2:'world2',3:'world3',4:'world4',5:'world5',6:'world6',7:'world7',8:'world8'}};
 const music313Titles={formations:'Original Arena theme',hub:'Hub World',journey:'Binary Grove — Seedling Grove',world2:'Chromatic Woods',world3:'Ironroot Mountains',world4:'Confluence Valley',world5:'Astral Marsh',world6:'Gilded Citadel',world7:'Shattered Expanse',world8:'Eternal Root'};
-const music313Prefs=(()=>{try{const p=JSON.parse(FormationsSave.getItem('rooted-journey-music-v1')||'{}');return {menu:music313Titles[p.menu]?p.menu:'journey',arena:music313Titles[p.arena]?p.arena:'formations'};}catch(e){return {menu:'journey',arena:'formations'};}})();
+const music313Prefs=(()=>{try{const p=JSON.parse(FormationsSave.getItem('rooted-journey-music-v1')||'{}');return {menu:music313Titles[p.menu]?p.menu:'journey',arena:music313Titles[p.arena]?p.arena:'world4'};}catch(e){return {menu:'journey',arena:'world4'};}})();
 function music313Select(where,key){if(!['menu','arena'].includes(where)||!Object.hasOwn(music313Titles,key))return;music313Prefs[where]=key;try{FormationsSave.setItem('rooted-journey-music-v1',JSON.stringify(music313Prefs));}catch(e){}f136Sync(true);unlockAudio();}
 
 function cabinetTheme137(){if(screen==='Formations'){const j=document.querySelector('#panel .j294');if(j&&!$('overlay').hidden&&!j.classList.contains('j294-match'))return journeyMusic311.worlds[Number(j.dataset.musicWorld)]||journeyMusic311.default;const session=typeof f77!=='undefined'?f77:null,id=(session?.g?.settings||session?.view?.settings)?.journey;if(id){const journey=window.p294Journey,e=journey?.encounters?.find(x=>x.id===id)||journey?.endSpecs?.find(x=>x.id===id);if(e)return journeyMusic311.worlds[e.area]||journeyMusic311.default;}return session||(typeof f77Wait!=='undefined'&&f77Wait)?music313Prefs.arena:music313Prefs.menu;}return screen==='Blade & Step'?'blade':screen==='Banana Blitz'?'banana':(!battle&&S.area==='arcade'&&audioTrack()==='interior'?'arcade':'');}
@@ -1265,7 +1265,7 @@ function p261EdgeSplash(board,v,d,r){return d<=r?1:r===1&&d===2&&(board.indexOf(
 
 const F83_TRAIT=[0,0,0,2,3,6,12,24], F83_DIVERSE=[0,0,0,2,3,6,12,24];
 const F78_DELAY=[650,350,150];
-let f77=null,f77Wait=false,f77Internal=false,f77Timer=0,f77Settings={hp:125,difficulty:1,speed:0,arena:4,shapes:5};
+let f77=null,f77Wait=false,f77Internal=false,f77Timer=0,f77Settings={hp:100,difficulty:1,speed:0,arena:4,shapes:3};
 const f77Copy=o=>JSON.parse(JSON.stringify(o));
 function f77Rand(g){g.seed=(Math.imul(g.seed,1664525)+1013904223)>>>0;return g.seed/4294967296}
 const F102_SLOTS=[0,3,4,4,5,6,6],F102_LO=[0,1,6,11,16,21,26],F102_HI=[0,5,10,15,20,25,30],F102_RAIN=[0,0,0,0,.025,.04,.06],F102_GOLD=[0,0,0,0,0,.01,.10],F102_UP=[0,5,6,8,10,12],F102_AI_ROUND=[0,3,6,10,15,21];
@@ -2270,7 +2270,7 @@ f99Hint=function(p){const key=JSON.stringify([p.combatSlots,p.gold,p.tier,p.tier
 f154EndgameGuide=function(){return '<details data-f154-endgame open><summary><b>Strategy guide · practical progression</b></summary><p><b>Early:</b> equal numbers, tribes, Chromatic or alternating shapes. Buy affordable recruits and keep multiple traits aligned; do not force a rare recipe.</p><p><b>Mid:</b> build a five-slot core. Example shapes 1–2–3–2–1, numbers 1–4–7–4–1, alternating Green/Purple: a Grand when all three traits align. A stronger population pattern can beat a higher-corner army. Upgrade the shop when your board is stable.</p><p><b>Late:</b> choose between extending a ladder and evolving its strongest recruits. Gold and Platinum scale more with population; do not sacrifice useful numbers solely to evolve. Same-shape high-corner armies gain Cohesion Mastery; wide-contrast alternation strengthens its tactical specialty (Circle–Lightning Bolt or Circle–Hexagon), while high-corner pairs have stronger raw stats.</p><p><b>Endgame:</b> advanced pyramids, inverted pyramids, seven-slot Grands or a five-unit evolved core with two supports. Example inverted exponential numbers 25–5–1–5–25; 125–25–5–25–125 requires Gold/Platinum ends. These are examples, not a current tournament ranking. Shop availability, opponent and evolution matter.</p><p><b>Coach:</b> compares legal purchases, replacements, moves and selective army splits using the actual formation resolver and estimated Army Power. Gold, sale credits, automatic fusion and lost Grands are considered. Power is a heuristic, not a predicted win rate; splash, counters and opponent positioning can change outcomes. The shop upgrade is a progression suggestion, not a combat-power increase.</p></details>';};
 
 // v2.69 Pure: illustrated, independent field guide; all numerical previews use combat rules.
-const F171_VERSION='0.3 Pure', F171_TIERS=['','Normal','Gold','Platinum'];
+const F171_VERSION='0.5 Pure', F171_TIERS=['','Normal','Gold','Platinum'];
 let f171ID=8000000;
 const f171Pct=x=>`${+(100*x).toFixed(2)}%`, f171Num=x=>Number.isFinite(x)?+(x.toFixed(2)):'—';
 function f171Unit(s=1,c=0,n=1,l=1){return {id:++f171ID,sh:F83_CORNERS.indexOf(s),co:c,n,lv:l,...f86Base(n,l,c)}}
