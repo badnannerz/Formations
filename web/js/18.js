@@ -29,7 +29,7 @@
   const make=(tag,cls,html='')=>{const n=document.createElement(tag);n.className=cls;if(html)n.innerHTML=html;return n};
   const art=make('div','r315-art',window.p294Journey.titleArt());art.setAttribute('aria-hidden','true');
   const corner=make('div','r315-corner');
-  function button(text,fn,cls='r315-link'){const b=make('button',cls);b.type='button';b.textContent=text;b.onclick=fn;return b;}
+  function button(text,fn,cls='r315-link'){const b=make('button',cls);b.type='button';b.textContent=text;b.setAttribute('aria-label',text);b.onclick=fn;return b;}
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
@@ -39,7 +39,7 @@
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
   page('play','Play');page('arena','Arena');page('library','Collection');page('settings','Settings');
   const refs={};
-  function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;parent.append(node);return node;}
+  function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
   // Preserve the original live controls and handlers; only relocate them.
   for(const n of existing){const t=n.textContent.trim();
    if(n.matches('.j294-entry'))refs.journey=n;
@@ -64,16 +64,10 @@
   home.append(button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
   const intro=make('p','a08-intro','Recruit shapes, arrange your army, and watch them battle.');pages.play.root.insertBefore(intro,pages.play.controls);
   if(refs.solo){
-   const quick=button('Quick match',()=>{
-    // Use the existing Arena start handler, including any save-replacement confirmation.
-    const values={f183shapes:3,f124arena:4,f89hp:100,f77difficulty:0,f77speed:0};
-    const before=Object.fromEntries(Object.keys(values).map(id=>[id,$(id)?.value]));
-    const previousSettings={...f77Settings};
-    for(const [id,value] of Object.entries(values))if($(id))$(id).value=String(value);
-    refs.solo.click();
-    // Do not leave the custom settings changed if the player cancels.
-    if(!f77){for(const [id,value] of Object.entries(before))if($(id)&&value!==undefined)$(id).value=value;f77Settings=previousSettings;}
-   },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','3 recruits · 4 contestants · Easy CPU'));
+   const quick=button('Beginner Arena',()=>{
+    if(p290Read()&&!confirm('Start a new Beginner Arena? This replaces your saved Arena.'))return;
+    f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,speed:0,beginner08:true,architects06:false,flipEnabled:false});
+   },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
   }
   const custom=button('Custom Arena',()=>show('arena'));custom.id='a08-custom';pages.play.actions.append(custom,make('small','a08-note','Choose army size, difficulty and Architects.'));
   if(refs.speed){linkNode(refs.speed,'Speed Formations',pages.play.actions);pages.play.actions.append(make('small','a08-note','A timed alternative to Arena.'));}
