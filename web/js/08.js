@@ -5,11 +5,11 @@ const PURE=document.documentElement.dataset.ruleset==='pure', NAME='Speed Format
 const DUR={3:[60,65,70,75,80,85],5:[60,65,70,75,80,85]}, BONUS=[15,12,9,6,4,2,1,0], NAMES=['You','Copper','Jade','Ember','Pearl','Azure','Violet','Onyx'];
 const SHAPES=[1,3,4,2,5,6,7,8,9,10], SPEED_NAMES=["Circle","Triangle","Square","Moon","Pentagon","Hexagon","Lightning Bolt","Octagon","Ninja Star","Star"], TICK=1150, cpuInterval=[1050,760,540], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let game=null, clock=0, screenBody=null, selected=null, tool='move', scope='shape', stationMode='fuse', prefs={n:5,difficulty:1,fusion:true,turbo:0,seconds:60,beltFast:false};
-try{prefs={...prefs,...JSON.parse(localStorage.getItem('rooted-speed220')||'{}')}}catch(_){}
+try{prefs={...prefs,...JSON.parse(FormationsSave.getItem('rooted-speed220')||'{}')}}catch(_){}
 prefs.seconds=[20,40,60].includes(prefs.seconds)?prefs.seconds:60; prefs.beltFast=prefs.beltFast===true;
 let online=false,localIndex=0,waiting=false,remoteReady=false,netId=null,lastSync=0,guestStamp=0,guestTime=0,viewKey="",frame=0,goUntil=0;
 const factor=g=>[1,1.25,1.5][g.turbo];const beltPeriod=g=>TICK*(g.beltFast?1:2);
-function persist(){try{localStorage.setItem('rooted-speed220',JSON.stringify(prefs))}catch(_){}}
+function persist(){try{FormationsSave.setItem('rooted-speed220',JSON.stringify(prefs))}catch(_){}}
 const corner=u=>SHAPES[u.sh], sh=n=>SHAPES.indexOf(n), active=(p,n)=>p.board.slice(0,n), copy=b=>b.map(u=>({...u}));
 function power(b,n){const a=b.slice(0,n).map(u=>({...u,speedMode:true}));return a.length?p234Scope(()=>f99ArmyPower(a,f77Combos(a,false,true)).total):0}
 function unit(g,c,co,lv=1,extra={}){return {id:++g.uid,sh:sh(c),co,lv,n:1,speedMode:true,...f86Base(1,lv,co),...extra}}

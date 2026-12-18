@@ -158,9 +158,9 @@ const oldPlan=f123CPUPlan;
  window.p218Test={mergeOffer,search,paths,power,showPaths};
 }
 // The coach preference is local, persistent, and independent of on-demand build paths.
-let coach=true;try{coach=localStorage.getItem('rooted.coach')!=='off';}catch(_){}
+let coach=true;try{coach=FormationsSave.getItem('rooted.coach')!=='off';}catch(_){}
 const oldHint=f99Hint;f99Hint=function(p){return coach?oldHint(p):{text:'',match:()=>false,alternatives:[]};};
-function toggleButton(inGame){const btn=document.createElement('button');btn.type='button';btn.className='p218-coach';btn.setAttribute('aria-pressed',String(coach));btn.textContent='Coach: '+(coach?'ON':'OFF');btn.onclick=()=>{coach=!coach;try{localStorage.setItem('rooted.coach',coach?'on':'off');}catch(_){}if(inGame)f77Render();else{btn.textContent='Coach: '+(coach?'ON':'OFF');btn.setAttribute('aria-pressed',String(coach));}};return btn;}
+function toggleButton(inGame){const btn=document.createElement('button');btn.type='button';btn.className='p218-coach';btn.setAttribute('aria-pressed',String(coach));btn.textContent='Coach: '+(coach?'ON':'OFF');btn.onclick=()=>{coach=!coach;try{FormationsSave.setItem('rooted.coach',coach?'on':'off');}catch(_){}if(inGame)f77Render();else{btn.textContent='Coach: '+(coach?'ON':'OFF');btn.setAttribute('aria-pressed',String(coach));}};return btn;}
 function setup(){const menu=document.querySelector('.f86setup');if(!pure&&menu&&!menu.querySelector('.p218-coach'))menu.append(toggleButton(false));}
 const title=f77Title;f77Title=function(){title();setup();};setup();
 const render=f77Render;f77Render=function(){render();const root=document.querySelector('.f91board'),v=f77&&f86View();if(!root||v?.phase!=='recruit')return;const strip=root.querySelector('.f99strip');if(!strip)return;
