@@ -1,6 +1,6 @@
 /* Formations v0.3: compatible local saves and one previous valid revision. */
 const FormationsSave=(()=>{
- const keys=['rooted:journey:v1','rooted.pure.arena.save.v1','rooted:formations-career:v1','rooted:formation-book:v1','rooted:arcane-collection:v1','rooted:formation-collection:v1','rooted:ow:positions','rooted:ow:discoveries','rooted:ow:zoom','rooted:ow:preview','rooted-pure:rooted-av-v1','rooted-pure:rooted.formations.campaign.v1','rooted.coach','rooted-speed220','rooted-formations-flip','rooted-arena-theme-v1','rooted-journey-music-v1','formations:accessibility:v1'];
+ const keys=['rooted:journey:v1','rooted.pure.arena.save.v1','rooted:formations-career:v1','rooted:formation-book:v1','rooted:arcane-collection:v1','rooted:formation-collection:v1','rooted:ow:positions','rooted:ow:discoveries','rooted:ow:zoom','rooted:ow:preview','rooted-pure:rooted-av-v1','rooted-pure:rooted.formations.campaign.v1','rooted.coach','rooted-speed220','rooted-formations-flip','rooted-arena-theme-v1','rooted-journey-music-v1','formations:accessibility:v1','formations:tutorial:v1'];
  const prefix='formations:previous:',limit=2e6; let warning='',locked=false,recovered=0;
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  function valid(k,v){if(typeof v!=='string'||v.length>limit)return false;try{
@@ -9,6 +9,7 @@ const FormationsSave=(()=>{
  if(k==='rooted-arena-theme-v1')return /^(original|grove)$/.test(v);
  if(k.endsWith('campaign.v1'))return /^[0-6]$/.test(v);
  const x=JSON.parse(v);if(!clean(x))return false;if(k==='rooted:formation-book:v1')return Array.isArray(x)&&x.every(y=>typeof y==='string');if(!object(x))return false;
+ if(k==='formations:tutorial:v1')return Number.isInteger(x.completed)&&x.completed>=0&&x.completed<=5;
  if(k==='formations:accessibility:v1')return typeof x.colors==='boolean'&&typeof x.large==='boolean';
  if(k==='rooted:journey:v1')return x.schema===1&&object(x.records)&&Number.isInteger(x.unlocked)&&x.unlocked>=1&&x.unlocked<=8&&(!x.checkpoint||game(x.checkpoint.g));
  if(k==='rooted.pure.arena.save.v1')return x.schema===1&&game(x.g)&&!x.g.settings.campaign;
