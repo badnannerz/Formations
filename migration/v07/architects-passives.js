@@ -361,8 +361,8 @@ function decorateArena(){
  if(label){
   let btn=label.querySelector('.a07-avatar');
   if(!btn){
-   const node=[...label.childNodes].find(x=>x.nodeType===3&&/\\bYOU\\s*$/.test(x.textContent));
-   if(node){const raw=node.textContent;node.textContent=raw.replace(/YOU\\s*$/,'');btn=document.createElement('button');btn.type='button';btn.className='a06-power a07-avatar';btn.innerHTML='<span class="a07-avatar-spacer" aria-hidden="true">YOU</span><span class="a07-avatar-art" aria-hidden="true"></span>';label.append(btn);}
+   const node=[...label.childNodes].find(x=>x.nodeType===3&&x.textContent.trimEnd().endsWith('YOU'));
+   if(node){const raw=node.textContent;node.textContent=raw.trimEnd().slice(0,-3);btn=document.createElement('button');btn.type='button';btn.className='a06-power a07-avatar';btn.innerHTML='<span class="a07-avatar-spacer" aria-hidden="true">YOU</span><span class="a07-avatar-art" aria-hidden="true"></span>';label.append(btn);}
   }
   if(btn){
    const ready=a&&(passive(a)?p.tier>=a.tier&&modifiers(p,v.settings.shapes,v.round).size>0:v.phase==='recruit'&&choices(p,v.settings.shapes,v.round).length>0);
