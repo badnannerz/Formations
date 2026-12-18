@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2],read=f=>fs.readFileSync(root+'/'+f,'utf8');
+const engine=read('js/engine.js'),speed=read('js/08.js'),layer=read('js/11.js');
+function line(source,name){const x=source.split('\n').find(l=>l.startsWith('function '+name+'('));assert.ok(x,name);return x;}
+let jobs=new Map(),next=0,visible=true,ticks=0,open=false,sends=0,frames=0;
+const timer=(fn,ms)=>{jobs.set(++next,{fn,ms});return next;},clear=id=>jobs.delete(id);
+const document={get hidden(){return !visible;}};
+const context=vm.createContext({document,av:{music:true},setTimeout:timer,clearTimeout:clear,setInterval:timer,clearInterval:clear,musicTick:()=>ticks++,friendOpen52:()=>open,friendSendPresence52:()=>sends++,game:{},screen:'Speed Formations',NAME:'Speed Formations',performance:{now:()=>0},updateTime:()=>frames++,requestAnimationFrame:()=>1,frame:0,musicLayer:()=>{},cabinetTheme137:()=> 'formations'});
+vm.runInContext('let f06MusicTimer=0;'+line(engine,'f06ScheduleMusic')+';let f06PresenceTimer=0;'+line(engine,'friendStartPresence06')+';let f06LastFrame=-Infinity;'+line(speed,'animate')+';let f06LayerTimer=0;'+line(layer,'f06ScheduleLayer'),context);
+const run=code=>vm.runInContext(code,context);
+run('f06ScheduleMusic()');assert.equal([...jobs.values()][0].ms,90);
+let job=[...jobs.values()][0];jobs.clear();job.fn();assert.equal(ticks,1);
+visible=false;run('f06ScheduleMusic()');assert.equal(jobs.size,0);
+visible=true;run('av.music=false;f06ScheduleMusic()');assert.equal([...jobs.values()][0].ms,500);
+visible=false;run('f06ScheduleMusic()');assert.equal(jobs.size,0);
+run('friendStartPresence06()');assert.equal(jobs.size,0);
+open=true;run('friendStartPresence06()');assert.equal(sends,1);assert.equal([...jobs.values()][0].ms,100);
+[...jobs.values()][0].fn();assert.equal(sends,2);
+open=false;[...jobs.values()][0].fn();assert.equal(jobs.size,0);
+visible=true;run('av.music=true;f06ScheduleLayer()');assert.equal([...jobs.values()][0].ms,48);
+visible=false;run('f06ScheduleLayer()');assert.equal(jobs.size,0);
+run('animate();animate(16);animate(32);animate(48);animate(64)');assert.equal(frames,3);
+assert.ok(speed.includes('clock=setInterval(loop,80)'));
+assert.ok(engine.includes('q.running=q.done<n;if(!q.running||performance.now()-f06LastDraw>=100)'));
+assert.ok(read('sw.js').includes('await hit.blob()'));
+assert.ok(read('index.html').includes('Formations v0.6</title>'));
+console.log('Performance regression: foreground/background audio cadence, presence lifecycle, visual frame throttle, original simulation cadence and version assertions passed');
