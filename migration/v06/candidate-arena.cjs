@@ -30,6 +30,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  p.tier=5;p.board=[unit(1,0,3)];p.shop=[unit(1,0,1)];p.gold=10;
  check('platinum shop donor costs 11',!act({act:'shoparmymerge',i:0,j:0,scope:'shape'})&&p.gold===10);
  p.gold=11;check('platinum donor transaction',act({act:'shoparmymerge',i:0,j:0,scope:'shape'})&&p.gold===0&&p.board[0].lv===3);
+ // Large Platinum shape merges cost more, including shop donor quotes.
+ for(const [corners,extra] of [[1,0],[3,0],[4,1],[6,1],[7,2],[9,2]]){
+  p.tier=5;p.ready=false;p.board=[unit(1,0,3)];p.shop=[unit(corners,0,1)];p.gold=11+extra-1;
+  check('large Platinum donor rejects underpayment '+corners,!act({act:'shoparmymerge',i:0,j:0,scope:'shape'})&&p.gold===11+extra-1);
+  p.gold=11+extra;check('large Platinum donor fee '+corners,act({act:'shoparmymerge',i:0,j:0,scope:'shape'})&&p.gold===0&&F83_CORNERS[p.board[0].sh]===corners+1);
+ }
+ p.board=[unit(1,0,3)];p.shop=[unit(9,1,1)];p.gold=15;
+ check('large Platinum dual donor fee',act({act:'shoparmymerge',i:0,j:0,scope:'shape+color'})&&p.gold===0&&p.board[0].co===4&&F83_CORNERS[p.board[0].sh]===10);
+ p.board=[unit(1,0,3)];p.shop=[unit(9,1,1)];p.gold=11;
+ check('Platinum color-only fee unchanged',act({act:'shoparmymerge',i:0,j:0,scope:'color'})&&p.gold===0&&F83_CORNERS[p.board[0].sh]===1&&p.board[0].co===4);
+ p.board=[unit(1,0,2)];p.shop=[unit(9,0,1)];p.gold=7;
+ check('Gold large donor unchanged',act({act:'shoparmymerge',i:0,j:0,scope:'shape'})&&p.gold===0);
  delete p.evolutionRules06;p.tier=1;p.board=Array.from({length:3},()=>unit(1,0,1));p.ready=false;
  check('legacy save fusion',p219Test.preview(p).length===1&&act({act:'confirmfusion',boardKey:p219Test.key(p)}));
  const campaign=f89New({shapes:3,hp:100,arena:2,difficulty:1,campaign:1},1,101);
