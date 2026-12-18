@@ -39,7 +39,7 @@ const families=['Recruitment','Crafting','Formation','Combat'],palette=[['#111e1
 const roster=entries.map(([name,cost,tier,desc,path],i)=>({id:name.toLowerCase(),name,cost,tier,desc,path,family:families[i>>3],palette:palette[i>>3]})),byId=Object.fromEntries(roster.map(a=>[a.id,a]));
 const marked=p=>!!p?.architect06,active=(p,n)=>f183Active(p.board,n),corners=u=>F83_CORNERS[u.sh],tierOK=(p,u)=>p.tier>=([0,1,3,5][u.lv]||99),capacity=p=>p219Capacity(p)-p.board.length;
 const normal=u=>u?.lv===1,primary=[0,1,3],secondary=[2,4,5],maxShape=p=>F112_SHAPE_WEIGHTS[p.tier].length;
-const oldNew=f89New,oldAction=f77Action,oldRound=f89Round,oldShop=f77Shop,oldUpgrade=f77Upgrade,oldPlan=f123CPUPlan,oldName=f89Name,oldRender=f77Render,oldTitle=f77Title;
+const oldNew=f89New,oldAction=f77Action,oldRound=f89Round,oldShop=f77Shop,oldUpgrade=f77Upgrade,oldPlan=f123CPUPlan,oldName=f89Name,oldRender=f77Render,oldTitle=f77Title,oldView=f77View;
 const preferenceKey='formations:architects:enabled:v1';let enabled=false;try{enabled=localStorage.getItem(preferenceKey)==='1'}catch(_){}
 const pref=v=>{enabled=!!v;try{localStorage.setItem(preferenceKey,enabled?'1':'0')}catch(_){}};
 function portrait(a){const [bg,c]=a.palette;return '<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="14" fill="'+bg+'"/><circle cx="48" cy="48" r="41" stroke="'+c+'" stroke-opacity=".23" fill="none"/><path d="'+a.path+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';}
@@ -59,21 +59,21 @@ function choices(p,n,round){
  if(!a||p.ready||p.hp<=0||state.used===round||p.tier<a.tier)return out;
  const add=(name,args={},cost=a.cost)=>{if(p.gold>=cost)out.push({name,args,cost});};
  const b=p.board,s=p.shop,own=b.map((u,i)=>({u,i,z:'party'})),all=[...own,...s.map((u,i)=>({u,i,z:'shop'}))],dep=active(p,n),space=capacity(p),pairs=(arr,fn)=>{for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)fn(arr[i],arr[j]);};
- const arg=x=>({z:x.z,id:x.u.id}),both=(x,y)=>({id:x.u.id,other:y.u.id});
+ const ref=x=>(x.z==='shop'?'Shop ':'Army ')+(x.i+1)+' · '+label(x.u),arg=x=>({z:x.z,id:x.u.id}),both=(x,y)=>({id:x.u.id,other:y.u.id});
  switch(a.id){
  case 'compass':for(let i=1;i<=maxShape(p);i++)add('Refresh · '+P245_NAMES[i][+!!p.flip245],{shape:i});break;
  case 'spectrum':for(const c of primary)add('Guarantee '+F77_CO[c],{color:c});break;
- case 'fractal':if(space>0)for(const x of own.filter(x=>normal(x.u)))add('Copy '+label(x.u),arg(x));break;
+ case 'fractal':if(space>0)for(const x of own.filter(x=>normal(x.u)))add('Copy '+ref(x),arg(x));break;
  case 'lattice':for(const u of s)add('Keep '+label(u),{ids:[u.id]});pairs(s,(x,y)=>add('Keep '+label(x)+' + '+label(y),{ids:[x.id,y.id]}));break;
  case 'origin':case 'apex':add('Refresh shop');break;
  case 'horizon':if(oldUpgrade(p)>=4&&Number.isFinite(oldUpgrade(p)))add('Discount next upgrade');break;
  case 'intersection':if(space>=2)pairs(s.filter(normal),(x,y)=>add('Buy '+label(x)+' + '+label(y),{ids:[x.id,y.id]}));break;
- case 'prism':case 'eclipse':for(const x of all.filter(x=>normal(x.u)))for(const c of a.id==='eclipse'?[6,7]:p.tier>=3?[...primary,...secondary]:primary)if(c!==x.u.co)add(label(x.u)+' → '+F77_CO[c],{...arg(x),color:c},a.id==='prism'&&secondary.includes(c)?3:a.cost);break;
+ case 'prism':case 'eclipse':for(const x of all.filter(x=>normal(x.u)))for(const c of a.id==='eclipse'?[6,7]:p.tier>=3?[...primary,...secondary]:primary)if(c!==x.u.co)add(ref(x)+' → '+F77_CO[c],{...arg(x),color:c},a.id==='prism'&&secondary.includes(c)?3:a.cost);break;
  case 'dilation':if(s.some(u=>corners(u)<10)&&s.every(u=>corners(u)===10||tierOK(p,u)))add('Grow entire shop');break;
- case 'section':if(space>0)for(const x of own.filter(x=>corners(x.u)%2===0&&tierOK(p,x.u)))add('Split '+label(x.u),arg(x),[0,3,6,10][x.u.lv]);break;
- case 'radius':for(const x of all.filter(x=>corners(x.u)<=8&&tierOK(p,x.u)))add(label(x.u)+' + 2 corners',arg(x),[0,3,7,12][x.u.lv]);break;
- case 'axis':case 'chord':pairs(own.filter(x=>normal(x.u)),(x,y)=>{if(a.id==='axis'?x.u.sh!==y.u.sh:x.u.co!==y.u.co)add(label(x.u)+' ↔ '+label(y.u),both(x,y));});break;
- case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(label(x.u)+' → '+p245Name(y.u),both(x,y));break;
+ case 'section':if(space>0)for(const x of own.filter(x=>corners(x.u)%2===0&&tierOK(p,x.u)))add('Split '+ref(x),arg(x),[0,3,6,10][x.u.lv]);break;
+ case 'radius':for(const x of all.filter(x=>corners(x.u)<=8&&tierOK(p,x.u)))add(ref(x)+' + 2 corners',arg(x),[0,3,7,12][x.u.lv]);break;
+ case 'axis':case 'chord':pairs(own.filter(x=>normal(x.u)),(x,y)=>{if(a.id==='axis'?x.u.sh!==y.u.sh:x.u.co!==y.u.co)add(ref(x)+' ↔ '+ref(y),both(x,y));});break;
+ case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(ref(x)+' → '+p245Name(y.u),both(x,y));break;
  case 'arc':if(space>0&&FormationsArcDiscovery.eligible(p.tier,!!p.flip245).length)add('Discover a random anchor');break;
  case 'vector':case 'tangent':for(const u of dep)add(label(u),{id:u.id});break;
  default:if(dep.length>=1)add('Activate for next battle');
@@ -91,7 +91,7 @@ function execute(g,side,m){
   oldShop(g,p);const count=a.id==='origin'?2:1,sh=a.id==='origin'?1:a.id==='apex'?maxShape(p):args.shape;
   for(let k=0;k<Math.min(count,p.shop.length);k++){const old=p.shop[k];p.shop[k]=newUnit(g,p,sh,old.co===10?primary[Math.floor(f77Rand(g)*3)]:old.co);}break;}
  case 'spectrum':st.spectrum=args.color;break;
- case 'fractal':p.board.push(newUnit(g,p,corners(u),u.co));break;
+ case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);p.board.push(copy);break;}
  case 'lattice':oldShop(g,p,p.shop.filter(x=>args.ids.includes(x.id)));break;
  case 'horizon':st.discount=g.round;break;
  case 'intersection':{const picks=p.shop.filter(x=>args.ids.includes(x.id));p.shop=p.shop.filter(x=>!args.ids.includes(x.id));p.board.push(...picks);break;}
@@ -111,6 +111,7 @@ function execute(g,side,m){
 function chosen(g,side,id){const p=g.p[side],st=p?.architect06;if(g.phase!=='recruit'||p.ready||!st||st.chosen||!st.offers.includes(id)||!byId[id])return false;st.chosen=id;return true;}
 f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose')return chosen(g,side,m.id);if(m.act==='architectpower')return execute(g,side,m);if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
 f89Name=function(g,i){const name=oldName(g,i),a=byId[g.p[i]?.architect06?.chosen];return a?name+' · '+a.name:name;};
+f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=other.effect?.round===g.round?other.effect.id:null;}return v;};
 // Battle effects are scoped to a single actual Arena fight, never saved on recruits.
 let battle=null;
 function modifiers(p,n,round){
@@ -141,10 +142,10 @@ const mod=u=>battle?.mods.get(u.id)||{};
 function scopedFight(g,run){if(!g.settings?.architects06)return run(g);const old=battle,mods=new Map();for(const p of g.p)for(const [id,m] of modifiers(p,g.settings.shapes,g.round))mods.set(id,m);battle={mods,opening:new Map(),q:0};try{return run(g)}finally{battle=old;}}
 const init=p241Init;p241Init=function(boards){init(boards);if(!battle)return;for(const u of boards.flat()){const m=mod(u);if(m.hp){u.max*=1+m.hp;u.h=u.max;u.unitHP=u.max/u.startStack;}if(m.atk){u.fullA*=1+m.atk;f117Refresh(u);}}};
 const next=f131Next;f131Next=function(u,after){const speed=mod(u).speed;if(!speed)return next(u,after);const v=Math.floor(after*(1+speed)),t=next(u,v);return Math.max(after+1,Math.ceil(t/(1+speed)));};
-const pen=p242Pen;p242Pen=function(u,type=p242Native(u)){const m=mod(u),extra=(u.f148Actions===1?m.pen||0:0)+Math.min(.25,(m.multiPen||0)*(battle?.q||0));return Math.min(1,pen(u,type)+extra);};
-const damage=f97Damage;f97Damage=function(u,v,raw,kind,q=0){if(!battle)return damage(u,v,raw,kind,q);const m=mod(u),prev=battle.q;battle.q=q;try{const r=damage(u,v,raw*(1+(kind==='direct'&&u.f148Actions===1?m.ray||0:0)+(kind==='splash'?m.splash||0:0)),kind,q);return r;}finally{battle.q=prev;}};
+const pen=p242Pen;p242Pen=function(u,type=p242Native(u)){const m=mod(u),extra=(u.f148ActionID===1?m.pen||0:0)+Math.min(.25,(m.multiPen||0)*(battle?.q||0));const base=pen(u,type);return extra?Math.min(.95,base+extra):base;};
+const damage=f97Damage;f97Damage=function(u,v,raw,kind,q=0){if(!battle)return damage(u,v,raw,kind,q);const m=mod(u),prev=battle.q;battle.q=q;try{const r=damage(u,v,raw*(1+(kind==='direct'&&u.f148ActionID===1?m.ray||0:0)+(kind==='splash'?m.splash||0:0)),kind,q);return r;}finally{battle.q=prev;}};
 function incoming(u,d,kind,source){if(!battle||!source||source.battleSide===u.battleSide)return d;const a=mod(source),v=mod(u);if(u.lv>=2)d*=1+(a.bane||0);if(v.guard)d*=1-v.guard;if(v.openGuard&&kind==='direct'){const k=source.id+':'+source.f148ActionID;if(!battle.opening.has(u.id))battle.opening.set(u.id,k);if(battle.opening.get(u.id)===k)d*=1-v.openGuard;}return d;}
-function spiral(u){return u.f148Actions===1&&mod(u).spiral?1:0;}
+function spiral(u){return u.f148ActionID===1&&mod(u).spiral?1:0;}
 window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers};
 // CPU uses affordable powers opportunistically, with formation-specific combat triggers.
 function cpuPower(g,side,late=false){
@@ -154,7 +155,7 @@ function cpuPower(g,side,late=false){
  const combat=!['arc'].includes(a.id)&&['Formation','Combat'].includes(a.family);
  if(combat!==late)return false;
  let best=null;
- for(const o of opts){const x=o.args,u=[...p.board,...p.shop].find(u=>u.id===x.id);let v=-Infinity;
+ for(const o of opts.slice(0,80)){const x=o.args,u=[...p.board,...p.shop].find(u=>u.id===x.id);let v=-Infinity;
   if(combat){const temp={...p,architect06:{...p.architect06,effect:{id:a.id,target:x.id??null,round:g.round}}},mm=modifiers(temp,g.settings.shapes,g.round);v=[...mm.values()].reduce((s,m)=>s+Object.values(m).reduce((x,y)=>x+y,0),0);if(a.id==='secant'&&!enemy?.some(u=>u.lv>=2))v=0;}
   else if(a.id==='horizon')v=p.gold>=oldUpgrade(p)-2?5:0;
   else if(a.id==='fractal')v=u?b.filter(y=>y.co===u.co&&y.sh===u.sh&&y.lv===1).length+(target===u.co?2:0):0;
@@ -169,7 +170,7 @@ function cpuPower(g,side,late=false){
   else if(a.id==='section')v=u&&target===u.co&&corners(u)===2?3:0;
   else if(a.id==='radius')v=u&&p.board.includes(u)&&u.lv>=2&&p.gold>=o.cost?2:0;
   else if(a.id==='prism'||a.id==='eclipse')v=u&&p.board.includes(u)&&b.filter(y=>y.co===x.color).length>=2?2:0;
-  else if(['axis','chord','homothety'].includes(a.id))v=0;
+  else if(['axis','chord','homothety'].includes(a.id)&&u){const other=p.board.find(y=>y.id===x.other),i=p.board.indexOf(u),j=p.board.indexOf(other);if(i>=0&&j>=0){const trial=p.board.slice();if(a.id==='axis'){trial[i]=fresh(u,corners(other));trial[j]=fresh(other,corners(u));}else if(a.id==='chord'){trial[i]=fresh(u,corners(u),other.co);trial[j]=fresh(other,corners(other),u.co);}else trial[i]=fresh(u,corners(other));const pow=b=>{const t=active({board:b},g.settings.shapes);return f99ArmyPower(t,f77Combos(t,false,true)).total;};v=(pow(trial)-pow(p.board))/Math.max(1,pow(p.board))*10-.4;}}
   if(v>0&&(!best||v>best.v))best={o,v};
  }
  // Do not starve normal recruitment for cosmetic or temporary effects.
@@ -187,8 +188,8 @@ function powerUI(v){const p=v.me,a=byId[p.architect06?.chosen];if(!a)return;cons
 function recipeStatus(p,n,d){const b=active(p,n),matches=x=>x.co===d[2]&&corners(x)===d[3]&&p245Flip(x)===!!d[7],progress=arr=>{const a=arr.find(matches);const remaining=arr.filter(x=>x!==a);const one=remaining.find(x=>corners(x)===d[4]);const two=remaining.find(x=>x!==one&&corners(x)===d[5]);return [+!!a,+!!one,+!!two];};return {deployed:progress(b),owned:progress(p.board)};}
 function blueprint(v){const p=v.me,rs=p.architect06.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),d=dialog('Arcane blueprints',rs.length?rs.map(r=>{const q=recipeStatus(p,v.settings.shapes,r),u=f171Unit(r[3],r[2],1,1);u.flip245=!!r[7];return '<div class="a06-rec"><b>'+esc(r[1])+'</b><p>'+q.deployed.reduce((a,b)=>a+b,0)+'/3 deployed · '+q.owned.reduce((a,b)=>a+b,0)+'/3 owned</p><div class="a06-recipe-art"><span>'+f77Shape(u)+esc(label(u))+'</span>'+[r[4],r[5]].map(c=>'<span>'+f77Shape(f171Unit(c,0,1,1))+esc(P245_NAMES[c][0])+' · any color</span>').join('')+'</div><p>'+esc(p271Detail(r[0],r[6]))+'</p></div>';}).join(''):'<p>Use Arcane Discovery at tier 3 or later to reveal an anchor and its recipe.</p>');return d;}
 function decorateMenu(){const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects (experimental)</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);root.append(l);}
-function decorateArena(){if(!f77)return;let v;try{v=f86View()}catch(_){return;}const p=v?.me,st=p?.architect06;if(!st||!v||v.phase!=='recruit')return;const bar=document.querySelector('.f86top')||document.querySelector('#panel .top');if(!bar)return;bar.querySelector('.a06-power')?.remove();const row=document.createElement('div');row.className='a06-power';const a=byId[st.chosen];if(!a){row.innerHTML='<button data-choose>Choose Architect</button>';row.querySelector('button').onclick=()=>chooseUI(v);bar.append(row);if(shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
- const opts=choices(p,v.settings.shapes,v.round);row.innerHTML=portrait(a)+'<b>'+a.name+'</b><button data-power '+(!opts.length?'disabled':'')+'>'+(st.used===v.round?'Power used':p.tier<a.tier?'Unlock T'+a.tier:'Power · '+a.cost+'g'+(['radius','section','prism'].includes(a.id)?'+':''))+'</button>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+st.recipes.length+')</button>':'');row.querySelector('[data-power]').onclick=()=>powerUI(v);row.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));bar.append(row);
+function decorateArena(){if(!f77)return;let v;try{v=f86View()}catch(_){return;}const p=v?.me,st=p?.architect06;if(!st||!v||v.phase!=='recruit')return;const bar=document.querySelector('.f86 > .f86top')||document.querySelector('#panel .top');if(!bar)return;bar.querySelector('.a06-power')?.remove();const row=document.createElement('div');row.className='a06-power';const a=byId[st.chosen];if(!a){row.innerHTML='<button data-choose>Choose Architect</button>';row.querySelector('button').onclick=()=>chooseUI(v);bar.append(row);if(shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
+ const opts=choices(p,v.settings.shapes,v.round);row.innerHTML=portrait(a)+'<b>'+a.name+'</b><button data-power '+(!opts.length?'disabled':'')+'>'+(st.used===v.round?'Power used':p.tier<a.tier?'Unlock T'+a.tier:'Power · '+a.cost+'g'+(['radius','section','prism'].includes(a.id)?'+':''))+'</button>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+st.recipes.length+')</button>':'');if(v.other?.architectPower){const tip=document.createElement('small');tip.textContent='Rival power: '+(byId[v.other.architectPower]?.name||v.other.architectPower);row.append(tip);}row.querySelector('[data-power]').onclick=()=>powerUI(v);row.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));bar.append(row);
  if(a.id==='arc'&&st.recipes.length){const recipes=st.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean);document.querySelectorAll('.f86 [data-zone="shop"]').forEach(el=>{const u=p.shop[+el.dataset.i];if(!u)return;const relevant=recipes.some(d=>corners(u)===d[4]||corners(u)===d[5]||u.co===d[2]&&corners(u)===d[3]&&p245Flip(u)===!!d[7]);el.classList.toggle('a06-relevant',relevant);if(relevant)el.title=(el.title||'')+' · Arcane blueprint match';});}
 }
 f77Title=function(){const r=oldTitle();decorateMenu();return r;};

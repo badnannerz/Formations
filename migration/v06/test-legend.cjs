@@ -11,23 +11,23 @@ check('home Legend',await page.locator('.r315-home [data-f06-legend]').count()==
 await page.locator('.r315-home [data-f06-legend]').click();
 const dialog=page.locator('#f06-legend');
 check('home reference opens',await dialog.isVisible());
-for(let i=0;i<13;i++){
- check('portrait page '+(i+1),await dialog.locator('h2').isVisible()&&await dialog.locator('[data-count]').textContent()===(i+1)+' / 13');
+for(let i=0;i<14;i++){
+ check('portrait page '+(i+1),await dialog.locator('h2').isVisible()&&await dialog.locator('[data-count]').textContent()===(i+1)+' / 14');
  const layout=await dialog.evaluate(d=>{const b=d.getBoundingClientRect(),main=d.querySelector('.f06l-body');return b.left>=0&&b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1&&main.clientHeight>0&&main.scrollWidth<=main.clientWidth+1;});
  check('portrait fits '+(i+1),layout);
- if(i<12)await dialog.locator('[data-next]').click();
+ if(i<13)await dialog.locator('[data-next]').click();
 }
-await dialog.locator('[data-prev]').click();check('back arrow',await dialog.locator('[data-count]').textContent()==='12 / 13');
+await dialog.locator('[data-prev]').click();check('back arrow',await dialog.locator('[data-count]').textContent()==='13 / 14');
 await dialog.locator('select').selectOption('8');check('jump to fusion',await dialog.locator('h2').textContent()==='Evolution: Gold and Platinum');
 await page.setViewportSize({width:844,height:390});
-for(let i=0;i<13;i++){await dialog.locator('select').selectOption(String(i));check('landscape fits '+(i+1),await dialog.evaluate(d=>{const b=d.getBoundingClientRect(),main=d.querySelector('.f06l-body');return b.left>=0&&b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1&&main.clientHeight>0&&main.scrollWidth<=main.clientWidth+1;}));}
+for(let i=0;i<14;i++){await dialog.locator('select').selectOption(String(i));check('landscape fits '+(i+1),await dialog.evaluate(d=>{const b=d.getBoundingClientRect(),main=d.querySelector('.f06l-body');return b.left>=0&&b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1&&main.clientHeight>0&&main.scrollWidth<=main.clientWidth+1;}));}
 await page.screenshot({path:'legend-landscape.png'});
 await dialog.locator('[data-close]').click();await dialog.waitFor({state:'detached'});
 check('manual home viewing does not dismiss first Arena tutorial',await page.evaluate(()=>!FormationsLegend.isSeen()));
 await page.setViewportSize({width:390,height:844});
 await page.evaluate(()=>f77Start('cpu',{shapes:3,hp:100,arena:4,difficulty:1,speed:0,flipEnabled:true}));
 await dialog.waitFor({state:'visible'});
-check('first Arena auto opens',await dialog.locator('[data-count]').textContent()==='1 / 13');
+check('first Arena auto opens',await dialog.locator('[data-count]').textContent()==='1 / 14');
 await page.screenshot({path:'legend-first-arena.png'});
 await dialog.locator('[data-close]').click();
 await page.waitForFunction(()=>FormationsLegend.isSeen());
