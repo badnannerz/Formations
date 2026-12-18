@@ -3,14 +3,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
  let native=0;page.on('dialog',d=>{native++;d.dismiss()});
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
- await page.evaluate(()=>{f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,architects06:false});p290Write();f77Title()});
+ await page.evaluate(()=>{f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,architects06:false});p290Write()});
+ const legend=page.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
+ await page.evaluate(()=>f77Title());
  const initial=await page.evaluate(()=>FormationsSave.getItem(P290_SAVE));
  await page.locator('#a08-play').click();await page.locator('#a08-quick').click();
  const confirm=page.locator('.f12-confirm');await confirm.waitFor();await confirm.getByRole('button',{name:'Cancel',exact:true}).click();
  assert.equal(await page.evaluate(()=>FormationsSave.getItem(P290_SAVE)),initial);
  await page.locator('#a08-quick').click();await confirm.getByRole('button',{name:'Start new Arena'}).click();
  assert.ok(await page.evaluate(()=>f77.g.settings.beginner08));
- const legend=page.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
+ if(await legend.isVisible())await legend.locator('[data-close]').click();
  for(const theme of ['original','grove']){
   await page.evaluate(t=>{document.documentElement.dataset.r320Arena=t;f77Render()},theme);
   const before=await page.locator('.f86shoprow .f86tile>svg g[fill][stroke]').first().getAttribute('fill');
