@@ -1,0 +1,44 @@
+name: Verify Formations v0.6 performance candidate
+on:
+  push:
+    branches: [v0.6-performance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate from v0.5 and check regressions
+        run: |
+          cp -a web web-v06
+          python3 migration/v06/migrate.py web-v06
+          for f in web-v06/js/*.js web-v06/sw.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs web-v06
+          sed 's/v0\\.5/v0\\.6/g' migration/v05/test-offline.cjs > migration/v06/test-offline.generated.cjs
+          node migration/v06/test-offline.generated.cjs web-v06
+          node migration/v06/test-performance.cjs web-v06
+          cmp web/js/save.js web-v06/js/save.js
+          for f in web/*.mp3; do cmp "$f" "web-v06/$(basename "$f")"; done
+      - name: Verify native web bundle preparation
+        run: |
+          sed -i 's/Formations v0.5<\/title>/Formations v0.6<\/title>/' mobile/prepare.py
+          python3 mobile/prepare.py web-v06 mobile/www
+          for f in mobile/www/js/*.js; do node --check "$f"; done
+          node migration/v03/test-save.cjs mobile/www
+      - name: Package candidate only
+        run: |
+          mkdir -p candidate
+          (cd web-v06 && zip -q -r ../candidate/Formations-v0.6-candidate.zip .)
+          unzip -tq candidate/Formations-v0.6-candidate.zip
+          (cd candidate && sha256sum *.zip > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.6-performance-candidate
+          path: candidate/*
+          if-no-files-found: error

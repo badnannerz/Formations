@@ -1,0 +1,36 @@
+name: Play complete Architect CPU Arenas
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['migration/v06/architect-arena.cjs','.github/workflows/architect-arena.yml','migration/v06/architects-v06.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arena:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {size: 3, seats: 8, seed: 101}
+          - {size: 3, seats: 8, seed: 202}
+          - {size: 5, seats: 4, seed: 303}
+          - {size: 7, seats: 4, seed: 404}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cp -a web web-v06
+          python3 migration/v06/migrate.py web-v06
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web-v06 > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/architect-arena.cjs ${{ matrix.size }} ${{ matrix.seats }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architect-arena-${{ matrix.size }}-${{ matrix.seed }}
+          path: architect-arena-*.json

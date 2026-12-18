@@ -1,0 +1,53 @@
+name: Test large Platinum shape-change surcharge
+on:
+  push:
+    branches: [v0.6-performance]
+    paths: ['.github/workflows/economy-jump.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arena:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [large-jump]
+        seed: [101, 202, 303, 404, 505, 606]
+        size: [3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cp -a web web-v06
+          python3 migration/v06/migrate.py web-v06
+          python3 - "${{ matrix.variant }}" <<'PY'
+          from pathlib import Path
+          import sys
+          variant=sys.argv[1]
+          p=Path('web-v06/js/evolution-v06.js')
+          s=p.read_text()
+          if variant=='tier6':
+              assert 'lv===3?5:1' in s
+              s=s.replace('lv===3?5:1','lv===3?6:1')
+              s=s.replace('anchor()&&p.tier<5','anchor()&&p.tier<6').replace('anchor()&&p.tier>=5','anchor()&&p.tier>=6')
+          elif variant=='gold-discount':
+              assert '({1:4,2:3}[low])' in s
+              s=s.replace('({1:4,2:3}[low])','({1:3,2:2}[low])').replace('delta===1?5:delta===-1?3:Infinity','delta===1?4:delta===-1?2:Infinity')
+          elif variant=='large-jump':
+              old="(p283Scope(kind,a,b)==='shape+color'?2:0);"
+              assert s.count(old)==1
+              s=s.replace(old, "(p283Scope(kind,a,b)==='shape+color'?2:0)+(high===3&&['shape','shape+color'].includes(p283Scope(kind,a,b))?Math.floor((F83_CORNERS[(a.lv>=b.lv?b:a).sh]-1)/3):0);")
+          p.write_text(s)
+          PY
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web-v06 > /tmp/formations-http.log 2>&1 &
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/economy-match.cjs ${{ matrix.variant }} ${{ matrix.seed }} ${{ matrix.size }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economy-${{ matrix.variant }}-${{ matrix.seed }}-${{ matrix.size }}
+          path: economy-*.json
