@@ -10,9 +10,23 @@ const out=await page.evaluate(()=>{
  const make=(g,s,c,lv=1)=>({...f171Unit(s,c,1,lv),id:++g.uid,flip245:false});
  check('32 unique roster',A.roster.length===32&&new Set(A.roster.map(a=>a.id)).size===32);
  check('8 per family',new Set(A.roster.map(a=>a.family)).size===4&&A.roster.every(a=>A.roster.filter(b=>b.family===a.family).length===8));
- const draft=game(),p=draft.p[0],all=draft.p.flatMap(x=>x.architect06.offers);
- check('eight players four unique offers',draft.p.length===8&&all.length===32&&new Set(all).size===32);
- check('every seat receives one of each family',draft.p.every(x=>new Set(x.architect06.offers.map(id=>A.roster.find(a=>a.id===id).family)).size===4));
+ const expected=['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant'].sort();
+ check('exact approved 16 active',JSON.stringify(A.activeRoster.map(a=>a.id).sort())===JSON.stringify(expected));
+ check('four active per family',A.activeRoster.every(a=>A.activeRoster.filter(b=>b.family===a.family).length===4));
+ const family=id=>A.roster.find(a=>a.id===id)?.family;
+ const pairs=new Set();
+ for(const n of [2,3,4,8])for(let seed=1;seed<=24;seed++){
+  const g=f89New({...settings,arena:n},1,seed),offers=g.p.flatMap(p=>p.architect06.offers),count=n===8?2:4;
+  check('draft size '+n+'/'+seed,g.p.length===n&&offers.length===n*count);
+  check('unique active offers '+n+'/'+seed,new Set(offers).size===offers.length&&offers.every(id=>expected.includes(id)));
+  check('distinct categories '+n+'/'+seed,g.p.every(p=>p.architect06.offers.length===count&&new Set(p.architect06.offers.map(family)).size===count));
+  check('CPU valid choices '+n+'/'+seed,g.p.slice(1).every(p=>p.architect06.offers.includes(p.architect06.chosen)));
+  if(n===8){check('all 16 offered '+seed,JSON.stringify(offers.slice().sort())===JSON.stringify(expected));for(const p of g.p)pairs.add(p.architect06.offers.map(family).sort().join('/'));}
+ }
+ check('all six category pairings possible',pairs.size===6);
+ for(const n of [5,6,7])check('invalid new Arena count falls back to four '+n,f89New({...settings,arena:n},1,101).p.length===4);
+ const legacy=game(4);legacy.p[0].architect06.offers=['origin','axis','orbit','tangent'];check('legacy hidden offer remains selectable',f77Action(legacy,0,{act:'architectchoose',id:'origin'}));
+ const draft=game(4),p=draft.p[0];
  check('CPU offers valid',draft.p.slice(1).every(x=>x.architect06.offers.includes(x.architect06.chosen)));
  check('cannot recruit before selection',!f77Action(draft,0,{act:'ready'}));
  check('cannot select other offer',!f77Action(draft,0,{act:'architectchoose',id:draft.p[1].architect06.offers[0]}));
@@ -71,7 +85,9 @@ const out=await page.evaluate(()=>{
  const base=f172Fight(a,b,202),again=f172Fight(a,b,202);check('ordinary Lab deterministic',JSON.stringify(base)===JSON.stringify(again));
  return {checks,effects};
 });
-await page.evaluate(()=>f77Start('cpu',{shapes:3,hp:100,arena:8,difficulty:1,speed:0,flipEnabled:true,architects06:true}));
+assert.deepEqual(await page.locator('#f124arena option').evaluateAll(xs=>xs.map(x=>Number(x.value))),[2,3,4,8]);
+assert.equal(await page.locator('#f124arena').inputValue(),'4');
+await page.evaluate(()=>f77Start('cpu',{shapes:3,hp:100,arena:4,difficulty:1,speed:0,flipEnabled:true,architects06:true}));
 const legend=page.locator('#f06-legend');if(await legend.isVisible())await legend.locator('[data-close]').click();
 const dialog=page.locator('#architect06-dialog');await dialog.waitFor({state:'visible'});
 assert.equal(await dialog.locator('[data-choice]').count(),4);
@@ -79,6 +95,11 @@ await page.screenshot({path:'architect-selection.png'});
 await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
 assert.ok(await page.locator('.a06-power').isVisible());
 await page.screenshot({path:'architect-arena.png'});
+await page.evaluate(()=>{f77Stop();f77Start('cpu',{shapes:3,hp:100,arena:8,difficulty:1,speed:0,flipEnabled:true,architects06:true});});
+await dialog.waitFor({state:'visible'});
+assert.equal(await dialog.locator('[data-choice]').count(),2);
+await page.screenshot({path:'architect-selection-eight.png'});
+await dialog.locator('[data-choice]').first().click();await dialog.waitFor({state:'detached'});
 assert.equal(errors.length,0,errors.join('\n'));
 console.log('RESULT '+JSON.stringify({...out,ui:['four choice dialog','selection','power bar'],errors}));
 await browser.close();

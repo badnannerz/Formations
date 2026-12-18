@@ -37,17 +37,39 @@ const entries=[
 ];
 const families=['Recruitment','Crafting','Formation','Combat'],palette=[['#111e1b','#8edcba'],['#211b13','#ebc88a'],['#1c1728','#c1acee'],['#261619','#f0a3a3']];
 const roster=entries.map(([name,cost,tier,desc,path],i)=>({id:name.toLowerCase(),name,cost,tier,desc,path,family:families[i>>3],palette:palette[i>>3]})),byId=Object.fromEntries(roster.map(a=>[a.id,a]));
+// Only these 16 are offered in new drafts. The complete roster remains available
+// to resolve already-saved selections and to re-enable future Architects.
+const activeIds=new Set(['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant']);
+const activeRoster=roster.filter(a=>activeIds.has(a.id));
+const arenaSize=n=>[2,3,4,8].includes(Number(n))?Number(n):4;
 const marked=p=>!!p?.architect06,active=(p,n)=>f183Active(p.board,n),corners=u=>F83_CORNERS[u.sh],tierOK=(p,u)=>p.tier>=([0,1,3,5][u.lv]||99),capacity=p=>p219Capacity(p)-p.board.length;
 const normal=u=>u?.lv===1,primary=[0,1,3],secondary=[2,4,5],maxShape=p=>F112_SHAPE_WEIGHTS[p.tier].length;
 const oldNew=f89New,oldAction=f77Action,oldRound=f89Round,oldShop=f77Shop,oldUpgrade=f77Upgrade,oldPlan=f123CPUPlan,oldName=f89Name,oldRender=f77Render,oldTitle=f77Title,oldView=f77View;
 const preferenceKey='formations:architects:enabled:v1';let enabled=false;try{enabled=localStorage.getItem(preferenceKey)==='1'}catch(_){}
 const pref=v=>{enabled=!!v;try{localStorage.setItem(preferenceKey,enabled?'1':'0')}catch(_){}};
 function portrait(a){const [bg,c]=a.palette;return '<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="14" fill="'+bg+'"/><circle cx="48" cy="48" r="41" stroke="'+c+'" stroke-opacity=".23" fill="none"/><path d="'+a.path+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';}
+function shuffle(g,items){const ids=items.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(f77Rand(g)*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids;}
 function draft(g){
- const pools=families.map(family=>{const ids=roster.filter(a=>a.family===family).map(a=>a.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(f77Rand(g)*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids;});
- g.p.forEach((p,i)=>{p.architect06={offers:pools.map(pool=>pool[i]),chosen:null,used:0,recipes:[],spent:0};if(i>=g.humans){const order=p.cpuStyle06==='platinum'?['fractal','origin','spectrum','section','compass']:p.cpuStyle06==='formation'?['arc','dilation','homothety','gradient','centroid']:['secant','quadrant','eclipse','prism'];p.architect06.chosen=order.find(x=>p.architect06.offers.includes(x))||p.architect06.offers[0];}});
+ const pools=families.map(family=>shuffle(g,activeRoster.filter(a=>a.family===family).map(a=>a.id)));
+ // The six possible category pairs plus a randomly selected complementary pair
+ // of pairs give eight seats, four offers per category and no duplicate offers.
+ const order=shuffle(g,[0,1,2,3]);
+ const pairs=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs.push([i,j]);
+ pairs.push(order.slice(0,2),order.slice(2));
+ const assignments=g.p.length===8?shuffle(g,pairs):g.p.map(()=>[0,1,2,3]);
+ g.settings.architectRoster06=16;
+ g.p.forEach((p,i)=>{
+  const offers=assignments[i].slice().sort((x,y)=>x-y).map(k=>pools[k].pop());
+  p.architect06={offers,chosen:null,used:0,recipes:[],spent:0};
+  if(i>=g.humans){const order=p.cpuStyle06==='platinum'?['spectrum','section','horizon','intersection']:p.cpuStyle06==='formation'?['arc','dilation','gradient','congruence','apex']:['secant','quadrant','eclipse','prism'];p.architect06.chosen=order.find(x=>offers.includes(x))||offers[0];}
+ });
 }
-f89New=function(settings,humans=1,seed){const g=oldNew(settings,humans,seed);const use=settings?.architects06??enabled;if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;return g;};
+f89New=function(settings,humans=1,seed){
+ if(!settings?.campaign&&!settings?.journey){let n=arenaSize(settings?.arena);if(humans>n)n=humans<=3?3:humans<=4?4:8;settings={...settings,arena:n};}
+ const g=oldNew(settings,humans,seed),use=settings?.architects06??enabled;
+ if(use&&g.settings.evolutionRules06&&!settings?.campaign&&!settings?.journey){g.settings.architects06=true;draft(g);}else g.settings.architects06=false;
+ return g;
+};
 f89Round=function(g){for(const p of g.p){if(marked(p)){delete p.architect06.effect;delete p.architect06.spectrum;delete p.architect06.discount;}}return oldRound(g);};
 function fresh(u,s,c=u.co){const old=f86Base(u.n,u.lv,u.co),next=f86Base(u.n,u.lv,c);return {...u,sh:F83_CORNERS.indexOf(s),co:c,a:next.a+Math.max(0,u.a-old.a),h:next.h+Math.max(0,u.h-old.h)};}
 function newUnit(g,p,s,c){return {id:++g.uid,sh:F83_CORNERS.indexOf(s),co:c,n:1,lv:1,...f86Base(1,1,c),flip245:!!p.flip245};}
@@ -213,7 +235,7 @@ f123CPUPlan=function*(g,side){
 const style=document.createElement('style');style.textContent='#architect06-dialog{width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#101e1a;color:#ecf4ed;border:1px solid #7aa690;border-radius:13px;padding:14px;box-sizing:border-box}#architect06-dialog::backdrop{background:#000b}#architect06-dialog h2{margin:0 0 8px;font-size:clamp(19px,5vw,27px)}#architect06-dialog p{font-size:14px;line-height:1.4}#architect06-dialog button{min-height:40px;color:#ecf4ed;background:#233e35;border:1px solid #729b87;border-radius:8px;padding:8px;font:inherit}#architect06-dialog button:disabled{opacity:.45}#architect06-dialog .a06-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#architect06-dialog .a06-card{text-align:left;display:grid;gap:5px;justify-items:center}#architect06-dialog .a06-card svg{width:60px;height:60px}#architect06-dialog .a06-card small{font-size:12px;line-height:1.3}#architect06-dialog .a06-opts{display:grid;gap:5px;max-height:50dvh;overflow:auto}#architect06-dialog .a06-opts button{text-align:left;font-size:14px}#architect06-dialog .a06-rec{padding:8px;border:1px solid #537263;border-radius:8px;margin:8px 0}#architect06-dialog .a06-recipe-art{display:flex;gap:8px;align-items:center;justify-content:center}#architect06-dialog .a06-recipe-art span{display:grid;justify-items:center;font-size:12px}#architect06-dialog .a06-recipe-art svg{width:48px;height:48px}.a06-power{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}.a06-power svg{width:31px;height:31px}.a06-power button{min-height:32px}.a06-relevant{outline:2px dashed #c5a3f0!important;outline-offset:-2px}@media(orientation:landscape) and (max-height:450px){#architect06-dialog .a06-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#architect06-dialog .a06-card svg{width:42px;height:42px}#architect06-dialog .a06-card small{font-size:11px}}';document.head.append(style);
 let modal=null,shownDraft='';
 function dialog(title,body){if(modal){modal.close();modal.remove();modal=null;}const d=document.createElement('dialog');modal=d;d.id='architect06-dialog';d.setAttribute('aria-label',title);d.innerHTML='<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">'+esc(title)+'</h2><button data-close aria-label="Close">✕</button></div>'+body;document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();if(modal===d)modal=null;},{once:true});d.addEventListener('keydown',e=>e.stopPropagation());d.showModal();return d;}
-function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>One choice from each family: Recruitment, Crafting, Formation and Combat. All offers are unique across contestants.</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+a.cost+'g · T'+a.tier+'</small><small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});}
+function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>'+(st.offers.length===2?'Two different random families.':'One choice from each family: Recruitment, Crafting, Formation and Combat.')+' All offers are unique across contestants.</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+a.cost+'g · T'+a.tier+'</small><small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});}
 function powerUI(v){const p=v.me,a=byId[p.architect06?.chosen];if(!a)return;const opts=choices(p,v.settings.shapes,v.round),d=dialog(a.name,'<p>'+esc(a.desc)+'</p><p>'+(!opts.length?'Unavailable: check gold, tier, capacity or round usage.':'Choose how to use your power:')+'</p><div class="a06-opts">'+opts.map((o,i)=>'<button data-use="'+i+'">'+esc(o.name)+' · '+o.cost+'g</button>').join('')+'</div>');d.querySelectorAll('[data-use]').forEach(x=>x.onclick=()=>{const o=opts[+x.dataset.use];d.close();f86Send({act:'architectpower',args:o.args});});}
 function recipeStatus(p,n,d){const b=active(p,n),matches=x=>x.co===d[2]&&corners(x)===d[3]&&p245Flip(x)===!!d[7],progress=arr=>{const a=arr.find(matches);const remaining=arr.filter(x=>x!==a);const one=remaining.find(x=>corners(x)===d[4]);const two=remaining.find(x=>x!==one&&corners(x)===d[5]);return [+!!a,+!!one,+!!two];};return {deployed:progress(b),owned:progress(p.board)};}
 function blueprint(v){const p=v.me,rs=p.architect06.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),d=dialog('Arcane blueprints',rs.length?rs.map(r=>{const q=recipeStatus(p,v.settings.shapes,r),u=f171Unit(r[3],r[2],1,1);u.flip245=!!r[7];return '<div class="a06-rec"><b>'+esc(r[1])+'</b><p>'+q.deployed.reduce((a,b)=>a+b,0)+'/3 deployed · '+q.owned.reduce((a,b)=>a+b,0)+'/3 owned</p><div class="a06-recipe-art"><span>'+f77Shape(u)+esc(label(u))+'</span>'+[r[4],r[5]].map(c=>'<span>'+f77Shape(f171Unit(c,0,1,1))+esc(P245_NAMES[c][0])+' · any color</span>').join('')+'</div><p>'+esc(p271Detail(r[0],r[6]))+'</p></div>';}).join(''):'<p>Use Arcane Discovery at tier 3 or later to reveal an anchor and its recipe.</p>');return d;}
@@ -225,5 +247,5 @@ function decorateArena(){if(!f77)return;let v;try{v=f86View()}catch(_){return;}c
 f77Title=function(){const r=oldTitle();decorateMenu();return r;};
 f77Render=function(){const r=oldRender();decorateArena();return r;};
 window.addEventListener('formations-legend-closed',decorateArena);decorateMenu();
-window.FormationsArchitects={roster,choices,execute,chosen,modifiers,portrait,recipeStatus};
+window.FormationsArchitects={roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus};
 })();
