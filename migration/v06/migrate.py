@@ -41,6 +41,11 @@ edit('js/11.js','setInterval(musicLayer,48);', '''let f06LayerTimer=0;
 function f06ScheduleLayer(){clearTimeout(f06LayerTimer);f06LayerTimer=0;if(document.hidden)return;f06LayerTimer=setTimeout(()=>{musicLayer();f06ScheduleLayer();},cabinetTheme137()==='formations'&&av.music?48:250);}
 document.addEventListener('visibilitychange',f06ScheduleLayer);f06ScheduleLayer();''')
 
+# Arena evolution rules are loaded only in the candidate build.
+(root/'js/evolution-v06.js').write_text((Path(__file__).resolve().parent/'evolution-v06.js').read_text())
+edit('index.html','<script src="js/accessibility.js"></script>','<script src="js/accessibility.js"></script>\n<script src="js/evolution-v06.js"></script>')
+edit('js/07.js','return fuse(g,q);','return window.f06EvolutionScope ? window.f06EvolutionScope(p,()=>fuse(g,q)) : fuse(g,q);')
+
 # Rebuild the complete, versioned offline manifest. Slice Blob rather than allocating
 # an entire audio ArrayBuffer on each range request. Installation integrity is unchanged.
 template=(Path(__file__).resolve().parents[1]/'v05'/'sw-template.js').read_text()
