@@ -1,0 +1,32 @@
+const {chromium}=require('playwright');
+(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
+await page.waitForFunction(()=>!!window.FormationsArchitects?.tierValue07b);
+const checks=await page.evaluate(()=>{
+ const A=FormationsArchitects,out=[],check=(s,v)=>{if(!v)throw Error(s);out.push(s);};
+ const g=f89New({shapes:3,hp:100,arena:4,difficulty:1,architects06:true,architectAI07:true,architectAI07b:true},0,101),p=g.p[0];
+ const make=(s,c,lv=1)=>({...f171Unit(s,c,1,lv),id:++g.uid,flip245:false});
+ g.round=p.roundNow=6;p.tier=1;p.tierSince=6;p.ready=false;p.hp=100;
+ p.architect06.chosen='horizon';p.gold=99;p.board=[make(1,0)];
+ check('Horizon protects incomplete army',A.tierValue07b(g,p,p.board)===0);
+ p.board=[make(1,0),make(2,1),make(3,3)];p.gold=f77Upgrade(p)-2;
+ check('Horizon avoids exhausting gold without fusion gate',A.tierValue07b(g,p,p.board)===0);
+ p.gold=f77Upgrade(p)+1;
+ check('Horizon upgrades with purchase money left',A.tierValue07b(g,p,p.board)>0);
+ p.architect06.chosen='arc';p.tier=3;p.gold=3;p.board=[make(2,1)];p.shop=[];
+ check('Arc buys missing recruit at ordinary price',A.arcValue07b(g,p,{cost:3},p.board)>0);
+ check('Arc can activate with 3g',A.cpuPower07(g,0,false)&&p.gold===0&&p.board.length===2&&p.architect06.recipes.length===1);
+ const d=P261_ARC.find(x=>x[0]===p.architect06.recipes[0]);p.board=[make(d[3],d[2]),make(d[4],1),make(d[5],3)];p.board[0].flip245=!!d[7];
+ check('Arc recognizes complete recipe',A.arcNeeds07b(p,p.board).some(x=>x.needed.length===0));
+ p.board.pop();check('Arc recognizes missing companion',A.arcNeeds07b(p,p.board).some(x=>x.needed.length===1));
+ p.board.push(make(4,3));p.gold=10;check('Arc protects existing recipe investment',A.arcValue07b(g,p,{cost:3},p.board)===0);
+ p.architect06.chosen='apex';p.architect06.used=0;p.gold=1;check('Apex refresh costs one gold',A.choices(p,3,g.round)[0]?.cost===1);
+ p.architect06.chosen='section';p.architect06.used=0;p.tier=2;p.gold=6;
+ const donor=make(2,0);p.board=[make(1,0),make(3,1),make(4,3),donor];
+ check('Section identifies reserve fusion target',A.sectionValue07b(g,p,donor,{cost:3},p.board.slice(0,3),0)>0);
+ p.architect06.chosen='tessellation';p.board=[make(3,0),make(3,1),make(3,3)];
+ check('Actual formation coverage scored',A.affinity07b(g,p,p.board)>A.affinity07b(g,p,[make(3,0),make(4,1),make(3,3)]));
+ return out;
+});console.log('AI2 '+JSON.stringify(checks));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,94 @@
+name: Architect AI controlled balance study
+on:
+  push:
+    branches: [v0.7-architect-balance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cp -a web web-v07
+          cp migration/v07/architects-ai.js web-v07/js/architects-v06.js
+          node --check web-v07/js/architects-v06.js
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web-v07 >/tmp/formations-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v06/test-architects.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/test-ai.cjs
+  tournament:
+    needs: smoke
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {size: 3, start: 0}
+          - {size: 3, start: 10}
+          - {size: 3, start: 20}
+          - {size: 3, start: 30}
+          - {size: 3, start: 40}
+          - {size: 3, start: 50}
+          - {size: 3, start: 60}
+          - {size: 3, start: 70}
+          - {size: 3, start: 80}
+          - {size: 3, start: 90}
+          - {size: 3, start: 100}
+          - {size: 3, start: 110}
+          - {size: 3, start: 120}
+          - {size: 3, start: 130}
+          - {size: 3, start: 140}
+          - {size: 3, start: 150}
+          - {size: 5, start: 0}
+          - {size: 5, start: 10}
+          - {size: 5, start: 20}
+          - {size: 5, start: 30}
+          - {size: 5, start: 40}
+          - {size: 5, start: 50}
+          - {size: 7, start: 0}
+          - {size: 7, start: 10}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          cp -a web web-v07
+          cp migration/v07/architects-ai.js web-v07/js/architects-v06.js
+          node --check web-v07/js/architects-v06.js
+          npm install --no-audit --no-fund --prefix /tmp/arena-profile playwright
+          /tmp/arena-profile/node_modules/.bin/playwright install chromium
+          python3 -m http.server 8765 --directory web-v07 >/tmp/formations-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v07/balance.cjs ${{ matrix.size }} ${{ matrix.start }} 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: architect-balance-${{ matrix.size }}-${{ matrix.start }}
+          path: architect-balance-*.json
+          if-no-files-found: error
+  summarize:
+    if: always() && needs.smoke.result == 'success'
+    needs: [smoke,tournament]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: architect-balance-*
+          path: results
+      - run: python3 migration/v07/summarize.py results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architect-balance-summary
+          path: architect-balance-summary.json
