@@ -22,9 +22,10 @@ document.addEventListener('visibilitychange',f06ScheduleMusic);f06ScheduleMusic(
 edit('js/engine.js','state.media.volume=state.source?1:av.volume/100*.36;', 'const volume=state.source?1:av.volume/100*.36;if(state.media.volume!==volume)state.media.volume=volume;')
 # Presence starts immediately on channel open, no polling while disconnected.
 edit('js/engine.js','setInterval(friendSendPresence52,100);', '''let f06PresenceTimer=0;
-function friendStartPresence06(){clearInterval(f06PresenceTimer);f06PresenceTimer=0;if(!friendOpen52())return;friendSendPresence52();f06PresenceTimer=setInterval(()=>{if(friendOpen52())friendSendPresence52();else{clearInterval(f06PresenceTimer);f06PresenceTimer=0;}},100);}''')
+function friendStartPresence06(){clearInterval(f06PresenceTimer);f06PresenceTimer=0;if(!friendOpen52())return;friendSendPresence52();f06PresenceTimer=setInterval(()=>{if(friendOpen52())friendSendPresence52();else{clearInterval(f06PresenceTimer);f06PresenceTimer=0;}},100);}
+''')
 edit('js/engine.js',"friendSendPresence52();toast('Friend joined your world!')","friendStartPresence06();toast('Friend joined your world!')")
-edit('js/engine.js',"friendSendPresence52();toast('Friend connected! Choose Arena or Speed Formations.')","friendStartPresence06();toast('Friend connected! Choose Arena or Speed Formations.')")
+edit('js/engine.js',"friendSendPresence52();toast('Friend connected! Choose Arena or Speed Formations.')","friendStartPresence06();toast('Friend connected! Choose Arena or Speed Formations.')", 2)
 # The same seeded battles run in the same order. Only coalesce intermediate DOM renders.
 edit('js/engine.js','f172Draw();const step=()=>{if(run!==f172Run', 'f172Draw();let f06LastDraw=performance.now();const step=()=>{if(run!==f172Run')
 edit('js/engine.js','q.running=q.done<n;f172Draw();if(q.running)setTimeout(step,0)', 'q.running=q.done<n;if(!q.running||performance.now()-f06LastDraw>=100){f172Draw();f06LastDraw=performance.now();}if(q.running)setTimeout(step,0)')
