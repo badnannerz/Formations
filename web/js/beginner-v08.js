@@ -3,7 +3,7 @@
 'use strict';
 const isBeginner=g=>g?.settings?.beginner08===true;
 const oldTap=f91Tap;
-f91Tap=function(z,i){if(f77?.g?.settings?.beginner08&&z==='shop'&&!f86View()?.me?.ready){return f86Send({act:'buy',i});}return oldTap(z,i);};
+f91Tap=function(z,i){if(f77?.g?.settings?.beginner08&&!f86View()?.me?.ready){if(z==='shop')return f86Send({act:'buy',i});if(z==='held')return f86Send({act:'buyheld'});}return oldTap(z,i);};
 const oldNew=f89New,oldShop=f77Shop,oldRound=f89Round,oldAction=f77Action,oldPlan=f123CPUPlan,oldRender=f77Render,oldSlots=r346ShopSlots;
 // Opening inventory has four recruits even though ordinary Tier 1 has three slots.
 // Keep the opening fourth slot allocated after purchases; never hide an available recruit.
@@ -25,7 +25,7 @@ f89New=function(settings,humans=1,seed){
  return g;
 };
 f89Round=function(g){const r=oldRound(g);if(isBeginner(g)&&g.round===1)g.p.forEach(p=>p.gold=9);return r;};
-const permitted=new Set(['buy','buyat','sell','move','reversearmy','roll','freeze','tier','confirmfusion','ready','rematch','hold','buyheld','discardheld','autospeed']);
+const permitted=new Set(['buy','buyat','sell','move','reversearmy','roll','freeze','tier','confirmfusion','ready','rematch','hold','buyheld','heldat','discardheld','autospeed']);
 f77Action=function(g,side,m){
  if(!isBeginner(g))return oldAction(g,side,m);
  const p=g.p[side];
@@ -53,6 +53,7 @@ f123CPUPlan=function*(g,side){
 };
 function hint(v){
  const p=v.me,n=f183Active(p.board,3).length;
+ if(p.held&&p.gold>=f102Cost(p.held)&&p.board.length<p219Capacity(p))return 'Tap or drag your held recruit to enlist for '+f102Cost(p.held)+'g.';
  if(n<3&&p.gold>=3)return 'Tap a shop recruit to fill your army ('+n+'/3).';
  if(!n)return 'Recruit at least one shape before battling.';
  if(p.tier===1&&v.round>=3&&p.gold>=f77Upgrade(p))return 'Upgrade to Tier 2 to unlock Gold fusion.';

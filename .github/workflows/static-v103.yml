@@ -2,7 +2,7 @@ name: Verify Formations v0.10.3 static Grove
 on:
   workflow_dispatch:
   push:
-    branches: [v0.10.3-grove-combat]
+    branches: [v0.10.3-static-grove]
     paths:
       - '.github/workflows/static-v103.yml'
       - 'migration/v10/**'
@@ -67,6 +67,7 @@ jobs:
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-full-audio.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-legend-grove.cjs
           NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-static-grove.cjs
+          NODE_PATH=/tmp/arena-profile/node_modules node migration/v10/test-world-results.cjs
       - name: Verify Android web preparation
         run: |
           python3 mobile/prepare.py web mobile/www

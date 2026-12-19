@@ -17,9 +17,10 @@
 @media(orientation:landscape) and (max-height:440px){.a08-menu .r315-brand h1{font-size:clamp(30px,6vw,48px)}.a08-menu .r315-home{gap:0 18px}.a08-menu .r315-home .r315-link{min-height:40px!important}.a08-menu .r315-home .a08-primary{min-height:44px!important}.a08-menu .a08-intro{margin-bottom:5px}.a08-menu .a08-note{margin-bottom:4px}}
 `;document.head.append(css);
  const arenaThemeKey='rooted-arena-theme-v1';
- let arenaTheme='original';try{if(FormationsSave.getItem(arenaThemeKey)==='grove')arenaTheme='grove';}catch(e){}
+ const arenaThemes=['original','grove','prism','mountain','river','astral','citadel','shatter','eternal'];
+ let arenaTheme='grove';try{const saved=FormationsSave.getItem(arenaThemeKey);if(arenaThemes.includes(saved))arenaTheme=saved;}catch(e){}
  document.documentElement.dataset.r320Arena=arenaTheme;
- function setArenaTheme(value){arenaTheme=value==='grove'?'grove':'original';document.documentElement.dataset.r320Arena=arenaTheme;try{FormationsSave.setItem(arenaThemeKey,arenaTheme)}catch(e){}}
+ function setArenaTheme(value){arenaTheme=arenaThemes.includes(value)?value:'grove';document.documentElement.dataset.r320Arena=arenaTheme;try{FormationsSave.setItem(arenaThemeKey,arenaTheme)}catch(e){}}
  function decorate(){
   const menu=document.querySelector('#panel .f86menu'), setup=menu?.querySelector('.f86setup');
   if(!setup||menu.classList.contains('r315-menu'))return;
@@ -83,7 +84,7 @@
   const audio=make('div','r315-audio');const toggles=make('div','r315-audio-toggles');
   for(const [k,label] of [['music','Music'],['sfx','Effects'],['motion','Animation']]){const b=button('',()=>{av[k]=!av[k];persistAV();unlockAudio();refresh();},'');function refresh(){b.textContent=label+': '+(av[k]?'On':'Off');b.setAttribute('aria-pressed',String(av[k]));}refresh();toggles.append(b);}
   const volume=make('label','','Volume <input type="range" min="0" max="100" aria-label="Volume">');const range=volume.querySelector('input');range.value=av.volume;range.oninput=()=>{av.volume=Number(range.value);persistAV();};audio.append(toggles,volume);pages.settings.controls.append(audio);
-  const theme=make('label','r320-theme','Arena appearance <select aria-label="Arena appearance"><option value="original">Original</option><option value="grove">Grove</option></select>');
+  const theme=make('label','r320-theme','Arena appearance <select aria-label="Arena appearance"><option value="original">Original</option><option value="grove">Seedling Grove</option><option value="prism">Chromatic Woods</option><option value="mountain">Ironroot Mountains</option><option value="river">Confluence Valley</option><option value="astral">Astral Marsh</option><option value="citadel">Gilded Citadel</option><option value="shatter">Shattered Expanse</option><option value="eternal">The Eternal Root</option></select>');
   const themeSelect=theme.querySelector('select');themeSelect.value=arenaTheme;themeSelect.onchange=()=>setArenaTheme(themeSelect.value);pages.settings.controls.append(theme);
   setup.replaceChildren(home,...Object.values(pages).map(p=>p.root));
   body.append(brand,setup);menu.replaceChildren(art,corner,body,version);

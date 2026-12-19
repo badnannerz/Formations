@@ -362,6 +362,6 @@ const oldRender=f77Render;f77Render=function(){const d=f77;if(!active(d))return 
 const oldStop=f77Stop;f77Stop=function(notify=true){if(active(f77))checkpoint(f77);return oldStop(notify);};
 const oldMenu=p278Menu;p278Menu=function(){if(!active(f77))return oldMenu();leave();};
 const oldTitle=f77Title;f77Title=function(){oldTitle();const root=document.querySelector('.f86setup');if(!root)return;const b=document.createElement('button');b.className='j294-entry';b.innerHTML='<span>✦ FORMATION JOURNEY</span><small>8 worlds · '+totals().stars+' stars · Single player</small>';b.onclick=()=>overworld(0);root.prepend(b);};
-window.addEventListener('pagehide',()=>{if(active(f77))checkpoint();});window.p294Journey={spec,titleArt:()=>art(areas[0]),map,overworld,start,resume,areas,encounters,totals,checkpoint,hasCheckpoint,endMenu,ngMenu,endResume,endCheckpoint,endSpecs};
+window.addEventListener('pagehide',()=>{if(active(f77))checkpoint();});window.p294Journey={spec,titleArt:()=>art(areas[0]),worldArt:id=>art(areas.find(a=>a.id===Number(id))||areas[0]),map,overworld,start,resume,areas,encounters,totals,checkpoint,hasCheckpoint,endMenu,ngMenu,endResume,endCheckpoint,endSpecs};
 })();
 

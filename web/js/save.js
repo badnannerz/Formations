@@ -6,7 +6,7 @@ const FormationsSave=(()=>{
  function valid(k,v){if(typeof v!=='string'||v.length>limit)return false;try{
  if(['rooted:ow:zoom','rooted:ow:preview','rooted-formations-flip'].includes(k))return /^[01]$/.test(v);
  if(k==='rooted.coach')return /^(on|off)$/.test(v);
- if(k==='rooted-arena-theme-v1')return /^(original|grove)$/.test(v);
+ if(k==='rooted-arena-theme-v1')return /^(original|grove|prism|mountain|river|astral|citadel|shatter|eternal)$/.test(v);
  if(k.endsWith('campaign.v1'))return /^[0-6]$/.test(v);
  const x=JSON.parse(v);if(!clean(x))return false;if(k==='rooted:formation-book:v1')return Array.isArray(x)&&x.every(y=>typeof y==='string');if(!object(x))return false;
  if(k==='formations:advanced-training:v1')return Number.isInteger(x.completed)&&x.completed>=0&&x.completed<=6;

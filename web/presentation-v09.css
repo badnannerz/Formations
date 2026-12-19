@@ -8,8 +8,8 @@
 #panel .r315-brand h1,#panel .r315-page h2,.f12-dialog h2{font-family:var(--f12-heading);color:var(--f12-gold)}
 #panel .r315-page label,#panel .r315-page small{color:var(--f12-muted)}
 #panel .r315-page button:focus-visible,.f12-dialog button:focus-visible,.f12-mixer input:focus-visible{outline:2px solid var(--f12-accent)!important;outline-offset:2px}
-html[data-r320-arena=grove] :is(.f86dialog,#p278-exit,.a08-tutorial-result){background:var(--f12-panel)!important;color:var(--f12-ink)!important;border-color:var(--f12-line)!important}
-html[data-r320-arena=grove] :is(.f86dialog,#p278-exit,.a08-tutorial-result) :is(h2,h3){color:var(--f12-gold);font-family:var(--f12-heading)}
+html[data-r320-arena]:not([data-r320-arena=original]) :is(.f86dialog,#p278-exit,.a08-tutorial-result){background:var(--f12-panel)!important;color:var(--f12-ink)!important;border-color:var(--f12-line)!important}
+html[data-r320-arena]:not([data-r320-arena=original]) :is(.f86dialog,#p278-exit,.a08-tutorial-result) :is(h2,h3){color:var(--f12-gold);font-family:var(--f12-heading)}
 .f12-mixer{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #6c90734d}
 .f12-mix-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:13px}
 .f12-mix-row input{grid-column:1/-1;width:100%;accent-color:var(--f12-accent);min-height:25px}
@@ -108,7 +108,7 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 
 /* Keep Grove combat tile surfaces unchanged during attacker/target highlights.
    Preserve the existing gold/red outline, shape animation and impact labels. */
-:is(html[data-r320-arena=grove] #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit){
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit){
  background:#08100dcc!important;
  border-color:#9bbea538!important;
  box-shadow:none!important;
@@ -116,7 +116,7 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 
 /* Do not flash the entire card or roster when crafting/upgrading. Localized
    silhouette effects and the explicit tier marker remain. */
-:is(html[data-r320-arena=grove] #panel.f78-full:has(.f91board):not(:has(.j294-match)),#panel.f78-full:has(.f91board):has(.j295-grove)) .f91board :is(.f86tile.f86fuseflash,.f86tile.formflash,.p305-tier-flash){animation:none!important;filter:none!important}
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f91board):not(:has(.j294-match)),#panel.f78-full:has(.f91board):has(.j295-grove)) .f91board :is(.f86tile.f86fuseflash,.f86tile.formflash,.p305-tier-flash){animation:none!important;filter:none!important}
 .f16-tier-confirmed{color:var(--f12-gold)!important}
 .f16-tier-up{color:#d9efab;font-size:12px;font-weight:900}
 .f16-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
@@ -128,7 +128,7 @@ html body #panel.f78-full .f86battle .f78arena .f86tile{
  box-shadow:none!important;outline:none!important;filter:none!important;
  animation:none!important;transition:none!important;
 }
-:is(html[data-r320-arena=grove] #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile{
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile{
  background:#08100dcc!important;border-color:#9bbea538!important;box-shadow:none!important;
  outline:none!important;filter:none!important;animation:none!important;transition:none!important;
 }
@@ -137,3 +137,20 @@ html body #panel.f78-full .f86battle .f78arena .f86tile:is(.f86attacker,.f86targ
 }
 html body #panel.f78-full .f86battle .f78arena .f86tile:is(.f86attacker,.f86target)>.f86mark{display:none!important}
 html body #panel.f78-full .f86battle .f78arena .f86tile.f86fuseflash:after{display:none!important}
+
+/* Match results: top navigation is independent of scrolling standings. */
+#panel:has(.f17-final-results)>.top{position:relative;flex:none;z-index:12}
+#panel .f17-final-results{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:6px;min-height:0;overflow:auto;padding:4px}
+#panel .f17-final-results>.f86keeper{flex:none;min-height:0;padding:4px;gap:6px}
+#panel .f17-final-results>.p292-champion{flex:none;margin:0;padding:6px 14px;max-width:480px;width:100%;box-sizing:border-box}
+#panel .f17-final-results>.card{flex:0 0 auto;max-height:none;overflow:visible;padding:8px;background:#101f1a;border:1px solid #567462}
+#panel .f17-result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#panel .f17-result-actions button,#panel:has(.f17-final-results)>.top [data-f17-exit]{min-height:44px;color:#e6f0e8;background:#1b3529;border:1px solid #6c9875;border-radius:7px}
+@media(orientation:landscape) and (max-height:450px){#panel .f17-final-results>.p292-champion{display:flex;justify-content:center;gap:8px}#panel .f17-final-results>.p292-champion strong{font-size:20px}}
+/* Static world artwork and a dark readability veil, common menu layout. */
+html body .r315-menu .r315-art{background-image:linear-gradient(90deg,#030908ef 0%,#030908b3 42%,#03090820 80%),var(--f18-menu-image,none)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#030908!important}
+.r315-menu .r315-brand h1{color:color-mix(in srgb,var(--f18-menu-accent,#83f97c) 28%,#f2e8c4)!important}
+.r315-menu .f18-world-label{position:absolute;right:12px;bottom:32px;color:color-mix(in srgb,var(--f18-menu-accent,#83f97c) 35%,#d4e2d5);font-size:11px;pointer-events:none;text-shadow:0 1px 4px #000}
+@media(orientation:portrait){html body .r315-menu .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f18-menu-image,none)!important}}
+/* Journey Grove always uses its own artwork regardless of Arena preference. */
+#panel.f78-full:has(.j295-grove){--f17-arena-image:var(--f17-grove-image)}
