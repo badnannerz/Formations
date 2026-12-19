@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const url=process.argv[2]||'http://127.0.0.1:8765/';
  await p.goto(url,{waitUntil:'load'});await p.waitForSelector('.r315-ver');
- assert.equal(await p.locator('.r315-ver').textContent(),'v0.10.3');assert.equal(await p.title(),'Formations v0.10.3');
+ assert.equal(await p.locator('.r315-ver').textContent(),'v0.10.4');assert.equal(await p.title(),'Formations v0.10.4');
  for(const vp of [{width:390,height:844},{width:792,height:360}]){
  await p.setViewportSize(vp);await p.evaluate(()=>{av.sfx=false;document.documentElement.dataset.r320Arena='grove';if(f77)f77Stop();f77Start('cpu',{shapes:3,arena:4,hp:100,architects06:false});});
  const l=p.locator('#f06-legend');if(await l.isVisible())await l.locator('[data-close]').click();
@@ -23,5 +23,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.ok(result.every(x=>x.background&&x.live===0),JSON.stringify(result));assert.ok(result.filter(x=>x.act!=='merge').every(x=>x.ok),JSON.stringify(result));
  await p.screenshot({path:'recruit-static-grove-'+vp.width+'.png',animations:'disabled'});
  }
- assert.equal(errors.length,0,errors.join('\n'));console.log('Static Grove/version: correct visible build v0.10.3, no live art layer, background unchanged through tier/freeze/roll/add and merge attempt on two viewports.');
+ assert.equal(errors.length,0,errors.join('\n'));console.log('Static Grove/version: correct visible build v0.10.4, no live art layer, background unchanged through tier/freeze/roll/add and merge attempt on two viewports.');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

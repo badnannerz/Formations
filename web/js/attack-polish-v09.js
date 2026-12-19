@@ -46,11 +46,11 @@
    glyph(moving,k,scale);
    node('animateMotion',{path:route,dur:duration+'ms',begin:start+'ms',fill:'freeze',rotate:k===9||k===10?'0':'auto'},g);
    if(k===9||k===10||k===6)node('animateTransform',{attributeName:'transform',type:'rotate',from:'0',to:'360',begin:start+'ms',dur:duration+'ms',fill:'freeze'},moving);
-   g.style.opacity='0';node('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;.08;.83;1',begin:start+'ms',dur:duration+'ms',fill:'freeze'},g);
+   g.setAttribute('opacity','0');node('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;.08;.83;1',begin:start+'ms',dur:duration+'ms',fill:'freeze'},g);
   }
   function contact(pt,damage,kind,at){
    const g=node('g',{class:'f13-contact f20-'+kind,transform:'translate('+pt.x+' '+pt.y+')'});
-   g.style.animation='none';g.style.opacity='0';node('animate',{attributeName:'opacity',values:'0;1;0',keyTimes:'0;.2;1',begin:at+'ms',dur:Math.max(15,ms-at)+'ms',fill:'freeze'},g);
+   g.style.animation='none';g.setAttribute('opacity','0');node('animate',{attributeName:'opacity',values:'0;1;0',keyTimes:'0;.2;1',begin:at+'ms',dur:Math.max(15,ms-at)+'ms',fill:'freeze'},g);
    if(damage>0){node('circle',{r:pt.r*.65,class:kind==='direct'?'f13-impact':'f20-splash-impact',fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':kind==='direct'?'none':'3 3'},g);for(let i=0;i<5;i++){const q=i*2*Math.PI/5;node('circle',{cx:Math.cos(q)*pt.r*.9,cy:Math.sin(q)*pt.r*.9,r:1.8,fill:color,stroke:'#fff2d5','stroke-width':.4},g);}}
    else node('path',{d:'M0 -'+pt.r+' L'+pt.r*.75+' -'+pt.r*.6+' V0 Q0 '+pt.r*1.3+' -'+pt.r*.75+' 0 V-'+pt.r*.6+'Z',class:'f13-block-contact',fill:'none','stroke-width':2},g);
   }
