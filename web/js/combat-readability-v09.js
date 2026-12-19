@@ -12,8 +12,8 @@
   if(e.kind==='attack'){
    push(e.to,e.damage>0?'hit':'block',e.damage>0?'−'+number(e.damage):'BLOCK');
    if(e.killed)push(e.to,'ko','KO');
-   if(e.counter>0)push(e.from,'counter','↩ −'+number(e.counter));
-   else if(e.blockedCounter>0)push(e.from,'block','↩ BLOCK');
+   if(e.counter>0)push(e.from,'counter','COUNTER −'+number(e.counter));
+   else if(e.blockedCounter>0)push(e.from,'block','COUNTER BLOCKED');
    if(e.counterKilled)push(e.from,'ko','KO');
    for(const x of e.extra||[]){if(x.damage>0)push(x.id,'splash','−'+number(x.damage));if(x.killed)push(x.id,'ko','KO');}
   }
@@ -24,12 +24,13 @@
   }
   return map;
  }
+ function numberSize(value){const n=Math.abs(Number(String(value).replace(/[^0-9.]/g,'')))||0;return Math.min(31,11+5.2*Math.log10(1+n));}
  function label(arena,id,entries,ms){
   const target=tile(arena,id);if(!target)return;
   target.querySelector('.f10-outcome')?.remove();
-  const group=document.createElement('span');group.className='f10-outcome';group.setAttribute('aria-hidden','true');
+  const group=document.createElement('span');group.className='f10-outcome';group.setAttribute('aria-hidden','true');const art=target.querySelector('svg'),tr=target.getBoundingClientRect(),ar=art?.getBoundingClientRect();group.style.top=Math.max(0,ar?ar.top-tr.top:0)+'px';group.style.bottom='auto';
   const unique=new Set();
-  for(const e of entries){if(unique.has(e.kind+e.value))continue;unique.add(e.kind+e.value);const b=document.createElement('span');b.className='f10-result f10-'+e.kind;b.textContent=e.value;group.append(b);}
+  for(const e of entries){if(unique.has(e.kind+e.value))continue;unique.add(e.kind+e.value);const b=document.createElement('span');b.className='f10-result f10-'+e.kind;b.textContent=e.value;if(['hit','splash','counter','heal'].includes(e.kind))b.style.setProperty('--f20-number-size',numberSize(e.value)+'px');group.append(b);}
   const priority=['ko','revive','block','hit','counter','splash','heal','buff'].find(k=>entries.some(e=>e.kind===k));
   target.dataset.f10Impact=priority;target.style.setProperty('--f10-ms',ms+'ms');
   target.append(group);
@@ -60,5 +61,5 @@
   for(const [id,entries] of rows)label(arena,id,entries,ms);
   return result;
  };
- window.FormationsCombatReadability=Object.freeze({outcomes});
+ window.FormationsCombatReadability=Object.freeze({outcomes,numberSize});
 })();

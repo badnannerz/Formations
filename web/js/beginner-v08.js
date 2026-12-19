@@ -58,7 +58,7 @@ function hint(v){
  if(!n)return 'Recruit at least one shape before battling.';
  if(p.tier===1&&v.round>=3&&p.gold>=f77Upgrade(p))return 'Upgrade to Tier 2 to unlock Gold fusion.';
  if(p.tier===2&&p.board.some(u=>u.lv===2))return 'Gold recruit created! Keep three fighters deployed.';
- if(p.tier===2&&p.gold>=3)return 'Three identical normal recruits can fuse into Gold at Tier 2.';
+ if(p.tier===2&&p.gold>=3)return 'Three same-color normal recruits can fuse into Gold at Tier 2.';
  if(n===3)return 'Your army is full. Arrange your shapes, then tap Ready.';
  return 'Tap Ready to battle. Recruit more shapes next round.';
 }
@@ -74,7 +74,7 @@ f77Render=function(){
  if(v.phase==='recruit'){
   const sum=root.querySelector('#f86summary');if(sum){sum.textContent=hint(v);sum.classList.add('a08-beginner-hint');sum.setAttribute('aria-live','polite');}
   const t=root.querySelector('[data-command="tier"]');if(t&&v.me.tier>=2){t.disabled=true;t.textContent='Tier 2 · Max';}
-  const title=document.querySelector('#panel>.top h2');if(title)title.textContent='Beginner Arena';
+  const title=document.querySelector('#panel>.top h2');if(title)title.textContent='Practice Arena';
  }
  return r;
 };

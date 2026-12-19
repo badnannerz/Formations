@@ -46,6 +46,7 @@
  }
  function battle(e){if(!e||!['attack','support'].includes(e.kind)||!enabled())return;
   const now=performance.now();if(now-(events.get(e)??-Infinity)<35)return;events.set(e,now);
+  if(e.kind==='attack'&&window.FormationsBattle108){window.FormationsBattle108.impactSound(e);return;}
   if(e.kind==='attack'){
    const c=F83_CORNERS[e.sh]||1,pitch=2**(((c-1)%5-2)/12);
    cue(e.damage>0?(c===10||c%2?'attack':'defend'):'block',pitch);
@@ -79,5 +80,5 @@
  f78BattleFX=function(el,e,delay){const r=fx.apply(this,arguments);battle(e);return r;};
  document.addEventListener('pointerdown',()=>{if(enabled()){unlockAudio();warm();}},{capture:true,passive:true});
  document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||!b.closest('#panel,dialog')||b.matches('.f86tile,[data-command],#f12-sound-preview,.f12-preview-grid button,.f16-preview-grid button')||b.closest('.f86dialog'))return;cue('click',1,true);},true);
- window.FormationsFullAudio=Object.freeze({battle,cue,warm,preview:name=>cue(name,1,true),names:Object.freeze(Object.keys(specs)),diagnostics:()=>({counts:{...counters},...stats,decoded:buffers.size,running:!!running()})});
+ window.FormationsFullAudio=Object.freeze({battle,cue,warm,preview:name=>['attack','defend','block','counter','splash','ko','heavy','multihit'].includes(name)&&window.FormationsBattle108?(unlockAudio(),window.FormationsBattle108.preview(name)):cue(name,1,true),names:Object.freeze([...Object.keys(specs),'heavy','multihit']),diagnostics:()=>({counts:{...counters},...stats,decoded:buffers.size,running:!!running()})});
 })();

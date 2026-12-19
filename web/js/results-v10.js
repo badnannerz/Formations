@@ -9,6 +9,7 @@
   const exit=document.querySelector('#panel #f77exit'),top=document.querySelector('#panel>.top'),root=exit?.closest('.f86menu');
   if(!exit||!root||!top)return r;
   root.classList.add('f17-final-results');
+  if(f86View()?.settings?.autoPractice105&&!root.querySelector('.a105-result-note')){const note=document.createElement('p');note.className='a105-result-note';note.textContent='Unranked practice · No career XP, achievements or collection progress awarded.';root.querySelector('.card')?.prepend(note);}
   const menu=top.querySelector('.p278-menu')||top.querySelector('#closeModal');
   if(menu){menu.textContent='Main menu';menu.setAttribute('aria-label','Main menu');menu.onclick=leave;menu.dataset.f17Exit='';}
   if(!root.querySelector('.f17-result-actions')){

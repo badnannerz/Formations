@@ -34,11 +34,11 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.10.3');
+  const version=make('small','r315-ver','v0.11.6');
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
-  page('play','Play');page('arena','Arena');page('library','Collection');page('settings','Settings');
+  page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('settings','Settings');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
   // Preserve the original live controls and handlers; only relocate them.
@@ -57,41 +57,52 @@
    else pages.arena.controls.append(n);
   }
   // A short, descriptive home menu. Preserve all original action nodes and handlers.
-  const play=button('Play',()=>show('play'),'r315-link a08-primary');play.id='a08-play';home.append(play);
+  const play=button('Arena',()=>show('arena'),'r315-link a08-primary');play.id='a08-play';home.append(play);
   if(refs.resume){linkNode(refs.resume,'Continue Arena',home).classList.add('a08-resume');if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
   if(refs.journey)linkNode(refs.journey,'Journey',home);
   const multi=button(friendOpen52()?'Multiplayer · connected':'Multiplayer',()=>friendMenu52());multi.id='standalone-room';home.append(multi);
-  if(refs.lab)linkNode(refs.lab,'Formation Lab',home);
-  home.append(button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
-  const intro=make('p','a08-intro','Recruit shapes, arrange your army, and watch them battle.');pages.play.root.insertBefore(intro,pages.play.controls);
-  const training=button('Learn to play',()=>window.FormationsTutorial?.nextStart());training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · skip anytime'));
+  if(refs.lab){const lab=linkNode(refs.lab,'Counter Lab',home);lab.onclick=()=>window.FormationsCounterLab?.open();home.append(button('Recruit Analyzer',()=>f171Open('recruit-analyzer')));}
+  home.append(button('Training Grounds',()=>show('play')),button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
+  const intro=make('p','a08-intro','Learn the rules and practice at your own pace.');pages.play.root.insertBefore(intro,pages.play.controls);
+  const training=button('Learn the Basics',()=>window.FormationsTutorial?.nextStart());training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · skip anytime'));
   if(refs.solo){
-   const quick=button('Beginner Arena',()=>{
+   const quick=button('Practice Arena',()=>{
     const begin=()=>f77Start('cpu',{shapes:3,arena:4,hp:100,difficulty:0,speed:0,beginner08:true,architects06:false,flipEnabled:false});
-    if(p290Read())return window.FormationsConfirm.ask('Start a new Beginner Arena?','This replaces your saved Arena. Your Journey and collection progress are kept.','Start new Arena',begin);
+    if(p290Read(P290_PRACTICE_SAVE))return window.FormationsConfirm.ask('Start a new Practice Arena?','This replaces only your practice save. Your main Arena is safe.','Start practice',begin);
     begin();
-   },'r315-link a08-primary');quick.id='a08-quick';pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
+   },'r315-link a08-primary');quick.id='a08-quick';if(p290Read(P290_PRACTICE_SAVE))pages.play.actions.append(button('Continue Practice Arena',()=>p290Continue(P290_PRACTICE_SAVE)));pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
   }
-  const advanced=button('Next steps',()=>window.FormationsTutorial?.advancedStart());advanced.id='a08-advanced';pages.play.actions.append(advanced,make('small','a08-note','Six optional lessons · colors, Platinum, Architects, Flip and Arcane'));
-  const custom=button('Custom Arena',()=>show('arena'));custom.id='a08-custom';pages.play.actions.append(custom,make('small','a08-note','Choose army size, difficulty and Architects.'));
-  if(refs.speed){linkNode(refs.speed,'Speed Formations',pages.play.actions);pages.play.actions.append(make('small','a08-note','A timed alternative to Arena.'));}
-  if(refs.journey)pages.play.actions.append(button('Learn in Journey',()=>refs.journey.click()));
-  if(refs.solo)linkNode(refs.solo,'Play vs CPU',pages.arena.actions);
+  const advanced=button('Advanced Training',()=>window.FormationsTutorial?.advancedStart());advanced.id='a08-advanced';pages.play.actions.append(advanced,make('small','a08-note','Six optional lessons · colors, Platinum, Architects, Flip and Arcane'));
+  const ctl=pages.arena.controls, shape=document.querySelector('#f183shapes')?.closest('label')||ctl.querySelector('label:has(#f183shapes)');
+  const advancedSettings=make('details','a105-settings');advancedSettings.innerHTML='<summary>Match settings</summary>';const advancedBody=make('div','a105-settings-body');advancedSettings.append(advancedBody);
+  for(const n of [...ctl.children])if(n!==shape)advancedBody.append(n);
+  const fusion=make('label','a105-auto-setting','<input type="checkbox" aria-label="Enable fusion in Arena"> <span>Enable fusion <small>Experimental: disable Gold and Platinum fusion for every contestant. Existing shop evolutions remain available. Applies to new Arena matches.</small></span>');
+  const fusionInput=fusion.querySelector('input');fusionInput.checked=FormationsSave.getItem('formations:arena-fusion:v1')!=='0';fusionInput.onchange=()=>FormationsSave.setItem('formations:arena-fusion:v1',fusionInput.checked?'1':'0');advancedBody.append(fusion);
+  ctl.append(advancedSettings);
+  const prefsKey='formations:arena-options:v1',ids=['f89hp','f124arena','f183shapes','f77difficulty','f77speed'];
+  try{const saved=JSON.parse(FormationsSave.getItem(prefsKey)||'{}');for(const id of ids){const el=ctl.querySelector('#'+id);if(el&&saved[id]!=null&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===String(saved[id]))))el.value=saved[id];}}catch{}
+  ctl.addEventListener('change',()=>{try{FormationsSave.setItem(prefsKey,JSON.stringify(Object.fromEntries(ids.map(id=>[id,ctl.querySelector('#'+id)?.value]))));}catch{}});
+
+  if(refs.solo){const enter=linkNode(refs.solo,'Enter Arena',pages.arena.actions);enter.classList.add('a08-primary');const summary=make('small','a08-note');const update=()=>{const count=ctl.querySelector('#f124arena')?.value||4,sz=ctl.querySelector('#f183shapes')?.value||3,diff=ctl.querySelector('#f77difficulty')?.selectedOptions[0]?.textContent||'Normal';summary.textContent=count+' players · '+sz+' shapes · '+diff;};ctl.addEventListener('change',update);update();pages.arena.actions.append(summary);}
   if(refs.friend)linkNode(refs.friend,'Play vs Friend',pages.arena.actions);
+  if(refs.speed){linkNode(refs.speed,'Speed Formations',pages.arena.actions);pages.arena.actions.append(make('small','a08-note','A timed Arena variant.'));}
   if(refs.book)linkNode(refs.book,'Formation Book',pages.library.actions);
   if(refs.career)linkNode(refs.career,'Career & Achievements',pages.library.actions);
   if(refs.guide)linkNode(refs.guide,'Field Guide',pages.library.actions);
   const audio=make('div','r315-audio');const toggles=make('div','r315-audio-toggles');
   for(const [k,label] of [['music','Music'],['sfx','Effects'],['motion','Animation']]){const b=button('',()=>{av[k]=!av[k];persistAV();unlockAudio();refresh();},'');function refresh(){b.textContent=label+': '+(av[k]?'On':'Off');b.setAttribute('aria-pressed',String(av[k]));}refresh();toggles.append(b);}
   const volume=make('label','','Volume <input type="range" min="0" max="100" aria-label="Volume">');const range=volume.querySelector('input');range.value=av.volume;range.oninput=()=>{av.volume=Number(range.value);persistAV();};audio.append(toggles,volume);pages.settings.controls.append(audio);
+  const assist=make('label','a105-auto-setting','<input type="checkbox" aria-label="CPU Auto practice"> <span>CPU Auto practice<small>Off by default. New Arena matches with this enabled are unranked, even if Auto is not used. No career XP, stats, achievements or collection progress.</small></span>');
+  const assistInput=assist.querySelector('input');assistInput.checked=a105AutoSetting();assistInput.onchange=()=>{FormationsSave.setItem(A105_AUTO_KEY,assistInput.checked?'1':'0');updateAutoNotice();};pages.settings.controls.append(assist);
+  const autoNotice=make('small','a105-auto-notice','Unranked practice · CPU Auto available · no career or collection progress');pages.arena.actions.append(autoNotice);function updateAutoNotice(){autoNotice.hidden=!a105AutoSetting();}updateAutoNotice();
   const theme=make('label','r320-theme','Arena appearance <select aria-label="Arena appearance"><option value="original">Original</option><option value="grove">Seedling Grove</option><option value="prism">Chromatic Woods</option><option value="mountain">Ironroot Mountains</option><option value="river">Confluence Valley</option><option value="astral">Astral Marsh</option><option value="citadel">Gilded Citadel</option><option value="shatter">Shattered Expanse</option><option value="eternal">The Eternal Root</option></select>');
   const themeSelect=theme.querySelector('select');themeSelect.value=arenaTheme;themeSelect.onchange=()=>setArenaTheme(themeSelect.value);pages.settings.controls.append(theme);
   setup.replaceChildren(home,...Object.values(pages).map(p=>p.root));
   body.append(brand,setup);menu.replaceChildren(art,corner,body,version);
-  // Custom Arena is nested under Play, including keyboard Back.
-  pages.arena.root.querySelector('.r315-back').onclick=()=>show('play');
-  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show(menu.dataset.page==='arena'?'play':'home');}});
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show('home');}});
   show('home',false);
+  try{if(!FormationsSave.getItem('formations:welcome:v1')){const welcome=make('div','a105-welcome');welcome.append(make('small','','New here? Learn the basics or jump straight into Arena.'),button('Got it',()=>{FormationsSave.setItem('formations:welcome:v1','1');welcome.remove();},'a105-dismiss'));home.append(welcome);const acknowledge=()=>{try{FormationsSave.setItem('formations:welcome:v1','1');welcome.remove();}catch{}};play.addEventListener('click',acknowledge);home.querySelector('[aria-label="Training Grounds"]')?.addEventListener('click',acknowledge);}}catch{}
+
  }
  f77Title=function(){previous();decorate();};
  // The #formations entry is opened before the late Journey/menu extensions are installed.

@@ -3,7 +3,7 @@
 'use strict';
 const entries=[
 ['Compass',2,1,'Refresh with one normal recruit of a chosen unlocked shape.','M48 12V24M48 72V84M12 48H24M72 48H84M48 24A24 24 0 1 0 48 72A24 24 0 1 0 48 24M48 27L61 53 48 70 36 43Z'],
-['Spectrum',2,1,'Choose Red, Blue or Yellow; each refresh this round guarantees that color.','M48 17L76 71H20ZM8 43H34M53 44L84 24M53 44L85 44M53 44L84 64'],
+['Spectrum',2,3,'Choose Orange, Green or Purple. Immediately refresh the shop with that secondary color guaranteed; later refreshes this round also guarantee it.','M48 17L76 71H20ZM8 43H34M53 44L84 24M53 44L85 44M53 44L84 64'],
 ['Fractal',5,2,'Create an identical normal copy of an owned normal recruit.','M48 12L85 78H11ZM48 12L66 45H30ZM30 45L48 78H11ZM66 45L85 78H48Z'],
 ['Lattice',2,1,'Refresh while keeping one or two selected shop recruits.','M25 15V81M48 15V81M71 15V81M15 25H81M15 48H81M15 71H81'],
 ['Origin',2,1,'Refresh with two guaranteed normal Circles.','M48 15A33 33 0 1 0 48 81A33 33 0 1 0 48 15M48 36A12 12 0 1 0 48 60A12 12 0 1 0 48 36'],
@@ -26,7 +26,7 @@ const entries=[
 ['Congruence',0,1,'Passive: same-color formation members gain 6% attack.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
 ['Arc',3,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
 ['Orbit',2,1,'Circles and Moons grant adjacent allies 10% faster action timing for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M18 70C-2 38 75 0 84 32C94 65 22 93 18 70M48 37A11 11 0 1 0 48 59A11 11 0 1 0 48 37'],
-['Vector',1,1,'Select one deployed recruit to act 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
+['Vector',0,1,'Free once per round: select one deployed recruit to act 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
 ['Tangent',2,2,'One deployed recruit gains 25 percentage points armor penetration on its first attack.','M48 29A28 28 0 1 0 48 85A28 28 0 1 0 48 29M8 29H88M48 9V29'],
 ['Secant',0,3,'Passive: your army deals 8% extra damage to enemy Gold and Platinum recruits.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M7 78L89 18M25 65L35 72M61 24L71 31'],
 ['Ray',0,1,'Passive: Red recruits deal 15% more direct damage on their first attack.','M20 48H85M20 48L79 13M20 48L79 83M20 40A8 8 0 1 0 20 56A8 8 0 1 0 20 40M58 39L85 48 58 57'],
@@ -41,6 +41,8 @@ const roster=entries.map(([name,cost,tier,desc,path],i)=>({id:name.toLowerCase()
 // to resolve already-saved selections and to re-enable future Architects.
 const activeIds=new Set(['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant']);
 const activeRoster=roster.filter(a=>activeIds.has(a.id));
+const multiplayerIds=new Set(['apex','intersection','radius','prism','tessellation','gradient','vector','secant']);
+const multiplayerRoster=roster.filter(a=>multiplayerIds.has(a.id));
 const complexity07={spectrum:2,apex:1,horizon:2,intersection:1,prism:2,eclipse:2,dilation:3,section:4,tessellation:1,gradient:4,congruence:1,arc:5,vector:2,secant:1,ray:1,quadrant:1};
 const complexityLabel07=a=>{const n=complexity07[a.id]||3;return n<=2?'Beginner':n===3?'Intermediate':'Advanced';};
 const complexityMarkup07=a=>{const n=complexity07[a.id]||3;return '<small class="a07-complexity" aria-label="Complexity '+n+' out of 5, '+complexityLabel07(a)+'"><span aria-hidden="true">'+('●'.repeat(n)+'○'.repeat(5-n))+'</span> '+complexityLabel07(a)+' · '+n+'/5</small>';};
@@ -62,21 +64,21 @@ const arenaSize=n=>[2,3,4,8].includes(Number(n))?Number(n):4;
 const marked=p=>!!p?.architect06,active=(p,n)=>f183Active(p.board,n),corners=u=>F83_CORNERS[u.sh],tierOK=(p,u)=>p.tier>=([0,1,3,5][u.lv]||99),capacity=p=>p219Capacity(p)-p.board.length;
 const normal=u=>u?.lv===1,primary=[0,1,3],secondary=[2,4,5],maxShape=p=>F112_SHAPE_WEIGHTS[p.tier].length;
 const oldNew=f89New,oldAction=f77Action,oldRound=f89Round,oldShop=f77Shop,oldUpgrade=f77Upgrade,oldPlan=f123CPUPlan,oldName=f89Name,oldRender=f77Render,oldTitle=f77Title,oldView=f77View;
-const preferenceKey='formations:architects:enabled:v1';let enabled=false;try{enabled=localStorage.getItem(preferenceKey)==='1'}catch(_){}
+const preferenceKey='formations:architects:enabled:v1';let enabled=true;try{enabled=localStorage.getItem(preferenceKey)!=='0'}catch(_){}
 const pref=v=>{enabled=!!v;try{localStorage.setItem(preferenceKey,enabled?'1':'0')}catch(_){}};
 function portrait(a){const [bg,c]=a.palette;return '<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="14" fill="'+bg+'"/><circle cx="48" cy="48" r="41" stroke="'+c+'" stroke-opacity=".23" fill="none"/><path d="'+a.path+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';}
 function shuffle(g,items){const ids=items.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(f77Rand(g)*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids;}
 function draft(g){
- const pools=families.map(family=>shuffle(g,activeRoster.filter(a=>a.family===family).map(a=>a.id)));
+ const online=g.humans>1,restricted=g.settings.arenaMode110==='architects';const draftRoster=online?multiplayerRoster:restricted?activeRoster.filter(a=>!['eclipse','arc'].includes(a.id)).concat([byId.radius,byId.symmetry]):activeRoster;const pools=families.map(family=>shuffle(g,draftRoster.filter(a=>a.family===family).map(a=>a.id)));
  // The six possible category pairs plus a randomly selected complementary pair
  // of pairs give eight seats, four offers per category and no duplicate offers.
  const order=shuffle(g,[0,1,2,3]);
  const pairs=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs.push([i,j]);
  pairs.push(order.slice(0,2),order.slice(2));
  const assignments=g.p.length===8?shuffle(g,pairs):g.p.map(()=>[0,1,2,3]);
- g.settings.architectRoster06=16;
+ g.settings.architectRoster06=online?8:16;
  g.p.forEach((p,i)=>{
-  const offers=assignments[i].slice().sort((x,y)=>x-y).map(k=>pools[k].pop());
+  const offers=assignments[i].slice().sort((x,y)=>x-y).map(k=>{if(online&&!pools[k].length)pools[k]=shuffle(g,draftRoster.filter(a=>a.family===families[k]).map(a=>a.id));return pools[k].pop();});
   p.architect06={offers,chosen:null,used:0,recipes:[],spent:0};
   if(i>=g.humans){const order=p.cpuStyle06==='platinum'?['spectrum','section','horizon','intersection']:p.cpuStyle06==='formation'?['arc','dilation','gradient','congruence','apex']:['secant','quadrant','eclipse','prism'];p.architect06.chosen=order.find(x=>offers.includes(x))||offers[0];}
  });
@@ -95,18 +97,18 @@ f89New=function(settings,humans=1,seed){
 f89Round=function(g){for(const p of g.p){if(marked(p)){delete p.architect06.effect;delete p.architect06.spectrum;delete p.architect06.discount;}}return oldRound(g);};
 function fresh(u,s,c=u.co){const old=f86Base(u.n,u.lv,u.co),next=f86Base(u.n,u.lv,c);return {...u,sh:F83_CORNERS.indexOf(s),co:c,a:next.a+Math.max(0,u.a-old.a),h:next.h+Math.max(0,u.h-old.h)};}
 function newUnit(g,p,s,c){return {id:++g.uid,sh:F83_CORNERS.indexOf(s),co:c,n:1,lv:1,...f86Base(1,1,c),flip245:!!p.flip245};}
-f77Shop=function(g,p,kept=[]){const r=oldShop(g,p,kept);const c=p.architect06?.spectrum;if(primary.includes(c)&&p.architect06.used===g.round&&!p.shop.some(u=>u.co===c)){const i=p.shop.findIndex((u,i)=>i>=kept.length&&normal(u));if(i>=0)p.shop[i]=fresh(p.shop[i],corners(p.shop[i]),c);else if(p.shop.length>kept.length){const i=kept.length;p.shop[i]=newUnit(g,p,corners(p.shop[i]),c);}}return r;};
+f77Shop=function(g,p,kept=[]){const r=oldShop(g,p,kept);const c=p.architect06?.spectrum;if(p.tier>=3&&secondary.includes(c)&&f1035Allowed(p,c)&&p.architect06.used===g.round&&!p.shop.some(u=>u.co===c)){const i=p.shop.findIndex((u,i)=>i>=kept.length&&normal(u));if(i>=0)p.shop[i]=fresh(p.shop[i],corners(p.shop[i]),c);else if(p.shop.length>kept.length){const i=kept.length;p.shop[i]=newUnit(g,p,corners(p.shop[i]),c);}}return r;};
 f77Upgrade=function(p){const raw=oldUpgrade(p);return p.architect06?.discount===p.roundNow&&Number.isFinite(raw)?Math.max(1,raw-3):raw;};
 const label=u=>F77_CO[u.co]+' '+p245Name(u)+(u.lv===2?' · Gold':u.lv===3?' · Platinum':'');
 function choices(p,n,round){
  const state=p.architect06,a=byId[state?.chosen],out=[];
  if(!a||passive(a)||p.ready||p.hp<=0||state.used===round||p.tier<a.tier)return out;
- const add=(name,args={},cost=a.cost)=>{if(p.gold>=cost)out.push({name,args,cost});};
+ const add=(name,args={},cost=a.cost)=>{if(p.gold>=cost&&(args.color===undefined||f1035Allowed(p,args.color)))out.push({name,args,cost});};
  const b=p.board,s=p.shop,own=b.map((u,i)=>({u,i,z:'party'})),all=[...own,...s.map((u,i)=>({u,i,z:'shop'}))],dep=active(p,n),space=capacity(p),pairs=(arr,fn)=>{for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)fn(arr[i],arr[j]);};
  const ref=x=>(x.z==='shop'?'Shop ':'Army ')+(x.i+1)+' · '+label(x.u),arg=x=>({z:x.z,id:x.u.id}),both=(x,y)=>({id:x.u.id,other:y.u.id});
  switch(a.id){
  case 'compass':for(let i=1;i<=maxShape(p);i++)add('Refresh · '+P245_NAMES[i][+!!p.flip245],{shape:i});break;
- case 'spectrum':for(const c of primary)add('Guarantee '+F77_CO[c],{color:c});break;
+ case 'spectrum':for(const c of [5,2,4])add('Refresh · '+F77_CO[c],{color:c});break;
  case 'fractal':if(space>0)for(const x of own.filter(x=>normal(x.u)))add('Copy '+ref(x),arg(x));break;
  case 'lattice':for(const u of s)add('Keep '+label(u),{ids:[u.id]});pairs(s,(x,y)=>add('Keep '+label(x)+' + '+label(y),{ids:[x.id,y.id]}));break;
  case 'origin':case 'apex':add('Refresh shop');break;
@@ -118,7 +120,7 @@ function choices(p,n,round){
  case 'radius':for(const x of all.filter(x=>corners(x.u)<=8&&tierOK(p,x.u)))add(ref(x)+' + 2 corners',arg(x),[0,3,7,12][x.u.lv]);break;
  case 'axis':case 'chord':pairs(own.filter(x=>normal(x.u)),(x,y)=>{if(a.id==='axis'?x.u.sh!==y.u.sh:x.u.co!==y.u.co)add(ref(x)+' ↔ '+ref(y),both(x,y));});break;
  case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(ref(x)+' → '+p245Name(y.u),both(x,y));break;
- case 'arc':if(space>0&&FormationsArcDiscovery.eligible(p.tier,!!p.flip245).length)add('Discover a random anchor');break;
+ case 'arc':if(p.arenaMode110!=='architects'&&space>0&&FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color)).length)add('Discover a random anchor');break;
  case 'vector':case 'tangent':for(const u of dep)add(label(u),{id:u.id});break;
  default:if(dep.length>=1)add('Activate for next battle');
  }
@@ -134,7 +136,7 @@ function execute(g,side,m){
  case 'compass':case 'origin':case 'apex':{
   oldShop(g,p);const count=a.id==='origin'?2:1,sh=a.id==='origin'?1:a.id==='apex'?maxShape(p):args.shape;
   for(let k=0;k<Math.min(count,p.shop.length);k++){const old=p.shop[k];p.shop[k]=newUnit(g,p,sh,old.co===10?primary[Math.floor(f77Rand(g)*3)]:old.co);}break;}
- case 'spectrum':st.spectrum=args.color;break;
+ case 'spectrum':st.spectrum=args.color;f77Shop(g,p);break;
  case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);p.board.push(copy);break;}
  case 'lattice':oldShop(g,p,p.shop.filter(x=>args.ids.includes(x.id)));break;
  case 'horizon':st.discount=g.round;break;
@@ -146,15 +148,18 @@ function execute(g,side,m){
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
  case 'homothety':p.board[i]=fresh(u,corners(other));break;
- case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245),d=(g.settings.journey&&st.tutorialRecipe&&pool.find(x=>x.key===st.tutorialRecipe))||pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
+ case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color)),d=(g.settings.journey&&st.tutorialRecipe&&pool.find(x=>x.key===st.tutorialRecipe))||pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round};
  }
  if(p.auto||side>=g.humans)f119AutoFuse(g,p);
  return true;
 }
 function journeySatisfied(g,side){const e=g.settings.journey&&window.p294Journey?.spec(g.settings.journey,g.settings.shapes),p=g.p[side],st=p?.architect06,a=byId[st?.chosen];if(!e?.requireArchitect)return true;if(!a||a.id!==e.architect)return false;return passive(a)?modifiers(p,g.settings.shapes,g.round).size>=(e.architectMin||1):st.used===g.round;}
+// Developer-only full roster in solo standard Arena drafts. No online or campaign override.
+function devAllowed(g,side){return !!g&&side===0&&g.humans===1&&g.settings?.architects06&&['architects','wild'].includes(g.settings.arenaMode110)&&!g.settings.journey&&!g.settings.campaign&&!g.settings.modeTraining114&&!g.settings.beginner08&&g.settings.tutorial08==null;}
+function devChoose(g,side,id){const st=g.p[side]?.architect06;if(!devAllowed(g,side)||g.phase!=='recruit'||g.p[side].ready||!st||st.chosen||!byId[id])return false;if(!st.offers.includes(id))st.offers.push(id);st.dev115=true;return chosen(g,side,id);}
 function chosen(g,side,id){const p=g.p[side],st=p?.architect06;if(g.phase!=='recruit'||p.ready||!st||st.chosen||!st.offers.includes(id)||!byId[id])return false;st.chosen=id;return true;}
-f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectchoose'){const ok=chosen(g,side,m.id);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='architectpower'){const ok=execute(g,side,m);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='ready'&&side===0&&g.settings.journey&&!journeySatisfied(g,side)){const e=window.p294Journey?.spec(g.settings.journey,g.settings.shapes);if(e?.requireArchitect){toast('Sunny: Tap your Architect portrait and complete its objective before Ready.');return false;}}if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
+f77Action=function(g,side,m){const p=g.p[side];if(m.act==='architectdevchoose')return devChoose(g,side,m.id);if(m.act==='architectchoose'){const ok=chosen(g,side,m.id);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='architectpower'){const ok=execute(g,side,m);if(ok&&side===0&&g.settings.journey&&f77?.g===g)window.p294Journey?.checkpoint();return ok;}if(m.act==='ready'&&side===0&&g.settings.journey&&!journeySatisfied(g,side)){const e=window.p294Journey?.spec(g.settings.journey,g.settings.shapes);if(e?.requireArchitect){toast('Sunny: Tap your Architect portrait and complete its objective before Ready.');return false;}}if(marked(p)&&!p.architect06.chosen&&g.phase==='recruit')return false;const ok=oldAction(g,side,m);if(ok&&m.act==='tier'&&p.architect06)delete p.architect06.discount;return ok;};
 f89Name=function(g,i){const name=oldName(g,i),a=byId[g.p[i]?.architect06?.chosen];return a?name+' · '+a.name:name;};
 f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=passive(byId[a?.chosen])&&g.p[row.i].tier>=byId[a.chosen].tier?a.chosen:a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=passive(byId[other.chosen])&&g.p[v.other.i].tier>=byId[other.chosen].tier?other.chosen:other.effect?.round===g.round?other.effect.id:null;}return v;};
 // Battle effects are scoped to a single actual Arena fight, never saved on recruits.
@@ -217,7 +222,7 @@ function tierValue07b(g,p,b){
  const raw=oldUpgrade(p),n=g.settings.shapes,net=raw-2;
  if(!Number.isFinite(raw)||raw<4||p.gold<net||b.length<n||p.hp<22)return 0;
  const golds=p.board.filter(u=>u.lv===2),normals=p.board.filter(normal);
- const gate=p.tier===1&&normals.some(u=>fusion07(u,p.board)>=2)||p.tier===3&&golds.some(u=>fusion07(u,p.board)>=2);
+ const gate=p.tier===f113FusionTier(p,2)-1&&normals.some(u=>fusion07(u,p.board)>=2)||p.tier===f113FusionTier(p,3)-1&&golds.some(u=>fusion07(u,p.board)>=2);
  const spare=p.gold-net;
  if(gate)return 8;
  if(spare>=3&&g.round>=3)return 5;
@@ -239,7 +244,7 @@ function arcValue07b(g,p,o,b){
  const n=g.settings.shapes,space=capacity(p);
  if(space<1||p.gold<o.cost)return 0;
  if(b.length<n)return 5; // Discovery itself is a normal recruit at the ordinary purchase price.
- const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);
+ const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color));
  if(!pool.length)return 0;
  const known=arcNeeds07b(p,p.board);
  if(known.some(x=>x.needed.length<=1))return 0; // Finish the existing recipe before discovering another.
@@ -306,6 +311,7 @@ function archTactical07b(g,side,buy=false){
  return !!best&&f77Action(g,side,best.m);
 }
 function fusionMove07b(g,side){
+ if(g.settings?.fusionEnabled1020===false)return false;
  const p=g.p[side],b=p.board,n=g.settings.shapes;if(!ai07b(g)||p.ready||p.tier<2)return false;
  const keys=new Set(b.filter(u=>u.lv<3&&u.co!==10&&p.tier>=(u.lv===2?4:2)).map(u=>[u.sh,u.co,u.lv].join(':')));
  for(const key of keys){
@@ -337,7 +343,7 @@ function affinity07(id,b,n){
  return score;
 }
 function army07(b,n){const a=active({board:b},n);return a.length?f99ArmyPower(a,f77Combos(a,false,true)).total:0;}
-function fusion07(u,board){return !u||u.lv>=3?0:board.filter(v=>v!==u&&v.id!==u.id&&v.sh===u.sh&&v.lv===u.lv&&(v.co===u.co||v.co===10||u.co===10)).length;}
+function fusion07(u,board){return window.f06EvolutionPlayer?.()?.fusionDisabled1020||!u||u.lv>=3?0:board.filter(v=>v!==u&&v.id!==u.id&&v.sh===u.sh&&v.lv===u.lv&&(v.co===u.co||v.co===10||u.co===10)).length;}
 function archOrder07(g,side,buy=false){
  const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
  if(!ai07(g)||p.ready||p.hp<=0||!['tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
@@ -356,7 +362,7 @@ function utility07(g,p,a,o,b,target,enemy){
  const focus=q=>q&&(q.co===target||q.co===10),matching=q=>fusion07(q,board);
  switch(a.id){
  case 'horizon':return ai07b(g)?tierValue07b(g,p,b):Number.isFinite(oldUpgrade(p))&&p.gold>=oldUpgrade(p)-2?6:0;
- case 'spectrum':{const c=x.color,stock=shop.filter(q=>q.co===c&&normal(q)),need=board.filter(q=>q.co===c&&q.lv<3).reduce((v,q)=>v+1+matching(q),0);return p.gold>=o.cost+5&&!stock.some(q=>matching(q)>0)&&need>0&&(c===target||need>=3)?Math.min(5,1+need):0;}
+ case 'spectrum':{const c=x.color,stock=shop.filter(q=>q.co===c&&normal(q)),need=board.filter(q=>q.co===c&&q.lv<3).reduce((v,q)=>v+1+matching(q),0);return p.gold>=o.cost+3&&!stock.some(q=>matching(q)>0)&&need>0&&(c===target||need>=3)?Math.min(5,1+need):0;}
  case 'apex':return p.tier>=3&&p.gold>=o.cost+3&&!shop.some(q=>corners(q)===maxShape(p))&&(b.length>=n||p.hp<30)&&(p.cpuStyle06!=='platinum'||b.some(q=>q.lv===3))?2:0;
  case 'intersection':{const picks=shop.filter(q=>x.ids.includes(q.id));if(picks.length!==2)return 0;const v=picks.reduce((v,q)=>v+Math.min(2,matching(q))+(focus(q)?1:0),0);return b.length<n?4+v:v>=2?1+v:0;}
  case 'prism':case 'eclipse':{
@@ -370,7 +376,7 @@ function utility07(g,p,a,o,b,target,enemy){
  case 'section':{if(ai07b(g))return sectionValue07b(g,p,u,o,b,target);if(!u||!normal(u))return 0;const half=corners(u)/2,match=board.filter(q=>q.id!==u.id&&q.co===u.co&&corners(q)===half&&normal(q)).length;return match>=1&&p.tier>=2?5+match:half===1&&focus(u)&&p.cpuStyle06==='platinum'&&p.tier>=2?2:0;}
  case 'arc':{
   if(ai07b(g))return arcValue07b(g,p,o,b);
-  if(b.length<n||p.gold<o.cost+3||space<1)return 0;const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245);if(!pool.length)return 0;
+  if(b.length<n||p.gold<o.cost+3||space<1)return 0;const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color));if(!pool.length)return 0;
   const chance=pool.filter(d=>{const rest=board.slice(),i=rest.findIndex(q=>corners(q)===d.companions[0]);if(i<0)return false;rest.splice(i,1);return rest.some(q=>corners(q)===d.companions[1]);}).length/pool.length;
   return chance>=.25&&(!p.architect06.recipes.length||chance>=.5)&&p.hp>=20?chance*5:0;
  }
@@ -392,7 +398,7 @@ function cpuPower(g,side,late=false,preview=false){
   else if(a.id==='arc')v=b.length>=g.settings.shapes&&p.tier>=3?2:0;
   else if(a.id==='intersection')v=capacity(p)>=2?4:0;
   else if(a.id==='dilation')v=p.shop.length>=3&&p.gold>=7?3:0;
-  else if(a.id==='spectrum')v=x.color===target?4:p.board.filter(y=>y.co===x.color).length>=2?2:0;
+  else if(a.id==='spectrum')v=p.gold>=o.cost+3?(x.color===target?4:p.board.filter(y=>y.co===x.color&&y.lv<3).length>=2?2:0):0;
   else if(a.id==='compass')v=x.shape===1&&p.cpuStyle06==='platinum'?3:0;
   else if(a.id==='origin')v=p.cpuStyle06==='platinum'?3:0;
   else if(a.id==='apex')v=p.tier>=3&&p.gold>=5?2:0;
@@ -407,7 +413,7 @@ function cpuPower(g,side,late=false,preview=false){
     const weight=q=>[0,1,2.8,6][q.lv]||1,total=b.reduce((s,q)=>s+weight(q),0);
     v=b.reduce((s,q)=>s+weight(q)*Object.values(mm.get(q.id)||{}).reduce((x,y)=>x+y,0),0)/Math.max(1,total);
     if(a.id==='secant'){const totalEnemy=(enemy||[]).reduce((s,q)=>s+weight(q),0),evolved=(enemy||[]).filter(q=>q.lv>=2).reduce((s,q)=>s+weight(q),0);v*=evolved/Math.max(1,totalEnemy);}
-    if(ai07b(g)&&a.id==='vector'){const unit=b.find(q=>q.id===x.id);if(unit){const stats=f117Stats(unit,unit.n),weighted=(stats.a*f112ColorAtk(unit)*p209DPS(unit));const all=b.reduce((s,q)=>s+f117Stats(q,q.n).a*f112ColorAtk(q)*p209DPS(q),0);v=.15*weighted/Math.max(1,all);if(p.hp>35&&p.gold<=1&&p.shop.some(q=>normal(q)&&fusion07(q,p.board)>=2))v=0;}}
+    if(ai07b(g)&&a.id==='vector'){const unit=b.find(q=>q.id===x.id);if(unit){const stats=f117Stats(unit,unit.n),weighted=(stats.a*f112ColorAtk(unit)*p209DPS(unit));const all=b.reduce((s,q)=>s+f117Stats(q,q.n).a*f112ColorAtk(q)*p209DPS(q),0);v=.15*weighted/Math.max(1,all);if(o.cost>0&&p.hp>35&&p.gold<=1&&p.shop.some(q=>normal(q)&&fusion07(q,p.board)>=2))v=0;}}
     if(o.cost>0&&v<.025+o.cost*.009)v=0;
    }else {const next=utility07(g,p,a,o,b,target,enemy);if(next!==null)v=next;}
   }
@@ -458,38 +464,34 @@ f123CPUPlan=function*(g,side){
 const style=document.createElement('style');style.textContent='#architect06-dialog{width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#101e1a;color:#ecf4ed;border:1px solid #7aa690;border-radius:13px;padding:14px;box-sizing:border-box}#architect06-dialog::backdrop{background:#000b}#architect06-dialog h2{margin:0 0 8px;font-size:clamp(19px,5vw,27px)}#architect06-dialog p{font-size:14px;line-height:1.4}#architect06-dialog button{min-height:40px;color:#ecf4ed;background:#233e35;border:1px solid #729b87;border-radius:8px;padding:8px;font:inherit}#architect06-dialog button:disabled{opacity:.45}#architect06-dialog .a06-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#architect06-dialog .a06-card{text-align:left;display:grid;gap:5px;justify-items:center}#architect06-dialog .a06-card svg{width:60px;height:60px}#architect06-dialog .a06-card small{font-size:12px;line-height:1.3}#architect06-dialog .a06-opts{display:grid;gap:5px;max-height:50dvh;overflow:auto}#architect06-dialog .a06-opts button{text-align:left;font-size:14px}#architect06-dialog .a06-rec{padding:8px;border:1px solid #537263;border-radius:8px;margin:8px 0}#architect06-dialog .a06-recipe-art{display:flex;gap:8px;align-items:center;justify-content:center}#architect06-dialog .a06-recipe-art span{display:grid;justify-items:center;font-size:12px}#architect06-dialog .a06-recipe-art svg{width:48px;height:48px}.a06-power{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}.a06-power svg{width:31px;height:31px}.a06-power button{min-height:32px}.a06-relevant{outline:2px dashed #c5a3f0!important;outline-offset:-2px}@media(orientation:landscape) and (max-height:450px){#architect06-dialog .a06-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#architect06-dialog .a06-card svg{width:42px;height:42px}#architect06-dialog .a06-card small{font-size:11px}}';style.textContent += '.f86 button.a07-avatar{all:unset;display:inline-block;position:relative;vertical-align:baseline;font:inherit;line-height:inherit;cursor:pointer;box-sizing:border-box}.f86 button.a07-avatar:focus-visible{outline:2px solid #ffe4a0;outline-offset:2px;border-radius:4px}.a07-avatar-spacer{visibility:hidden}.a07-avatar-art{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100%,24px);height:24px;display:grid;place-items:center;pointer-events:none}.a07-avatar-art svg{display:block;width:100%;height:auto;max-height:24px;border-radius:4px}.a07-avatar-ready .a07-avatar-art svg{box-shadow:0 0 0 1px #9fd5a5}.a07-avatar-question{font:inherit;color:#f8d48b}.a07-detail-portrait{display:flex;gap:12px;align-items:center}.a07-detail-portrait svg{width:64px;height:64px;flex:none}.a07-detail-portrait p{margin:4px 0}';style.textContent += '#architect06-dialog .a07-complexity{display:block;color:#d3e9dc;font-size:11px;white-space:normal}#architect06-dialog .a07-complexity span{letter-spacing:.08em;color:#a9d6bd}';document.head.append(style);
 let modal=null,shownDraft='';
 function dialog(title,body){if(modal){modal.close();modal.remove();modal=null;}const d=document.createElement('dialog');modal=d;d.id='architect06-dialog';d.setAttribute('aria-label',title);d.innerHTML='<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">'+esc(title)+'</h2><button data-close aria-label="Close">✕</button></div>'+body;document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();if(modal===d)modal=null;},{once:true});d.addEventListener('keydown',e=>e.stopPropagation());d.showModal();return d;}
-function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>'+(st.offers.length===2?'Two different random families.':'One choice from each family: Recruitment, Crafting, Formation and Combat.')+' All offers are unique across contestants.</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+(passive(a)?'Passive':a.cost===0?'Free':a.cost+'g')+' · T'+a.tier+'</small>'+complexityMarkup07(a)+'<small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});}
+function chooseUI(v){const st=v.me.architect06;if(!st||st.chosen)return;shownDraft=v.id;const d=dialog('Choose your Architect','<p>'+(st.offers.length===2?'Two different random families.':'One choice from each family: Recruitment, Crafting, Formation and Combat.')+(v.settings.architectRoster06===8?' Multiplayer roster: eight Architects. Offers may overlap across contestants.':' All offers are unique across contestants.')+'</p><div class="a06-grid">'+st.offers.map(id=>{const a=byId[id];return '<button class="a06-card" data-choice="'+id+'">'+portrait(a)+'<b>'+a.name+'</b><small>'+a.family+' · '+(passive(a)?'Passive':a.cost===0?'Free':a.cost+'g')+' · T'+a.tier+'</small>'+complexityMarkup07(a)+'<small>'+esc(a.desc)+'</small></button>';}).join('')+'</div>');d.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{const id=x.dataset.choice;d.close();f86Send({act:'architectchoose',id});});if(f77?.mode==='cpu'&&devAllowed(f77.g,0)){const btn=document.createElement('button');btn.type='button';btn.textContent='Developer list · All 32 Architects';btn.dataset.devArchitect='open';btn.onclick=()=>devUI(v);d.append(btn);}}
+function devUI(v){if(f77?.mode!=='cpu'||!devAllowed(f77.g,0)||v.me.architect06?.chosen)return;const restricted=v.settings.arenaMode110==='architects';const d=dialog('Developer Architect list','<p>Solo testing only. All 32 Architects, including inactive ones. Ordinary Arena restrictions still apply. Use Wild to test Eclipse and Arc with their normal color and Arcane access.</p><button data-back>Back to normal draft</button>'+families.map(f=>'<h3>'+f+'</h3><div class="a06-grid">'+roster.filter(a=>a.family===f).map(a=>'<button class="a06-card" data-dev-choice="'+a.id+'">'+portrait(a)+'<b>'+esc(a.name)+'</b><small>'+ (passive(a)?'Passive':a.cost===0?'Free':a.cost+'g')+' · T'+a.tier+'</small><small>'+esc(a.desc)+'</small>'+(!activeIds.has(a.id)?'<small>Inactive in standard roster</small>':'')+(restricted&&['arc','eclipse'].includes(a.id)?'<small>Power restricted in Architects Arena</small>':'')+'</button>').join('')+'</div>').join(''));d.querySelector('[data-back]').onclick=()=>chooseUI(f86View());d.querySelectorAll('[data-dev-choice]').forEach(b=>b.onclick=()=>{const id=b.dataset.devChoice;d.close();f86Send({act:'architectdevchoose',id});});}
+
 function powerUI(v){
  const p=v.me,a=byId[p.architect06?.chosen];if(!a)return;
  const recruit=v.phase==='recruit',opts=recruit?choices(p,v.settings.shapes,v.round):[];
  const state=passive(a)?(p.tier<a.tier?'Unlocks at Tier '+a.tier:modifiers(p,v.settings.shapes,v.round).size?'Passive active':'Passive · formation not matched'):p.tier<a.tier?'Unlocks at Tier '+a.tier:p.architect06.used===v.round?'Power used this round':!recruit?'Available during recruitment':opts.length?'Choose how to use your power:':'Unavailable: check gold, capacity or round usage.';
- const d=dialog(a.name,'<div class="a07-detail-portrait">'+portrait(a)+'<div><b>'+esc(a.family)+' · '+(passive(a)?'Passive · Free':a.cost+'g')+' · T'+a.tier+'</b>'+complexityMarkup07(a)+'<p>'+esc(a.desc)+'</p></div></div><p>'+esc(state)+'</p><div class="a06-opts">'+opts.map((o,i)=>'<button data-use="'+i+'">'+esc(o.name)+' · '+(o.cost===0?'Free':o.cost+'g')+'</button>').join('')+'</div>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+p.architect06.recipes.length+')</button>':''));
+ const d=dialog(a.name,'<div class="a07-detail-portrait">'+portrait(a)+'<div><b>'+esc(a.family)+' · '+(passive(a)?'Passive · Free':a.cost===0?'Free':a.cost+'g')+' · T'+a.tier+'</b>'+complexityMarkup07(a)+'<p>'+esc(a.desc)+'</p></div></div><p>'+esc(state)+'</p><div class="a06-opts">'+(a.id==='intersection'?[]:opts).map((o,i)=>'<button data-use="'+i+'">'+esc(o.name)+' · '+(o.cost===0?'Free':o.cost+'g')+'</button>').join('')+'</div>'+(a.id==='arc'?'<button data-blueprint>Blueprints ('+p.architect06.recipes.length+')</button>':''));
  d.querySelectorAll('[data-use]').forEach(x=>x.onclick=()=>{const o=opts[+x.dataset.use];d.close();f86Send({act:'architectpower',args:o.args});});
  d.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));
 }
 function recipeStatus(p,n,d){const b=active(p,n),matches=x=>x.co===d[2]&&corners(x)===d[3]&&p245Flip(x)===!!d[7],progress=arr=>{const a=arr.find(matches);const remaining=arr.filter(x=>x!==a);const one=remaining.find(x=>corners(x)===d[4]);const two=remaining.find(x=>x!==one&&corners(x)===d[5]);return [+!!a,+!!one,+!!two];};return {deployed:progress(b),owned:progress(p.board)};}
 function blueprint(v){const p=v.me,rs=p.architect06.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),d=dialog('Arcane blueprints',rs.length?rs.map(r=>{const q=recipeStatus(p,v.settings.shapes,r),u=f171Unit(r[3],r[2],1,1);u.flip245=!!r[7];return '<div class="a06-rec"><b>'+esc(r[1])+'</b><p>'+q.deployed.reduce((a,b)=>a+b,0)+'/3 deployed · '+q.owned.reduce((a,b)=>a+b,0)+'/3 owned</p><div class="a06-recipe-art"><span>'+f77Shape(u)+esc(label(u))+'</span>'+[r[4],r[5]].map(c=>'<span>'+f77Shape(f171Unit(c,0,1,1))+esc(P245_NAMES[c][0])+' · any color</span>').join('')+'</div><p>'+esc(p271Detail(r[0],r[6]))+'</p></div>';}).join(''):'<p>Use Arcane Discovery at tier 3 or later to reveal an anchor and its recipe.</p>');return d;}
-function decorateMenu(){const select=document.querySelector('#f183shapes');if(select){const was=select.value||String(f77Settings.shapes??3);select.querySelector('option[value="7"]')?.remove();select.value=String(playableSize07(was));f77Settings.shapes=+select.value;const info=Array.from(document.querySelectorAll('.r315-menu small,.f86setup small')).find(x=>x.textContent.includes('7s 150'));if(info)info.textContent=info.textContent.replace(/\s*\/\s*7s 150/,'');}const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects (experimental)</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);root.append(l);}
+function decorateMenu(){const select=document.querySelector('#f183shapes');if(select){const was=select.value||String(f77Settings.shapes??3);select.querySelector('option[value="7"]')?.remove();select.value=String(playableSize07(was));f77Settings.shapes=+select.value;const info=Array.from(document.querySelectorAll('.r315-menu small,.f86setup small')).find(x=>x.textContent.includes('7s 150'));if(info)info.textContent=info.textContent.replace(/\s*\/\s*7s 150/,'');}const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);(root.querySelector('.a105-settings-body')||root).append(l);}
 function decorateArena(){
  if(!f77)return;let v;try{v=f86View()}catch(_){return;}
  const p=v?.me,st=p?.architect06;if(!st||!v||v.phase==='over')return;
  const bar=document.querySelector('.f86 .f89head .f86top')||document.querySelector('.f86 > .f86top')||document.querySelector('.f86 .f86top');
  if(!bar)return;
- const a=byId[st.chosen],label=bar.querySelector(':scope > b');
- // Reuse the exact existing YOU label footprint, rather than adding a flex child
- // or a new header row. The hidden text still establishes the original dimensions.
- if(label){
-  let btn=label.querySelector('.a07-avatar');
-  if(!btn){
-   const node=[...label.childNodes].find(x=>x.nodeType===3&&x.textContent.trimEnd().endsWith('YOU'));
-   if(node){const raw=node.textContent;node.textContent=raw.trimEnd().slice(0,-3);btn=document.createElement('button');btn.type='button';btn.className='a06-power a07-avatar';btn.innerHTML='<span class="a07-avatar-spacer" aria-hidden="true">YOU</span><span class="a07-avatar-art" aria-hidden="true"></span>';label.append(btn);}
-  }
-  if(btn){
-   const ready=a&&(passive(a)?p.tier>=a.tier&&modifiers(p,v.settings.shapes,v.round).size>0:v.phase==='recruit'&&choices(p,v.settings.shapes,v.round).length>0);
-   btn.querySelector('.a07-avatar-art').innerHTML=a?portrait(a):'<span class="a07-avatar-question">?</span>';
-   btn.classList.toggle('a07-avatar-ready',!!ready);btn.title=a?a.name+' · '+(passive(a)?'Passive':a.cost+'g')+' · Tier '+a.tier:'Choose Architect';btn.setAttribute('aria-label',a?'Your Architect: '+a.name+'. View ability':'Choose Architect');
-   btn.onclick=()=>{const live=f86View();if(!live?.me?.architect06)return;live.me.architect06.chosen?powerUI(live):chooseUI(live);};
-  }
+ const a=byId[st.chosen],tools=document.querySelector('.f91board>.f91modes');
+ if(tools&&v.phase==='recruit'){
+  const opts=choices(p,v.settings.shapes,v.round),ready=!!(a&&!passive(a)&&!p.auto&&opts.length),d=f91State();
+  if(d.toolMode==='intersection'&&(!ready||a?.id!=='intersection')){d.toolMode='';d.toolPicks=[];}
+  let btn=tools.querySelector('.a106-architect');if(!btn){btn=document.createElement('button');btn.type='button';btn.className='a106-architect';tools.append(btn);}
+  const selecting=d.toolMode==='intersection';btn.innerHTML=(a?portrait(a):'<span>?</span>')+'<span>'+esc(a?.name||'Architect')+'</span>';
+  btn.classList.toggle('a106-ready',ready&&!selecting);btn.setAttribute('aria-pressed',String(selecting));btn.title=a?a.desc+' · '+(passive(a)?'Passive':a.cost===0?'Free':a.cost+'g')+' · Tier '+a.tier:'Choose Architect';btn.setAttribute('aria-label',a?(a.name+(ready?' power ready':' ability')):'Choose Architect');
+  btn.onclick=()=>{const live=f86View();if(!live?.me?.architect06)return;if(!live.me.architect06.chosen)return chooseUI(live);if(a.id==='intersection'&&ready){d.toolMode=selecting?'':'intersection';d.toolPicks=[];d.p289Selected=null;d.p305Selected=null;f77Render();if(!selecting)f86Note('Intersection · Select two normal shop recruits · 5g total');return;}powerUI(live);};
+  if(selecting){const ids=new Set(opts.flatMap(o=>o.args.ids||[]));const picked=d.toolPicks?.[0]?.id;if(picked&&!ids.has(picked))d.toolPicks=[];tools.closest('.f91board').classList.add('a106-intersection-mode');document.querySelectorAll('.f91board [data-zone="shop"]').forEach(el=>{const u=p.shop[+el.dataset.i];el.classList.toggle('a106-selectable',!!u&&ids.has(u.id));el.classList.toggle('a106-picked',!!u&&d.toolPicks.some(x=>x.id===u.id));});}
  }
  if(a&&v.phase==='recruit'&&v.settings.journey&&!p.architect06.tutorialSeen&&p.architect06.offers.length===1&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend')){shownDraft=v.id;powerUI(v);}
  if(!a){if(v.phase==='recruit'&&shownDraft!==v.id&&!modal&&!document.querySelector('#f06-legend'))chooseUI(v);return;}
@@ -497,6 +499,9 @@ function decorateArena(){
  if(a.id==='arc'&&st.recipes.length){const recipes=st.recipes.map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean);document.querySelectorAll('.f86 [data-zone="shop"]').forEach(el=>{const u=p.shop[+el.dataset.i];if(!u)return;const relevant=recipes.some(d=>corners(u)===d[4]||corners(u)===d[5]||u.co===d[2]&&corners(u)===d[3]&&p245Flip(u)===!!d[7]);el.classList.toggle('a06-relevant',relevant);if(relevant)el.title=(el.title||'')+' · Arcane blueprint match';});}
 }
 f77Title=function(){const r=oldTitle();decorateMenu();return r;};
+const a106Tap=f91Tap,a106Drop=f86Drop;
+f91Tap=function(z,i){const d=f91State();if(d.toolMode!=='intersection')return a106Tap(z,i);const v=f86View(),p=v.me;if(z!=='shop')return f86Note('Choose two normal shop recruits, or tap Intersection to cancel.');const u=p.shop[i],opts=choices(p,v.settings.shapes,v.round);if(p.architect06?.chosen!=='intersection'||p.auto||!u||!opts.some(o=>o.args.ids?.includes(u.id)))return f86Note('Choose an eligible normal shop recruit.');const first=d.toolPicks?.[0]?.id;if(first===u.id){d.toolPicks=[];f77Render();return;}if(first==null){d.toolPicks=[{z:'shop',id:u.id}];f77Render();f86Note('Choose one more normal shop recruit.');return;}const opt=opts.find(o=>o.args.ids?.includes(first)&&o.args.ids?.includes(u.id));if(!opt)return f86Note('Pair no longer available; choose again.');d.toolMode='';d.toolPicks=[];if(!f86Send({act:'architectpower',args:opt.args}))f77Render();};
+f86Drop=function(src,target){if(f91State().toolMode==='intersection')return f86Note('Tap two shop recruits for Intersection, or cancel the mode.');return a106Drop(src,target);};
 f77Render=function(){const r=oldRender();decorateArena();return r;};
 window.addEventListener('formations-legend-closed',decorateArena);decorateMenu();
 const labRender07=f171LabRender;
@@ -510,5 +515,5 @@ f171LabRender=function(){
 };
 const labAction07=p192Action;
 p192Action=function(act){const [kind,side,n]=act.split(',');if(kind==='size'&&![3,5].includes(+n))return;return labAction07(act);};
-window.FormationsArchitects={journeySatisfied,complexity07,complexityLabel07,playableSize07,roster,activeRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
+window.FormationsArchitects={journeySatisfied,complexity07,complexityLabel07,playableSize07,roster,activeRoster,multiplayerRoster,choices,execute,chosen,modifiers,portrait,recipeStatus,affinity07,utility07,archOrder07,cpuPower07:cpuPower,passiveIds,tessellationRate,gradientRates,gradientShares,tierValue07b,arcValue07b,arcNeeds07b,sectionValue07b,affinity07b,archTactical07b,fusionMove07b};
 })();

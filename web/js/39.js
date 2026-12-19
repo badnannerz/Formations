@@ -1,7 +1,7 @@
 
 // Pure: composition-weighted Casal collection, support extension and army-size calibration.
 const R362_COMPONENTS={0:[0],1:[1],2:[1,3],3:[3],4:[0,1],5:[0,3],6:[6],7:[7],8:[8],9:[7,8],11:[6,8],12:[6,7],13:[1,3,3],14:[1,1,3],15:[0,0,1],16:[0,1,1],17:[0,0,3],18:[0,3,3],19:[0,6],20:[3,7]};
-function r362Budget(c){return R359_PRIMARY.has(c)?1:R362_COMPONENTS[c]?.length ? .75:0;}
+function r362Budget(c){return R362_COMPONENTS[c]?.length ? .30:0;}
 function r362Parts(c){const cs=R362_COMPONENTS[c]||[],m=new Map();for(const k of cs)m.set(k,(m.get(k)||0)+r362Budget(c)/cs.length);return [...m];}
 function r362ColorSum(u,b,fn){let total=0;for(const x of r358Donors(u,b)){for(const [co,weight] of r362Parts(x.co)){total+=weight*Math.max(0,Number(fn({...r358Native(x),co}))||0);}}return total;}
 r359Rate=(u,x)=>r362Budget(x.co);
@@ -32,9 +32,9 @@ f122ReviveRates=function(b){const rates=b.map(f122NativeRevive);for(const {l,r,r
 // Primary specialization remains a modest personal advantage, not a requirement.
 R359_ATK=.65;R359_GUARD=.23;
 r359Size=function(u){const n=(u.f148Team||[]).length;return n>=7?2.0:n>=5?1.75:1.2;};
-r359Cap=function(u,b,lo,hi){const ds=r358Donors(u,b),budget=ds.reduce((s,x)=>s+r359Rate(u,x),0);return lo+(hi-lo)*Math.min(1,budget/2)*Math.min(1.15,r359Size(u))*(.65+.35*(ds.filter(x=>R359_PRIMARY.has(x.co)).length/Math.max(1,ds.length)));};
+r359Cap=function(u,b,lo,hi){return lo+(hi-lo)*Math.min(1,r358Donors(u,b).length/2);};
 // Component-weighted counter edge; primary donors have the full 100% weight.
-r359Edge=function(u,v){const family=r350Family(v.co),b=u.f148Team||[],weight=r362ColorSum(u,b,x=>R350_PRIMARY[x.co]===family?1:0);return Math.min(1,weight/Math.max(1,b.length-1))*({2:.40,4:.40,5:.28}[family]||0);};
+r359Edge=function(u,v){return 0;};
 // Use the edge even for non-primary rosters (the legacy wrapper only did so with primary resonance).
 const r362DamageBefore=f97DamageBase148;
 f97DamageBase148=function(u,v,raw,kind,q=0){const r=r362DamageBefore(u,v,raw,kind,q);if(P238_SPEED||u.speedMode||v.speedMode)return r;if(r358Active(u)&&!r359Resonance(u)){const edge=r359Edge(u,v);if(edge){r.amount*=1+edge;r.labels.push('COLLECTED COLOR');}}return r;};
@@ -45,7 +45,7 @@ f99RawCombos=function(b,preview=false){const c=r362CombosBefore(b,preview);if(P2
 const r362SupportCoverage=r351Coverage;
 r351Coverage=function(u,c){const base=r362SupportCoverage(u,c);if(P238_SPEED||u.speedMode)return base;const n=(u.f148Team||[]).length;return Math.min(.65,base*(n===3?.83:n===5?.90:n===7?1.12:1));};
 const r362Guide=f171Color;
-f171Color=function(c){return r362Guide(c)+(c===21?f171Card('Pure · Collector and support extender','<p>Casal collects native abilities from every living eligible ally: 100% primary, 75% other colors. Green = 37.5% Blue + 37.5% Yellow; Purple = 37.5% Red + 37.5% Blue; Orange = 37.5% Red + 37.5% Yellow. Standard supports contribute 75% of their single support identity, two-part hybrids 37.5% of each component, and three-part chromatic tertiaries 50% of the dominant primary plus 25% of the other. Shape powers are copied once per donor at the full donor budget. White and Black benefits apply to Casal and radiate at half inherited strength with usual slot coverage; Brown inheritance lets Casal bridge adjacent distinct ordinary colors. No copying Casal, Rainbow, earned formation powers or outgoing auras. Living donors required; caps apply. Primary-heavy armies still grant personal resonance. Pink and Olive remain personal-only. Speed unchanged.</p>'):'');};
+f171Color=function(c){return r362Guide(c)+(c===21?f171Card('Pure · Adaptive Collector','<p>Casal has a neutral single strike (140/280/420% ATK) and personal Fortification (20/25/30%). No innate splash, primary resonance or copied color matchup multipliers. Each living eligible donor contributes 30% of its native powers, split by its color components. Shape powers are collected once per donor. White and Black powers may radiate at half inherited strength; Brown inheritance can bridge adjacent allies. No recursive borrowing, Casal or Rainbow donors. Collection reduces outgoing attack damage by up to 20%, proportional to occupied living donor slots. Speed is unchanged.</p>'):'');};
 
 // Support component resistance and penetration are inherited at their exact split weights.
 p242Pen=function(u,type=p242Native(u)){const v=r358Pen(u,type);return r358Active(u)?Math.min(.85,v+Math.min(.35,r362ColorSum(u,undefined,x=>r358Pen(x,type)))):v;};
@@ -53,3 +53,7 @@ p242Resistance=function(u,type){const v=r358Res(u,type);return v+(r358Active(u)?
 const r362DirectBefore=f97DamageBase148;
 f97DamageBase148=function(u,v,raw,kind,q=0){const r=r362DirectBefore(u,v,raw,kind,q);if(!r358Active(v)||P238_SPEED||u.speedMode||v.speedMode)return r;const guard=Math.min(.30,r362ColorSum(v,undefined,x=>kind==='direct'?p204Direct(x):kind==='splash'?p204Splash(x):0));if(guard){r.amount*=1-guard;r.labels.push('COLLECTED SUPPORT GUARD');}return r;};
 
+
+// v0.10.35: collection has an opportunity cost, independent of donor color.
+const f1035CollectorDamage=f97DamageBase148;
+f97DamageBase148=function(u,v,raw,kind,q=0){const r=f1035CollectorDamage(u,v,raw,kind,q);if(r358Active(u)){const n=(u.f148Team||[]).length-1,fill=n>0?r358Donors(u).length/n:0;if(fill>0){r.amount*=1-.20*fill;r.labels.push('COLLECTION COST');}}return r;};

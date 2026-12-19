@@ -1,18 +1,19 @@
 /* Formations v0.3: compatible local saves and one previous valid revision. */
 const FormationsSave=(()=>{
- const keys=['rooted:journey:v1','rooted.pure.arena.save.v1','rooted:formations-career:v1','rooted:formation-book:v1','rooted:arcane-collection:v1','rooted:formation-collection:v1','rooted:ow:positions','rooted:ow:discoveries','rooted:ow:zoom','rooted:ow:preview','rooted-pure:rooted-av-v1','rooted-pure:rooted.formations.campaign.v1','rooted.coach','rooted-speed220','rooted-formations-flip','rooted-arena-theme-v1','rooted-journey-music-v1','formations:accessibility:v1','formations:tutorial:v1','formations:advanced-training:v1'];
+ const keys=['rooted:journey:v1','rooted.pure.arena.save.v1','rooted:formations-career:v1','rooted:formation-book:v1','rooted:arcane-collection:v1','rooted:formation-collection:v1','rooted:ow:positions','rooted:ow:discoveries','rooted:ow:zoom','rooted:ow:preview','rooted-pure:rooted-av-v1','rooted-pure:rooted.formations.campaign.v1','rooted.coach','rooted-speed220','rooted-formations-flip','rooted-arena-theme-v1','rooted-journey-music-v1','formations:accessibility:v1','formations:tutorial:v1','formations:advanced-training:v1','formations:practice-arena:v1','formations:arena-options:v1','formations:arena-color-pool:v1','formations:arena-mode:v1','formations:welcome:v1','formations:cpu-auto:v1','formations:counter-history:v1'];
  const prefix='formations:previous:',limit=2e6; let warning='',locked=false,recovered=0;
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  function valid(k,v){if(typeof v!=='string'||v.length>limit)return false;try{
- if(['rooted:ow:zoom','rooted:ow:preview','rooted-formations-flip'].includes(k))return /^[01]$/.test(v);
+ if(['rooted:ow:zoom','rooted:ow:preview','rooted-formations-flip','formations:welcome:v1','formations:cpu-auto:v1'].includes(k))return /^[01]$/.test(v);
  if(k==='rooted.coach')return /^(on|off)$/.test(v);
  if(k==='rooted-arena-theme-v1')return /^(original|grove|prism|mountain|river|astral|citadel|shatter|eternal)$/.test(v);
  if(k.endsWith('campaign.v1'))return /^[0-6]$/.test(v);
- const x=JSON.parse(v);if(!clean(x))return false;if(k==='rooted:formation-book:v1')return Array.isArray(x)&&x.every(y=>typeof y==='string');if(!object(x))return false;
- if(k==='formations:advanced-training:v1')return Number.isInteger(x.completed)&&x.completed>=0&&x.completed<=6;
+ const x=JSON.parse(v);if(!clean(x))return false;if(k==='formations:arena-color-pool:v1')return Array.isArray(x)&&x.every(y=>typeof y==='string');if(k==='rooted:formation-book:v1')return Array.isArray(x)&&x.every(y=>typeof y==='string');if(!object(x))return false;
+ if(k==='formations:arena-mode:v1')return ['architects','support','tertiary','wild'].includes(x.mode);if(k==='formations:advanced-training:v1')return Number.isInteger(x.completed)&&x.completed>=0&&x.completed<=6;
  if(k==='formations:tutorial:v1')return Number.isInteger(x.completed)&&x.completed>=0&&x.completed<=5;
  if(k==='formations:accessibility:v1')return typeof x.colors==='boolean'&&typeof x.large==='boolean';
  if(k==='rooted:journey:v1')return x.schema===1&&object(x.records)&&Number.isInteger(x.unlocked)&&x.unlocked>=1&&x.unlocked<=8&&(!x.checkpoint||game(x.checkpoint.g));
+ if(k==='formations:practice-arena:v1')return x.schema===1&&game(x.g)&&!!x.g.settings.beginner08;
  if(k==='rooted.pure.arena.save.v1')return x.schema===1&&game(x.g)&&!x.g.settings.campaign;
  if(k==='rooted:formations-career:v1')return x.schema===1&&object(x.arena)&&object(x.speed);
  if(k==='rooted:arcane-collection:v1')return object(x.recipes)&&Array.isArray(x.rounds);

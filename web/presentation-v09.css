@@ -154,3 +154,179 @@ html body .r315-menu .r315-art{background-image:linear-gradient(90deg,#030908ef 
 @media(orientation:portrait){html body .r315-menu .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f18-menu-image,none)!important}}
 /* Journey Grove always uses its own artwork regardless of Arena preference. */
 #panel.f78-full:has(.j295-grove){--f17-arena-image:var(--f17-grove-image)}
+
+/* Individual moving projectiles, never a continuous connection between cards. */
+.f20-projectile{pointer-events:none}
+.f20-glyph{filter:drop-shadow(0 0 0.7px var(--f13-color))}
+.f20-splash-impact{stroke:var(--f13-color)}
+.f13-modern .p291-burst,.f13-modern .p241-fx,.f13-modern .p292-strike{display:none!important}
+.f19-fusion-choices{display:flex;gap:8px;margin:10px 0;justify-content:center;flex-wrap:wrap}
+.f19-fusion-shape{min-width:72px;max-width:110px;display:grid;justify-items:center;gap:4px;padding:8px!important;background:#14271d!important;border:1px solid #587664!important}
+.f19-fusion-shape svg{width:48px;height:48px}
+.f19-fusion-shape[aria-pressed=true]{border-color:#e7ce95!important;box-shadow:inset 0 0 0 1px #e7ce95!important}
+.f19-fusion-warning{color:#b6cbbd}
+.f19-fusion-group{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#panel .p219-fuse{color:#f5d78d!important;border:1px solid #c5a45e!important;background:#382d16!important;text-shadow:0 0 6px #f2cd7a88;box-shadow:0 0 7px #c5a45e55!important;white-space:nowrap}
+
+/* Compact, nonblocking upgrade feedback and a persistent lock checklist. */
+.f21-tier-list{display:grid;gap:6px;margin:8px 0;max-height:min(50dvh,380px);overflow:auto;overscroll-behavior:contain}
+.f21-tier-row{padding:8px 10px;border:1px solid #395649;border-radius:6px;background:#0c1914;color:#c8d6ca}
+.f21-tier-row header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.f21-tier-row p{margin:3px 0;font-size:12px;line-height:1.35}
+.f21-tier-row small{color:#a6c5ae}
+.f21-tier-row.current{border-color:#c9ab6c;background:#273023;color:#f5e4ba}
+.f21-tier-row.locked{background:#0b1511;color:#a0b0a6}.f21-tier-row.locked small{color:#c6b5a0}
+.f21-tier-toast{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:19;width:max-content;max-width:86%;box-sizing:border-box;background:#101f1af5;color:#e7ce95;border:1px solid #7e986e;border-radius:7px;padding:8px 12px;pointer-events:none;box-shadow:0 5px 16px #0008;text-align:center}
+.f21-tier-toast b,.f21-tier-toast small{display:block}.f21-tier-toast small{color:#d6e4d8;font-size:11px;line-height:1.35;margin-top:3px}
+
+/* v0.10.5: calm replay and mobile training navigation. */
+#panel.f78-full>.top.a105-tutorial-header{display:flex!important;flex-wrap:wrap!important;gap:3px 6px!important;justify-content:flex-end!important;align-items:center!important;padding:2px 4px!important}
+#panel.f78-full>.top.a105-tutorial-header h2{order:-1;flex:1 1 180px!important;min-width:0!important;word-break:normal!important;overflow-wrap:normal!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,2vw,14px)!important;text-align:left!important;max-width:100%!important}
+#panel.f78-full>.top.a105-tutorial-header button{flex:0 0 auto!important;min-height:26px!important;padding:3px 6px!important;font-size:11px!important;white-space:nowrap!important}
+#panel.f78-full>.top.a105-tutorial-header .p278-menu{display:none!important}
+@media(max-width:520px) and (orientation:portrait){#panel.f78-full>.top.a105-tutorial-header h2{flex:1 0 100%!important;white-space:normal!important;text-align:center!important}#panel.f78-full>.top.a105-tutorial-header{justify-content:center!important}}
+.r315-menu .a105-settings{width:100%;min-width:0;color:#d7e9dd}.r315-menu .a105-settings summary{cursor:pointer;padding:8px 0;font-weight:600}.r315-menu .a105-settings-body{display:grid;gap:7px}.r315-menu .a105-welcome{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:#abc5b3;font-size:12px}.r315-menu .a105-dismiss{padding:3px 6px!important;min-height:24px!important}
+
+/* Auto is opt-in; history shares the round heading, not the army layout. */
+.f86top .a105-history{border:0;background:none;padding:2px 4px;min-height:22px;line-height:1.15;color:inherit;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}.a105-history span{opacity:.8;font-size:.86em}.a105-history:focus-visible{outline:2px solid #d9eeae}.a105-unranked{flex:0 0 100%;text-align:center;color:#f1ce89;font-size:10px;line-height:1.1}.r315-menu .a105-auto-setting{display:flex;align-items:flex-start;gap:8px;text-align:left}.a105-auto-setting input{flex:none;margin:3px 0}.a105-auto-setting small{display:block;color:#abc5b3;font-size:11px;line-height:1.3;margin:3px 0}.a105-auto-notice{color:#f1ce89;font-weight:600;text-align:center}.a105-auto-notice[hidden]{display:none!important}
+/* v0.10.6 — stable game title, always-visible army tools, architect action. */
+html body #panel.f78-full>.top{flex-wrap:wrap!important;gap:3px 5px!important;align-items:center!important}
+html body #panel.f78-full>.top>h2{flex:1 0 auto!important;min-width:min(105px,100%)!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;word-break:normal!important;overflow-wrap:normal!important;font-size:clamp(12px,2vw,16px)!important}
+html body #panel.f78-full>.top>button{flex:0 0 auto!important;white-space:nowrap!important}
+html body #panel .f91board .f86summary{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:3px;overflow:visible!important;white-space:normal!important}
+html body #panel .f91board .f86summary :is(.f99power,.f127optimize){display:inline-flex!important;flex:0 0 auto!important;margin:0!important;white-space:nowrap!important;font-size:clamp(10px,2.6vw,13px)!important;min-height:26px!important}
+html body #panel .f91board .f86summary>.a08-inline-info{flex:1 1 100%;font-size:10px!important}
+html body #panel .f91board>.f91modes:has(.a106-architect){display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:3px!important}
+html body #panel .f91board>.f91modes:has(.a106-architect)>button{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important}
+html body #panel .f91board .a106-architect{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;padding:2px 5px!important;border:1px solid #728a64!important;background:#19291e!important;color:#e4f1d4!important;font-size:10px!important;min-height:28px!important}
+.a106-architect svg{width:26px!important;height:26px!important;flex:none}.a106-architect[aria-pressed=true]{outline:2px solid #e5cc82!important;background:#50411c!important}
+.a106-architect.a106-ready{animation:a106Ready 1.5s ease-in-out infinite alternate;outline:1px solid #c6e69b!important}
+@keyframes a106Ready{from{box-shadow:0 0 2px #a7d58166}to{box-shadow:0 0 10px #d8ef95;background:#36512b}}
+@media(prefers-reduced-motion:reduce){.a106-architect.a106-ready{animation:none;outline:2px solid #c6e69b!important}}
+.a106-intersection-mode [data-zone=shop]:not(.a106-selectable){opacity:.48}.a106-intersection-mode .a106-selectable{outline:1px solid #c6e69b!important;outline-offset:-1px}.a106-intersection-mode .a106-picked{outline:3px solid #f5d78d!important;outline-offset:-3px}
+
+/* Formation celebration follows the deployed army rather than the viewport header. */
+.f159celebration :is(.f159words,.f159halo,.f159spark){left:var(--fx,50%)}
+.f159celebration .f159words{width:min(var(--fw,94vw),660px);animation:a106FormationAtArmy var(--fd) ease-out both;transform:translate(-50%,-50%)}
+.f159celebration .f159light{background:radial-gradient(ellipse 30% 22% at var(--fx,50%) var(--fy),color-mix(in srgb,var(--fc) 20%,transparent),transparent 100%)}
+@keyframes a106FormationAtArmy{0%{opacity:0;transform:translate(-50%,-42%)}12%,78%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-54%)}}
+@media(prefers-reduced-motion:reduce){.f159celebration .f159words{animation:f159reduced var(--fd) linear both;transform:translate(-50%,-50%)}}
+/* 0.10.8 continuous contact-timed combat */
+.b108-flow .f86tile{overflow:visible!important;transition:none!important}
+.b108-flow .f10-unit-health:after,.b108-flow .p291-teamhp:before{transition:none!important}
+.b108-flow .f86tile.b108-ko{pointer-events:none;animation:b108-ko 145ms ease-out forwards!important}
+.b108-flow [data-b108-hit="hit"]>svg{animation:b108-recoil 110ms ease-out!important}
+.b108-flow [data-b108-hit="block"]>svg{filter:drop-shadow(0 0 4px #a4dfff)}
+.b108-flow [data-b108-hit="heal"]>svg{filter:drop-shadow(0 0 5px #a2ffbc)}
+.b108-float{position:absolute;z-index:19;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-30%);animation:b108-rise var(--b108-life,330ms) ease-out both;white-space:nowrap}
+.b108-num{color:#fff0d7;font-weight:900;line-height:1.04;text-shadow:0 1px 3px #000,1px 0 2px #000,-1px 0 2px #000}
+.b108-splash,.b108-counter{color:#ffd39f}.b108-block{color:#a4dcff}.b108-heal,.b108-revive,.b108-buff{color:#9df3c0}.b108-ko.b108-num{color:#ff9b91}
+@keyframes b108-rise{0%{opacity:1;transform:translate(-50%,-20%) scale(1.08)}18%{opacity:1;transform:translate(-50%,-52%) scale(1)}75%{opacity:.95}100%{opacity:0;transform:translate(-50%,-135%)}}
+@keyframes b108-recoil{0%{transform:scale(.89)}45%{transform:scale(1.05)}100%{transform:none}}
+@keyframes b108-ko{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.72)}}
+@media(prefers-reduced-motion:reduce){.b108-flow .f86tile,.b108-flow .f86tile>svg,.b108-float{animation:none!important}}
+.quiet-motion .b108-flow .f86tile,.quiet-motion .b108-flow .f86tile>svg,.quiet-motion .b108-float{animation:none!important}
+
+/* Keep fusion available even on small mobile screens. */
+#panel .p219-fuse{flex:0 0 auto;margin-left:auto;animation:fusionReady1011 1.6s ease-in-out infinite alternate}
+#panel .p219-fusion-locked{color:#e9cb88!important;flex:0 0 auto;margin-left:auto}
+@keyframes fusionReady1011{to{box-shadow:0 0 10px #edcd80aa;filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){#panel .p219-fuse{animation:none}}
+
+/* v0.10.24 tactical research cards */
+.cl24-guide{border-left:3px solid #849d75;padding:7px 10px;margin:8px 0;background:rgba(115,150,98,.09);text-align:left;overflow-wrap:anywhere}.cl24-guide h3,.cl24-guide p{margin:5px 0}.cl24-breakdown{margin:7px 0;text-align:left}.cl24-breakdown h4{margin:8px 0 4px}.cl24-meter{display:grid;grid-template-columns:1fr auto;gap:3px 7px;margin:5px 0;font-size:.85em}.cl24-meter>div{grid-column:1/-1;height:5px;border-radius:5px;background:#303b35;overflow:hidden}.cl24-meter i{display:block;height:100%;background:#90b47d;border-radius:5px}.cl24-breakdown small{white-space:normal;overflow-wrap:anywhere}.cl24-guide small{white-space:normal}
+
+.cl25-mechanisms{border:1px solid #74896d66;padding:7px;border-radius:8px}.cl25-mechanisms button{white-space:normal}.cl25-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(56px,1fr) minmax(60px,1fr);gap:6px;align-items:start;font-size:12px}.cl25-grid>div,.cl25-grid>span{border-top:1px solid #89998744;padding-top:5px;min-width:0;overflow-wrap:anywhere}.cl25-grid small{display:block;font-size:10px;opacity:.8}.cl25-positive{color:#8bcf9b}.cl25-negative{color:#ef9d93}
+
+/* v0.10.27: unmistakable return strike; no additional simulation/replay delay. */
+.b1027-counter-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:17;overflow:visible;filter:drop-shadow(0 0 4px #ffb86c);animation:b1027-counter-fade 190ms ease-out both}
+@keyframes b1027-counter-fade{0%{opacity:1}45%{opacity:.9}100%{opacity:0}}
+.b108-counter{font-weight:850;color:#ffd18a;text-shadow:0 1px 3px #000,0 0 5px #a75f20;letter-spacing:.015em}
+
+/* Explicit Thorns aura: a small slow-moving olive triangle halo, independent of recruit motion. */
+.f86tile>svg:has(.f1029-thorn-ring){overflow:visible!important}
+.f1029-thorn-ring{opacity:.80;animation:f1029ThornPulse 2.8s ease-in-out infinite;pointer-events:none;fill:#a2b35b;stroke:#52622b;stroke-width:.4;filter:drop-shadow(0 0 1px #a4b65d66)}
+.f1029-thorn-spin{transform-box:view-box;transform-origin:50% 50%;animation:f1029ThornSpin 19s linear infinite}
+@keyframes f1029ThornSpin{to{transform:rotate(360deg)}}
+@keyframes f1029ThornPulse{0%,100%{opacity:.48}50%{opacity:.98}}
+.f1029-thorn-badge{position:absolute;left:2px;bottom:15px;z-index:4;pointer-events:none;white-space:nowrap;background:#202a14ed;color:#d9e8a4;border:1px solid #788a42;border-radius:4px;padding:0 2px;font-weight:900;font-size:clamp(7px,1.1vw,9px);line-height:12px;text-shadow:0 1px 2px #101608;letter-spacing:-.25px}
+.f1029-thorn-symbol{font-size:.8em;margin-right:1px;color:#a8bc64}
+.quiet-motion .f1029-thorn-ring,.quiet-motion .f1029-thorn-spin,.f10-static .f1029-thorn-ring,.f10-static .f1029-thorn-spin{animation:none!important}
+@media(prefers-reduced-motion:reduce){.f1029-thorn-ring,.f1029-thorn-spin{animation:none!important}}
+
+.f1029-thorn-inspect{color:#d9e8a4;border-left:2px solid #8ca34f;padding-left:8px;font-size:12px;line-height:1.35}
+
+/* v0.10.30: phase-locked complementary pulses; use static rings for reduced motion. */
+.f86tile>svg:has(.f1030-vamp-ring){overflow:visible!important}
+.f1029-thorn-ring{opacity:1;animation:f1030ThornPulse 4s linear infinite;animation-delay:var(--f1030-phase,0ms)}
+@keyframes f1030ThornPulse{0%,100%{opacity:0}50%{opacity:1}}
+.f1030-vamp-ring{opacity:1;fill:#ff69aa;stroke:#a82461;stroke-width:.45;pointer-events:none;animation:f1030VampPulse 4s linear infinite;animation-delay:var(--f1030-phase,0ms)}
+@keyframes f1030VampPulse{0%,100%{opacity:1}50%{opacity:0}}
+.f1030-vamp-spin,.f1030-vamp-draw{transform-box:view-box;transform-origin:50% 50%}
+.f1030-vamp-spin{animation:f1030VampSpin 19s linear infinite}
+@keyframes f1030VampSpin{to{transform:rotate(-360deg)}}
+.f1030-vamp-draw{animation:f1030VampDraw 4s ease-in-out infinite;animation-delay:var(--f1030-phase,0ms)}
+@keyframes f1030VampDraw{0%,100%{transform:scale(.96)}50%{transform:scale(1.08)}}
+.f1030-vamp-badge{position:absolute;left:2px;bottom:29px;z-index:4;pointer-events:none;white-space:nowrap;background:#36132bee;color:#ffb5d8;border:1px solid #c44c85;border-radius:4px;padding:0 2px;font-weight:900;font-size:clamp(7px,1.1vw,9px);line-height:12px;letter-spacing:-.25px}
+.f86tile:not(:has(.f1029-thorn-badge))>.f1030-vamp-badge{bottom:15px}
+.f1030-vamp-symbol{font-size:.8em;margin-right:1px;color:#ff73af}
+.f1030-vamp-inspect{color:#ffb5d8;border-left:2px solid #c44c85;padding-left:8px;font-size:12px;line-height:1.35}
+:is(.quiet-motion,.f10-static) :is(.f1030-vamp-ring,.f1030-vamp-spin,.f1030-vamp-draw,.f1029-thorn-ring){animation:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.f1030-vamp-ring,.f1030-vamp-spin,.f1030-vamp-draw,.f1029-thorn-ring{animation:none!important;opacity:1}}
+/* In static mode separate the two rings radially, so neither masks the other. */
+:is(.quiet-motion,.f10-static) .f86tile:has(.f1029-thorn-ring) .f1030-vamp-draw{transform:scale(.86)}
+@media(prefers-reduced-motion:reduce){.f86tile:has(.f1029-thorn-ring) .f1030-vamp-draw{transform:scale(.86)}}
+
+/* v0.10.32: bronze shieldlets sit inside the rotating Thorns / vampirism halos. */
+.f86tile>svg:has(.f1032-fortify-ring){overflow:visible!important}
+.f1032-fortify-ring{fill:#c59b67;stroke:#58361c;stroke-width:.65;opacity:.95;pointer-events:none;transform-box:view-box;transform-origin:50% 50%;transform:scale(.87);animation:f1032FortifyPulse 3.2s ease-in-out infinite;filter:drop-shadow(0 0 1px #edc28a)}
+@keyframes f1032FortifyPulse{0%,100%{opacity:.62}50%{opacity:1}}
+.f1032-fortify-badge{position:absolute;right:2px;bottom:15px;z-index:4;pointer-events:none;white-space:nowrap;background:#3b2819ee;color:#f1d3a7;border:1px solid #bb905c;border-radius:4px;padding:0 2px;font-weight:900;font-size:clamp(7px,1.1vw,9px);line-height:12px;letter-spacing:-.25px}
+.f1032-fortify-symbol{color:#edbf82;margin-right:1px}
+.f1032-fortify-inspect{color:#f1d3a7;border-left:2px solid #bb905c;padding-left:8px;font-size:12px;line-height:1.35}
+:is(.quiet-motion,.f10-static) .f1032-fortify-ring{animation:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.f1032-fortify-ring{animation:none!important;opacity:1}}
+/* Aura density: reserve a footer instead of painting ability numbers over attack/HP. */
+.f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:16px!important}
+.f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:27px!important}
+.f86tile>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge){bottom:5px;font-size:clamp(7px,1vw,9px);line-height:9px;padding:0 1px;letter-spacing:-.3px}
+.f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge{bottom:16px}
+.f86tile:not(:has(>.f1029-thorn-badge))>.f1030-vamp-badge{bottom:5px}
+.f86tile:has(.f1029-thorn-ring,.f1030-vamp-ring) .f1032-fortify-ring{transform:scale(.78);filter:none}
+.f86tile:has(.f1029-thorn-ring,.f1030-vamp-ring) .f1032-fortify-ring>path:nth-child(even){display:none}
+.f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:29px!important}
+.f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge{bottom:18px}
+
+/* v0.11.1 — static ruleset motifs, separate from player-selected arena artwork. */
+#f110-mode{border:0!important;padding:0!important;margin:0 0 7px!important;min-width:0;display:grid;gap:6px!important;color:#eaf1eb}
+#f110-mode select[hidden]{display:none!important}
+.f111-kicker{font-size:10px;letter-spacing:.16em;font-weight:700;color:#b7cbbb}
+.f111-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+#f110-mode .f111-mode-card{position:relative;display:flex;align-items:center;gap:7px;min-width:0;width:100%;min-height:50px;padding:7px!important;margin:0!important;text-align:left;border:1px solid color-mix(in srgb,var(--f111-accent) 38%,#162523)!important;border-radius:8px!important;background:linear-gradient(130deg,color-mix(in srgb,var(--f111-accent) 12%,#101b1a),#0b1715)!important;box-shadow:none!important;color:#f3f5f0!important}
+#f110-mode .f111-mode-card[aria-pressed=true]{border:2px solid var(--f111-accent)!important;padding:6px!important;background:linear-gradient(130deg,color-mix(in srgb,var(--f111-accent) 24%,#101b1a),#0b1715)!important}
+#f110-mode .f111-mode-card:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
+.f111-mode-symbol{flex:0 0 29px;width:29px;height:29px;color:var(--f111-accent);display:grid;place-items:center}
+.f111-mode-symbol svg{width:100%;height:100%}
+.f111-mode-copy{display:grid;gap:3px;min-width:0;padding-right:8px}
+.f111-mode-copy strong{font-size:15px;line-height:1.1;color:#f4f5f2;letter-spacing:0}
+.f111-mode-copy>span{font-size:9px;letter-spacing:.08em;font-weight:600;color:var(--f111-accent)}
+.f111-selected{display:none;position:absolute;right:5px;top:3px;font-size:11px;color:var(--f111-accent)}
+.f111-mode-card[aria-pressed=true] .f111-selected{display:block}
+.f111-mode-summary{display:grid;gap:3px;padding:7px 9px;border-left:2px solid var(--f111-accent);background:#0a1715b8;border-radius:0 6px 6px 0;min-width:0}
+.f111-mode-summary strong{font-size:12px;color:#f0f4ed;line-height:1.25}
+#f110-mode .f111-mode-summary small{font-size:11px;color:#d1dfd7;line-height:1.35;white-space:normal}
+.f111-mode-detail{font-size:10px;color:var(--f111-accent);line-height:1.3}
+.r315-menu[data-page=arena][data-f111-mode] .r315-page[aria-label=Arena]>h2{color:var(--f111-accent)!important}
+.r315-menu[data-page=arena][data-f111-mode] #f77solo{border-color:var(--f111-accent)!important;background:color-mix(in srgb,var(--f111-accent) 17%,#10231c)!important;color:#f4fff2!important}
+.r315-menu[data-page=arena][data-f111-mode] .r315-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 22%,color-mix(in srgb,var(--f111-accent) 21%,transparent),transparent 62%)}
+.f86[data-f111-arena] .f77head,.f86[data-f111-arena] .f78combatlog{border-color:color-mix(in srgb,var(--f111-accent) 35%,transparent)}
+.f110-ruleset-label{display:flex!important;justify-content:center;align-items:center;gap:5px;color:var(--f111-accent,#b4cbb9)!important;line-height:1.2;font-weight:600;letter-spacing:.025em}
+.f110-ruleset-label svg{height:14px;width:14px;flex:none}
+@media(max-width:350px){.f111-mode-copy strong{font-size:13px}.f111-mode-symbol{flex-basis:24px;width:24px;height:24px}.f111-mode-copy>span{font-size:8px}}
+@media(orientation:landscape) and (max-height:440px){#f110-mode .f111-mode-card{min-height:44px;padding:5px!important}#f110-mode .f111-mode-card[aria-pressed=true]{padding:4px!important}.f111-mode-summary{padding:5px 7px}.f111-mode-copy strong{font-size:14px}}
+
+.r315-menu[data-page=arena][data-f111-mode] .r315-art{background-image:linear-gradient(90deg,#030908ef 0%,#030908b3 42%,#03090820 80%),var(--f111-mode-art,var(--f18-menu-image,none))!important}
+.r315-menu[data-page=arena][data-f111-mode] .f18-world-label{display:none}
+.r315-menu #f110-mode .f111-mode-card{min-height:48px!important}
+@media(orientation:portrait){.r315-menu[data-page=arena][data-f111-mode] .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f111-mode-art,var(--f18-menu-image,none))!important}}
+@media(orientation:landscape) and (max-height:440px){.r315-menu #f110-mode .f111-mode-card{min-height:44px!important}.r315-menu[data-page=arena] #f77solo{font-size:16px!important;letter-spacing:.01em;line-height:1.25;padding:8px 12px!important}}

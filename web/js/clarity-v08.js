@@ -58,9 +58,9 @@ function decorateSelection(){
  const state=u&&!f77.toolMode?pick.z+':'+u.id:'none';
  if(sum.dataset.a08Selection===state)return;
  sum.dataset.a08Selection=state;
- if(!u||f77.toolMode){sum.textContent=formationData(v).groups.length?'Tap army name to explain formations.':'3 adjacent recruits create formations.';return;}
+ sum.querySelector('.a08-inline-info')?.remove();if(!u||f77.toolMode)return;
  const i=pick.z==='held'?0:f87List(v.me,pick.z).findIndex(q=>q.id===u.id);
- sum.replaceChildren();
+ // Keep the existing Power and Optimize controls when a recruit is selected.
  const btn=actionButton(sum,name(u)+' · Info',false,()=>f86Inspect(pick.z,i));btn.className='a08-inline-info';
 }
 p305SelectionPaint=function(){const r=oldPaint();decorateSelection();return r;};

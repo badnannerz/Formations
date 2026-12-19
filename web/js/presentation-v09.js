@@ -13,14 +13,14 @@
  function previewDialog(){
   const d=document.createElement('dialog');d.className='f12-dialog f12-audition';
   d.setAttribute('aria-labelledby','f12-audition-title');
-  d.innerHTML='<h2 id="f12-audition-title">Sound preview</h2><p>Hear the sampled musical cues against your current music. Effects must be on.</p><div class="f12-preview-grid"></div><p class="f12-preview-status" aria-live="polite"></p><button class="primary f12-close">Back</button>';
+  d.innerHTML='<h2 id="f12-audition-title">Sound preview</h2><p>Hear the reward, battle and gameplay sounds against your current music. Effects must be on.</p><div class="f12-preview-grid"></div><p class="f12-preview-status" aria-live="polite"></p><button class="primary f12-close">Back</button>';
   const status=d.querySelector('.f12-preview-status'),grid=d.querySelector('.f12-preview-grid');
   for(const [label,kind,id,def] of previews){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{
    if(!av.sfx||av.effectsMix===0||av.volume===0){status.textContent='Effects are muted. Adjust the mix in Settings.';return;}
    unlockAudio();if(kind==='recruit')FormationsRecruitFeedback.preview(id,def);else FormationsRewardAudio.preview(id);
    status.textContent='Selected: '+label;
   };grid.append(b);}
-  const more=document.createElement('details');more.innerHTML='<summary>Battle &amp; gameplay sounds</summary><div class="f16-preview-grid"></div>';const extra=more.querySelector('div');for(const name of window.FormationsFullAudio?.names||[]){const b=document.createElement('button');b.type='button';b.textContent=name[0].toUpperCase()+name.slice(1);b.onclick=()=>{if(!av.sfx||!av.effectsMix||!av.volume){status.textContent='Effects are muted. Adjust the mix in Settings.';return;}window.FormationsFullAudio.preview(name);status.textContent='Selected: '+b.textContent;};extra.append(b);}grid.after(more);
+  const more=document.createElement('details');more.innerHTML='<summary>Battle &amp; gameplay sounds</summary><div class="f16-preview-grid"></div>';const extra=more.querySelector('div');for(const name of window.FormationsFullAudio?.names||[]){const b=document.createElement('button');b.type='button';b.textContent=name==='heavy'?'Hard hit':name==='multihit'?'Multihit burst':name[0].toUpperCase()+name.slice(1);b.onclick=()=>{if(!av.sfx||!av.effectsMix||!av.volume){status.textContent='Effects are muted. Adjust the mix in Settings.';return;}window.FormationsFullAudio.preview(name);status.textContent='Selected: '+b.textContent;};extra.append(b);}grid.after(more);
   d.querySelector('.f12-close').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.addEventListener('keydown',e=>e.stopPropagation());document.body.append(d);d.showModal();
  }
  function decorate(){
