@@ -113,3 +113,10 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
  border-color:#9bbea538!important;
  box-shadow:none!important;
 }
+
+/* Do not flash the entire card or roster when crafting/upgrading. Localized
+   silhouette effects and the explicit tier marker remain. */
+:is(html[data-r320-arena=grove] #panel.f78-full:has(.f91board):not(:has(.j294-match)),#panel.f78-full:has(.f91board):has(.j295-grove)) .f91board :is(.f86tile.f86fuseflash,.f86tile.formflash,.p305-tier-flash){animation:none!important;filter:none!important}
+.f16-tier-confirmed{color:var(--f12-gold)!important}
+.f16-tier-up{color:#d9efab;font-size:12px;font-weight:900}
+.f16-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}

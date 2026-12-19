@@ -38,4 +38,6 @@ Multiplayer presentation follow-up (v0.10.1 candidate): shared Grove art/palette
 
 Beginner shop visibility correction: allocate all four opening slots, display all remaining actual shop stock; compact keeper/hold header frees full recruit width. No economy change. Passed full regression in run 50411553496, including fourth-recruit purchase and all four viewports.
 
-Grove combat v0.10.2 follow-up: prevent legacy blue tile background from returning on attack/target; preserve gold/red outlines, shape effects and labels. Original theme unchanged. Verification pending.
+Grove combat v0.10.2 follow-up: prevent legacy blue tile background from returning on attack/target; preserve gold/red outlines, shape effects and labels. Original theme unchanged. Passed run 50417574219.
+
+Follow-up: preserve mounted Grove background during arena redraws; suppress full-card crafting/roster flashes in Grove, add localized tier indicator. Full gameplay audio reuses existing soundtrack-derived samples with immediate synthesized fallback; battle, support, upgrades, shop, movement, ready, round, loss and generic UI cues, independent mixer and extended preview. Automated verification pending; subjective listening and physical-device flicker QA still required.
