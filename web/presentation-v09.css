@@ -154,3 +154,16 @@ html body .r315-menu .r315-art{background-image:linear-gradient(90deg,#030908ef 
 @media(orientation:portrait){html body .r315-menu .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f18-menu-image,none)!important}}
 /* Journey Grove always uses its own artwork regardless of Arena preference. */
 #panel.f78-full:has(.j295-grove){--f17-arena-image:var(--f17-grove-image)}
+
+/* Individual moving projectiles, never a continuous connection between cards. */
+.f20-projectile{pointer-events:none}
+.f20-glyph{filter:drop-shadow(0 0 2px var(--f13-color))}
+.f20-splash-impact{stroke:var(--f13-color)}
+.f13-modern .p291-burst,.f13-modern .p241-fx,.f13-modern .p292-strike{display:none!important}
+.f19-fusion-choices{display:flex;gap:8px;margin:10px 0;justify-content:center;flex-wrap:wrap}
+.f19-fusion-shape{min-width:72px;max-width:110px;display:grid;justify-items:center;gap:4px;padding:8px!important;background:#14271d!important;border:1px solid #587664!important}
+.f19-fusion-shape svg{width:48px;height:48px}
+.f19-fusion-shape[aria-pressed=true]{border-color:#e7ce95!important;box-shadow:inset 0 0 0 1px #e7ce95!important}
+.f19-fusion-warning{color:#b6cbbd}
+.f19-fusion-group{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#panel .p219-fuse{color:#f5d78d!important;border:1px solid #c5a45e!important;background:#382d16!important;text-shadow:0 0 6px #f2cd7a88;box-shadow:0 0 7px #c5a45e55!important;white-space:nowrap}

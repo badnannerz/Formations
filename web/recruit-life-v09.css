@@ -155,3 +155,11 @@ html body #panel .f91board.a08-beginner .f86shoprow{
  grid-area:recruits;grid-template-columns:repeat(var(--count),minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;min-height:94px!important;
 }
 html body #panel .f91board.a08-beginner .f86shoprow .f86tile>svg{flex:0 0 auto!important;width:min(83%,72px)!important;height:auto!important;aspect-ratio:1;max-height:66px!important}
+
+/* Damage floats from the top of the shape, not the card's bottom edge. */
+.f10-readable .f86tile{overflow:visible!important}
+.f10-readable .f10-outcome{left:50%;bottom:auto;top:0;transform:translate(-50%,-15%);z-index:16;gap:0;max-width:none}
+.f10-readable .f10-result{font-size:var(--f20-number-size,12px);line-height:1.05;padding:0 2px;background:transparent;box-shadow:none;border:0;text-shadow:0 1px 3px #000,1px 0 2px #000,-1px 0 2px #000;animation:f20-number-rise var(--f10-ms,160ms) ease-out both}
+@keyframes f20-number-rise{0%{opacity:.9;transform:translateY(0) scale(.92)}25%{opacity:1;transform:translateY(-5px) scale(1.04)}85%{opacity:1;transform:translateY(-19px) scale(1)}100%{opacity:.5;transform:translateY(-24px)}}
+.f10-readable.f10-static .f10-result{animation:none!important}
+@media(prefers-reduced-motion:reduce){.f10-readable .f10-result{animation:none!important}}
