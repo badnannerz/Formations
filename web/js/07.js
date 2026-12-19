@@ -4,17 +4,67 @@ function p219Capacity(p){return f183Limit(p?.combatSlots)+4;}
 'use strict';
 const fuse=f119AutoFuse, action=f77Action, render=f77Render, optimize=f127Optimize;
 let defer=null;
-function preview(p){const q={board:p.board.slice()},g={uid:Math.max(0,...q.board.map(u=>u.id)),round:0};return window.f06EvolutionScope ? window.f06EvolutionScope(p,()=>fuse(g,q)) : fuse(g,q);}
+// Color-based fusion applies to current Arena rules, including Beginner and
+// training. Authored Journey puzzles and legacy rules retain their recipes.
+const marked=p=>p?.evolutionRules06===1;
+const rules=p=>marked(p)?p:p?.tier===undefined?window.f06EvolutionPlayer?.():null;
+function eligible(p){
+ if(!marked(p))return [];
+ const out=[],seen=new Set(),b=p.board.slice().sort((a,b)=>a.id-b.id);
+ for(const lv of [2,1]){
+  if(p.tier<(lv===1?2:4))continue;
+  for(const flip of [false,true]){
+   const pool=b.filter(u=>u.lv===lv&&p245Flip(u)===flip);
+   for(const co of [...new Set(pool.map(u=>u.co))].sort((a,b)=>a-b)){
+    const own=pool.filter(u=>u.co===co),wild=co===10?[]:pool.filter(u=>u.co===10);
+    if(own.length+wild.length<3||!own.length)continue;
+    const trio=own.concat(wild).slice(0,3).sort((a,b)=>a.id-b.id);
+    const ids=trio.map(u=>u.id),k=ids.join(':')+':'+co+':'+lv+':'+Number(flip);
+    if(seen.has(k))continue;seen.add(k);out.push({trio,ids,co,lv:lv+1,key:k});
+   }
+  }
+ }
+ return out;
+}
+function resultUnit(p,offer,keep){
+ const chosen=offer.trio.find(u=>u.id===keep);if(!chosen)return null;
+ const copies=offer.trio.map(u=>({...u,sh:chosen.sh}));
+ const lead=copies.findIndex(u=>u.co===offer.co);
+ if(lead>0)copies.unshift(copies.splice(lead,1)[0]);
+ return window.f06EvolutionScope(p,()=>f80Fusion(copies,0,copies.map(u=>u.id),'average'));
+}
+function perform(g,p,offer,keep){
+ const u=resultUnit(p,offer,keep);if(!u)return null;
+ const i=p.board.findIndex(x=>offer.ids.includes(x.id));if(i<0)return null;
+ u.id=++g.uid;p.board=f80BoardAfter(p.board,i,offer.ids,u);
+ return {...u,i,rule:offer.trio.some(x=>x.co===10)&&offer.co!==10?'WILDCARD':'COLOR MATCH',trio:offer.trio};
+}
+function report(g,p,events){
+ p.fuseFlashIds=events.map(e=>e.id);p.fusionEvents=events;p.fusionRound=g.round;
+ p.lastAutoFuse=events.length?events.map(e=>(e.lv===2?'GOLD':'PLATINUM')+' '+F77_CO[e.co]+' · '+p245Name(e)).join(' · '):'';
+ return events;
+}
+function colorAuto(g,p,r){
+ const events=[];const proxy=marked(p)?p:{...p,tier:r.tier,evolutionRules06:1};
+ for(let n=0;n<20;n++){const offer=eligible(proxy)[0];if(!offer)break;
+  const keep=offer.trio.slice().sort((a,b)=>F83_CORNERS[b.sh]-F83_CORNERS[a.sh]||a.id-b.id)[0].id;
+  const event=perform(g,proxy,offer,keep);if(!event)break;events.push(event);
+ }
+ p.board=proxy.board;return report(g,p,events);
+}
+function preview(p){if(marked(p))return eligible(p).map(e=>({...resultUnit(p,e,e.trio[0].id),trio:e.trio,offer:e}));const q={board:p.board.slice()},g={uid:Math.max(0,...q.board.map(u=>u.id)),round:0};return window.f06EvolutionScope ? window.f06EvolutionScope(p,()=>fuse(g,q)) : fuse(g,q);}
 function key(p){return p.board.map(u=>[u.id,u.sh,u.co,u.lv,u.n,+!!u.flip245].join(':')).join('|');}
 f119AutoFuse=function(g,p){
  if(defer&&defer.g===g&&defer.p===p){p.fusionEvents=[];p.fuseFlashIds=[];p.lastAutoFuse='';return [];}
- return fuse(g,p);
+ const r=rules(p);return marked(r)?colorAuto(g,p,r):fuse(g,p);
 };
 f77Action=function(g,side,m){
  const p=g.p[side];if(!p)return false;
  if(m.act==='confirmfusion'){
   if(g.phase!=='recruit'||p.ready||p.auto||p.hp<=0||side>=g.humans||m.boardKey!==key(p))return false;
-  const before=p.board.slice(),events=fuse(g,p);if(!events.length)return false;
+  const before=p.board.slice();let events;
+  if(marked(p)){const offer=eligible(p).find(e=>e.key===m.offerKey);if(!offer||!offer.ids.includes(m.keep))return false;const event=perform(g,p,offer,m.keep);if(!event)return false;events=report(g,p,[event]);}
+  else events=fuse(g,p);if(!events.length)return false;
   if(p.buildLog)f134Append(p,{action:'confirmfusion',text:'You: Confirmed fusion',fusions:events.map(e=>`${e.trio.map(f87Name).join(' + ')} → ${f87Name(e)}`),formations:f140FormationChanges(f183Active(before,g.settings.shapes),f183Active(p.board,g.settings.shapes))});return true;
  }
  // The host enforces the same rule for local and remote humans. Planner previews use
@@ -34,6 +84,7 @@ f127Optimize=function(b,limit=7){
  return {board:best,before,after,checked,approx:true,moved:best.some((u,i)=>u!==b[i])};
 };
 function ask(v,events,signature){
+ if(marked(v.me))return askColor(v,events,signature);
  const p=v.me,cap=f183Limit(v.settings.shapes),current=f183Active(p.board,cap),activeIds=new Set(current.map(u=>u.id));
  const touches=events.some(e=>e.trio.some(u=>activeIds.has(u.id)));
  const lines=events.map(e=>`<div class="p219-fusion-line"><div>${e.trio.map(u=>f77Shape(u)).join('')} <b>→</b> ${f77Shape(e)}</div><small>${esc(f87Name(e))} · ${e.lv===2?'Gold':'Platinum'}</small></div>`).join('');
@@ -41,6 +92,20 @@ function ask(v,events,signature){
  if(!el)return;
  el.querySelector('[data-p219-keep]').onclick=()=>el.remove();
  el.querySelector('[data-p219-fuse]').onclick=()=>{const now=f86View();if(now.id!==v.id||now.round!==v.round||key(now.me)!==signature){el.remove();f86Note('Army changed; review fusion again.');return;}el.remove();f86Send({act:'confirmfusion',boardKey:signature});};
+}
+function askColor(v,events,signature){
+ let index=0,keep=events[0].offer.trio[0].id;
+ const el=f86Dialog('<h3>Fusion ready</h3><div class="f19-fusion-group"></div><p>Choose the shape to keep. Three matching colors become one evolved recruit. Rainbow can fill a missing color slot.</p><div class="f19-fusion-choices"></div><small class="f19-fusion-warning">The result occupies the leftmost ingredient slot. Your formation may change.</small><div class="p219-choice"><button data-p219-keep>Keep separate</button><button class="primary" data-p219-fuse>Fuse now</button></div>');
+ if(!el)return;
+ function draw(){
+  const e=events[index].offer,group=el.querySelector('.f19-fusion-group'),choices=el.querySelector('.f19-fusion-choices');
+  group.replaceChildren();const title=document.createElement('b');title.textContent=F77_CO[e.co]+' · '+(e.lv===2?'Gold':'Platinum');group.append(title);
+  if(events.length>1){const select=document.createElement('select');select.setAttribute('aria-label','Fusion group');events.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=F77_CO[x.offer.co]+' '+(x.offer.lv===2?'Gold':'Platinum');select.append(o);});select.value=index;select.onchange=()=>{index=Number(select.value);keep=events[index].offer.trio[0].id;draw();};group.append(select);}
+  choices.replaceChildren();const shapes=new Set();
+  for(const u of e.trio){if(shapes.has(u.sh))continue;shapes.add(u.sh);const b=document.createElement('button'),next=resultUnit(v.me,e,u.id);b.type='button';b.className='f19-fusion-shape';b.dataset.keep=String(u.id);b.setAttribute('aria-pressed',String(u.id===keep));b.innerHTML=f77Shape(next)+'<small>'+esc(p245Name(next))+'</small>';b.onclick=()=>{keep=u.id;draw();};choices.append(b);}
+ }
+ draw();el.querySelector('[data-p219-keep]').onclick=()=>el.remove();
+ el.querySelector('[data-p219-fuse]').onclick=()=>{const now=f86View();if(now.id!==v.id||now.round!==v.round||key(now.me)!==signature){el.remove();f86Note('Army changed; review fusion again.');return;}el.remove();f86Send({act:'confirmfusion',boardKey:signature,offerKey:events[index].offer.key,keep});};
 }
 function layout(root,v){
  const party=root.querySelector('.f86party');if(!party||party.closest('.p219-army'))return;
@@ -56,7 +121,7 @@ f77Render=function(){render();const v=f77&&f86View(),root=document.querySelector
  const btn=document.createElement('button');btn.className='p219-fuse';btn.textContent='✦ Fusion ready';btn.onclick=()=>ask(v,events,signature);label.append(btn);
  // Closing or declining leaves the recruits separate. Only a different board
  // triggers another automatic warning; the explicit button stays available.
- const seen=v.id+':'+signature;if(f77.p219Seen!==seen){f77.p219Seen=seen;ask(v,events,signature);}
+ if(marked(p)){const seen=f77.f19Seen||(f77.f19Seen=new Set());const novel=events.some(e=>!seen.has(e.offer.key));for(const e of events)seen.add(e.offer.key);if(novel)ask(v,events,signature);}else{const seen=v.id+':'+signature;if(f77.p219Seen!==seen){f77.p219Seen=seen;ask(v,events,signature);}}
 };
-window.p219Test={preview,key,capacity:p219Capacity};
+window.p219Test={preview,key,capacity:p219Capacity,eligible,resultUnit};
 })();

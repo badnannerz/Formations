@@ -13,6 +13,7 @@ const oldNew=f89New,oldAction=f77Action,oldPlan=f123CPUPlan,oldFusion=f80Fusion,
 const oldMerge=f121Merge,oldAdjust=p244Adjusted,oldSplit=f87Split,oldCost=f111MergeCost,oldAdjustCost=p259AdjustCost;
 const oldRender=f77Render,oldTap=f91Tap,oldGuide=f171Economy,oldName=f89Name;
 window.f06EvolutionScope=withPlayer;
+window.f06EvolutionPlayer=current;
 f89New=function(settings,humans=1,seed){
  const g=oldNew(settings,humans,seed);
  if(!settings?.journey&&!settings?.campaign&&document.documentElement.dataset.ruleset==='pure'){
@@ -25,7 +26,7 @@ f89New=function(settings,humans=1,seed){
 };
 f80Fusion=function(b,i,ids,mode){const p=current();if(marked(p)&&p.tier<fusionTier((b[i]?.lv??0)+1))return null;return oldFusion(b,i,ids,mode);};
 f119AutoFuse=function(g,p){return marked(p)?withPlayer(p,()=>oldAutoFuse(g,p)):oldAutoFuse(g,p);};
-f127SafeOrder=function(b){const p=current();if(!marked(p))return oldSafe(b);return !b.some((u,i)=>u.lv<3&&i+2<b.length&&p.tier>=fusionTier(u.lv+1)&&f110FusionCompatible(b.slice(i,i+3)));};
+f127SafeOrder=function(b){const p=current();if(!marked(p))return oldSafe(b);return true;};
 f111MergeCost=function(kind='shape',a,b){const raw=oldCost(kind,a,b);if(!marked(current())||!a||!b||!Number.isFinite(raw))return raw;const high=Math.max(a.lv,b.lv),low=Math.min(a.lv,b.lv);if(high===1)return raw;return (high===3?({1:8,2:7,3:6}[low]):({1:4,2:3}[low]))+(p283Scope(kind,a,b)==='shape+color'?2:0)+(high===3&&['shape','shape+color'].includes(p283Scope(kind,a,b))?Math.floor((F83_CORNERS[(a.lv>=b.lv?b:a).sh]-1)/3):0);};
 p259AdjustCost=function(delta,u){if(marked(current())){if(u?.lv===3)return delta===1?9:delta===-1?5:Infinity;if(u?.lv===2)return delta===1?5:delta===-1?3:Infinity;}return oldAdjustCost(delta,u);};
 f121Merge=function(p,z,i,j,op='add',kind='shape'){const l=f87List(p,z),lv=Math.max(l?.[i]?.lv??1,l?.[j]?.lv??1);if(marked(p)&&p.tier<modificationTier(lv))return null;return withPlayer(p,()=>oldMerge(p,z,i,j,op,kind));};

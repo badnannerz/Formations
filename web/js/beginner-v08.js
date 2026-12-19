@@ -58,7 +58,7 @@ function hint(v){
  if(!n)return 'Recruit at least one shape before battling.';
  if(p.tier===1&&v.round>=3&&p.gold>=f77Upgrade(p))return 'Upgrade to Tier 2 to unlock Gold fusion.';
  if(p.tier===2&&p.board.some(u=>u.lv===2))return 'Gold recruit created! Keep three fighters deployed.';
- if(p.tier===2&&p.gold>=3)return 'Three identical normal recruits can fuse into Gold at Tier 2.';
+ if(p.tier===2&&p.gold>=3)return 'Three same-color normal recruits can fuse into Gold at Tier 2.';
  if(n===3)return 'Your army is full. Arrange your shapes, then tap Ready.';
  return 'Tap Ready to battle. Recruit more shapes next round.';
 }
