@@ -1,0 +1,180 @@
+name: Publish Formations v0.13.8.1 public beta
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formations-web-import
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && ((github.event_name == 'release' && github.event.release.tag_name == 'v0.13.8.1-web-import') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download exact approved beta ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v0.13.8.1-web-import --repo "$GITHUB_REPOSITORY" --pattern Formations-v0.13.8.1.zip --dir "$RUNNER_TEMP"
+          echo "ecf429fe3b72902100e255155c83ee3360cdf3b74a61a2c3513a6113401deabb  $RUNNER_TEMP/Formations-v0.13.8.1.zip" | sha256sum -c -
+      - name: Verify web and prepare matching Android assets
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,zipfile,hashlib,json,re,shutil,stat
+          from pathlib import Path,PurePosixPath
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          out=tmp/'formations-verified-web'
+          out.mkdir()
+          with zipfile.ZipFile(tmp/'Formations-v0.13.8.1.zip') as z:
+              assert z.testzip() is None
+              names=z.namelist()
+              assert len(names)==len(set(names))==130
+              for info in z.infolist():
+                  p=PurePosixPath(info.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and not info.is_dir()
+                  assert not stat.S_ISLNK(info.external_attr >> 16)
+                  assert '\\' not in info.filename
+              z.extractall(out)
+          assert 'Formations v0.13.8.1</title>' in (out/'index.html').read_text()
+          assert "'r315-ver','v0.13.8.1'" in (out/'js/18.js').read_text()
+          sw=(out/'sw.js').read_text()
+          assert "formations-offline-v0.13.8.1" in sw
+          assert "hit.redirected&&r.redirect!=='follow'" in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={f.relative_to(out).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in out.rglob('*') if f.is_file() and f!=out/'sw.js'}
+          assert len(hashes)==129 and hashes==actual
+          assert len([f for f in actual if f.endswith(('.mp3','.wav','.ogg'))])==43
+          assert max(f.stat().st_size for f in out.rglob('*') if f.is_file())<25*1024*1024
+          current=(Path('web')/'index.html').read_text()
+          version=tuple(map(int,re.search(r'<title>Formations v(\d+(?:\.\d+){2,3})</title>',current).group(1).split('.')))
+          assert version<=(0,13,8,1), 'Refusing to overwrite a newer release'
+          shutil.rmtree('web')
+          shutil.copytree(out,'web')
+          for name in ('prepare.py','configure-android.py','package.json'):
+              p=Path('mobile')/name
+              s=p.read_text().replace('0.12.0','0.13.8.1')
+              if name=='configure-android.py':
+                  s=s.replace('versionCode 15','versionCode 16')
+                  assert 'versionCode 16' in s
+              assert '0.13.8.1' in s
+              p.write_text(s)
+          print('Exact verified web payload and matching Android version configuration')
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          find "$RUNNER_TEMP/native-preflight" -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Commit and publish exact web beta
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- web mobile/prepare.py mobile/configure-android.py mobile/package.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified Formations v0.13.8.1 web beta and native configuration"
+            git push origin HEAD:main
+          fi
+          commit="$(git rev-parse HEAD)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/web-release"
+          cp "$RUNNER_TEMP/Formations-v0.13.8.1.zip" "$RUNNER_TEMP/web-release/Formations-v0.13.8.1-itch.zip"
+          cd "$RUNNER_TEMP/web-release"
+          sha256sum Formations-v0.13.8.1-itch.zip > SHA256SUMS-web.txt
+          if gh release view v0.13.8.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.13.8.1" --jq .object.sha)" = "$commit"
+            gh release upload v0.13.8.1 ./* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v0.13.8.1 ./* --repo "$GITHUB_REPOSITORY" --target "$commit" --prerelease --title 'Formations v0.13.8.1 public beta' --notes 'Reworked shape identities, Arcane recipes across Arena rulesets, fusion equivalency analyzer, updated CPU and Gradient, visual combat feedback and balance tuning. Web ZIP is itch-ready. Android debug APK is for sideload testing only; export progress before replacing a differently signed APK. Live internet multiplayer and physical-device testing remain outstanding.'
+          fi
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.web.outputs.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager_path="$(command -v sdkmanager || true)"
+          if [ -z "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          fi
+          test -x "$sdkmanager_path"
+          "$sdkmanager_path" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Bundle tested game and generate native project
+        run: |
+          set -euo pipefail
+          python3 prepare.py
+          find www -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node ../migration/v03/test-save.cjs www
+          npm install --no-audit --no-fund
+          npx cap add android
+          python3 configure-android.py
+          npx cap sync android
+      - name: Compile debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+      - name: Verify APK signature and exact bundled assets
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.13.8.1-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.13.8.1-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.13.8.1-debug.apk | tee /tmp/formations-badging.txt
+          grep -q "package: name='com.badnannerz.formations' versionCode='16' versionName='0.13.8.1'" /tmp/formations-badging.txt
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('output/Formations-v0.13.8.1-debug.apk') as z:
+              for f in Path('www').rglob('*'):
+                  if f.is_file():
+                      assert z.read('assets/public/'+f.relative_to('www').as_posix())==f.read_bytes(),f
+              assert b'Formations v0.13.8.1</title>' in z.read('assets/public/index.html')
+              assert b"'r315-ver','v0.13.8.1'" in z.read('assets/public/js/18.js')
+              assert z.testzip() is None
+          PY
+          (cd output && sha256sum Formations-v0.13.8.1-debug.apk > SHA256SUMS-android.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.13.8.1-debug
+          path: mobile/output/*
+          if-no-files-found: error
+      - name: Publish APK alongside matching web release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.13.8.1" --jq .object.sha)" = "${{ needs.web.outputs.commit }}"
+          gh release upload v0.13.8.1 output/* --clobber --repo "$GITHUB_REPOSITORY"
