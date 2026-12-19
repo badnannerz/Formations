@@ -1,6 +1,7 @@
 /* Thorns UI only: show explicit sources, living aura recipients and recorded frame values. */
 (()=>{
  'use strict';
+ let renderMemo=null;const oldRender=f77Render;f77Render=function(){const prior=renderMemo;renderMemo=new Map();try{return oldRender.apply(this,arguments);}finally{renderMemo=prior;}};
  const oldTile=f86Tile,NS='http://www.w3.org/2000/svg';
  const escAttr=x=>esc(String(x));
  const triangles=Array.from({length:12},(_,i)=>`<polygon points="24,-4.2 21.8,0.5 26.2,0.5" transform="rotate(${i*30} 24 24)"/>`).join('');
@@ -12,10 +13,10 @@
  function decorate(html,x){if(!x)return html;return html.replace('</svg>',ring()+'</svg>'+badge(x)).replace(/aria-label="([^"]*)"/,(_,v)=>`aria-label="${v} · Thorns: ${escAttr(describe(x))}"`);}
  function previewBoth(u,zone){
   if(!u||u.speedMode||P238_SPEED)return null;
-  let board=[u];try{if((zone==='party'||zone==='rival')&&!u.reserve107){const v=f86View();const b=f183Active((zone==='party'?v?.me?.board:v?.other?.prev)||[],v?.settings?.shapes);if(b.some(x=>String(x.id)===String(u.id)))board=b;}}catch(_){}
+  let board=[u],shared=false;const cached=renderMemo?.get(zone);if(cached?.has(String(u.id))&&!u.reserve107)return cached.get(String(u.id));try{if((zone==='party'||zone==='rival')&&!u.reserve107){const v=f86View();const b=f183Active((zone==='party'?v?.me?.board:v?.other?.prev)||[],v?.settings?.shapes);if(b.some(x=>String(x.id)===String(u.id))){board=b;shared=true;}}}catch(_){}
   // Reconstruct opening formation metadata on copies, never touch the actual recruits.
   const opening=f77Combos(board),counts=f117Counts(board),team=board.map((q,i)=>({...q,h:Math.max(1,q.h||1),stack:counts[i]||1,startStack:counts[i]||1,order:i*100,tribe:{...(opening.groups.find(g=>g.tribe!==undefined&&g.ix.includes(i))?.bonus||{})},perks:f97Perks(opening.groups,i),dual:opening.groups.find(g=>g.dual&&g.ix.includes(i)),grand:opening.groups.find(g=>g.grand&&g.ix.includes(i)),f149Enemy:{}}));
-  for(const q of team)q.f148Team=team;p261Init([team],[opening]);const unit=team.find(q=>String(q.id)===String(u.id));return {thorn:f1029ThornInfo(unit,team),vamp:f1030VampInfo(unit,team),fortify:f1032FortifyInfo(unit,team)};
+  for(const q of team)q.f148Team=team;p261Init([team],[opening]);const info=q=>({thorn:f1029ThornInfo(q,team),vamp:f1030VampInfo(q,team),fortify:f1032FortifyInfo(q,team)});if(shared&&renderMemo){const all=new Map(team.map(q=>[String(q.id),info(q)]));renderMemo.set(zone,all);return all.get(String(u.id));}return info(team.find(q=>String(q.id)===String(u.id)));
  }
  const preview=(u,z)=>previewBoth(u,z)?.thorn||null;
  const drops=Array.from({length:10},(_,i)=>`<path d="M24 1 C23 -1 21.7 -2.7 21.7 -4.2 A2.3 2.3 0 0 1 26.3 -4.2 C26.3 -2.7 25 -1 24 1Z" transform="rotate(${i*36} 24 24)"/>`).join('');
@@ -36,5 +37,7 @@
  function sync(tile,x){if(!tile)return;const art=tile.querySelector(':scope > svg');if(!art)return;const existing=art.querySelector('.f1029-thorn-ring'),b=tile.querySelector(':scope > .f1029-thorn-badge');if(!x){existing?.remove();b?.remove();const a=tile.getAttribute('aria-label');if(a?.includes(' · Thorns:'))tile.setAttribute('aria-label',a.split(' · Thorns:')[0]);return;}if(!existing)art.insertAdjacentHTML('beforeend',ring());const key=JSON.stringify(x);if(!b){tile.insertAdjacentHTML('beforeend',badge(x));}else if(b.dataset.thornKey!==key){b.innerHTML=`<span class="f1029-thorn-symbol">▲</span>${label(x)}`;b.title=describe(x);}const node=tile.querySelector(':scope > .f1029-thorn-badge');if(node)node.dataset.thornKey=key;const a=(tile.getAttribute('aria-label')||'').split(' · Fortification:')[0].split(' · Vampirism:')[0];tile.setAttribute('aria-label',a.split(' · Thorns:')[0].split(' · '+describe(x))[0]+' · Thorns: '+describe(x));}
  const oldInspect=f86Inspect;
  f86Inspect=function(zone,i){const result=oldInspect.apply(this,arguments);try{const v=f86View(),u=zone==='party'?v.me.board[i]:zone==='shop'?v.me.shop[i]:zone==='held'?v.me.held:zone==='rival'?v.other.prev[i]:null,both=u&&previewBoth(u,zone),x=both?.thorn,d=document.querySelector('.f86dialog');if(x&&d){const n=document.createElement('p');n.className='f1029-thorn-inspect';n.textContent='▲ Thorns: '+describe(x);(d.querySelector('.f86inspecthead')||d.querySelector('.f86top'))?.after(n);}if(both?.vamp&&d){const n=document.createElement('p');n.className='f1030-vamp-inspect';n.textContent='♥ Vampirism: '+vampDescribe(both.vamp);(d.querySelector('.f86inspecthead')||d.querySelector('.f86top'))?.after(n);}if(both?.fortify&&d){const n=document.createElement('p');n.className='f1032-fortify-inspect';n.textContent='⛨ Fortification: '+fortifyDescribe(both.fortify);(d.querySelector('.f86inspecthead')||d.querySelector('.f86top'))?.after(n);}}catch(_){}return result;};
- window.FormationsThorns=Object.freeze({preview,describe,sync,previewBoth,syncVamp,vampDescribe,syncFortify,fortifyDescribe});
+ function ariaFromBadges(tile){if(!tile)return;const base=(tile.getAttribute('aria-label')||'').split(/ · (?:Thorns|Vampirism|Fortification):/)[0];const fields=[['.f1029-thorn-badge','Thorns'],['.f1030-vamp-badge','Vampirism'],['.f1032-fortify-badge','Fortification']].map(([q,n])=>{const b=tile.querySelector(':scope > '+q);return b?' · '+n+': '+b.title:'';});const next=base+fields.join('');if(tile.getAttribute('aria-label')!==next)tile.setAttribute('aria-label',next);}
+ const withAria=fn=>(tile,x)=>{fn(tile,x);ariaFromBadges(tile);};
+ window.FormationsThorns=Object.freeze({preview,describe,sync:withAria(sync),previewBoth,syncVamp:withAria(syncVamp),vampDescribe,syncFortify:withAria(syncFortify),fortifyDescribe});
 })();

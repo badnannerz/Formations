@@ -9,7 +9,7 @@ const entries=[
 ['Origin',2,1,'Refresh with two guaranteed normal Circles.','M48 15A33 33 0 1 0 48 81A33 33 0 1 0 48 15M48 36A12 12 0 1 0 48 60A12 12 0 1 0 48 36'],
 ['Apex',1,2,'Refresh with a normal recruit of the highest unlocked corner count.','M10 77L48 13 86 77ZM24 77L48 38 72 77M38 77L48 61 58 77'],
 ['Horizon',1,1,'Discount your next shop upgrade this round by 3g, minimum 1g.','M9 56H87M19 65H77M29 74H67M25 56A23 23 0 0 1 71 56M48 12V22M19 25L27 33M77 25L69 33'],
-['Intersection',5,1,'Buy two selected normal shop recruits together for 5g.','M37 13A28 28 0 1 0 37 69A28 28 0 1 0 37 13M59 27A28 28 0 1 0 59 83A28 28 0 1 0 59 27'],
+['Intersection',5,2,'Buy two selected normal shop recruits together for 5g.','M37 13A28 28 0 1 0 37 69A28 28 0 1 0 37 13M59 27A28 28 0 1 0 59 83A28 28 0 1 0 59 27'],
 ['Prism',2,1,'Recolor a normal recruit to a primary; secondary colors cost 3g at T3.','M48 12L82 36 69 78H27L14 36ZM48 12V56M14 36L48 56 82 36M48 56V78'],
 ['Eclipse',4,3,'Recolor a normal recruit to Black or White.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M48 12Q12 48 48 84'],
 ['Dilation',4,2,'Add one corner to every shop recruit below ten; evolved crafting gates apply.','M48 9L87 48 48 87 9 48ZM48 25L71 48 48 71 25 48ZM48 40L56 48 48 56 40 48ZM48 9V25M87 48H71M48 87V71M9 48H25'],
@@ -313,7 +313,7 @@ function archTactical07b(g,side,buy=false){
 function fusionMove07b(g,side){
  if(g.settings?.fusionEnabled1020===false)return false;
  const p=g.p[side],b=p.board,n=g.settings.shapes;if(!ai07b(g)||p.ready||p.tier<2)return false;
- const keys=new Set(b.filter(u=>u.lv<3&&u.co!==10&&p.tier>=(u.lv===2?4:2)).map(u=>[u.sh,u.co,u.lv].join(':')));
+ const keys=new Set(b.filter(u=>u.lv<3&&u.co!==10&&p.tier>=f113FusionTier(p,u.lv+1)).map(u=>[u.sh,u.co,u.lv].join(':')));
  for(const key of keys){
   const [sh,co,lv]=key.split(':').map(Number),matching=b.filter(u=>u.sh===sh&&u.lv===lv&&(u.co===co||u.co===10));
   if(matching.length<3)continue;
@@ -363,12 +363,29 @@ function utility07(g,p,a,o,b,target,enemy){
  switch(a.id){
  case 'horizon':return ai07b(g)?tierValue07b(g,p,b):Number.isFinite(oldUpgrade(p))&&p.gold>=oldUpgrade(p)-2?6:0;
  case 'spectrum':{const c=x.color,stock=shop.filter(q=>q.co===c&&normal(q)),need=board.filter(q=>q.co===c&&q.lv<3).reduce((v,q)=>v+1+matching(q),0);return p.gold>=o.cost+3&&!stock.some(q=>matching(q)>0)&&need>0&&(c===target||need>=3)?Math.min(5,1+need):0;}
- case 'apex':return p.tier>=3&&p.gold>=o.cost+3&&!shop.some(q=>corners(q)===maxShape(p))&&(b.length>=n||p.hp<30)&&(p.cpuStyle06!=='platinum'||b.some(q=>q.lv===3))?2:0;
+ case 'apex':{ // Use the ability from its actual unlock, but never reroll a valuable fusion offer.
+  if(p.tier<2||p.gold<o.cost+3||p.frozen||shop.some(q=>corners(q)===maxShape(p)||matching(q)>=2)||p.cpuStyle06==='platinum'&&!b.some(q=>q.lv===3))return 0;
+  const upgrade=oldUpgrade(p);if(b.length===n&&p.tier<(p.tierCap??6)&&g.round>=f119TierTarget(p,g)&&p.gold>=upgrade&&p.gold-o.cost<upgrade)return 0;
+  // Respect both shape plans and fusion ingredients already in the shop.
+  if(shop.some(q=>q.lv>=2||matching(q)>=1&&q.co!==10))return 0;
+  if(b.length<n&&shop.some(q=>corners(q)>=maxShape(p)-1))return 0;
+  return 2;
+ }
  case 'intersection':{const picks=shop.filter(q=>x.ids.includes(q.id));if(picks.length!==2)return 0;const v=picks.reduce((v,q)=>v+Math.min(2,matching(q))+(focus(q)?1:0),0);return b.length<n?4+v:v>=2?1+v:0;}
+ case 'radius':{
+  if(!u||p.gold<o.cost+(x.z==='shop'?f102Cost(u):0))return 0;
+  const next=fresh(u,corners(u)+2),before=matching(u),after=matching(next),gate=p.tier>=f113FusionTier(p,u.lv+1);
+  if(u.lv<3&&after>=2&&after>before&&gate&&!p.fusionDisabled1020&&(x.z!=='shop'||space>0))return 7+after;
+  if(u.lv<3&&before>after&&before>=1&&!p.fusionDisabled1020)return 0;
+  if(x.z==='shop'||!b.includes(u))return 0;
+  const raw=army07(board,n),gain=(army07(board.map(q=>q===u?next:q),n)-raw)/Math.max(1,raw);
+  return gain>=.09+o.cost*.008?gain*12-.5:0;
+ }
  case 'prism':case 'eclipse':{
   if(!u)return 0;const next=fresh(u,corners(u),x.color),before=matching(u),after=matching(next);
-  if(after>=2&&after>before&&space>=Number(x.z==='shop')&&p.gold>=o.cost+(x.z==='shop'?3:0))return 5+after;
-  if(a.id==='prism'&&after===1&&before===0&&focus(next)&&p.gold>=o.cost+(x.z==='shop'?3:0))return 2;
+  if(after>=2&&after>before&&space>=Number(x.z==='shop')&&p.gold>=o.cost+(x.z==='shop'?3:0)&&!p.fusionDisabled1020&&p.tier>=f113FusionTier(p,u.lv+1))return 5+after;
+  if(a.id==='prism'&&after===1&&before===0&&focus(next)&&p.gold>=o.cost+(x.z==='shop'?3:0)&&!p.fusionDisabled1020)return 2;
+  if(a.id==='prism'&&x.z==='party'&&b.includes(u)&&b.length===n&&after>=before){const raw=army07(board,n),gain=(army07(board.map(q=>q===u?next:q),n)-raw)/Math.max(1,raw);if(gain>=.08+o.cost*.01)return Math.min(4,gain*12);}
   if(x.z==='party'&&b.includes(u)&&a.id==='eclipse'&&!b.some(q=>q.co===x.color)&&b.length===n){const raw=army07(board,n);return (army07(board.map(q=>q===u?next:q),n)-raw)/Math.max(1,raw)>.12?2:0;}
   return 0;
  }
@@ -444,6 +461,9 @@ f123CPUPlan=function*(g,side){
  const p=g.p[side];let reserve=0;
  if(marked(p)&&(side>=g.humans||p.auto)){
   if(!p.architect06.chosen)chosen(g,side,p.architect06.offers[0]);
+  // A top-corner specialist should not pursue a circle-only strategy. Select the
+  // formation planner from the outset; do not change an established fusion plan.
+  if(p.architect06.chosen==='apex'&&p.cpuStyle06==='platinum'&&!p.evoFocus06&&g.round===1&&f124Level(g,side)>=1)p.cpuStyle06='formation';
   if(cpuPower(g,side,false))yield;
   if(ai07b(g)&&g.round>=3){if(['section','prism','eclipse','intersection','arc'].includes(p.architect06.chosen)){for(let k=0;k<3;k++){if(!fusionMove07b(g,side))break;yield;}}for(let k=0;k<2;k++){if(!archTactical07b(g,side,true))break;yield;}}else if(ai07(g)&&p.architect06.used!==g.round&&g.round>=3&&archOrder07(g,side,true))yield;
   const option=cpuPower(g,side,true,true);

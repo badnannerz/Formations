@@ -330,3 +330,44 @@ html body #panel .f91board .a106-architect{display:inline-flex!important;align-i
 .r315-menu #f110-mode .f111-mode-card{min-height:48px!important}
 @media(orientation:portrait){.r315-menu[data-page=arena][data-f111-mode] .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f111-mode-art,var(--f18-menu-image,none))!important}}
 @media(orientation:landscape) and (max-height:440px){.r315-menu #f110-mode .f111-mode-card{min-height:44px!important}.r315-menu[data-page=arena] #f77solo{font-size:16px!important;letter-spacing:.01em;line-height:1.25;padding:8px 12px!important}}
+
+/* v0.11.12: keep live aura values separate from stats on narrow and short boards. */
+html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:17px!important}
+html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:30px!important}
+html body #panel .f86 .f86tile>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge){font-variant-numeric:tabular-nums;line-height:10px;bottom:4px;font-size:9px;letter-spacing:-.35px;max-width:calc(100% - 4px)}
+html body #panel .f86 .f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge{bottom:17px}
+html body #panel .f86 .f86tile:not(:has(>.f1029-thorn-badge))>.f1030-vamp-badge{bottom:4px}
+/* On small boards, stack auras instead of letting left/right badges collide. */
+@media(max-width:480px),(max-height:440px){
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:16px!important}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge),html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge){padding-bottom:28px!important}
+ html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:40px!important}
+ html body #panel .f86 .f86tile>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge){left:50%;right:auto;transform:translateX(-50%);bottom:3px;line-height:10px;font-size:8px;letter-spacing:0}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge,html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:15px}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:27px}
+}
+html[data-aura-artwork=compact] :is(.f1029-thorn-ring,.f1030-vamp-ring,.f1032-fortify-ring){display:none!important}
+@media(max-width:480px),(max-height:440px){html[data-aura-artwork=auto] :is(.f1029-thorn-ring,.f1030-vamp-ring,.f1032-fortify-ring){display:none!important}}
+/* Pause decorative loops in hidden tabs. The battle state and timers are untouched. */
+html[data-f1112-hidden=true] :is(.f1029-thorn-ring,.f1029-thorn-spin,.f1030-vamp-ring,.f1030-vamp-spin,.f1030-vamp-draw,.f1032-fortify-ring,.f86tile>svg[data-f09-life]>g[fill][stroke]){animation-play-state:paused!important}
+html[data-ruleset=pure] body #panel .f91board .f91modes.f121modes{grid-auto-rows:minmax(36px,auto)!important}
+html[data-large-menu=1][data-ruleset=pure] body #panel .f91board .f91modes.f121modes{grid-auto-rows:minmax(44px,auto)!important}
+html body #panel .f91modes button:focus-visible{outline:2px solid #f4df9f!important;outline-offset:-2px}
+html body #panel .f91modes button[aria-pressed=true]{outline:1px solid #ead18e!important;outline-offset:-2px}
+/* Reserve a real 2px gap between stacked badges, including border and glyph metrics. */
+@media(max-width:480px),(max-height:440px){
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:19px!important}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge),html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge){padding-bottom:34px!important}
+ html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:49px!important}
+ html body #panel .f86 .f86tile:not(:has(>.f1029-thorn-badge))>.f1030-vamp-badge{bottom:3px}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge,html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:18px}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:33px}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important;min-height:0!important;flex-shrink:1!important}
+ html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
+ html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.1!important}
+}
+@media(max-width:480px),(max-height:440px){
+ html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important}
+ html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
+ html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important}
+}

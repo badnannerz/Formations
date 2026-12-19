@@ -45,7 +45,7 @@ f99RawCombos=function(b,preview=false){const c=r362CombosBefore(b,preview);if(P2
 const r362SupportCoverage=r351Coverage;
 r351Coverage=function(u,c){const base=r362SupportCoverage(u,c);if(P238_SPEED||u.speedMode)return base;const n=(u.f148Team||[]).length;return Math.min(.65,base*(n===3?.83:n===5?.90:n===7?1.12:1));};
 const r362Guide=f171Color;
-f171Color=function(c){return r362Guide(c)+(c===21?f171Card('Pure · Adaptive Collector','<p>Casal has a neutral single strike (140/280/420% ATK) and personal Fortification (20/25/30%). No innate splash, primary resonance or copied color matchup multipliers. Each living eligible donor contributes 30% of its native powers, split by its color components. Shape powers are collected once per donor. White and Black powers may radiate at half inherited strength; Brown inheritance can bridge adjacent allies. No recursive borrowing, Casal or Rainbow donors. Collection reduces outgoing attack damage by up to 20%, proportional to occupied living donor slots. Speed is unchanged.</p>'):'');};
+f171Color=function(c){return r362Guide(c)+(c===21?f171Card('Pure · Adaptive Collector','<p>Casal has a neutral single strike (140/280/420% ATK) and personal Fortification (14/17.5/21%). No innate splash, primary resonance or copied color matchup multipliers. Each living eligible donor contributes 30% of its native powers, split by its color components. Shape powers are collected once per donor. White and Black powers may radiate at half inherited strength; Brown inheritance can bridge adjacent allies. No recursive borrowing, Casal or Rainbow donors. Pure outgoing damage is increased by 12% before collection, which reduces outgoing damage by up to 48%, proportional to occupied living donor slots. Speed is unchanged.</p>'):'');};
 
 // Support component resistance and penetration are inherited at their exact split weights.
 p242Pen=function(u,type=p242Native(u)){const v=r358Pen(u,type);return r358Active(u)?Math.min(.85,v+Math.min(.35,r362ColorSum(u,undefined,x=>r358Pen(x,type)))):v;};
@@ -56,4 +56,4 @@ f97DamageBase148=function(u,v,raw,kind,q=0){const r=r362DirectBefore(u,v,raw,kin
 
 // v0.10.35: collection has an opportunity cost, independent of donor color.
 const f1035CollectorDamage=f97DamageBase148;
-f97DamageBase148=function(u,v,raw,kind,q=0){const r=f1035CollectorDamage(u,v,raw,kind,q);if(r358Active(u)){const n=(u.f148Team||[]).length-1,fill=n>0?r358Donors(u).length/n:0;if(fill>0){r.amount*=1-.20*fill;r.labels.push('COLLECTION COST');}}return r;};
+f97DamageBase148=function(u,v,raw,kind,q=0){const pure=!P238_SPEED&&!u.speedMode,collector=r358Active(u);const n=(u.f148Team||[]).length-1,fill=collector&&n>0?r358Donors(u).length/n:0;const k=pure?(u.co===20?1.04:collector?1.12:1):1;const r=f1035CollectorDamage(u,v,raw*k,kind,q);if(collector&&fill>0){r.amount*=1-.48*fill;r.labels.push('COLLECTION COST');}return r;};
