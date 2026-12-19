@@ -1,4 +1,5 @@
 {
+  // Deploy the verified v0.13.8.1 web release from main.
   "name": "formations",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
