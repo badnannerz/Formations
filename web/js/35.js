@@ -17,16 +17,16 @@ const r358LinkBefore=r357Link;
 r357Link=function(u,c,guard=false){if(!r358Active(u))return r358LinkBefore(u,c,guard);return 0}; // retire donor relay, including extra personal multiplier
 // Copy personal shape effects; own shape and normal incoming auras still function.
 const r358Damage=p241Damage,r358Guard=p241Guard,r358Vamp=p241Vamp,r358Ret=p241Retaliation,r358Pen=p242Pen,r358Res=p242Resistance,r358Extra=p241Extra,r358Collateral=p241Collateral;
-p241Damage=function(u,b){return r358Damage(u,b)+(r358Active(u)?Math.min(.55,r358Sum(u,b,x=>r358Damage(x,[])+(p245Native(x)&&p241Corner(x)===3?p241Tier(x,[.10,.15,.20]):0))):0)};
+p241Damage=function(u,b){return r358Damage(u,b)+(r358Active(u)?Math.min(.55,r358Sum(u,b,x=>r358Damage(x,[])+((P238_SPEED||u.speedMode)&&p245Native(x)&&p241Corner(x)===3?p241Tier(x,[.10,.15,.20]):0))):0)};
 p241Guard=function(u){const v=r358Guard(u);return r358Active(u)?Math.min(.75,v+Math.min(.35,r358Sum(u,undefined,x=>r358Guard(x)))):v};
 p241Vamp=function(u,b){const v=r358Vamp(u,b);return r358Active(u)?Math.min(.40,v+r358Sum(u,b,x=>r358Vamp(x,[]))):v};
 p241Retaliation=function(b,u){const v=r358Ret(b,u);return r358Active(u)?Math.min(1,v+r358Sum(u,b,x=>r358Ret([],x))):v};
 p242Pen=function(u,type=p242Native(u)){const v=r358Pen(u,type);return r358Active(u)?Math.min(.85,v+Math.min(.35,r358Sum(u,undefined,x=>r358Pen(x,type)))):v};
 p242Resistance=function(u,type){const v=r358Res(u,type);return v+(r358Active(u)?Math.min(45,r358Sum(u,undefined,x=>r358Res(x,type))):0)};
 p241Extra=function(u,b,n){const v=r358Extra(u,b,n);if(!r358Active(u))return v;const budget=Math.min(1.2*n,r358Sum(u,b,x=>{const d=r358Extra(x,[],n);return d.own*d.ownRate}));if(!budget)return v;const add=Math.ceil(budget),own=v.own+add;return {...v,own,ownRate:(v.own*v.ownRate+budget)/own,count:v.count+add}};
-p241Collateral=function(u,v,e){const out=r358Collateral(u,v,e);if(!r358Active(u))return out;const m=new Map();for(const x of r358Donors(u)){for(const [target,r] of r358Collateral(r358Native(x),v,e))m.set(target,(m.get(target)||0)+r*r359Rate(u,x))}for(const [target,r] of m)if(r>0)out.push([target,Math.min(.55,r)]);return out};
+p241Collateral=function(u,v,e,q=0){const out=r358Collateral(u,v,e,q);if(q>0||!r358Active(u))return out;const m=new Map();for(const x of r358Donors(u)){for(const [target,r] of r358Collateral(r358Native(x),v,e))m.set(target,(m.get(target)||0)+r*r359Rate(u,x))}for(const [target,r] of m)if(r>0)out.push([target,Math.min(.55,r)]);return out};
 // Initial HP and armor use the actual formation roster before f148Team is assigned.
 const r358Health=p241Health,r358Armor=p241Armor;
 p241Health=function(u,b){return r358Health(u,b)+(r358Active(u)?Math.min(.30,r358Sum(u,b,x=>r358Health(x,[]))):0)};
-p241Armor=function(u,b){return Math.min(.65,r358Armor(u,b)+(r358Active(u)?Math.min(.25,r358Sum(u,b,x=>r358Armor(x,[])+(p245Native(x)&&p241Corner(x)===2?p241Tier(x,[.10,.15,.20]):0))):0))};
+p241Armor=function(u,b){return Math.min(.65,r358Armor(u,b)+(r358Active(u)?Math.min(.25,r358Sum(u,b,x=>r358Armor(x,[]))):0))};
 

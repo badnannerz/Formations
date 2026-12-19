@@ -12,7 +12,7 @@ const factor=g=>[1,1.25,1.5][g.turbo];const beltPeriod=g=>TICK*(g.beltFast?1:2);
 function persist(){try{FormationsSave.setItem('rooted-speed220',JSON.stringify(prefs))}catch(_){}}
 const corner=u=>SHAPES[u.sh], sh=n=>SHAPES.indexOf(n), active=(p,n)=>p.board.slice(0,n), copy=b=>b.map(u=>({...u}));
 function power(b,n){const a=b.slice(0,n).map(u=>({...u,speedMode:true}));return a.length?p234Scope(()=>f99ArmyPower(a,f77Combos(a,false,true)).total):0}
-function unit(g,c,co,lv=1,extra={}){return {id:++g.uid,sh:sh(c),co,lv,n:1,speedMode:true,...f86Base(1,lv,co),...extra}}
+function unit(g,c,co,lv=1,extra={}){return {id:++g.uid,sh:sh(c),co,lv,n:1,speedMode:true,...p186Stats(lv,true),...extra}}
 function rng(s){return {seed:s>>>0,uid:0}}
 function roll(g,t,i){ // Each contestant receives the same per-tier sequence, even if they take different recruits.
  const r=rng((g.seed^Math.imul(t,0x9e3779b9)^Math.imul(i+1,0x85ebca6b))>>>0);
@@ -22,7 +22,7 @@ function roll(g,t,i){ // Each contestant receives the same per-tier sequence, ev
  if(t>=5&&[6,7,8].includes(co)){const x=f77Rand(r),[umbral,spectral,astral]=R342_GREATER[t];if(x<umbral)co=9;else if(x<umbral+spectral)co=11;else if(x<umbral+spectral+astral)co=12;}
  if(t>=4&&f77Rand(r)<[0,0,0,0,.025,.04,.06][t])co=10;
  if(t>=5&&f77Rand(r)<[0,0,0,0,0,.01,.04][t])lv=2;
- return {sh:shape,co,lv,n:1,speedMode:true,...f86Base(1,lv,co)};
+ return {sh:shape,co,lv,n:1,speedMode:true,...p186Stats(lv,true)};
 }
 function offer(g,i){return {...(g.practice?g.warmOffers[i-(g.tier+3)]:roll(g,g.tier,i)),id:++g.uid,serial:i}}
 function start(n=5,difficulty=1,seed=Date.now(),fusion=true,turbo=0,seconds=60,beltFast=false,isOnline=false){const g={progressId:Date.now().toString(36)+'-'+(seed>>>0).toString(36),n:n===3?3:5,difficulty:clamp(difficulty,0,2),seed:seed>>>0,uid:0,tier:0,players:NAMES.map((name,i)=>({name,i,board:[],tray:[],belt:[],alive:true,locked:false,rank:0,history:[],style:i%4})),phase:'setup',fusion:true,turbo:clamp(turbo,0,2),seconds:[20,40,60].includes(seconds)?seconds:60,beltFast:!!beltFast,online:!!isOnline,logs:[]};next(g,0);return g;}
@@ -30,7 +30,7 @@ function next(g,now){g.tier++;g.phase='draft';g.duration=(g.seconds+5*(g.tier-1)
 function advanceBelt(g,now){const desired=Math.min(Math.max(0,Math.floor((now-g.start)/beltPeriod(g))),Math.ceil(g.duration/beltPeriod(g)));while(g.step<desired){for(const p of g.players.filter(p=>p.alive&&!p.locked)){p.belt.shift();p.belt.push(offer(g,g.nextSerial));}g.nextSerial++;g.step++;}}
 function splitRecipe(u,mode,recipe=0){if(!u||u.lv!==1||corner(u)%2||!['shape','color','both'].includes(mode))return null;
  const c=corner(u),cuts=mode!=='color',mix=mode!=='shape',recipes=F87_COLORS.filter(x=>x[2]===u.co),pair=mix&&u.co===8?[0,3,1]:mix&&recipes.length?recipes[recipe%recipes.length].slice(0,2):[u.co,u.co];
- return pair.map((co,k)=>({sh:sh(cuts?c/2:c),co,lv:1,n:1,speedMode:true,...f86Base(1,1,co),tauntShield:!k?p251TauntState(u):false}));}
+ return pair.map((co,k)=>({sh:sh(cuts?c/2:c),co,lv:1,n:1,speedMode:true,...p186Stats(1,true),tauntShield:!k?p251TauntState(u):false}));}
 function p259SpeedColor(a,b){
  if(a===b)return Number.isInteger(a)&&a>=0&&a<F77_CO.length?a:null;
  const primary=[0,1,3],secondary=[2,4,5],hybrids={9:[7,8],11:[6,8],12:[6,7],...Object.fromEntries(P260_PARENTS.map((v,i)=>[i+13,v]))};
@@ -42,10 +42,10 @@ function p259SpeedColor(a,b){
 }
 function mergeRecipe(a,b){if(!a||!b||a.id===b.id||a.lv!==b.lv||![1,2,3].includes(a.lv))return null;
  const c=corner(a)+corner(b),co=p259SpeedColor(a.co,b.co);if(co===null||!Number.isInteger(c)||c<2||c>10)return null;
- return {...a,sh:sh(c),co,n:1,...f86Base(1,a.lv,co),tauntShield:p251MergeTaunt([a,b])};}
+ return {...a,sh:sh(c),co,n:1,...p186Stats(a.lv,true),tauntShield:p251MergeTaunt([a,b])};}
 function evolutionCompatible(trio){return trio.length===3&&trio[0].lv<3&&f110FusionCompatible(trio)&&new Set(trio.filter(u=>u.co!==10).map(u=>u.co)).size<=1;}
-function stationRecipe(trio){if(trio.length!==3||!trio.every(u=>u&&u.sh===trio[0].sh&&u.lv===trio[0].lv))return null;const lead=trio[0];if([0,3,1].every(c=>trio.some(u=>u.co===c)))return {...lead,co:8,n:1,...f86Base(1,lead.lv,8),tauntShield:p251MergeTaunt(trio)};if(!evolutionCompatible(trio))return null;return f80Fusion(trio,0,trio.map(u=>u.id),'auto');}
-function stationBreak(u,kind){if(kind==='color'&&u?.co===8)return [0,3,1].map((co,i)=>({...u,co,n:1,...f86Base(1,u.lv,co),tauntShield:i===0?p251TauntState(u):false}));return kind==='evolution'?breakRecipe(u):null;}
+function stationRecipe(trio){if(trio.length!==3||!trio.every(u=>u&&u.sh===trio[0].sh&&u.lv===trio[0].lv))return null;const lead=trio[0];if([0,3,1].every(c=>trio.some(u=>u.co===c)))return {...lead,co:8,n:1,...p186Stats(lead.lv,true),tauntShield:p251MergeTaunt(trio)};if(!evolutionCompatible(trio))return null;return f80Fusion(trio,0,trio.map(u=>u.id),'auto');}
+function stationBreak(u,kind){if(kind==='color'&&u?.co===8)return [0,3,1].map((co,i)=>({...u,co,n:1,...p186Stats(u.lv,true),tauntShield:i===0?p251TauntState(u):false}));return kind==='evolution'?breakRecipe(u):null;}
 // Keep devolved triples apart until explicit fusion or a different trio forms.
 function fuse(g,p,manual=false){
  // Hammer siblings stay separate until the player takes the group apart. Then ordinary automatic fusion resumes.
@@ -53,7 +53,7 @@ function fuse(g,p,manual=false){
  const protectedGroups=new Set([...groups].filter(([k,a])=>a.length===3&&a[2]-a[0]===2).map(([k])=>k));
  for(const u of [...p.board,...(p.belt||[]).filter(Boolean)])if(u.breakGroup&&!protectedGroups.has(u.breakGroup))delete u.breakGroup;
  let count=0,again=true;while(again&&count<20){again=false;for(let i=0;i+2<p.board.length;i++){const trio=p.board.slice(i,i+3),lead=trio[0];if(!evolutionCompatible(trio))continue;if(!manual&&lead.breakGroup&&trio.every(u=>u.breakGroup===lead.breakGroup))continue;const ids=trio.map(u=>u.id),v=f80Fusion(p.board,i,ids,'auto');if(!v)continue;delete v.breakGroup;v.id=++g.uid;p.board=f80BoardAfter(p.board,i,ids,v);count++;again=true;break;}}return count;}
-function breakRecipe(u){if(!u||u.lv<2||u.lv>3)return null;const lv=u.lv-1;return Array.from({length:3},(_,k)=>({sh:u.sh,co:u.co,lv,n:1,speedMode:true,...f86Base(1,lv,u.co),tauntShield:k===0?p251TauntState(u):false}));}
+function breakRecipe(u){if(!u||u.lv<2||u.lv>3)return null;const lv=u.lv-1;return Array.from({length:3},(_,k)=>({sh:u.sh,co:u.co,lv,n:1,speedMode:true,...p186Stats(lv,true),tauntShield:k===0?p251TauntState(u):false}));}
 function hammer231(g,p,a){
  if(!Number.isSafeInteger(a.id)||!['board','belt'].includes(a.zone))return false;
  const b=p.board,src=a.zone==='board'?b:p.belt,i=src.findIndex(u=>u?.id===a.id),v=i>=0?breakRecipe(src[i]):null;

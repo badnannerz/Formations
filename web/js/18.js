@@ -34,11 +34,11 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.12.0');
+  const version=make('small','r315-ver','v0.13.8.1');
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
-  page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('settings','Settings');
+  page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('analysis','Analysis Tools');page('settings','Settings');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
   // Preserve the original live controls and handlers; only relocate them.
@@ -61,7 +61,11 @@
   if(refs.resume){linkNode(refs.resume,'Continue Arena',home).classList.add('a08-resume');if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
   if(refs.journey)linkNode(refs.journey,'Journey',home);
   const multi=button(friendOpen52()?'Multiplayer · connected':'Multiplayer',()=>friendMenu52());multi.id='standalone-room';home.append(multi);
-  if(refs.lab){const lab=linkNode(refs.lab,'Counter Lab',home);lab.onclick=()=>window.FormationsCounterLab?.open();home.append(button('Recruit Analyzer',()=>f171Open('recruit-analyzer')));}
+  home.append(button('Analysis Tools',()=>show('analysis')));
+  const analysis=pages.analysis.actions;
+  analysis.append(button('Formation Matchup Analyzer',()=>f171Open('formation-analyzer'),'r315-link a08-primary'));
+  if(refs.lab)linkNode(refs.lab,'Formation Lab',analysis);else analysis.append(button('Formation Lab',()=>f171Open('lab')));
+  analysis.append(button('Counter Lab',()=>window.FormationsCounterLab?.open()));
   home.append(button('Training Grounds',()=>show('play')),button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
   const intro=make('p','a08-intro','Learn the rules and practice at your own pace.');pages.play.root.insertBefore(intro,pages.play.controls);
   const training=button('Learn the Basics',()=>window.FormationsTutorial?.nextStart());training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · skip anytime'));

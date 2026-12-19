@@ -97,7 +97,7 @@ function* specialty(g,side,style){
   const key=b.map(u=>[u.sh,u.co,u.lv,+!!u.flip245,p251TauntState(u)].join(',')).join(';');
   if(memo.has(key))return memo.get(key);
   const a=f183Active(b,n),combo=f77Combos(a,false,true),raw=f99ArmyPower(a,combo).total;
-  let score=raw;
+  let score=raw;if(g.settings.arenaMode110&&g.settings.shapeAI138!==false){score+=window.FormationsAI138?.synergy(a,p,enemy,raw,combo,f117Counts(a))||0;if(g.settings.arcane110!==false)score+=window.FormationsAI138?.arcane(a,p,raw)||0;}
   if(style==='formation'){
    const groups=combo.groups.filter(x=>/shape|color|ladder|pyramid|cohesion/i.test(x.name));
    score+=groups.reduce((s,x)=>s+x.ix.length*5,0)+a.filter(u=>u.lv>=2).length*22+Math.min(n,a.length)*10;

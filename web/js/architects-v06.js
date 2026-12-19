@@ -192,9 +192,9 @@ const mod=u=>battle?.mods.get(u?.id)||{};
 const share=u=>mod(u).share;
 const borrowed=(u,fn)=>{const d=share(u);return d?d.rate*fn(d):0;};
 const damage07=p241Damage,health07=p241Health,armor07=p241Armor,guard07=p241Guard,vamp07=p241Vamp,retal07=p241Retaliation,extra07=p241Extra,collateral07=p241Collateral,moon07=p241MoonRefresh;
-p241Damage=function(u,team){return damage07(u,team)+borrowed(u,d=>damage07(d,[])+(p245Native(d)&&p241Corner(d)===3&&d.lv===3&&u.f148Actions===1&&u.f148Cycle===0?.15:0));};
+p241Damage=function(u,team){return damage07(u,team)+borrowed(u,d=>damage07(d,[])+((P238_SPEED||u.speedMode)&&p245Native(d)&&p241Corner(d)===3&&d.lv===3&&u.f148Actions===1&&u.f148Cycle===0?.15:0));};
 p241Health=function(u,team){return health07(u,team)+borrowed(u,d=>health07(d,[]));};
-p241Armor=function(u,team){return !share(u)?armor07(u,team):Math.min(.60,armor07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===2?p241Tier(d,[.10,.15,.20]):armor07(d,[])));};
+p241Armor=function(u,team){return !share(u)?armor07(u,team):Math.min(.60,armor07(u,team)+borrowed(u,d=>armor07(d,[])));};
 p241Guard=function(u){return !share(u)?guard07(u):Math.min(.85,guard07(u)+borrowed(u,d=>guard07(d)));};
 p241Vamp=function(u,team){return !share(u)?vamp07(u,team):Math.min(.60,vamp07(u,team)+borrowed(u,d=>p245Native(d)&&p241Corner(d)===6?p241Tier(d,[.10,.15,.20]):vamp07(d,[])));};
 p241Retaliation=function(team,u){return !share(u)?retal07(team,u):Math.min(1,retal07(team,u)+borrowed(u,d=>retal07([],d)));};
@@ -203,8 +203,21 @@ p241Extra=function(u,team,n){
  const add=2*n*d.rate,hits=r.allyHits+add,ally=hits?(r.ally*r.allyHits+p241Tier(d,P255_RATE)*add)/hits:0;
  return {...r,allyHits:hits,allyCount:Math.ceil(hits),ally,count:r.own+Math.ceil(hits)};
 };
-p241Collateral=function(u,v,enemies){const r=collateral07(u,v,enemies),d=share(u);return !d?r:[...r,...collateral07(d,v,enemies).map(([x,k])=>[x,k*d.rate])];};
-p241MoonRefresh=function(u){const r=moon07(u),d=share(u);if(!d||!p245Native(d)||p241Corner(d)!==2||d.lv!==3||u.h<=0||u.h>u.max*.5||u.gradientMoonUsed07)return r;u.gradientMoonUsed07=true;u.armor+=u.max*.20*d.rate;return true;};
+// Share the donor's current signature, not its pre-rework opening-only behavior.
+const sharedChain=u=>{const d=share(u);return !!d&&p245Native(d)&&p241Corner(d)===7&&!P238_SPEED&&!u.speedMode;};
+p241Collateral=function(u,v,enemies,q=0){const r=collateral07(u,v,enemies,q),d=share(u);if(!d||q>0&&!sharedChain(u))return r;return [...r,...collateral07(d,v,enemies,q).map(([x,k])=>[x,k*d.rate,p241Corner(d)===7?'chain':'ricochet'])];};
+const moonRate138=f130MoonRate,guardianRate138=f130GuardianRate;
+f130MoonRate=function(u){return Math.max(moonRate138(u),borrowed(u,d=>moonRate138(d)));};
+f130GuardianRate=function(u){return Math.max(guardianRate138(u),borrowed(u,d=>guardianRate138(d)));};
+// Copied triangle and hexagon signatures also provide their neighboring effect. Native auras remain strongest-source.
+function sharedAdjacent138(u,team,corner,values){return Math.max(0,...(team||[]).filter(x=>f130Adjacent(team,u,x)).map(x=>borrowed(x,d=>p245Native(d)&&p241Corner(d)===corner?p241Tier(d,values):0)));}
+const sharedDamage138=p241Damage,sharedVamp138=p241Vamp;
+p241Damage=function(u,team){const base=sharedDamage138(u,team);if(P238_SPEED||u.speedMode||!battle)return base;const own=borrowed(u,d=>p245Native(d)&&p241Corner(d)===3?p241Tier(d,[.20,.30,.40]):0),native=f132Empower(u,team);return base-own-native+Math.max(native,own,sharedAdjacent138(u,team,3,[.10,.15,.20]));};
+p241Vamp=function(u,team){const base=sharedVamp138(u,team);if(P238_SPEED||u.speedMode||!battle)return base;const d=share(u);return d&&p245Native(d)&&p241Corner(d)===6?Math.max(vamp07(u,team),p241Tier(d,[.10,.15,.20])*d.rate,sharedAdjacent138(u,team,6,[.10,.15,.20])):Math.max(base,sharedAdjacent138(u,team,6,[.10,.15,.20]));};
+// Shared Pentagon supplies adjacent hits too; cap combined adjacent coverage at one native source equivalent.
+const sharedExtra138=p241Extra;
+p241Extra=function(u,team,n){const r=sharedExtra138(u,team,n);if(P238_SPEED||u.speedMode||!battle)return r;let gain=0,rate=0;for(const x of team||[]){if(!f130Adjacent(team,u,x))continue;const d=share(x);if(d&&p245Native(d)&&p241Corner(d)===5){const w=Math.min(1,d.rate);if(w*p241Tier(d,P255_RATE)>gain*rate){gain=w;rate=p241Tier(d,P255_RATE);}}}const add=Math.min(Math.max(0,n-r.allyHits),n*gain);if(!add)return r;const hits=r.allyHits+add;return {...r,allyHits:hits,allyCount:Math.ceil(hits),ally:(r.ally*r.allyHits+rate*add)/hits,count:r.own+Math.ceil(hits)};};
+p241MoonRefresh=function(u){return moon07(u);};
 
 function scopedFight(g,run){if(!g.settings?.architects06)return run(g);const old=battle,mods=new Map();for(const p of g.p)for(const [id,m] of modifiers(p,g.settings.shapes,g.round))mods.set(id,m);battle={mods,opening:new Map(),q:0};try{return run(g)}finally{battle=old;}}
 const init=p241Init;p241Init=function(boards){init(boards);if(!battle)return;for(const u of boards.flat()){const m=mod(u);if(m.hp){u.max*=1+m.hp;u.h=u.max;u.unitHP=u.max/u.startStack;}if(m.atk){u.fullA*=1+m.atk;f117Refresh(u);}}};
@@ -213,7 +226,7 @@ const pen=p242Pen;p242Pen=function(u,type=p242Native(u)){const m=mod(u),extra=(u
 const damage=f97Damage;f97Damage=function(u,v,raw,kind,q=0){if(!battle)return damage(u,v,raw,kind,q);const m=mod(u),prev=battle.q;battle.q=q;try{const r=damage(u,v,raw*(1+(kind==='direct'&&u.f148ActionID===1?m.ray||0:0)+(kind==='splash'?m.splash||0:0)),kind,q);if(q>0)r.amount*=1-borrowed(v,d=>p245Flip(d)&&p241Corner(d)===5?p241Tier(d,[.10,.15,.20]):0);return r;}finally{battle.q=prev;}};
 function incoming(u,d,kind,source){if(!battle||!source||source.battleSide===u.battleSide)return d;const a=mod(source),v=mod(u);if(u.lv>=2)d*=1+(a.bane||0);if(v.guard)d*=1-v.guard;const pierce=kind==='direct'?borrowed(source,x=>p245Flip(x)&&p241Corner(x)===8?p241Tier(x,[.35,.50,.65]):0):0;if(pierce){const guard=p241Guard(u),native=p245Flip(source)&&p241Corner(source)===8?p241Tier(source,[.35,.50,.65]):0,remaining=guard*(1-native);d*=1+remaining*pierce/Math.max(.05,1-remaining);}if(v.openGuard&&kind==='direct'){const k=source.id+':'+source.f148ActionID;if(!battle.opening.has(u.id))battle.opening.set(u.id,k);if(battle.opening.get(u.id)===k)d*=1-v.openGuard;}return d;}
 function spiral(u){return u.f148ActionID===1&&mod(u).spiral?1:0;}
-window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers};
+window.FormationsArchitectCombat={fight:scopedFight,incoming,spiral,modifiers,sharedChain,sharedRush:u=>borrowed(u,d=>p245Native(d)&&p241Corner(d)===1?p241Tier(d,[.20,.30,.40]):0),sharedEmpower:(u,team)=>Math.max(borrowed(u,d=>p245Native(d)&&p241Corner(d)===3?p241Tier(d,[.20,.30,.40]):0),sharedAdjacent138(u,team,3,[.10,.15,.20]))};
 // v0.7 candidate: CPU strategy only. architectAI07=false reproduces legacy AI.
 const ai07=g=>g.settings.architectAI07!==false;
 // Independent toggle lets the paired study compare the same rules and first-pass AI.
@@ -455,6 +468,7 @@ f77Action=function(g,side,m){
   if(ai07b(g)){for(let k=0;k<2;k++)if(!archTactical07b(g,side,false))break;}else if(ai07(g)&&p.architect06.used!==g.round)archOrder07(g,side,false);
   if(!cpuPower(g,side,true)){const a=p.architect06.chosen;if(['fractal','section','radius','prism','eclipse','axis','chord','homothety','arc','intersection'].includes(a)){const best=cpuPower(g,side,false,true);if(best&&best.o.args.z!=='shop'&&(!ai07b(g)||a!=='arc'||active(p,g.settings.shapes).length<g.settings.shapes||arcValue07b(g,p,best.o,active(p,g.settings.shapes))>=4)){execute(g,side,{args:best.o.args});if(ai07b(g)&&a==='arc')archTactical07b(g,side,false);}}}
  }
+ if(m.act==='ready'&&p&&!p.ready&&g.settings.shapeAI138!==false&&(side>=g.humans||p.auto)&&f124Level(g,side)>=1)window.FormationsAI138?.finalOrder(g,side);
  return action(g,side,m);
 };
 f123CPUPlan=function*(g,side){

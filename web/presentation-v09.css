@@ -371,3 +371,32 @@ html body #panel .f91modes button[aria-pressed=true]{outline:1px solid #ead18e!i
  html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
  html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important}
 }
+
+/* v0.13: original Journey SVG breathing and drift, behind the same readable veil. */
+html body .r315-menu .r315-art:has(>svg){background-image:none!important}
+.r315-menu .r315-art>svg{position:absolute;inset:0;width:100%;height:100%;opacity:1;filter:none}
+.r315-menu .r315-art:has(>svg):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#030908ef 0%,#030908b3 42%,#03090820 80%)}
+
+.r315-menu .r315-art .j294-motif{transform-box:view-box;transform-origin:center;animation:j294pulse 4s ease-in-out infinite alternate}
+.r315-menu .r315-art .j294-drift{transform-box:view-box;transform-origin:center;animation:j294float 5s ease-in-out infinite alternate}
+.quiet-motion .r315-menu .r315-art *{animation:none!important}
+@media(orientation:portrait){.r315-menu .r315-art:has(>svg):after{background:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%)}}
+@media(prefers-reduced-motion:reduce){.r315-menu .r315-art *{animation:none!important}}
+.f130-guardian-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;overflow:visible;animation:f130-fade .36s ease-out both}
+.f130-defense-pulse{outline:2px solid #a8edff!important;box-shadow:0 0 11px #83dbff!important}
+@keyframes f130-fade{0%{opacity:1}100%{opacity:0}}
+/* GO4: compact recorded combat outcomes; text stays readable without motion. */
+.f133-cues{display:block;font-size:clamp(9px,1.8vmin,12px);line-height:1.15;color:#e9dda7;letter-spacing:.035em;font-weight:800;overflow-wrap:anywhere}
+.f133-tag{font-size:.55em!important;letter-spacing:.04em;margin-right:.25em;font-weight:800;vertical-align:middle;color:inherit}
+.b108-float{max-width:21%;white-space:normal;text-align:center;gap:1px;line-height:1.05}
+.b108-num{font-size:min(var(--f20-number-size,13px),clamp(12px,4vmin,26px))!important;overflow-wrap:normal;white-space:nowrap;background:#06101bb8;border-radius:4px;padding:1px 3px}
+.b108-guard,.f10-readable .f10-guard{color:#83e9ff}.b108-prevent,.f10-readable .f10-prevent{color:#b8e8ff;font-size:clamp(10px,2.4vmin,13px)!important}
+.f133-taunt-outline{opacity:.85;vector-effect:non-scaling-stroke}
+.f133-taunt-hit,.f133-guard-hit,.f133-moon-hit{outline:2px solid #9ceaff!important;outline-offset:1px}
+.f133-moon-hit>svg{filter:drop-shadow(0 0 3px #a8edff)}
+.f133-guard-hit>svg{filter:drop-shadow(0 0 4px #60deff)}
+.f133-execute-hit,.f133-flurry-hit,.f133-empower-hit,.f133-rush-hit,.f133-chain-hit,.f133-ricochet-hit{outline:2px solid #ffe3a2!important;outline-offset:1px}
+.f133-vamp-hit{outline:2px solid #f5a0ca!important;outline-offset:1px}
+html[data-aura-artwork="compact"] .f133-taunt-outline{display:none}
+@media(max-width:600px){html[data-aura-artwork="auto"] .f130-moon-glow{display:none}.b108-num{font-size:min(var(--f20-number-size,13px),19px)!important}.b108-prevent{font-size:10px!important}}
+.quiet-motion .b108-float,.f10-static .b108-float{animation:none!important}
