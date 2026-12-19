@@ -30,35 +30,37 @@ const pages=[
 ];
 pages.push({title:'Architects',tag:'Optional Arena rules',body:()=>'<p>Enable Architects in Arena setup. The active roster has 16 Architects, four from each family. In 2-, 3- and 4-player Arenas, each contestant receives one choice from every family: Recruitment, Crafting, Formation and Combat. In 8-player Arenas, each receives two choices from different randomly assigned families. All offers are unique. Select one for the entire match.</p><p><b>One power per round.</b> Spend gold on recruitment, crafting, formation or combat abilities. Some require a higher shop tier or a free bench slot. Combat powers expire after the next battle; evolved modification gates still apply.</p><p>Arc discovers an unlocked-shape Arcane anchor for 5g at T3 and reveals the recipe in its Blueprints panel. The shop highlights matching recruits.</p>'});
 const css=String.raw`
-#f06-legend{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;background:#f1eee3;color:#182c26;border:2px solid #9a7251;border-radius:13px;box-shadow:0 8px 0 #362b23,0 16px 52px #0009;font-family:system-ui,sans-serif;overflow:hidden}
-#f06-legend::backdrop{background:#06100dd6}
-#f06-legend .f06l-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 30px);min-height:0}
-#f06-legend header,#f06-legend footer{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#233e35;color:#fff}
-#f06-legend header b{font-size:15px;letter-spacing:.1em}
-#f06-legend header small{font-size:12px;color:#d1e6d7}
-#f06-legend button{font:600 14px system-ui;color:#fff;background:#3d5d50;border:1px solid #8dafa0;border-radius:7px;min-height:40px;padding:8px 12px;cursor:pointer}
+#f06-legend{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;background:#101f1a;color:#e6f0e8;color-scheme:dark;border:1px solid #567462;border-radius:10px;box-shadow:0 16px 48px #0009;font-family:var(--f12-body,system-ui,sans-serif);overflow:hidden}
+#f06-legend::backdrop{background:#030908d9}
+#f06-legend .f06l-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 26px);min-height:0}
+#f06-legend header,#f06-legend footer{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0a1712;color:#dfece2}
+#f06-legend header b{font:600 17px var(--f12-heading,Georgia,serif);letter-spacing:.08em;color:#e7ce95}
+#f06-legend header small{font-size:12px;color:#b6cbbd}
+#f06-legend button{font:600 14px system-ui;color:#e6f0e8;background:#1b3529;border:1px solid #567462;border-radius:7px;min-height:44px;padding:8px 12px;cursor:pointer}
+#f06-legend [data-next]{background:#284b36;border-color:#87b48a;color:#f1ffe7}
 #f06-legend button:disabled{opacity:.4;cursor:default}
-#f06-legend button:focus-visible{outline:3px solid #e4b861;outline-offset:2px}
-#f06-legend .f06l-body{min-height:0;overflow:auto;padding:12px 18px 15px;overscroll-behavior:contain}
-#f06-legend h2{font-size:clamp(20px,4.6vw,27px);line-height:1.15;margin:0 0 10px;color:#1b332a}
-#f06-legend p{font-size:clamp(14px,3.6vw,17px);line-height:1.48;margin:7px 0 12px;color:#25372e}
+#f06-legend :is(button,select):focus-visible{outline:2px solid #a4d69f;outline-offset:2px}
+#f06-legend .f06l-body{min-height:0;overflow:auto;padding:12px 18px 15px;overscroll-behavior:contain;background:radial-gradient(ellipse at 85% 0%,#1c3024,#101f1a 65%)}
+#f06-legend h2{font:600 clamp(21px,4.6vw,29px)/1.15 var(--f12-heading,Georgia,serif);margin:0 0 10px;color:#e7ce95}
+#f06-legend p{font-size:clamp(14px,3.6vw,17px);line-height:1.48;margin:7px 0 12px;color:#c6d8cc}
+#f06-legend p b{color:#f1e1b9}
 #f06-legend .f06l-art{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.6vw,13px);margin:8px 0 12px;flex-wrap:wrap}
 #f06-legend .f06l-unit{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:42px;max-width:105px;text-align:center}
-#f06-legend .f06l-unit b{font-size:clamp(10px,2.8vw,13px);line-height:1.15;color:#283b31}
-#f06-legend .f06l-unit small{font-size:10px;color:#50665a}
-#f06-legend .f06l-shape{display:grid;place-items:center;background:#fff8;border:1px solid #c5ccba;border-radius:8px;padding:5px;width:clamp(42px,12vw,67px);height:clamp(42px,12vw,67px);box-sizing:border-box}
-#f06-legend .f06l-shape svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 1px #0003)}
-#f06-legend .rank-2{border:3px solid #b88b32}#f06-legend .rank-3{border:3px solid #769aa9}
-#f06-legend .f06l-symbol{font-weight:800;color:#725238;font-size:22px}
-#f06-legend .f06l-tablewrap{overflow-x:auto}
-#f06-legend table{width:100%;border-collapse:collapse;font:14px system-ui;color:#21382e}
-#f06-legend th,#f06-legend td{text-align:left;padding:6px;border-bottom:1px solid #ccd1bf}
-#f06-legend th{background:#d9e1cf;font-size:12px}
-#f06-legend footer{justify-content:space-between;flex-wrap:wrap}
-#f06-legend select{font:14px system-ui;background:#f4f1e6;color:#1f3228;max-width:100%;min-height:40px;border-radius:5px;padding:3px}
-#f06-legend .f06l-count{font-size:12px;white-space:nowrap}
-#f06-legend .f06l-progress{height:4px;background:#b9c2b1}
-#f06-legend .f06l-progress i{display:block;background:#bb8e4a;height:100%}
+#f06-legend .f06l-unit b{font-size:clamp(10px,2.8vw,13px);line-height:1.15;color:#e6f0e8}
+#f06-legend .f06l-unit small{font-size:10px;color:#b6cbbd}
+#f06-legend .f06l-shape{display:grid;place-items:center;background:#26382f;border:1px solid #567462;border-radius:7px;padding:5px;width:clamp(42px,12vw,67px);height:clamp(42px,12vw,67px);box-sizing:border-box}
+#f06-legend .f06l-shape svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px #b6cbbd77)}
+#f06-legend .rank-2{border:3px solid #d2b365}#f06-legend .rank-3{border:3px solid #a1c6d3}
+#f06-legend .f06l-symbol{font-weight:800;color:#e7ce95;font-size:22px}
+#f06-legend .f06l-tablewrap{overflow-x:auto;border:1px solid #567462;border-radius:6px}
+#f06-legend table{width:100%;border-collapse:collapse;font:14px system-ui;color:#d6e3d8;background:#0d1b15}
+#f06-legend th,#f06-legend td{text-align:left;padding:7px;border-bottom:1px solid #385346}
+#f06-legend th{background:#213a2b;color:#e7ce95;font-size:12px}
+#f06-legend footer{justify-content:space-between;flex-wrap:wrap;border-top:1px solid #385346}
+#f06-legend select{font:14px system-ui;background:#13271d;color:#e6f0e8;border:1px solid #567462;max-width:100%;min-height:44px;border-radius:5px;padding:3px}
+#f06-legend .f06l-count{font-size:12px;white-space:nowrap;color:#b6cbbd}
+#f06-legend .f06l-progress{height:4px;background:#283d31}
+#f06-legend .f06l-progress i{display:block;background:#bfa76d;height:100%}
 #f06-legend .f06l-links button{margin:5px 0}
 @media(orientation:landscape) and (max-height:450px){#f06-legend header,#f06-legend footer{padding:5px 10px}#f06-legend .f06l-body{padding:8px 14px}#f06-legend h2{font-size:21px}#f06-legend p{font-size:14px;margin:5px 0}#f06-legend .f06l-art{margin:5px 0}#f06-legend .f06l-shape{width:42px;height:42px}}
 `;

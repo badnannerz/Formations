@@ -40,4 +40,6 @@ Beginner shop visibility correction: allocate all four opening slots, display al
 
 Grove combat v0.10.2 follow-up: prevent legacy blue tile background from returning on attack/target; preserve gold/red outlines, shape effects and labels. Original theme unchanged. Passed run 50417574219.
 
-Follow-up: preserve mounted Grove background during arena redraws; suppress full-card crafting/roster flashes in Grove, add localized tier indicator. Full gameplay audio reuses existing soundtrack-derived samples with immediate synthesized fallback; battle, support, upgrades, shop, movement, ready, round, loss and generic UI cues, independent mixer and extended preview. Automated verification pending; subjective listening and physical-device flicker QA still required.
+Follow-up: preserve mounted Grove background during arena redraws; suppress full-card crafting/roster flashes in Grove, add localized tier indicator. Full gameplay audio reuses existing soundtrack-derived samples with immediate synthesized fallback; battle, support, upgrades, shop, movement, ready, round, loss and generic UI cues, independent mixer and extended preview. Automated verification passed run 50418086467 (persistent art and actual audio signal); subjective listening and physical-device flicker QA still required. User clarifies screen flashes during merge, not navigation.
+
+Legend appearance: replace legacy cream surfaces with dark Grove panel, green controls, muted gold serif headings, matching shape tiles and tables. Content and topic navigation unchanged. Three viewport test pending.
