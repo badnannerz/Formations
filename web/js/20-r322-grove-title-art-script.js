@@ -1,2 +1,6 @@
-
-(()=>{const panel=document.getElementById('panel');if(!panel)return;let groveEpoch=null;const sync=()=>{const active=panel.classList.contains('f78-full')&&panel.querySelector('.f91board,.f86battle')&&(panel.querySelector('.j295-grove')||document.documentElement.dataset.r320Arena==='grove'&&!panel.querySelector('.j294-match'));const current=panel.querySelector(':scope > .r322-grove-art');if(!active){current?.remove();groveEpoch=null;return;}if(groveEpoch===null)groveEpoch=performance.now();if(current)return;const elapsed=(performance.now()-groveEpoch)/1000;const art=document.createElement('div');art.className='r322-grove-art';art.style.setProperty('--r329-drift-delay',-(elapsed%10)+'s');art.style.setProperty('--r329-breathe-delay',-(elapsed%8)+'s');art.setAttribute('aria-hidden','true');art.innerHTML=window.p294Journey.titleArt().replaceAll('grove-light','r322-grove-light');panel.prepend(art);};const observer=new MutationObserver(sync);observer.observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-r320-arena']});sync();})();
+/* Static CSS paint: convert existing Journey Grove illustration to an image once.
+ No live SVG tree, animation, mutation observer, negative z-index or DOM layer. */
+(()=>{
+ const svg=window.p294Journey.titleArt().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('class="j294-motif"','').replace('class="j294-drift"','');
+ document.documentElement.style.setProperty('--f17-grove-image','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+})();

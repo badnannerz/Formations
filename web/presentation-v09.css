@@ -120,3 +120,20 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 .f16-tier-confirmed{color:var(--f12-gold)!important}
 .f16-tier-up{color:#d9efab;font-size:12px;font-weight:900}
 .f16-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
+
+/* Battle feedback belongs on shapes and impact labels, never the recruit card.
+   All battle states use the same surface; no card-wide flash or attack outline. */
+html body #panel.f78-full .f86battle .f78arena .f86tile{
+ background:#151d1c!important;border-color:#5a6a6366!important;
+ box-shadow:none!important;outline:none!important;filter:none!important;
+ animation:none!important;transition:none!important;
+}
+:is(html[data-r320-arena=grove] #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile{
+ background:#08100dcc!important;border-color:#9bbea538!important;box-shadow:none!important;
+ outline:none!important;filter:none!important;animation:none!important;transition:none!important;
+}
+html body #panel.f78-full .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit,.formflash,.f86fuseflash,.r325-battleflash,.f129protectedattack){
+ outline:none!important;box-shadow:none!important;filter:none!important;animation:none!important;
+}
+html body #panel.f78-full .f86battle .f78arena .f86tile:is(.f86attacker,.f86target)>.f86mark{display:none!important}
+html body #panel.f78-full .f86battle .f78arena .f86tile.f86fuseflash:after{display:none!important}

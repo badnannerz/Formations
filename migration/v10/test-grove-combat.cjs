@@ -19,12 +19,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     f78BattleDraw(root,frame,0);const before=tiles().map(bg);
     f78BattleFX(root,e,300);const after=tiles().map(bg),classes=tiles().map(t=>t.className);
     const outlines=tiles().map(t=>getComputedStyle(t).outlineColor);
-    rows.push({theme,before,after,classes,outlines,impact:!!root.querySelector('.f13-attack-layer'),label:!!root.querySelector('.f10-hit')});
+    rows.push({theme,before,after,classes,outlines,outlineStyles:tiles().map(t=>getComputedStyle(t).outlineStyle),impact:!!root.querySelector('.f13-attack-layer'),label:!!root.querySelector('.f10-hit')});
    }
    return rows;
   });
-  for(const x of result){assert.ok(x.impact&&x.label,JSON.stringify(x));if(x.theme!=='original'){assert.deepEqual(x.before,x.after,JSON.stringify(x));assert.ok(x.after.every(a=>a[1]==='none'),JSON.stringify(x));assert.ok(x.outlines.includes('rgb(255, 219, 123)')&&x.outlines.includes('rgb(255, 113, 105)'),JSON.stringify(x));}else assert.ok(x.before.every(a=>a[1]!=='none'),JSON.stringify(x));}
+  for(const x of result){assert.ok(x.impact&&x.label,JSON.stringify(x));if(x.theme!=='original'){assert.deepEqual(x.before,x.after,JSON.stringify(x));assert.ok(x.after.every(a=>a[1]==='none'),JSON.stringify(x));assert.ok(x.outlines.every((_,i)=>x.outlineStyles[i]==='none'),JSON.stringify(x));}else {assert.deepEqual(x.before,x.after,JSON.stringify(x));assert.ok(x.outlineStyles.every(s=>s==='none'),JSON.stringify(x));}}
   await p.screenshot({path:'recruit-grove-combat-'+vp.width+'.png'});
  }
- console.log('Grove combat background: stable idle/attack/target surfaces in Arena and Journey, original theme gradient, outlines, attack trails and damage labels preserved on both viewports.');
+ console.log('Grove combat background: stable idle/attack/target surfaces in Arena and Journey, both theme surfaces with no card outlines, attack trails and damage labels preserved on both viewports.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
