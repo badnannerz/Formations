@@ -105,3 +105,11 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 @media(max-width:480px){.f15-mp-art:after{background:#030908a6}.f15-mp-body{padding-top:12px}}
 .quiet-motion .f15-mp-art *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.f15-mp-art *{animation:none!important}}
+
+/* Keep Grove combat tile surfaces unchanged during attacker/target highlights.
+   Preserve the existing gold/red outline, shape animation and impact labels. */
+:is(html[data-r320-arena=grove] #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit){
+ background:#08100dcc!important;
+ border-color:#9bbea538!important;
+ box-shadow:none!important;
+}

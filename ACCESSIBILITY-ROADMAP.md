@@ -37,3 +37,5 @@ v0.9 presentation and attack polish passed combined verification 50402636767: al
 Multiplayer presentation follow-up (v0.10.1 candidate): shared Grove art/palette, explicit host/join controls, waiting code, status, advanced relay and manual fallback, preserved connection logic and back navigation. Regression passed in run 50411026113; no live two-device test yet. Protocol version remains 0.10 Pure; only display/package/cache revision changes.
 
 Beginner shop visibility correction: allocate all four opening slots, display all remaining actual shop stock; compact keeper/hold header frees full recruit width. No economy change. Passed full regression in run 50411553496, including fourth-recruit purchase and all four viewports.
+
+Grove combat v0.10.2 follow-up: prevent legacy blue tile background from returning on attack/target; preserve gold/red outlines, shape effects and labels. Original theme unchanged. Verification pending.
