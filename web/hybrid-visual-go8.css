@@ -1,0 +1,13 @@
+/* Formation visuals occupy no extra layout space and never capture drag/tap input. */
+.hf8-row{position:relative}
+.hf8-row>.hf8-links{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden;display:block;max-width:none;max-height:none;grid-column:auto;grid-row:auto}
+.hf8-link-shadow,.hf8-link{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hf8-link-shadow{stroke:#17212a;stroke-width:3.5;opacity:.8}
+.hf8-link{stroke-width:1.6;stroke-dasharray:4 3;animation:hf8-flow 1.6s linear infinite}
+.hf8-mark{pointer-events:none}.hf8-crown{filter:drop-shadow(0 0 1px #ffda79)}
+.hf8-resonance{transform-origin:24px 24px;animation:hf8-breathe 2s ease-in-out infinite}
+.hf8-inspect{border-left:2px solid #d8b76b;padding-left:8px;color:#ffe3a3;font-size:12px;line-height:1.4}
+@keyframes hf8-flow{to{stroke-dashoffset:-14}}
+@keyframes hf8-breathe{0%,100%{opacity:.6}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hf8-link,.hf8-resonance{animation:none!important}}
+.quiet-motion .hf8-link,.quiet-motion .hf8-resonance,html[data-f1112-hidden=true] .hf8-link,html[data-f1112-hidden=true] .hf8-resonance{animation:none!important}
