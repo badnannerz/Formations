@@ -1,0 +1,173 @@
+name: Publish Formations v0.13.8.11 from repository
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v013811.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formations-web-import
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply verified release delta
+        run: |
+          set -euo pipefail
+          if grep -q 'Formations v0.13.8.3</title>' web/index.html; then
+            python3 .github/release-data/apply-v013811.py
+            python3 - <<'PY'
+          from pathlib import Path
+          for name in ['prepare.py','configure-android.py','package.json']:
+              p=Path('mobile')/name
+              s=p.read_text()
+              assert '0.13.8.3' in s
+              s=s.replace('0.13.8.3','0.13.8.11')
+              if name=='configure-android.py':
+                  assert 'versionCode 18' in s
+                  s=s.replace('versionCode 18','versionCode 19')
+              p.write_text(s)
+          PY
+          else
+            grep -q 'Formations v0.13.8.11</title>' web/index.html
+          fi
+      - name: Verify exact approved web contents
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='d61ec1f5b4131fec3e305bd03932a43ce27a968a3d0f95b0c7a751f71a968fd3'
+          assert 'Formations v0.13.8.11</title>' in (root/'index.html').read_text()
+          sw=(root/'sw.js').read_text()
+          assert "formations-offline-v0.13.8.11" in sw
+          assert "hit.redirected&&r.redirect!=='follow'" in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==130 and hashes==actual
+          assert sum(p.endswith(('.mp3','.wav','.ogg')) for p in actual)==43
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.13.8.11.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==131
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          find "$RUNNER_TEMP/native-preflight" -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Publish web release from verified commit
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web mobile/prepare.py mobile/configure-android.py mobile/package.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified Formations v0.13.8.11"
+            git push origin HEAD:main
+          fi
+          commit="$(git rev-parse HEAD)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          cd release-output
+          sha256sum Formations-v0.13.8.11.zip > SHA256SUMS-web.txt
+          if gh release view v0.13.8.11 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.13.8.11" --jq .object.sha)" = "$commit"
+            gh release upload v0.13.8.11 ./* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v0.13.8.11 ./* --repo "$GITHUB_REPOSITORY" --target "$commit" --prerelease --title 'Formations v0.13.8.11 public beta' --notes '16 released Architects, expanded developer roster, compact Arena, composition-adjusted battle estimates, restored Sunny and career celebration, and completed-match checkpoint fixes. Android debug APK is for sideload testing only; export progress before replacing a differently signed APK.'
+          fi
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.web.outputs.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager_path="$(command -v sdkmanager || true)"
+          if [ -z "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          fi
+          test -x "$sdkmanager_path"
+          "$sdkmanager_path" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Bundle tested game and generate native project
+        run: |
+          set -euo pipefail
+          python3 prepare.py
+          find www -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node ../migration/v03/test-save.cjs www
+          npm install --no-audit --no-fund
+          npx cap add android
+          python3 configure-android.py
+          npx cap sync android
+      - name: Compile debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+      - name: Verify APK signature and exact bundled assets
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.13.8.11-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.13.8.11-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.13.8.11-debug.apk | tee /tmp/formations-badging.txt
+          grep -q "package: name='com.badnannerz.formations' versionCode='19' versionName='0.13.8.11'" /tmp/formations-badging.txt
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('output/Formations-v0.13.8.11-debug.apk') as z:
+              for f in Path('www').rglob('*'):
+                  if f.is_file():
+                      assert z.read('assets/public/'+f.relative_to('www').as_posix())==f.read_bytes(),f
+              assert b'Formations v0.13.8.11</title>' in z.read('assets/public/index.html')
+              assert b"'r315-ver','v0.13.8.11'" in z.read('assets/public/js/18.js')
+              assert z.testzip() is None
+          PY
+          (cd output && sha256sum Formations-v0.13.8.11-debug.apk > SHA256SUMS-android.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.13.8.11-debug
+          path: mobile/output/*
+          if-no-files-found: error
+      - name: Publish APK alongside matching web release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.13.8.11" --jq .object.sha)" = "${{ needs.web.outputs.commit }}"
+          gh release upload v0.13.8.11 output/* --clobber --repo "$GITHUB_REPOSITORY"
