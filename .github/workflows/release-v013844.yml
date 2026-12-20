@@ -1,0 +1,102 @@
+name: Publish Formations v0.13.8.44 from repository
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v013844.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formations-web-import
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply verified release delta
+        run: |
+          set -euo pipefail
+          if grep -q 'Formations v0.13.8.42</title>' web/index.html; then
+            test "$(sha256sum web/sw.js | cut -d' ' -f1)" = 1d83bb5f895296ecf58703846a1a1a33406f7c0a6021dfb56b364fe7fee95040
+            test "$(sha256sum .github/release-data/v013844.xz | cut -d' ' -f1)" = 945f2b95aae5a0c83dfe50af3271f979cf8dd020b0d51bc13f3285fd876e554c
+            xz -dc .github/release-data/v013844.xz > "$RUNNER_TEMP/formations.patch"
+            git apply --check --binary "$RUNNER_TEMP/formations.patch"
+            git apply --binary "$RUNNER_TEMP/formations.patch"
+            python3 - <<'PY'
+          from pathlib import Path
+          for name in ['prepare.py','configure-android.py','package.json']:
+              p=Path('mobile')/name
+              s=p.read_text()
+              assert '0.13.8.42' in s
+              s=s.replace('0.13.8.42','0.13.8.44')
+              if name=='configure-android.py':
+                  assert 'versionCode 22' in s
+                  s=s.replace('versionCode 22','versionCode 23')
+              p.write_text(s)
+          PY
+          else
+            grep -q 'Formations v0.13.8.44</title>' web/index.html
+          fi
+      - name: Verify exact approved web contents
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='868bf3d5982794a6883e318032a2fd820b9ba4d9a67f0284ecfe33b912c28647'
+          assert 'Formations v0.13.8.44</title>' in (root/'index.html').read_text()
+          sw=(root/'sw.js').read_text()
+          assert "formations-offline-v0.13.8.44" in sw
+          assert "hit.redirected&&r.redirect!=='follow'" in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==145 and hashes==actual
+          assert sum(p.endswith(('.mp3','.wav','.ogg')) for p in actual)==43
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.13.8.44.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==146
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          find "$RUNNER_TEMP/native-preflight" -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Publish web release from verified commit
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web mobile/prepare.py mobile/configure-android.py mobile/package.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified Formations v0.13.8.44"
+            git push origin HEAD:main
+          fi
+          commit="$(git rev-parse HEAD)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          cd release-output
+          sha256sum Formations-v0.13.8.44.zip > SHA256SUMS-web.txt
+          if gh release view v0.13.8.44 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.13.8.44" --jq .object.sha)" = "$commit"
+            gh release upload v0.13.8.44 ./* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v0.13.8.44 ./* --repo "$GITHUB_REPOSITORY" --target "$commit" --prerelease --title 'Formations v0.13.8.44 public beta' --notes 'Web testing build: shared compact Journey layout, world artwork, commander crown and Arcane details, concise formation celebrations, stable battle width and isolated projectile effects. Android APK is not part of this web-only release.'
+          fi
