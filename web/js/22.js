@@ -58,7 +58,7 @@ function r341Bind(root){
   new MutationObserver(()=>{if(press&&!valid(press))cancel()}).observe($('overlay'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
   const action=f77Action;
   f77Action=function(g,s,m){const p=g.p[s];if(m.act==='unready'){
-    if(g.phase!=='recruit'||g.humans!==2||s<0||s>=g.humans||!p||p.hp<=0||!p.ready||p.auto)return false;
+    if(g.phase!=='recruit'||g.humans<2||s<0||s>=g.humans||!p||p.hp<=0||!p.ready||p.auto)return false;
     p.ready=false;return true;
   }return action(g,s,m)};
   const render=f77Render;

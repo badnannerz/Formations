@@ -33,7 +33,7 @@ html[data-r320-arena]:not([data-r320-arena=original]) :is(.f86dialog,#p278-exit,
 .f12-confirm h2{font-size:clamp(18px,4.5vw,24px)}
 /* Ice is an outer border and stationary label, never a tint on the shapes. */
 html body #panel .f91board .f86shoprow.f12-frozen{
- position:relative;border:2px solid #a1e6ff!important;outline:1px solid #5aacc9;outline-offset:1px;
+ position:relative;outline:2px solid #a1e6ff;outline-offset:-2px;
  background:#183947!important;box-shadow:none!important;isolation:isolate;
 }
 html body #panel .f91board .f86shoprow.f12-frozen>.f86tile{

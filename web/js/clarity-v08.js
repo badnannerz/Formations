@@ -68,7 +68,7 @@ f77Render=function(){
  const r=oldRender(),v=context(),root=document.querySelector('.f91board');if(!v||!root||v.phase!=='recruit'||guided(v))return r;
  const title=root.querySelector('.f189title > strong');
  if(title&&!title.querySelector('button')){
-  const label=title.textContent,b=document.createElement('button');b.className='a08-formation-name';b.textContent=label+' ⓘ';b.title='Explain active formations';b.setAttribute('aria-label','Explain formations: '+label);b.onclick=formations;title.replaceChildren(b);
+  const label=title.textContent,b=document.createElement('button');b.className='a08-formation-name';const name=document.createElement('span'),info=document.createElement('span');name.className='f13810-name';name.textContent=label;info.className='f13810-info';info.textContent='ⓘ';info.setAttribute('aria-hidden','true');b.append(name,info);b.title='Explain active formations';b.setAttribute('aria-label','Explain formations: '+label);b.onclick=formations;title.replaceChildren(b);
  }
  const sum=root.querySelector('#f86summary');if(sum){delete sum.dataset.a08Selection;decorateSelection();}
  return r;

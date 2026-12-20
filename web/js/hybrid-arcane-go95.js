@@ -32,7 +32,7 @@ hfVisualInfo=function(u){const g=u?.hf95Arc,t=u?.f148Team;if(!g)return hf95Visua
 const hf95IdentityBefore=p287Identity;
 p287Identity=function(g,b){return g.hf95ArcSupport?null:hf95IdentityBefore(g,b);};
 const hf95ReasonBefore=f139Reason;
-f139Reason=function(g,b,c){if(g.hf95ArcSupport)return "Opening Arcane cohesion also benefits recruits outside the recipe. They do not become companions or share its tactical ability.";if(g.hf95Cohesion)return `${g.detail} Arcane cohesion replaces geometric bonuses. All active recruits gain +${f104Num(g.bonus.a)} ATK, +${f104Num(g.bonus.h)} HP and +${f104Num(g.bonus.armor)} opening shield. Color alliances remain.`;return hf95ReasonBefore(g,b,c);};
+f139Reason=function(g,b,c){if(g.hf95ArcSupport)return "Opening Arcane cohesion also benefits recruits outside the recipe. They do not become companions or share its tactical ability.";if(g.hf95Cohesion)return `${g.detail} Arcane cohesion replaces geometric bonuses. All active recruits gain +${f104Num(g.bonus.a)} ATK, +${f104Num(g.bonus.h)} HP and +${f104Num(g.bonus.armor)} opening shield. Same-color tribes remain.`;return hf95ReasonBefore(g,b,c);};
 const hf95DetailBefore=p271Detail;
 p271Detail=function(k,d){return hf95DetailBefore(k,d).replace(/ · Coordination: .*?starting stats persist\./i,'')+(P261_ARC.some(x=>x[0]===k&&!x[7])?' · Arcane cohesion: one active recipe in complete unflipped 3s/5s; all active recruits receive the shared starting-stat budget instead of geometric bonuses. Only the three recipe members form the Arcane relationship.':'');};
 
@@ -45,4 +45,4 @@ p287Catalog=function(){return new Map([...hf95OldCatalog()].filter(([,e])=>!hf95
 const hf95OldAtlas=f171Catalog;
 f171Catalog=function(){return hf95OldAtlas().filter(e=>!hf95Retired(e));};
 for(let i=F171_FAMILIES.length-1;i>=0;i--)if(['grand','mythic','dual'].includes(F171_FAMILIES[i][0]))F171_FAMILIES.splice(i,1);
-f154EndgameGuide=()=>'<details><summary>Advanced formation strategy</summary><p>Develop native shape abilities through geometric formations or discover a special Arcane recipe. Color alliances remain independent. Grand, Dual and Mythic combat bonuses are retired in Arena.</p></details>';
+f154EndgameGuide=()=>'<details><summary>Advanced formation strategy</summary><p>Develop native shape abilities through geometric formations or discover a special Arcane recipe. Same-color tribes remain independent. Grand, Dual and Mythic combat bonuses are retired in Arena.</p></details>';

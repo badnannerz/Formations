@@ -41,7 +41,7 @@ html body .r315-menu :is(.r315-controls,.r315-actions) button{white-space:normal
 const names={roll:'Refresh shop',tier:'Upgrade shop tier',freeze:'Freeze shop',ready:'Battle',reversearmy:'Reverse army','mode-split':'Split recruit','mode-merge':'Merge recruits','mode-trim':'Trim recruit','mode-add':'Add corner'};
 function decorate(){const panel=document.querySelector('#panel');if(!panel)return;
  const board=panel.querySelector('.f91board');if(!board)return;
- for(const el of board.querySelectorAll('button[data-command]')){const name=names[el.dataset.command];if(!name)continue;const price=el.textContent.match(/\d+\s*g\b/i)?.[0];el.setAttribute('aria-label',name+(price?' — '+price:''));}
+ for(const el of board.querySelectorAll('button[data-command]')){const name=el.dataset.command==='freeze'&&el.getAttribute('aria-pressed')==='true'?'Unfreeze shop':names[el.dataset.command];if(!name)continue;const price=el.textContent.match(/\d+\s*g\b/i)?.[0];el.setAttribute('aria-label',name+(price?' — '+price:''));}
  const sell=board.querySelector('button[data-drop=sell]');if(sell)sell.setAttribute('aria-label','Sell recruit');
  const top=panel.querySelector(':scope > .top');if(top)top.setAttribute('aria-label','Arena navigation');
 }

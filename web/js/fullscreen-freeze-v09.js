@@ -24,7 +24,7 @@
   if(!root||v?.phase!=='recruit')return r;
   const shop=root.querySelector('.f86shoprow'),b=root.querySelector('[data-command="freeze"]');if(!shop||!b)return r;
   const frozen=!!v.me.frozen;shop.classList.toggle('f12-frozen',frozen);
-  b.textContent=frozen?'❄ Frozen · Unfreeze':'❄ Freeze';b.setAttribute('aria-pressed',String(frozen));b.title=frozen?'Unfreeze shop recruits':'Keep remaining shop recruits for next round';
+  b.textContent='❄ Freeze';b.setAttribute('aria-pressed',String(frozen));b.title=frozen?'Unfreeze shop recruits':'Keep remaining shop recruits for next round';
   if(frozen){
    const marker=document.createElement('span');marker.className='f12-ice-label';marker.textContent='❄ FROZEN';marker.setAttribute('aria-label','Shop frozen; recruits saved for next round');shop.append(marker);
   }

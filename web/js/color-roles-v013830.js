@@ -1,7 +1,7 @@
 /* Short, non-color-dependent role cues for standard Arena recruits. */
 (()=>{
 'use strict';
-const roles={0:'Burst',3:'Multihit',1:'Splash',6:'Splash guard',8:'Burst guard',7:'Multihit thorn guard'};
+const roles={0:'Burst',1:'Splash',2:'Multihit + splash',3:'Multihit',4:'Burst + splash',5:'Multihit + armor pierce',6:'Splash guard',7:'Multihit thorn guard',8:'Burst guard',9:'Thorns + burst guard',10:'Adaptive wildcard',11:'Splash + burst guard',12:'Splash + thorn guard',13:'Multihit + light splash',14:'Multihit + wide splash',15:'Burst + light splash',16:'Burst + wide splash',17:'Heavy hits + pierce',18:'Fast hits + pierce',19:'Burst + lifesteal',20:'Multihit + thorns',21:'Copies ally powers'};
 const weaknesses={9:'Weak against Blue / splash',11:'Weak against Yellow / multihit',12:'Weak against Red / burst'};
 const short={...roles,7:'Thorn guard'};
 const pairs=[[0,8],[3,7],[1,6]];
