@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           if grep -q 'Formations v0.13.8.34</title>' web/index.html; then
             test "$(sha256sum web/sw.js | cut -d' ' -f1)" = d626dc31323596fab95993e57985c6b6a82da0ad99f88ba2108ea16909dde3fb
-            test "$(sha256sum .github/release-data/v013842.xz | cut -d' ' -f1)" = 1d4a87dd622f88c80976be07d67ab9f2f7fb5f08f156c0ccce291f01416ba2e3
+            test "$(sha256sum .github/release-data/v013842.xz | cut -d' ' -f1)" = 6166aaa0f4860d5ba1fc6aff8eea4c8e489b2e99c1a04d5d662eaf19ed8fd4b6
             xz -dc .github/release-data/v013842.xz > "$RUNNER_TEMP/formations.patch"
             git apply --check --binary "$RUNNER_TEMP/formations.patch"
             git apply --binary "$RUNNER_TEMP/formations.patch"
@@ -54,7 +54,7 @@ jobs:
           import hashlib,json,re,zipfile
           from pathlib import Path
           root=Path('web')
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='932fc52e034b6ca21d45edbe0c7b6a1740df531900eda93a55b4dfae5059918b'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='1d83bb5f895296ecf58703846a1a1a33406f7c0a6021dfb56b364fe7fee95040'
           assert 'Formations v0.13.8.42</title>' in (root/'index.html').read_text()
           sw=(root/'sw.js').read_text()
           assert "formations-offline-v0.13.8.42" in sw
