@@ -6,7 +6,7 @@ const r344=(()=>{
  const numeric=s=>norm(s).replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b(?!-point)/g,m=>words[m]);
  const shapeNames=()=>[...P245_NAMES.slice(1).flatMap((pair,i)=>pair.map((name,f)=>[norm(name),i+1,!!f])),['crescent',2,false],['lightning',7,false],['bastion',8,false],['sun',10,true],['nonagon',9,false],['ninja',9,false]].sort((a,b)=>b[0].length-a[0].length);
  const match=(s,name)=>new RegExp('\\b'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:s|es)?\\b').exec(s);
- const traits=s=>{const shape=shapeNames().find(x=>match(s,x[0])),co=F77_CO.findIndex(x=>match(s,norm(x))),lv=/\b(platinum|plat)\b/.test(s)?3:/\bgold\b/.test(s)?2:1;return {shape,co,lv,flip:/\b(flipped|defensive)\b/.test(s)||!!shape?.[2],taunt:/\btaunt\b/.test(s)}};
+ const traits=s=>{const shape=shapeNames().find(x=>match(s,x[0])),co=F77_CO.findIndex(x=>match(s,norm(x))),lv=/\b(platinum|plat)\b/.test(s)?3:/\bgold\b/.test(s)?2:1;return {shape,co,lv,flip:false,taunt:/\btaunt\b/.test(s)}};
  const unit=(c,co,lv=1,flip=false,taunt=false)=>p186Normalize({...f171Unit(c,co,1,lv),flip245:flip,...(taunt?{tauntShield:true}:{})});
  const from=(t,c=1,co=0)=>unit(t.shape?.[1]??c,t.co<0?co:t.co,t.lv,t.flip,t.taunt);
  function parse(text,n=5){let s=numeric(text);if(!s)throw Error('Describe a formation first.');const global=traits(s),exact=s.replace(/^(load|build|make|create)\s+/,'').replace(/\b(normal|gold|platinum|plat|formation|recipe|arcane|team [ab])\b/g,'').trim().replace(/\s+/g,' ');

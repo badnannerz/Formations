@@ -8,9 +8,17 @@ let defer=null;
 // New Arena rules retain their tier gates; authored stages retain their existing gates.
 const marked=p=>p?.evolutionRules06===1;
 const rules=p=>marked(p)?p:p?.tier===undefined?window.f06EvolutionPlayer?.():null;
+const offerTier=(p,o)=>o.prismatic?Math.max(3,f113FusionTier(p,o.lv)):f836Refraction(p)&&o.lv===3&&o.co===10?Math.max(5,f113FusionTier(p,o.lv)):f113FusionTier(p,o.lv);
 function eligible(p,includeLocked=false){
  if(!p?.board||p.fusionDisabled1020)return [];
  const out=[],seen=new Set(),b=p.board.slice().sort((a,b)=>a.id-b.id);
+ // Special offers are prioritized by CPU, but humans can still choose ordinary fusion.
+ if(f836Refraction(p)&&(includeLocked||p.tier>=Math.max(3,f113FusionTier(p,2))))for(const flip of [false,true]){
+  const pool=b.filter(u=>u.lv===1&&p245Flip(u)===flip&&!u.speedMode),rain=pool.filter(u=>u.co===10).slice(0,2);
+  if(rain.length===2)for(const donor of pool.filter(u=>u.co!==10)){
+   const trio=[donor,...rain],ids=trio.map(u=>u.id),k='prismatic:'+ids.join(':');out.push({trio,ids,co:10,sh:donor.sh,lv:2,key:k,prismatic:true,donor:donor.id});
+  }
+ }
  for(const lv of [2,1]){
   if(!includeLocked&&marked(p)&&p.tier<f113FusionTier(p,lv+1))continue;
   for(const flip of [false,true]){
@@ -19,7 +27,7 @@ function eligible(p,includeLocked=false){
     const same=pool.filter(u=>u.sh===sh);
     for(const co of [...new Set(same.map(u=>u.co))].sort((a,b)=>a-b)){
      const own=same.filter(u=>u.co===co),wild=co===10?[]:same.filter(u=>u.co===10);
-     if(own.length+wild.length<3||!own.length)continue;
+     if(own.length+wild.length<3||!own.length||(!includeLocked&&f836Refraction(p)&&co===10&&lv===2&&p.tier<5))continue;
      const trio=own.concat(wild).slice(0,3).sort((a,b)=>a.id-b.id);
      const ids=trio.map(u=>u.id),k=ids.join(':')+':'+co+':'+sh+':'+lv+':'+Number(flip);
      if(seen.has(k))continue;seen.add(k);out.push({trio,ids,co,sh,lv:lv+1,key:k});
@@ -31,6 +39,14 @@ function eligible(p,includeLocked=false){
 }
 function resultUnit(p,offer,keep){
  const chosen=offer.trio.find(u=>u.id===keep);if(!chosen)return null;
+ if(offer.prismatic){
+  const donor=offer.trio.find(u=>u.id===offer.donor);
+  if(!f836Refraction(p)||p.fusionDisabled1020||p.tier<Math.max(3,f113FusionTier(p,2))||!donor||donor.co===10||offer.trio.length!==3||new Set(offer.ids).size!==3||offer.trio.filter(u=>u.co===10).length!==2||!offer.trio.every(u=>u.lv===1&&!u.speedMode&&p245Flip(u)===p245Flip(donor)))return null;
+  // Use the normal evolution builder to preserve taunt, resale and evolution semantics.
+  const copies=[donor,...offer.trio.filter(u=>u!==donor)].map(u=>({...u,sh:donor.sh,co:10}));
+  return window.f06EvolutionScope(p,()=>f80Fusion(copies,0,copies.map(u=>u.id),'average'));
+ }
+ if(f836Refraction(p)&&offer.co===10&&offer.lv===3&&p.tier<5)return null;
  if(!offer.trio.every(u=>u.sh===chosen.sh&&u.lv===chosen.lv&&p245Flip(u)===p245Flip(chosen)))return null;
  const copies=offer.trio.map(u=>({...u}));
  const lead=copies.findIndex(u=>u.co===offer.co);
@@ -41,7 +57,7 @@ function perform(g,p,offer,keep){
  const u=resultUnit(p,offer,keep);if(!u)return null;
  const i=p.board.findIndex(x=>offer.ids.includes(x.id));if(i<0)return null;
  u.id=++g.uid;if(p.board.some(x=>Object.hasOwn(x,"reserve107")))u.reserve107=!!p.board[i].reserve107;p.board=f80BoardAfter(p.board,i,offer.ids,u);
- return {...u,i,rule:offer.trio.some(x=>x.co===10)&&offer.co!==10?'WILDCARD':'IDENTICAL',trio:offer.trio};
+ return {...u,i,rule:offer.prismatic?'PRISMATIC':offer.trio.some(x=>x.co===10)&&offer.co!==10?'WILDCARD':'IDENTICAL',trio:offer.trio};
 }
 function report(g,p,events){
  p.fuseFlashIds=events.map(e=>e.id);p.fusionEvents=events;p.fusionRound=g.round;
@@ -49,9 +65,9 @@ function report(g,p,events){
  return events;
 }
 function colorAuto(g,p,r){
- const events=[];const proxy=marked(p)||!marked(r)?p:{...p,tier:r.tier,progression113:r.progression113,evolutionRules06:1};
- for(let n=0;n<20;n++){const offer=eligible(proxy)[0];if(!offer)break;
-  const keep=offer.trio.slice().sort((a,b)=>F83_CORNERS[b.sh]-F83_CORNERS[a.sh]||a.id-b.id)[0].id;
+ const events=[];const proxy=marked(p)||!marked(r)?p:{...p,tier:r.tier,progression113:r.progression113,evolutionRules06:1,architect06:r.architect06,colorGroups1035:r.colorGroups1035,fusionDisabled1020:r.fusionDisabled1020};
+ for(let n=0;n<20;n++){const offers=eligible(proxy),prismatic=offers.filter(e=>e.prismatic).sort((a,b)=>{const match=o=>proxy.board.filter(u=>u.co===10&&u.lv===2&&u.sh===o.sh).length;return match(b)-match(a)||F83_CORNERS[b.sh]-F83_CORNERS[a.sh]||a.donor-b.donor;}),offer=offers.find(e=>e.lv===3)||prismatic[0]||offers[0];if(!offer)break;
+  const keep=offer.prismatic?offer.donor:offer.trio.slice().sort((a,b)=>F83_CORNERS[b.sh]-F83_CORNERS[a.sh]||a.id-b.id)[0].id;
   const event=perform(g,proxy,offer,keep);if(!event)break;events.push(event);
  }
  p.board=proxy.board;return report(g,p,events);
@@ -92,14 +108,15 @@ f127Optimize=function(b,limit=7){
 function ask(v,events,signature){return askColor(v,events,signature);}
 function askColor(v,events,signature){
  let index=0,keep=events[0].offer.trio[0].id;
- const el=f86Dialog('<h3>Fusion ready</h3><div class="f19-fusion-group"></div><p>Three matching shapes and colors of the same evolution and orientation fuse anywhere in your army or bench. Rainbow can substitute for color only, not shape.</p><div class="f19-fusion-choices"></div><small class="f19-fusion-warning">The result occupies the leftmost ingredient slot. Your formation may change.</small><div class="p219-choice"><button data-p219-keep>Keep separate</button><button class="primary" data-p219-fuse>Fuse now</button></div>');
+ const el=f86Dialog('<h3>Fusion ready</h3><div class="f19-fusion-group"></div><p class="p219-fusion-explain">Three matching shapes and colors of the same evolution fuse anywhere in your army or bench. Rainbow can substitute for color only, not shape.</p><div class="f19-fusion-choices"></div><small class="f19-fusion-warning">The result occupies the leftmost ingredient slot. Your formation may change.</small><div class="p219-choice"><button data-p219-keep>Keep separate</button><button class="primary" data-p219-fuse>Fuse now</button></div>');
  if(!el)return;
  function draw(){
   const e=events[index].offer,group=el.querySelector('.f19-fusion-group'),choices=el.querySelector('.f19-fusion-choices');
+  el.querySelector('.p219-fusion-explain').textContent=e.prismatic?'Refraction: two Normal Rainbows of any shape plus one ordinary Normal recruit fuse into a Gold Rainbow of the ordinary recruit’s shape.':'Three matching shapes and colors of the same evolution fuse anywhere in your army or bench. Rainbow can substitute for color only, not shape.';
   group.replaceChildren();const title=document.createElement('b');title.textContent=F77_CO[e.co]+' '+p245Name(e.trio[0])+' · '+(e.lv===2?'Gold':'Platinum');group.append(title);
   if(events.length>1){const select=document.createElement('select');select.setAttribute('aria-label','Fusion group');events.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=F77_CO[x.offer.co]+' '+p245Name(x.offer.trio[0])+' · '+(x.offer.lv===2?'Gold':'Platinum');select.append(o);});select.value=index;select.onchange=()=>{index=Number(select.value);keep=events[index].offer.trio[0].id;draw();};group.append(select);}
   choices.replaceChildren();const shapes=new Set();
-  for(const u of e.trio){if(shapes.has(u.sh))continue;shapes.add(u.sh);const b=document.createElement('button'),next=resultUnit(v.me,e,u.id);b.type='button';b.className='f19-fusion-shape';b.dataset.keep=String(u.id);b.setAttribute('aria-pressed',String(u.id===keep));b.innerHTML=f77Shape(next)+'<small>'+esc(p245Name(next))+'</small>';b.onclick=()=>{keep=u.id;draw();};choices.append(b);}
+  for(const u of e.trio){if(e.prismatic&&u.id!==e.donor)continue;if(shapes.has(u.sh))continue;shapes.add(u.sh);const b=document.createElement('button'),next=resultUnit(v.me,e,u.id);b.type='button';b.className='f19-fusion-shape';b.dataset.keep=String(u.id);b.setAttribute('aria-pressed',String(u.id===keep));b.innerHTML=f77Shape(next)+'<small>'+esc(p245Name(next))+'</small>';b.onclick=()=>{keep=u.id;draw();};choices.append(b);}
  }
  draw();el.querySelector('[data-p219-keep]').onclick=()=>el.remove();
  el.querySelector('[data-p219-fuse]').onclick=()=>{const now=f86View();if(now.id!==v.id||now.round!==v.round||key(now.me)!==signature){el.remove();f86Note('Army changed; review fusion again.');return;}el.remove();f86Send({act:'confirmfusion',boardKey:signature,offerKey:events[index].offer.key,keep});};
@@ -115,7 +132,7 @@ function layout(root,v){
 f77Render=function(){render();const v=f77&&f86View(),root=document.querySelector('.f91board');if(!root||v?.phase!=='recruit')return;layout(root,v);const p=v.me;if(p.ready||p.auto||v.settings.fusionEnabled1020===false)return;
  const events=preview(p),signature=key(p);
  const label=root.querySelector('.p219-bench-label');if(!label)return;
- if(!events.length){const locked=marked(p)&&eligible(p,true).find(e=>p.tier<f113FusionTier(p,e.lv));if(locked){const note=document.createElement('small');note.className='p219-fusion-locked';note.textContent='Fusion at T'+f113FusionTier(p,locked.lv);note.title='Matching recruits found. Upgrade your shop tier to fuse.';label.append(note);}return;}
+ if(!events.length){const locked=marked(p)&&eligible(p,true).find(e=>p.tier<offerTier(p,e));if(locked){const note=document.createElement('small');note.className='p219-fusion-locked';note.textContent='Fusion at T'+offerTier(p,locked);note.title='Matching recruits found. Upgrade your shop tier to fuse.';label.append(note);}return;}
  const btn=document.createElement('button');btn.className='p219-fuse';btn.textContent='✦ Fusion ready';btn.onclick=()=>ask(v,events,signature);label.append(btn);
  // Closing or declining leaves the recruits separate. Only a different board
  // triggers another automatic warning; the explicit button stays available.

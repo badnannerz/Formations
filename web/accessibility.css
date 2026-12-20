@@ -9,3 +9,7 @@ html[data-large-menu="1"] .r315-menu .r315-controls,html[data-large-menu="1"] .r
 html[data-large-menu="1"] .r315-menu .r315-controls button,html[data-large-menu="1"] .r315-menu .r315-controls select,html[data-large-menu="1"] .r315-menu .r315-actions button,html[data-large-menu="1"] .r315-menu .r315-home button{font-size:clamp(16px,2.4vmin,22px)!important;min-height:44px;white-space:normal;touch-action:manipulation}
 html[data-large-menu="1"] .r315-menu .r315-controls small{font-size:14px!important;line-height:1.35}
 @media (pointer:coarse){.r315-menu .r315-page .r315-back,#formations-mp-back,#fs-close{min-height:44px;touch-action:manipulation}.r315-menu select,.r315-menu input{font-size:16px}}
+
+/* Early Journey reward summary: compact, no animated overlay. */
+.j39-reward{display:grid;gap:4px;border:1px solid var(--jc,#88cda0);border-radius:10px;padding:10px 12px;margin:10px 0;background:#102820;line-height:1.35;color:#e5f3df}.j39-reward b{color:#f5d692;font-size:15px}.j39-reward small,.j39-reward p{font-size:12px;margin:0;color:#d6e8d7}.j294 #j39-next,.j294 #j39-branch,.j294 #j39-world{white-space:normal;min-height:42px}.ow310 #j39-begin{min-height:38px;white-space:normal}
+

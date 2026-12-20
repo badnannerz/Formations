@@ -46,6 +46,7 @@
   }
   window.FormationsHybridVisual?.battle(el,frame,side);
   const log=arena.querySelector('.f78combatlog');if(log){log.textContent=frame.msg||'';log.title=log.textContent;FormationsCombatReadability.setLog(arena,frame.event);log.dataset.p291Type=frame.event?.kind==='support'?'SUPPORT':frame.event?.kind==='attack'?(frame.event.damage>0?'':'BLOCKED'):'';}
+  window.FormationsPolish?.battleEvent(arena,frame,side,previous);
  }
  function play(frames,speed){const d=f77,anim=d?.animId,el=$('f77battle');if(!d||!el||!frames?.length)return;let i=1,finished=false;d.playSpeed=speedOf(d.playSpeed??speed);const valid=()=>f77===d&&d.animId===anim&&$('f77battle')===el;const later=(fn,ms)=>setTimeout(()=>{if(valid())fn();},ms);const btn=$('f112speed');if(btn){btn.textContent=F112_SPEED_LABEL[d.playSpeed];btn.onclick=()=>{if(valid()){d.playSpeed=(d.playSpeed+1)%3;btn.textContent=F112_SPEED_LABEL[d.playSpeed];}};}
   f78BattleDraw(el,frames[0],d.side);const arena=el.querySelector('.f78arena');arena.classList.add('b108-flow','f13-modern');if(frames[0].event?.kind==='formation')f78BattleFX(el,frames[0].event,180);
