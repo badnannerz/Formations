@@ -18,13 +18,13 @@ const entries=[
 ['Axis',2,1,'Exchange shapes of two normal owned recruits; retain their colors.','M48 10V86M13 29H35V66H13ZM72 24L87 66H57ZM21 14H74L66 8M74 14L66 20M74 82H21L29 76M21 82L29 88'],
 ['Chord',2,1,'Exchange colors of two normal owned recruits; retain their shapes.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M21 24L75 72M21 19A5 5 0 1 0 21 29A5 5 0 1 0 21 19M75 67A5 5 0 1 0 75 77A5 5 0 1 0 75 67'],
 ['Homothety',3,2,'Make a normal owned recruit match the shape of another owned recruit.','M48 10L86 48 48 86 10 48ZM48 29L67 48 48 67 29 48ZM10 48H29M67 48H86M48 10V29M48 67V86'],
-['Tessellation',0,1,'Passive: same-shape formation members gain 5.2–11.5% maximum health, increasing with corner count.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
+['Tessellation',0,1,'Passive: full uniform formations start with 40% Resonance instead of 30%, retaining at least 20% while any original recruit lives.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
 ['Symmetry',2,1,'A mirrored full formation takes 15% less damage during each recruit’s first incoming attack.','M48 9V87M14 70L30 24 41 70ZM82 70L66 24 55 70ZM14 70L30 58 41 70M82 70L66 58 55 70'],
 ['Centroid',3,2,'If the full formation is deployed, other recruits gain 8% attack and health from its center.','M48 11L84 77H12ZM48 11V55M12 77L48 55 84 77M48 48A7 7 0 1 0 48 62A7 7 0 1 0 48 48'],
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
-['Gradient',0,2,'Passive: the lowest-corner member of the longest ladder shares its shape ability only with that ladder. Longer ladders grant more total sharing (3s: 100/50%; 5s: 100/75/50/25%). No color, base stats or taunt copied.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
+['Gradient',0,2,'Passive: full ascending and descending ladders share 40% per living link in 3s or 20% in 5s (normally 30% / 15%). No separate ability network.','M10 79V59H27V79ZM37 79V39H54V79ZM64 79V18H81V79ZM11 47L78 10M66 10H78V22'],
 ['Congruence',0,1,'Passive: same-color formation members gain 6% attack.','M15 36L34 13 53 36 46 66H22ZM43 51L62 28 81 51 74 81H50Z'],
-['Arc',3,3,'Discover a random normal Arcane anchor whose shape is unlocked, plus its recipe. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
+['Arc',3,3,'Once per round from Tier 3: buy a chosen Normal Lesser Arcane anchor for 3g if all recipe shapes are unlocked and you own at least one companion. Requires free space.','M10 69Q48 -22 86 69M48 20L80 75H16ZM48 30L54 45 70 46 58 57 62 73 48 64 34 73 38 57 26 46 42 45Z'],
 ['Orbit',2,1,'Circles and Moons grant adjacent allies 10% faster action timing for the next battle.','M48 14A34 34 0 1 0 48 82A34 34 0 1 0 48 14M18 70C-2 38 75 0 84 32C94 65 22 93 18 70M48 37A11 11 0 1 0 48 59A11 11 0 1 0 48 37'],
 ['Vector',0,1,'Free once per round: select one deployed recruit to act 15% faster for the next battle.','M14 80L81 14M51 14H81V44M14 80H81V14M21 65L31 75'],
 ['Tangent',2,2,'One deployed recruit gains 25 percentage points armor penetration on its first attack.','M48 29A28 28 0 1 0 48 85A28 28 0 1 0 48 29M8 29H88M48 9V29'],
@@ -42,7 +42,7 @@ const experimentalEntries=[
  ['Phi',0,2,'Once per match from Tier 2: instantly evolve one Normal owned or shop recruit into Gold, for free.','M48 9V87M48 19C8 19 8 77 48 77S88 19 48 19Z',1],
  ['Refraction',5,2,'Once per round from Tier 2: refresh the shop with at least one guaranteed Normal Rainbow. Passive: native Rainbow recruits gain 15% attack and maximum HP in battle.','M10 48H31L48 15 68 81H28L48 15M48 48L86 22M48 48H86M48 48L86 74',0],
  ['Dispersion',1,1,'Once per round: change one deployed recruit to an allowed secondary color for the next combat only. Original color returns after battle.','M10 48H31L48 15 68 81H28L48 15M51 48L85 22M51 48H85M51 48L85 74',3],
- ['Amplitude',0,1,'Passive: members of a same-shape, alternating, ladder or pyramid shape alliance deal 5–20% more damage, scaling linearly with the difference between its highest and lowest corner counts. Strongest alliance applies.','M10 70H86M16 63V77M80 63V77M16 40L35 24 52 46 80 10M16 40V63M80 10V63',2],
+ ['Amplitude',0,1,'Passive: full alternating formations amplify the central commander by up to 80% instead of 60%. Full 5s pyramids share 20% instead of 15% per living link.','M10 70H86M16 63V77M80 63V77M16 40L35 24 52 46 80 10M16 40V63M80 10V63',2],
  ['Reflection',2,1,'Once per round: the first recruit on your side to die in the next combat returns at exactly half maximum HP. No armor restored.','M48 9V87M39 22L14 48 39 74ZM57 22L82 48 57 74ZM21 17H39M33 11L39 17 33 23M75 79H57M63 73L57 79 63 85',3],
  ['Parity',0,1,'Passive: recruits in all-even or all-odd same-shape, alternating-shape or ladder alliances gain 15% stronger standard shape abilities. Color abilities and ordinary formation bonuses are unchanged.','M12 25H36V49H12ZM62 16L80 26V46L62 56 44 46V26ZM26 63H70M26 75H70',2]
 ];
@@ -52,9 +52,9 @@ const roster=[...entries.map((e,i)=>[...e,i>>3]),...experimentalEntries].map(([n
 const activeIds=new Set(['spectrum','apex','horizon','intersection','prism','eclipse','dilation','section','tessellation','gradient','congruence','arc','vector','secant','ray','quadrant']);
 const activeRoster=roster.filter(a=>activeIds.has(a.id));
 // Released roster: four per family; one offer per family per seat in ordinary 4-player drafts.
-const multiplayerIds=new Set(['apex','intersection','compass','refraction','radius','prism','quadrature','phi','tessellation','gradient','amplitude','parity','vector','secant','dispersion','reflection']);
+const multiplayerIds=new Set(['apex','intersection','compass','refraction','radius','prism','quadrature','phi','tessellation','gradient','amplitude','arc','vector','secant','dispersion','reflection']);
 const multiplayerRoster=roster.filter(a=>multiplayerIds.has(a.id));
-const complexity07={compass:1,dispersion:2,amplitude:2,reflection:1,parity:2,quadrature:1,contraction:2,phi:1,refraction:2,spectrum:2,apex:1,horizon:2,intersection:1,prism:2,eclipse:2,dilation:3,section:4,tessellation:1,gradient:4,congruence:1,arc:5,vector:2,secant:1,ray:1,quadrant:1};
+const complexity07={compass:1,dispersion:2,amplitude:2,reflection:1,parity:2,quadrature:1,contraction:2,phi:1,refraction:2,spectrum:2,apex:1,horizon:2,intersection:1,prism:2,eclipse:2,dilation:3,section:4,tessellation:1,gradient:2,congruence:1,arc:3,vector:2,secant:1,ray:1,quadrant:1};
 const complexityLabel07=a=>{const n=complexity07[a.id]||3;return n<=2?'Beginner':n===3?'Intermediate':'Advanced';};
 const complexityMarkup07=a=>{const n=complexity07[a.id]||3;return '<small class="a07-complexity" aria-label="Complexity '+n+' out of 5, '+complexityLabel07(a)+'"><span aria-hidden="true">'+('●'.repeat(n)+'○'.repeat(5-n))+'</span> '+complexityLabel07(a)+' · '+n+'/5</small>';};
 // Preserve existing saves and authored Journey encounter geometry. Only new ordinary Arenas use 3/5.
@@ -95,7 +95,7 @@ function draft(g){
  g.p.forEach((p,i)=>{
   const offers=assignments[i].slice().sort((x,y)=>x-y).map(k=>{if(!pools[k].length)pools[k]=shuffle(g,draftRoster.filter(a=>a.family===families[k]).map(a=>a.id));return pools[k].pop();});
   p.architect06={offers,chosen:null,used:0,recipes:[],spent:0};
-  if(i>=g.humans){const order=released?(p.cpuStyle06==='platinum'?['phi','quadrature','refraction','intersection','compass']:p.cpuStyle06==='formation'?['gradient','amplitude','parity','quadrature','compass']:['reflection','secant','dispersion','prism','vector']):(p.cpuStyle06==='platinum'?['spectrum','section','horizon','intersection']:p.cpuStyle06==='formation'?['arc','dilation','gradient','congruence','apex']:['secant','quadrant','eclipse','prism']);p.architect06.chosen=order.find(x=>offers.includes(x))||offers[0];}
+  if(i>=g.humans){const order=released?(p.cpuStyle06==='platinum'?['phi','quadrature','refraction','intersection','compass']:p.cpuStyle06==='formation'?['gradient','amplitude','arc','quadrature','compass']:['reflection','secant','dispersion','prism','vector']):(p.cpuStyle06==='platinum'?['spectrum','section','horizon','intersection']:p.cpuStyle06==='formation'?['arc','dilation','gradient','congruence','apex']:['secant','quadrant','eclipse','prism']);p.architect06.chosen=order.find(x=>offers.includes(x))||offers[0];}
  });
 }
 f89New=function(settings,humans=1,seed){
@@ -114,6 +114,9 @@ function fresh(u,s,c=u.co){const old=f86Base(u.n,u.lv,u.co),next=f86Base(u.n,u.l
 function newUnit(g,p,s,c){return {id:++g.uid,sh:F83_CORNERS.indexOf(s),co:c,n:1,lv:1,...f86Base(1,1,c),flip245:!!p.flip245};}
 f77Shop=function(g,p,kept=[]){const r=oldShop(g,p,kept);const c=p.architect06?.spectrum;if(p.tier>=3&&secondary.includes(c)&&f1035Allowed(p,c)&&p.architect06.used===g.round&&!p.shop.some(u=>u.co===c)){const i=p.shop.findIndex((u,i)=>i>=kept.length&&normal(u));if(i>=0)p.shop[i]=fresh(p.shop[i],corners(p.shop[i]),c);else if(p.shop.length>kept.length){const i=kept.length;p.shop[i]=newUnit(g,p,corners(p.shop[i]),c);}}return r;};
 f77Upgrade=function(p){const raw=oldUpgrade(p);return p.architect06?.discount===p.roundNow&&Number.isFinite(raw)?Math.max(1,raw-3):raw;};
+const specialistKind=(b,n)=>{if(!hfFullEligible(b,n))return '';const k=p195Type(b)||(n===5&&f148Shape(b.map(corners))==='peak'?'P':'');return k&&!f77Combos(b,false,true).groups.some(g=>g.arcane)?k:'';};
+function arcPool(p){return FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color));}
+function arcOptions(p){return arcPool(p).filter(d=>HF92_LESSER.some(x=>x[0]===d.key)&&[d.corners,...d.companions].every(c=>F112_SHAPE_WEIGHTS[p.tier][c-1]>0)&&p.board.some(u=>d.companions.includes(corners(u)))&&!p.board.some(u=>corners(u)===d.corners&&u.co===d.color));}
 const label=u=>F77_CO[u.co]+' '+p245Name(u)+(u.lv===2?' · Gold':u.lv===3?' · Platinum':'');
 function choices(p,n,round){
  const state=p.architect06,a=byId[state?.chosen],out=[];
@@ -139,7 +142,7 @@ function choices(p,n,round){
  case 'radius':for(const x of all.filter(x=>corners(x.u)<=8&&tierOK(p,x.u)))add(ref(x)+' + 2 corners',arg(x),[0,3,7,12][x.u.lv]);break;
  case 'axis':case 'chord':pairs(own.filter(x=>normal(x.u)),(x,y)=>{if(a.id==='axis'?x.u.sh!==y.u.sh:x.u.co!==y.u.co)add(ref(x)+' ↔ '+ref(y),both(x,y));});break;
  case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(ref(x)+' → '+p245Name(y.u),both(x,y));break;
- case 'arc':if(p.arenaMode110!=='architects'&&space>0&&FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color)).length)add('Discover a random anchor');break;
+ case 'arc':if(space>0){if(state.tutorialRecipe&&arcPool(p).some(d=>d.key===state.tutorialRecipe))add('Discover the guided anchor');else for(const d of arcOptions(p))add('Recruit '+F77_CO[d.color]+' '+P245_NAMES[d.corners][0]+' · '+d.name,{recipe:d.key});}break;
  case 'dispersion':for(const u of dep)for(const color of secondary)if(color!==u.co)add(label(u)+' → '+F77_CO[color]+' (next battle)',{id:u.id,color});break;
  case 'reflection':if(dep.length)add('Resurrect first fallen recruit');break;
  case 'vector':case 'tangent':for(const u of dep)add(label(u),{id:u.id});break;
@@ -173,7 +176,7 @@ function execute(g,side,m){
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
  case 'homothety':p.board[i]=fresh(u,corners(other));break;
- case 'arc':{const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color)),d=(g.settings.journey&&st.tutorialRecipe&&pool.find(x=>x.key===st.tutorialRecipe))||pool[Math.floor(f77Rand(g)*pool.length)];p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
+ case 'arc':{const pool=arcPool(p),d=pool.find(x=>x.key===(args.recipe||st.tutorialRecipe));p.board.push(newUnit(g,p,d.corners,d.color));if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round,...(a.id==='dispersion'?{color:args.color}:{})};
  }
  if(p.auto||side>=g.humans)f119AutoFuse(g,p);
@@ -195,16 +198,16 @@ function modifiers(p,n,round){
  const groups=()=>f77Combos(b,false,true).groups;
  const match=(regex,key,val)=>{for(const g of groups().filter(g=>regex.test(g.name)))for(const i of g.ix)set(b[i],key,val);};
  switch(a.id){
- case 'amplitude':for(const g of groups().filter(g=>/^(Same shape|Alternating shapes|Ascending corner ladder|Descending corner ladder|Pyramid)$/.test(g.name))){const cs=g.ix.map(i=>corners(b[i])),rate=.05+.15*(Math.max(...cs)-Math.min(...cs))/9;for(const i of g.ix)set(b[i],'damage',rate);}break;
+ case 'amplitude':{const k=specialistKind(b,n);if(k==='A')set(b[(n-1)/2],'amplification',1/3);if(k==='P')b.forEach((u,i)=>{if(i!==(n-1)/2)set(u,'ladderBoost',1/3);});break;}
  case 'parity':for(const g of groups().filter(g=>/^(Same shape|Alternating shapes|Ascending corner ladder|Descending corner ladder)$/.test(g.name)&&g.ix.every(i=>corners(b[i])%2===corners(b[g.ix[0]])%2)))for(const i of g.ix)set(b[i],'parity',.15);break;
  case 'reflection':b.forEach(u=>set(u,'revive',.5));break;
  case 'dispersion':{const u=b.find(u=>u.id===a.target);if(u&&secondary.includes(a.color)&&f1035Allowed(p,a.color))set(u,'recolor',a.color);break;}
  case 'refraction':b.filter(u=>u.co===10).forEach(u=>{set(u,'atk',.15);set(u,'hp',.15);});break;
- case 'tessellation':for(const g of groups().filter(g=>/^Same shape$/i.test(g.name)))for(const i of g.ix)set(b[i],'hp',tessellationRate(corners(b[i])));break;
+ case 'tessellation':if(specialistKind(b,n)==='S')b.forEach(u=>set(u,'resonance',1));break;
  case 'symmetry':if(b.length===n&&b.every((u,i)=>u.sh===b[b.length-1-i].sh))b.forEach(u=>set(u,'openGuard',.15));break;
  case 'centroid':if(b.length===n)b.forEach((u,i)=>{if(i!==(b.length-1)/2){set(u,'atk',.08);set(u,'hp',.08);}});break;
  case 'perimeter':if(b.length>=2)for(const u of [b[0],b[b.length-1]]){set(u,'atk',.15);set(u,'openGuard',.1);}break;
- case 'gradient':for(const {u,donor,rate} of gradientShares(b))out.set(u.id,{share:{sh:donor.sh,lv:donor.lv,flip245:!!donor.flip245,rate}});break;
+ case 'gradient':{const k=specialistKind(b,n);if(k==='U')b.slice(0,-1).forEach(u=>set(u,'ladderBoost',1/3));if(k==='D')set(b.at(-1),'ladderBoost',1/3);break;}
  case 'congruence':match(/^Same color$/i,'atk',.06);break;
  case 'orbit':b.forEach((u,i)=>{if([1,2].includes(corners(u))){set(b[i-1],'speed',.1);set(b[i+1],'speed',.1);}});break;
  case 'vector':set(b.find(u=>u.id===a.target),'speed',.15);break;
@@ -219,6 +222,11 @@ function modifiers(p,n,round){
  return out;
 }
 const mod=u=>battle?.mods.get(u?.id)||{};
+// Only native living formation links are enhanced. Do not create new donors.
+const baseResonance=hfGo3Scale,baseAmplification=hfGo4Scale,baseShareRate=hfShareRate;
+hfGo3Scale=function(u){const base=baseResonance(u);if(!mod(u).resonance||P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||!(u.h>0)||!u.f148Team?.includes(u))return base;return 1+Math.max(.20,(base-1)*4/3);};
+hfGo4Scale=function(u){const base=baseAmplification(u);return 1+(base-1)*(1+(mod(u).amplification||0));};
+hfShareRate=function(u){const base=baseShareRate(u);return u?.hfLadderDonors?.length?base*(1+(mod(u).ladderBoost||0)):base;};
 const share=u=>mod(u).share;
 const borrowed=(u,fn)=>{const d=share(u);return d?d.rate*fn(d):0;};
 const damage07=p241Damage,health07=p241Health,armor07=p241Armor,guard07=p241Guard,vamp07=p241Vamp,retal07=p241Retaliation,extra07=p241Extra,collateral07=p241Collateral,moon07=p241MoonRefresh;
@@ -307,9 +315,9 @@ function arcNeeds07b(p,b){
 function arcValue07b(g,p,o,b){
  const n=g.settings.shapes,space=capacity(p);
  if(space<1||p.gold<o.cost)return 0;
- if(b.length<n)return 5; // Discovery itself is a normal recruit at the ordinary purchase price.
- const pool=FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color));
+ const pool=arcOptions(p).filter(d=>d.key===o.args.recipe);
  if(!pool.length)return 0;
+ if(b.length<n)return 5+pool[0].companions.filter(c=>b.some(u=>corners(u)===c)).length;
  const known=arcNeeds07b(p,p.board);
  if(known.some(x=>x.needed.length<=1))return 0; // Finish the existing recipe before discovering another.
  if(p.gold<o.cost+3||p.board.filter(u=>u.lv>=2).length>=n&&p.gold<o.cost+6)return 0;
@@ -343,13 +351,7 @@ function affinity07b(g,p,b){
   const known=arcNeeds07b(p,a),owned=arcNeeds07b(p,b);
   return known.reduce((s,x)=>s+(x.needed.length===0?8:x.needed.length===1?2:.5),0)+owned.reduce((s,x)=>s+(x.needed.length===0?2:x.needed.length===1?.5:0),0);
  }
- if(id==='tessellation'){
-  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same shape$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
-  return base*.55+[...ids].reduce((s,i)=>s+1.5*tessellationRate(corners(a[i]))/.07*(1+.3*(a[i].lv-1)),0);
- }
- if(id==='gradient'){
-  return base*.45+gradientShares(a).reduce((s,x)=>s+x.rate*(1+.2*(x.donor.lv-1))*2,0);
- }
+ if(['tessellation','gradient','amplitude'].includes(id)){const k=specialistKind(a,n),good=id==='tessellation'?k==='S':id==='gradient'?['U','D'].includes(k):['A','P'].includes(k);return base*.25+(good?3+Math.max(...a.map(u=>u.lv)):0);}
  if(id==='congruence'){
   const groups=f77Combos(a,false,true).groups.filter(x=>/^Same color$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
   return base*.55+[...ids].reduce((s,i)=>s+1+.4*(a[i].lv-1),0);
@@ -358,7 +360,7 @@ function affinity07b(g,p,b){
 }
 function archTactical07b(g,side,buy=false){
  const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
- if(!ai07b(g)||p.ready||p.hp<=0||!['arc','tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
+ if(!ai07b(g)||p.ready||p.hp<=0||!['arc','tessellation','gradient','amplitude','congruence','ray','quadrant'].includes(id))return false;
  if(p.tier<byId[id].tier||id==='arc'&&!p.architect06.recipes.length)return false;
  const b=p.board,base=affinity07b(g,p,b),pool=[],raw=army07(b,n);
  const consider=(arr,m,cost)=>{const delta=affinity07b(g,p,arr)-base;if(delta>.05)pool.push({arr,m,cost,delta});};
@@ -395,7 +397,7 @@ function affinity07(id,b,n){
  let score=0;
  for(let i=0;i+1<a.length;i++){
   const x=a[i],y=a[i+1],step=corners(y)-corners(x);
-  if(id==='tessellation'&&x.sh===y.sh)score++;
+  if(id==='tessellation'&&x.sh===y.sh)score++;if(id==='amplitude'&&i+2<a.length&&x.sh===a[i+2].sh&&x.sh!==y.sh)score+=2;
   if(id==='congruence'&&(x.co===y.co||x.co===10||y.co===10))score++;
   if(id==='gradient'&&step)score+=.2;
   if(i+2<a.length){const z=a[i+2],v=[x,y,z],next=corners(z)-corners(y);
@@ -410,7 +412,7 @@ function army07(b,n){const a=active({board:b},n);return a.length?f99ArmyPower(a,
 function fusion07(u,board){return window.f06EvolutionPlayer?.()?.fusionDisabled1020||!u||u.lv>=3?0:board.filter(v=>v!==u&&v.id!==u.id&&v.sh===u.sh&&v.lv===u.lv&&(v.co===u.co||v.co===10||u.co===10)).length;}
 function archOrder07(g,side,buy=false){
  const p=g.p[side],id=p.architect06?.chosen,n=g.settings.shapes;
- if(!ai07(g)||p.ready||p.hp<=0||!['tessellation','gradient','congruence','ray','quadrant'].includes(id))return false;
+ if(!ai07(g)||p.ready||p.hp<=0||!['tessellation','gradient','amplitude','congruence','ray','quadrant'].includes(id))return false;
  const b=p.board,base=affinity07(id,b,n),candidates=[];
  const consider=(arr,m,cost)=>{const delta=affinity07(id,arr,n)-base;if(delta>.01)candidates.push({arr,m,cost,delta});};
  for(let i=0;i<b.length;i++)for(let j=0;j<Math.min(n,b.length);j++)if(i!==j){const arr=b.slice();arr.splice(j,0,arr.splice(i,1)[0]);consider(arr,{act:'move',i,j},0);}

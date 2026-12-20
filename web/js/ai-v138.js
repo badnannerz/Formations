@@ -44,13 +44,16 @@ function synergy(b,p,enemy=[],power=0,combo=f77Combos(b,false,true),counts=f117C
   const ex=p241Extra(u,b,t.hits),hits=t.hits+ex.count;
   if(c===7){const chain=q=>{const k=Math.min(q+1,4,n-1);return k>0?k*f131ChainRate(k):0;};for(let q=t.hits;q<hits;q++)v+=a*t.hit*(q<t.hits+ex.own?ex.ownRate:ex.ally)*chain(q)*.65;}
   if(c===9)v+=a*t.hit*Math.min(n-1,u.lv===3?4:2)*p241Tier(u,[.25,.35,.45])*.22; // individual opening hit, not total action damage
-  if(c===5)v+=offense*p241Tier(u,[.20,.25,.30])*.18;
+  if(c===5)v+=offense*p241Tier(u,P255_RATE)*.18;
   if(c===4&&chance>avg)v+=Math.max(0,h-mass/b.length*.45)*.10;
  }
- // Gradient benefits from the longest real ladder, and from donor evolution, not arbitrary corner matching.
- if(['amplitude','parity'].includes(p.architect06?.chosen)){const mods=FormationsArchitectCombat.modifiers({...p,board:b},b.length,1);for(const [id,m] of mods){const i=b.findIndex(u=>u.id===id);if(i<0)continue;const t=stats[i];v+=t.a*(m.damage||0)+(t.a+t.h*.5)*(m.parity||0)*.35;}}
- if(p.architect06?.chosen==='gradient'){const mods=FormationsArchitectCombat.modifiers({...p,board:b},b.length,1);for(const [id,m] of mods){if(!m.share)continue;const i=b.findIndex(u=>u.id===id);if(i<0)continue;const t=stats[i],d=m.share;v+=(t.a+t.h*.5)*d.rate*(.04+.025*d.lv);}}
- return Math.round(Math.max(-power*.04,Math.min(power*.13,power*v/mass)))+hybridValue(b,p,enemy,power,combo);
+ // Specialist value is tied to complete native links, not generic corner spread.
+ const arch=p.architect06?.chosen;let specialist=0;
+ if(['tessellation','gradient','amplitude','parity'].includes(arch)){
+  const mods=FormationsArchitectCombat.modifiers({...p,board:b},p.combatSlots||b.length,1);
+  for(const [id,m] of mods){const i=b.findIndex(u=>u.id===id);if(i<0)continue;const t=stats[i];v+=(t.a+t.h*.5)*(m.parity||0)*.35;specialist+=(t.a+t.h*.5)*((m.resonance||0)*.12+(m.amplification||0)*.36+(m.ladderBoost||0)*.25);}
+ }
+ return Math.round(Math.max(-power*.04,Math.min(power*.13,power*v/mass)))+hybridValue(b,p,enemy,power,combo)+Math.round(Math.min(power*.08,power*specialist/mass));
 }
 // Value at most one attainable incomplete recipe; completed recipes are already valued by the army power model.
 const eligibleCache=new WeakMap();

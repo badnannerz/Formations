@@ -14,10 +14,12 @@ f77Combos=function(b,...args){const c=hf95Before(b,...args),arc=c.groups.find(g=
  c.names=c.names.filter(n=>!removed.some(g=>n===g.name||n===f95Label(g)+' ('+g.ix.map(k=>k+1).join('–')+')'));
  // Replace the older weak-recipe-only dividend, not stack with it.
  adjust(arc,-1);
- const raw=arc.ix.map(i=>f117Stats({...b[i],n:1},1)),avg=k=>raw.reduce((s,u)=>s+u[k],0)/raw.length,a=avg('a'),h=avg('h');
- const total=Math.max((a+h)*HF_GO2.patternRate,HF_GO2.patternFloor*arc.ix.reduce((s,i)=>s+([0,1,1.55,2.4][b[i].lv]||1),0)/arc.ix.length),round=x=>Math.round(x*1000)/1000;
+ const slots=b.map((_,i)=>i),raw=slots.map(i=>f117Stats({...b[i],n:1},1)),avg=k=>raw.reduce((s,u)=>s+u[k],0)/raw.length,a=avg('a'),h=avg('h');
+ const total=Math.max((a+h)*HF_GO2.patternRate,HF_GO2.patternFloor*slots.reduce((s,i)=>s+([0,1,1.55,2.4][b[i].lv]||1),0)/slots.length),round=x=>Math.round(x*1000)/1000;
  arc.bonus={a:round(total*.4+a*HF_GO2.cohesionRate),h:round(total*.4+h*HF_GO2.cohesionRate),armor:round(total*.2)};
  arc.hf95Cohesion=true;adjust(arc,1);
+ const others=slots.filter(i=>!arc.ix.includes(i));
+ if(others.length){const extra={name:"Arcane cohesion",key:"arc-cohesion:"+b.map(u=>u.id).join(","),ix:others,bonus:{...arc.bonus},hf95ArcSupport:true};c.groups.push(extra);c.names.push(extra.name);adjust(extra,1);}
  // Avoid dangling legacy shape prompts in a completed Arcane army.
  for(const q of c.pending||[])q.names=q.names.filter(n=>!hfGo2OrderedNames.includes(n));
  c.pending=(c.pending||[]).filter(q=>q.names.length);
@@ -27,10 +29,12 @@ const hf95AssignBefore=hfAssignFormation;
 hfAssignFormation=function(team,limit,opening){hf95AssignBefore(team,limit,opening);const g=opening.groups.find(g=>g.hf95Cohesion);if(!g||!hf95Eligible(team))return;const arc={key:g.key,name:g.name,anchor:team[g.ix[0]],members:g.ix.map(i=>team[i])};for(const u of team){u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;u.hf95Arc=arc.members.includes(u)?arc:null;}};
 const hf95VisualBefore=hfVisualInfo;
 hfVisualInfo=function(u){const g=u?.hf95Arc,t=u?.f148Team;if(!g)return hf95VisualBefore(u);if(!(u.h>0)||!t?.includes(u))return null;const live=g.members.filter(x=>x!==g.anchor&&x.h>0),active=g.anchor.h>0&&!g.anchor.p261Broken,commander=u===g.anchor;return {kind:'arcane',slot:t.indexOf(u),size:t.length,commander,commanderId:g.anchor.id,amp:0,share:0,donors:[],links:!commander&&active?[g.anchor.id]:[],arcaneName:g.name,arcaneKey:g.key,potency:active?live.length*50:0,active:active&&live.length>0};};
+const hf95IdentityBefore=p287Identity;
+p287Identity=function(g,b){return g.hf95ArcSupport?null:hf95IdentityBefore(g,b);};
 const hf95ReasonBefore=f139Reason;
-f139Reason=function(g,b,c){if(g.hf95Cohesion)return `${g.detail} Arcane cohesion replaces geometric bonuses. Recipe members gain +${f104Num(g.bonus.a)} ATK, +${f104Num(g.bonus.h)} HP and +${f104Num(g.bonus.armor)} opening shield. Color alliances remain.`;return hf95ReasonBefore(g,b,c);};
+f139Reason=function(g,b,c){if(g.hf95ArcSupport)return "Opening Arcane cohesion also benefits recruits outside the recipe. They do not become companions or share its tactical ability.";if(g.hf95Cohesion)return `${g.detail} Arcane cohesion replaces geometric bonuses. All active recruits gain +${f104Num(g.bonus.a)} ATK, +${f104Num(g.bonus.h)} HP and +${f104Num(g.bonus.armor)} opening shield. Color alliances remain.`;return hf95ReasonBefore(g,b,c);};
 const hf95DetailBefore=p271Detail;
-p271Detail=function(k,d){return hf95DetailBefore(k,d).replace(/ · Coordination: .*?starting stats persist\./i,'')+(P261_ARC.some(x=>x[0]===k&&!x[7])?' · Arcane cohesion: one active recipe in complete unflipped 3s/5s; its three members receive the shared formation budget instead of geometric bonuses.':'');};
+p271Detail=function(k,d){return hf95DetailBefore(k,d).replace(/ · Coordination: .*?starting stats persist\./i,'')+(P261_ARC.some(x=>x[0]===k&&!x[7])?' · Arcane cohesion: one active recipe in complete unflipped 3s/5s; all active recruits receive the shared starting-stat budget instead of geometric bonuses. Only the three recipe members form the Arcane relationship.':'');};
 
 // Retire the extra Grand/Dual/Mythic layers in Arena and Lab; historical save records stay untouched.
 const hf95OldCandidates=f148Candidates;
