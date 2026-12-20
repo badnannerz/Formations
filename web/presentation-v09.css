@@ -108,7 +108,7 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 
 /* Keep Grove combat tile surfaces unchanged during attacker/target highlights.
    Preserve the existing gold/red outline, shape animation and impact labels. */
-:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit){
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j294-match)) .f86battle .f78arena .f86tile:is(.f86attacker,.f86target,.attacking,.hit){
  background:#08100dcc!important;
  border-color:#9bbea538!important;
  box-shadow:none!important;
@@ -116,7 +116,7 @@ html body #panel:has(>.f15-mp){width:100%;max-width:none;height:100%;max-height:
 
 /* Do not flash the entire card or roster when crafting/upgrading. Localized
    silhouette effects and the explicit tier marker remain. */
-:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f91board):not(:has(.j294-match)),#panel.f78-full:has(.f91board):has(.j295-grove)) .f91board :is(.f86tile.f86fuseflash,.f86tile.formflash,.p305-tier-flash){animation:none!important;filter:none!important}
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f91board):not(:has(.j294-match)),#panel.f78-full:has(.f91board):has(.j294-match)) .f91board :is(.f86tile.f86fuseflash,.f86tile.formflash,.p305-tier-flash){animation:none!important;filter:none!important}
 .f16-tier-confirmed{color:var(--f12-gold)!important}
 .f16-tier-up{color:#d9efab;font-size:12px;font-weight:900}
 .f16-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
@@ -128,7 +128,7 @@ html body #panel.f78-full .f86battle .f78arena .f86tile{
  box-shadow:none!important;outline:none!important;filter:none!important;
  animation:none!important;transition:none!important;
 }
-:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j295-grove)) .f86battle .f78arena .f86tile{
+:is(html[data-r320-arena]:not([data-r320-arena=original]) #panel.f78-full:has(.f86battle):not(:has(.j294-match)),#panel.f78-full:has(.f86battle):has(.j294-match)) .f86battle .f78arena .f86tile{
  background:#08100dcc!important;border-color:#9bbea538!important;box-shadow:none!important;
  outline:none!important;filter:none!important;animation:none!important;transition:none!important;
 }
@@ -153,7 +153,7 @@ html body .r315-menu .r315-art{background-image:linear-gradient(90deg,#030908ef 
 .r315-menu .f18-world-label{position:absolute;right:12px;bottom:32px;color:color-mix(in srgb,var(--f18-menu-accent,#83f97c) 35%,#d4e2d5);font-size:11px;pointer-events:none;text-shadow:0 1px 4px #000}
 @media(orientation:portrait){html body .r315-menu .r315-art{background-image:linear-gradient(180deg,#030908ed 0%,#030908b0 48%,#03090840 100%),var(--f18-menu-image,none)!important}}
 /* Journey Grove always uses its own artwork regardless of Arena preference. */
-#panel.f78-full:has(.j295-grove){--f17-arena-image:var(--f17-grove-image)}
+#panel.f78-full:has(.j294-match){--f17-arena-image:var(--f17-grove-image)}
 
 /* Individual moving projectiles, never a continuous connection between cards. */
 .f20-projectile{pointer-events:none}
@@ -400,3 +400,14 @@ html body .r315-menu .r315-art:has(>svg){background-image:none!important}
 html[data-aura-artwork="compact"] .f133-taunt-outline{display:none}
 @media(max-width:600px){html[data-aura-artwork="auto"] .f130-moon-glow{display:none}.b108-num{font-size:min(var(--f20-number-size,13px),19px)!important}.b108-prevent{font-size:10px!important}}
 .quiet-motion .b108-float,.f10-static .b108-float{animation:none!important}
+
+/* v0.13.8.44 — keep moving battle art entirely outside document sizing. */
+html:has(#overlay.f78-full .f86battle),body:has(#overlay.f78-full .f86battle){overflow-x:clip!important;max-inline-size:100%;overscroll-behavior-x:none}
+#overlay.f78-full:has(.f86battle){box-sizing:border-box!important;inline-size:100%!important;max-inline-size:100%!important;overflow:clip!important}
+html body #panel.f78-full:has(.f86battle){box-sizing:border-box!important;min-inline-size:0!important;max-inline-size:100%!important;overflow-x:clip!important}
+html body #panel.f78-full:has(.f86battle)>.f77,html body #panel.f78-full .f86battle,html body #panel.f78-full .f86battle #f77battle,html body #panel.f78-full .f86battle .f78lane,html body #panel.f78-full .f86battle .f77units{min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box!important}
+html body #panel.f78-full .f86battle .f78arena{position:relative;isolation:isolate;contain:layout paint;overflow:clip!important;min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box!important}
+.f844-projectiles{position:absolute;inset:0;z-index:7;contain:strict;overflow:hidden;overflow:clip;clip-path:inset(0);pointer-events:none;min-width:0;min-height:0}
+.f844-projectiles>.f13-attack-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0);pointer-events:none}
+html body #panel .f86battle .f78arena>:is(.b1027-counter-fx,.f130-guardian-path,.p241-fx,.p292-strike,.p291-burst){overflow:hidden!important;max-inline-size:100%;max-block-size:100%;pointer-events:none}
+html body #panel .f86battle .f78combatlog{min-inline-size:0!important;max-inline-size:100%!important;contain:inline-size;white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important}
