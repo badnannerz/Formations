@@ -20,6 +20,7 @@ function synergy(b,p,enemy=[],power=0,combo=f77Combos(b,false,true),counts=f117C
   if(c===4&&chance>avg)v+=Math.max(0,h-mass/b.length*.45)*.10;
  }
  // Gradient benefits from the longest real ladder, and from donor evolution, not arbitrary corner matching.
+ if(['amplitude','parity'].includes(p.architect06?.chosen)){const mods=FormationsArchitectCombat.modifiers({...p,board:b},b.length,1);for(const [id,m] of mods){const i=b.findIndex(u=>u.id===id);if(i<0)continue;const t=stats[i];v+=t.a*(m.damage||0)+(t.a+t.h*.5)*(m.parity||0)*.35;}}
  if(p.architect06?.chosen==='gradient'){const mods=FormationsArchitectCombat.modifiers({...p,board:b},b.length,1);for(const [id,m] of mods){if(!m.share)continue;const i=b.findIndex(u=>u.id===id);if(i<0)continue;const t=stats[i],d=m.share;v+=(t.a+t.h*.5)*d.rate*(.04+.025*d.lv);}}
  return Math.round(Math.max(-power*.04,Math.min(power*.13,power*v/mass)));
 }

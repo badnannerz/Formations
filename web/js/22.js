@@ -11,7 +11,8 @@ function r341Bind(root){
 (()=>{
   let press=null, pending=false, suppress=null;
   const current=()=>f77&&f86View();
-  const key=v=>v&&JSON.stringify([v.id,v.round,v.phase,v.me]);
+  const unitKey=u=>u&&[u.id,u.sh,u.co,u.lv,u.n,u.a,u.h,u.flip245,u.tauntShield,u.reserve107];
+  const key=v=>v&&JSON.stringify([v.id,v.round,v.phase,v.me.ready,v.me.auto,v.me.gold,v.me.tier,v.me.frozen,v.me.board.map(unitKey),v.me.shop.map(unitKey),unitKey(v.me.held),v.me.architect06?.chosen,v.me.architect06?.usedRound]);
   const cleanup=()=>{
     const d=press;press=null;
     if(d){clearTimeout(d.timer);try{if(d.root.hasPointerCapture(d.pid))d.root.releasePointerCapture(d.pid)}catch(_){}}
@@ -26,7 +27,7 @@ function r341Bind(root){
     if(d.src.dataset.zone==='party'&&el.closest('.f86shoprow'))return d.root.querySelector('[data-drop="sell"]');
     return el.closest('[data-drop]');};
   document.addEventListener('pointerdown',e=>{
-    if(press){if(e.pointerId!==press.pid){e.preventDefault();e.stopImmediatePropagation()}return;}
+    if(press){if(!valid(press)||e.isPrimary){cancel();}else{e.preventDefault();e.stopImmediatePropagation();return;}}
     suppress=null;
     const b=e.target.closest?.('.f86 [data-zone]'),v=current();
     if(!b||b.disabled||!v||v.phase!=='recruit'||v.me.ready||v.me.auto||e.button!==0||!e.isPrimary)return;
