@@ -25,3 +25,6 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO2A resumed checkpoint
 672 cumulative unique battles; shapes 1–5 complete, Hexagon 3s complete and 5s partial. 528 planned battles remain. Brown's Pentagon weakness merits diagnostics. No tuning. Static Severance audit indicates dormant legacy Grand pathway in ordinary Arena; dynamic validation outstanding.
+
+## GO2A complete / GO2B started
+1200 uniform stress tests and 96 matched mixed support tests complete (1296 unique battles). Mixed-army contribution is primary support balance measure; uniform tests secondary. Next expand matched replacements, independent seeds, diagnostics and outstanding audit before tuning. Latest portable artifact recorded in handoff.
