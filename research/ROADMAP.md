@@ -72,3 +72,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5 shape-controlled checkpoint
 504 additional variants, total 6582. 36 complete matched blocks; Normal 3s Circle/Pentagon, all-primary controls. Black native and capped repeats achieve desired relative order in sampled wins, Brown size guard improves Red specialization but Yellow weakness not achieved, White Sanctuary helps Blue HP margin but no wins changed. No tuning locked. Next 5s mixed opposition, shared seed shape pairs, position and stacking; GO4D density and GO5A-D remain open. No playable changes.
+
+## GO5 five-recruit position checkpoint
+1008 new variants, total 7590; 108 matched blocks, 504 unique pairs with repeated controls reused. Normal/Platinum, mixed opponents, Circle/Pentagon, center/edge/two supports. White wider Sanctuary increases recovery but no wins changed; Black stacking excessive; Brown heavy-hit guard still too effective vs Blue in mixed samples. Next event-level attack exposure and ability contribution, evolution scaling and selected counter mechanics, then combined GO5D. No final parameters or playable changes.
