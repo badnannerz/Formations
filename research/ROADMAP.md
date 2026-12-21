@@ -78,3 +78,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5 event attribution checkpoint
 648 new variants, total 8238; 81 complete blocks, 54 observer equality replays. Actual strike exposure clarifies mixed-opponent results: Brown prevents heavy Red teammate strikes even in Blue-dominated armies, Black follow-up guard favors Yellow defense, wounds matter on Hexagons, White Sanctuary selectively improves Blue outcome. GO5D staged combined candidate validation next, not final integration; keep all-primary controls and independent seeds, compare mixed exposure and pure-opposition screens, check stacking and all levels. GO4D Blue density and later advanced/mode audits open. No playable changes.
+
+## GO5D joint candidate checkpoint
+828 new variants, total 9066, 45 complete blocks, 106 excluded replay battles. Combined White wide Sanctuary, capped Black Thorns, strike-sensitive Brown Fortification without Menagerie. Brown meets intended win contribution ordering in sample but HP margin ranking differs, White strongest versus Blue, Black excessive vs Yellow and too broadly useful. GO5D remains open for Black follow-up guard/coverage and anti-stacking calibration, opposing supports and wider independent validation. GO4D Blue density open. No playable changes.
