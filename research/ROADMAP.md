@@ -54,3 +54,6 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO3D checkpoint
 402 new baseline battles, cumulative 3846 (3558 baseline, 288 variants). Full standard Gold and Platinum 5s recipe coverage, targeted cross-level 3s/5s, secondary/tertiary ladders, hybrids/Casal, and positive Arcane coordination controls. 96,663 damage observations with zero monitored prohibited labels or factor mismatches; 42/42 synthetic native/forced Wildfire checks and 32/32 observer replays. GO3 pre-tuning gate passed for sampled standard unflipped 3s/5s; remaining rare paths, advanced inheritance, mixed levels and production systems audited at later milestones. Next GO4 isolated primary balance, then GO5 Support Rework. No playable changes.
+
+## GO4A–C role-based primary screen
+900 new executions, total 4746. User decision: Red and Yellow should generally beat Blue 1v1; Blue's value is distributed splash across multi-target fights. Do not optimize for equal duels or compensate by increasing Blue direct damage solely for duels. GO4D intermediate Yellow coefficients and Blue splash-only target-density diagnostics, mixed-roster contribution and independent seeds; no candidate locked. Then GO5 Support Rework (unchanged). No playable changes.
