@@ -143,7 +143,7 @@ function choices(p,n,round){
  case 'contraction':if(s.some(u=>corners(u)>1))add('Trim entire shop');break;
  case 'phi':for(const x of all.filter(x=>normal(x.u)))add(ref(x)+' → Gold',arg(x));break;
  case 'dilation':if(s.some(u=>corners(u)<10)&&s.every(u=>corners(u)===10||tierOK(p,u)))add('Grow entire shop');break;
- case 'section':if(space>0)for(const x of own.filter(x=>corners(x.u)%2===0&&tierOK(p,x.u)))add('Split '+ref(x),arg(x),[0,3,6,10][x.u.lv]);break;
+ case 'section':if(space>0)for(const x of own.filter(x=>corners(x.u)%2===0&&!f60PrimaryMoon(x.u)&&tierOK(p,x.u)&&!(F57_SELF_SPLIT.includes(x.u.co)&&x.u.splitSpent57)))add('Split '+ref(x),arg(x),[0,3,6,10][x.u.lv]);break;
  case 'radius':for(const x of all.filter(x=>corners(x.u)<=8&&tierOK(p,x.u)))add(ref(x)+' + 2 corners',arg(x),[0,3,7,12][x.u.lv]);break;
  case 'axis':case 'chord':pairs(own.filter(x=>normal(x.u)),(x,y)=>{if(a.id==='axis'?x.u.sh!==y.u.sh:x.u.co!==y.u.co)add(ref(x)+' ↔ '+ref(y),both(x,y));});break;
  case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(ref(x)+' → '+p245Name(y.u),both(x,y));break;
@@ -167,7 +167,7 @@ function execute(g,side,m){
   oldShop(g,p);const count=a.id==='origin'?2:1,sh=a.id==='origin'?1:a.id==='apex'?maxShape(p):args.shape;
   for(let k=0;k<Math.min(count,p.shop.length);k++){const old=p.shop[k];p.shop[k]=newUnit(g,p,sh,old.co===10?primary[Math.floor(f77Rand(g)*3)]:old.co);}break;}
  case 'spectrum':st.spectrum=args.color;f77Shop(g,p);break;
- case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);p.board.push(copy);break;}
+ case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);copy.splitSpent57=!!u.splitSpent57;p.board.push(copy);break;}
  case 'lattice':oldShop(g,p,p.shop.filter(x=>args.ids.includes(x.id)));break;
  case 'horizon':st.discount=g.round;break;
  case 'intersection':{const picks=p.shop.filter(x=>args.ids.includes(x.id));p.shop=p.shop.filter(x=>!args.ids.includes(x.id));p.board.push(...picks);break;}
@@ -176,7 +176,7 @@ function execute(g,side,m){
  case 'contraction':p.shop=p.shop.map(x=>corners(x)>1?fresh(x,corners(x)-1):x);break;
  case 'phi':{const prev=f86Base(u.n,1,u.co),base=f86Base(u.n,2,u.co);list[i]={...u,lv:2,a:base.a+Math.max(0,u.a-prev.a),h:base.h+Math.max(0,u.h-prev.h)};st.phiUsed=true;break;}
  case 'dilation':p.shop=p.shop.map(x=>corners(x)<10?fresh(x,corners(x)+1):x);break;
- case 'section':{const c=corners(u)/2,keep=fresh(u,c),piece=newUnit(g,p,c,u.co);const credit=Math.max(2,f106Sell(u));keep.saleCredit=credit-1;piece.saleCredit=1;p.board.splice(i,1,keep,piece);break;}
+ case 'section':{const c=corners(u)/2,keep=fresh(u,c),piece=newUnit(g,p,c,u.co);const credit=Math.max(2,f106Sell(u));keep.saleCredit=credit-1;piece.saleCredit=1;keep.splitSpent57=piece.splitSpent57=!!(u.splitSpent57||F57_SELF_SPLIT.includes(u.co));p.board.splice(i,1,keep,piece);break;}
  case 'radius':list[i]=fresh(u,corners(u)+2);break;
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
@@ -198,6 +198,7 @@ f89Name=function(g,i){const name=oldName(g,i),a=byId[g.p[i]?.architect06?.chosen
 f77View=function(g,s){const v=oldView(g,s);if(!g.settings?.architects06)return v;for(const row of v.standings||[]){const a=g.p[row.i]?.architect06;row.architect=a?.chosen??null;row.architectPower=(passive(byId[a?.chosen])||a?.chosen==='refraction')&&g.p[row.i].tier>=byId[a.chosen].tier?a.chosen:a?.effect?.round===g.round?a.effect.id:null;}const other=g.p[v.other?.i]?.architect06;if(other&&v.other){v.other.architect=other.chosen;v.other.architectPower=(passive(byId[other.chosen])||other.chosen==='refraction')&&g.p[v.other.i].tier>=byId[other.chosen].tier?other.chosen:other.effect?.round===g.round?other.effect.id:null;}return v;};
 // Battle effects are scoped to a single actual Arena fight, never saved on recruits.
 let battle=null;
+function congruenceSlots(b){const slots=new Set();for(let i=0;i<b.length;i++)for(let j=i+3;j<=b.length;j++){if(f148Tribe(b.slice(i,j))>=0)for(let k=i;k<j;k++)slots.add(k);}return [...slots];}
 function modifiers(p,n,round){
  const b=active(p,n),chosen=byId[p.architect06?.chosen],a=(passive(chosen)||chosen?.id==='refraction')?(p.tier>=chosen.tier?{id:chosen.id,round}:null):p.architect06?.effect,out=new Map();if(!a||a.round!==round)return out;
  const set=(u,key,val)=>{if(!u)return;const r=out.get(u.id)||{};r[key]=Math.max(r[key]||0,val);out.set(u.id,r);};
@@ -213,7 +214,7 @@ function modifiers(p,n,round){
  case 'centroid':if(b.length===n)b.forEach((u,i)=>{if(i!==(b.length-1)/2){set(u,'atk',.08);set(u,'hp',.08);}});break;
  case 'perimeter':if(b.length>=2)for(const u of [b[0],b[b.length-1]]){set(u,'atk',.15);set(u,'openGuard',.1);}break;
  case 'gradient':{const k=specialistKind(b,n);if(k==='U')b.slice(0,-1).forEach(u=>set(u,'ladderBoost',1/3));if(k==='D')set(b.at(-1),'ladderBoost',1/3);break;}
- case 'congruence':match(/^Same color$/i,'atk',.06);break;
+ case 'congruence':for(const i of congruenceSlots(b))set(b[i],'atk',.06);break;
  case 'orbit':b.forEach((u,i)=>{if([1,2].includes(corners(u))){set(b[i-1],'speed',.1);set(b[i+1],'speed',.1);}});break;
  case 'vector':set(b.find(u=>u.id===a.target),'speed',.15);break;
  case 'tangent':set(b.find(u=>u.id===a.target),'pen',.25);break;
@@ -358,7 +359,7 @@ function affinity07b(g,p,b){
  }
  if(['tessellation','gradient','amplitude'].includes(id)){const k=specialistKind(a,n),good=id==='tessellation'?k==='S':id==='gradient'?['U','D'].includes(k):['A','P'].includes(k);return base*.25+(good?3+Math.max(...a.map(u=>u.lv)):0);}
  if(id==='congruence'){
-  const groups=f77Combos(a,false,true).groups.filter(x=>/^Same color$/i.test(x.name)),ids=new Set(groups.flatMap(x=>x.ix));
+  const ids=new Set(congruenceSlots(a));
   return base*.55+[...ids].reduce((s,i)=>s+1+.4*(a[i].lv-1),0);
  }
  return base;

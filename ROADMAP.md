@@ -1,0 +1,18 @@
+# Formations roadmap — as of v0.13.8.62
+
+## Completed initial audits
+- GO 1: color composition, paired tribe-on/off tests; retire generic color bonuses.
+- GO 2: controlled geometric mirror matches and Arcane screening; retain geometry coefficients.
+- GO 3: split/merge/fusion and crafting economy screening; keep current prices and one-time split restrictions.
+- GO 4: four full CPU Arenas, preliminary economy pacing, mixed compositions and AI preference investigation. Small sample; not definitive.
+- Follow-up: permanent standard-Arena color-bonus retirement; obsolete CPU color preferences removed.
+- Arcane follow-up: .62 targeted Greater Arcane reinforcement; all 60 standard recipes screened in reported 2,880 battles. Individual recipe sample is small.
+
+## Next workstream: Arcane competitiveness
+1. Investigate weak Greater recipes: Blazing Ricochet, Emerald Constellation and Living Bastion; measure actual trigger frequency, contribution and reliability.
+2. Improve their individual abilities where justified, rather than blanket stat buffs. Preserve readable identity and natural counterplay.
+3. Retest in both 3s and 5s at matched investment, across Normal/Gold/Platinum where eligible; compare to geometric and other Arcane formations, with varied colors and opponents.
+4. Recheck strong recipes and late-game 5s Arcane prevalence; check actual crafting gold and opportunity cost, mixed armies and CPU ability to pursue recipes.
+5. Broader Arena and individual Architect balance testing; improve CPU tertiary crafting evaluation. Physical device and live multiplayer checks remain outstanding.
+
+Treat these as proposed next milestones, not changes already approved or completed. User requests override sequence.
