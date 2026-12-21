@@ -47,3 +47,10 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO3B checkpoint
 288 new executions (72 unchanged baseline, 216 ability knockouts), 3174 total research battles, 2958 baseline. 36 matched blocks; 32/32 native invariants; legacy grand/Severance inactive in sampled rosters only. Brown pulse ATK helps Red more than Blue: prioritize selective borrowing reduction and retain Fortification; avoid blanket cuts. GO3C remaining exact attribution, Black follow-up guard, mixed opposition and conditional audit before tuning. GO5 Support Rework added above; no playable changes.
+
+## GO3C checkpoint
+3444 cumulative research battles, 270 new. Mixed-opposition attribution and Black follow-up guard screen complete; 60/60 standard Normal 3s Arcane recipes observed live. Six wrong-index exploratory executions preserved but excluded from recipe evidence.
+
+
+## GO3D checkpoint
+402 new baseline battles, cumulative 3846 (3558 baseline, 288 variants). Full standard Gold and Platinum 5s recipe coverage, targeted cross-level 3s/5s, secondary/tertiary ladders, hybrids/Casal, and positive Arcane coordination controls. 96,663 damage observations with zero monitored prohibited labels or factor mismatches; 42/42 synthetic native/forced Wildfire checks and 32/32 observer replays. GO3 pre-tuning gate passed for sampled standard unflipped 3s/5s; remaining rare paths, advanced inheritance, mixed levels and production systems audited at later milestones. Next GO4 isolated primary balance, then GO5 Support Rework. No playable changes.
