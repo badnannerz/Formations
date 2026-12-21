@@ -93,3 +93,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO6A secondary identities checkpoint
 504 new variants, total 11034. Existing Orange/Green/Purple compared with all primary replacements and parent duels; significant same-slot advantage, crafting investment not yet matched. GO6B isolate attack/HP premium from native attack budgets, test opposing supports and other secondaries, then cost-aware availability/crafting checks. No automatic half-and-half rule imposed on Arena (separate from Kingdoms); no final tuning or playable changes.
+
+## GO6B checkpoint and streamlined execution policy
+720 new variants, total 11754. Orange remains strong without intrinsic stat premium; Green/Purple more sensitive. User questioned exhaustive scope; assistant recommends quality and diversity over count. Treat 1M as aspirational, not prerequisite. Finish concise GO6C cost/availability audit then broad representative GO7–8 advanced colors/shapes; move quickly into realistic full Arena drafting, economy, CPU and mode simulations. Combine overlapping milestones when practical, escalate only reproducible material imbalances or mechanic faults into targeted ablations, accept natural shape exceptions and asymmetry. Preserve prior evidence, independent holdout and human playtest before approved integration. No playable changes.
