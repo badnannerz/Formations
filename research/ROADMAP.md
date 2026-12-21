@@ -81,3 +81,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5D joint candidate checkpoint
 828 new variants, total 9066, 45 complete blocks, 106 excluded replay battles. Combined White wide Sanctuary, capped Black Thorns, strike-sensitive Brown Fortification without Menagerie. Brown meets intended win contribution ordering in sample but HP margin ranking differs, White strongest versus Blue, Black excessive vs Yellow and too broadly useful. GO5D remains open for Black follow-up guard/coverage and anti-stacking calibration, opposing supports and wider independent validation. GO4D Blue density open. No playable changes.
+
+## GO5D Black calibration checkpoint
+558 new variants, total 9624. 36 matched blocks and 78 excluded replay battles. Guard65 reduced double-Black advantage, single-Black win contribution increased in this sample; share50 did not change winners despite confirmed native activation. Guard65 provisional alternative, keep shared abilities for now; not final tuning. Finish independently crossed opposing-support screen and GO4D Blue density, then GO6 secondary colors; wider validation/advanced inheritance remains open. No playable changes.
