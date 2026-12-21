@@ -90,3 +90,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO4D Blue target-density checkpoint
 312 new variants, total 10530. Native Blue loses 21/24 duels; +25/+50% splash leaves all duel outcomes unchanged, increases collateral per strike with 3s/5s density but small win improvements. No direct buff, no locked candidate. Targeted foundational GO4/GO5 screens complete; keep broader independent shape, support, geometry and holdout checks open. Proceed GO6 secondary identities, compare to provisional base candidates. No playable changes.
+
+## GO6A secondary identities checkpoint
+504 new variants, total 11034. Existing Orange/Green/Purple compared with all primary replacements and parent duels; significant same-slot advantage, crafting investment not yet matched. GO6B isolate attack/HP premium from native attack budgets, test opposing supports and other secondaries, then cost-aware availability/crafting checks. No automatic half-and-half rule imposed on Arena (separate from Kingdoms); no final tuning or playable changes.
