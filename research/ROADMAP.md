@@ -1,6 +1,6 @@
 # Project Natural Balance
 Keep playable development/main unchanged until authorized integration. No imposed counter triangle; preserve mechanics and cost-dependent specialization, shared standard Arena rules where possible.
-- GO 1: lab pilot passed; GO 1B pending (full audit, parallel speed, checkpointing).
+- GO 1: pilot passed. GO 1B: two workers, deterministic replays, expanded affinity audit, checkpoint resume passed. GO 1C pending: active damage-path audit, native invariants, job validation and throughput benchmark before GO 2.
 - GO 2: natural baseline, legal colors/shapes, 3s/5s, levels and parity.
 - GO 3: diagnostics and ability contributions.
 - GO 4–8: primary, support, secondary, tertiary/advanced, shape identities.
