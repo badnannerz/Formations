@@ -16,3 +16,9 @@ White, Black and Brown universal in standard Arena research pools; preserve hybr
 
 ## GO 2A first tranche
 240 unique Circle/Moon battles completed (60 cells). Brown 80/80, Black 61/80; preliminary uniform-roster results only. Next: remaining eight shapes, independent seed replication, mixed support tests and outstanding audit before tuning. No Kingdoms changes.
+
+## GO2A expanded checkpoint
+448 cumulative unique battles, complete Circle/Moon/Triangle, partial Square; 752 planned battles remain. No parameter changes.
+
+## User-directed natural support identities
+Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, neutral vs Yellow, weak vs Red. Brown: strong vs Red, neutral vs Blue, weak vs Yellow. These are aggregate design goals, never explicit color-pair bonuses or guaranteed outcomes. Candidate mechanisms (not implemented): direct-hit-triggered thorns punish repeated strikes; splash protection and sustain resist dispersed damage; armor protects against heavy strikes but degrades under repeated hits. Use actual attack events, not attacker color IDs; preserve shape/formation exceptions. Diagnose per-hit thorns, splash mitigation, healing, armor stacking/depletion in solo, uniform and mixed armies.
