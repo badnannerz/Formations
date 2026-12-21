@@ -18,7 +18,6 @@ function r341Bind(root){
     if(d){clearTimeout(d.timer);try{if(d.root.hasPointerCapture(d.pid))d.root.releasePointerCapture(d.pid)}catch(_){}}
     document.querySelectorAll('.f86ghost').forEach(e=>e.remove());
     document.querySelectorAll('.f88drag,.f86drop').forEach(e=>e.classList.remove('f88drag','f86drop'));
-    if(d?.sell?.isConnected)d.sell.textContent='Sell';
   };
   const flush=()=>{if(pending){pending=false;if(f77)f77Render()}};
   const cancel=()=>{cleanup();flush()};
@@ -43,7 +42,7 @@ function r341Bind(root){
     if(!valid(d)){cancel();return}if(d.inspected)return;
     if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){d.moved=true;clearTimeout(d.timer)}
     if(!d.moved||d.toolOnly)return;
-    if(!d.ghost){const g=document.createElement('div');g.className='f86ghost';g.innerHTML=d.src.querySelector('svg')?.outerHTML||'<span>🛡</span>';document.body.append(g);d.ghost=g;d.root.classList.add('f88drag');if(d.sell&&d.src.dataset.zone==='party')d.sell.textContent='Sell +'+f106Sell(current().me.board[+d.src.dataset.i]);}
+    if(!d.ghost){const g=document.createElement('div');g.className='f86ghost';g.innerHTML=d.src.querySelector('svg')?.outerHTML||'<span>🛡</span>';document.body.append(g);d.ghost=g;d.root.classList.add('f88drag');if(d.sell&&d.src.dataset.zone==='party'){const price=document.createElement('span');price.className='f64-drag-value';price.textContent='Sell +'+f106Sell(current().me.board[+d.src.dataset.i])+'g';g.append(price);}}
     d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';d.root.querySelectorAll('.f86drop').forEach(x=>x.classList.remove('f86drop'));const t=target(d,e.clientX,e.clientY);if(t&&t!==d.src)t.classList.add('f86drop');
   },true);
   document.addEventListener('pointerup',e=>{

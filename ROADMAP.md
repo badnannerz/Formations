@@ -1,4 +1,4 @@
-# Formations roadmap — as of v0.13.8.62
+# Formations roadmap — as of v0.13.8.64
 
 ## Completed initial audits
 - GO 1: color composition, paired tribe-on/off tests; retire generic color bonuses.
@@ -16,3 +16,6 @@
 5. Broader Arena and individual Architect balance testing; improve CPU tertiary crafting evaluation. Physical device and live multiplayer checks remain outstanding.
 
 Treat these as proposed next milestones, not changes already approved or completed. User requests override sequence.
+
+## Completed UI maintenance
+- .63 simplified Arena Arcane recipe popup; .64 fixed recruit-drag layout shift. Arcane balance milestones above remain pending.

@@ -1,4 +1,4 @@
-# Formations — current design decisions (v0.13.8.62)
+# Formations — current design decisions (v0.13.8.64)
 
 ## Core modes and balance
 - Architects, Tertiary, Support and Wild are distinct Arena modes; standard competitive sizes are 3s and 5s. Wild respects enabled color families. Speed has independent legacy mechanics.
@@ -16,3 +16,7 @@
 - Preserve saved games, audio, Android immersive UI, readability, offline behavior and version compatibility. Keep ROOTED repository unchanged.
 
 Design notes are subordinate to the actual verified source and latest explicit user decisions; resolve inconsistencies rather than resurrecting obsolete rules.
+
+## UI updates .63–.64
+- Arena Arcane popup uses three shape illustrations, colored anchor and dark companions, shorter description and retained filters.
+- Dragging an owned recruit shows its sale value on the fixed-position ghost, never changing the Sell button text or width mid-drag.
