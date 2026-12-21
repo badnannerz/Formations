@@ -13,3 +13,6 @@ Target 1M+ completed battles, not accomplished yet. Do not optimize merely for 5
 
 ## Shared base supports — user decision Dec 21
 White, Black and Brown universal in standard Arena research pools; preserve hybrid access in Support/Wild (interpretation). Test supports alongside primary colors, and assess availability, crafting and CPU use in every mode. Playable integration remains separate; Speed separately reviewed.
+
+## GO 2A first tranche
+240 unique Circle/Moon battles completed (60 cells). Brown 80/80, Black 61/80; preliminary uniform-roster results only. Next: remaining eight shapes, independent seed replication, mixed support tests and outstanding audit before tuning. No Kingdoms changes.
