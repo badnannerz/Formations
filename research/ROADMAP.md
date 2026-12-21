@@ -87,3 +87,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5D independent support checkpoint
 594 new variants, total 10218. 36 independently crossed opposing-support blocks, 106 excluded replay battles; guard65 reduces Black aggregate advantage but intended ordering not robust. Brown mixed Blue results still driven in part by Red strike exposure; White strongest versus Blue in win contribution. Guard telemetry corrected. Carry candidates provisionally, next GO4D Blue density then GO6 secondary identities, broader holdout and advanced/mode checks remain open. No final settings or playable changes.
+
+## GO4D Blue target-density checkpoint
+312 new variants, total 10530. Native Blue loses 21/24 duels; +25/+50% splash leaves all duel outcomes unchanged, increases collateral per strike with 3s/5s density but small win improvements. No direct buff, no locked candidate. Targeted foundational GO4/GO5 screens complete; keep broader independent shape, support, geometry and holdout checks open. Proceed GO6 secondary identities, compare to provisional base candidates. No playable changes.
