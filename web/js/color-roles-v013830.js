@@ -2,11 +2,11 @@
 (()=>{
 'use strict';
 const roles={0:'Burst',1:'Splash',2:'Multihit + splash',3:'Multihit',4:'Burst + splash',5:'Multihit + armor pierce',6:'Splash guard',7:'Multihit thorn guard',8:'Burst guard',9:'Thorns + burst guard',10:'Adaptive wildcard',11:'Splash + burst guard',12:'Splash + thorn guard',13:'Multihit + light splash',14:'Multihit + wide splash',15:'Burst + light splash',16:'Burst + wide splash',17:'Heavy hits + pierce',18:'Fast hits + pierce',19:'Burst + lifesteal',20:'Multihit + thorns',21:'Copies ally powers'};
-const weaknesses={9:'Weak against Blue / splash',11:'Weak against Yellow / multihit',12:'Weak against Red / burst'};
+const weaknesses={9:'Vulnerable to splash',11:'Vulnerable to follow-up hits'};
 const short={...roles,7:'Thorn guard'};
 const pairs=[[0,8],[3,7],[1,6]];
 const active=()=>{try{return !P238_SPEED}catch(_){return true}};
-function keyHTML(){return '<h3>Color roles</h3><p>Attack styles and their natural guard counterparts.</p><div class="f830-role-key">'+pairs.map(([a,b])=>[a,b].map(c=>`<div><strong><span aria-hidden="true" class="f830-role-dot" style="--role-color:${F77_HEX[c]}"></span>${F77_CO[c]}</strong><span>${roles[c]}</span></div>`).join('')).join('')+'</div><p>Support hybrids lack one guard: Umbral is weak against Blue / splash, Spectral against Yellow / multihit, and Astral against Red / burst. Guards specialize against an attack style; they do not guarantee a win. Shape, evolution and formation abilities also matter.</p>'}
+function keyHTML(){return '<h3>Color roles</h3><p>Attack styles and their natural guard counterparts.</p><div class="f830-role-key">'+pairs.map(([a,b])=>[a,b].map(c=>`<div><strong><span aria-hidden="true" class="f830-role-dot" style="--role-color:${F77_HEX[c]}"></span>${F77_CO[c]}</strong><span>${roles[c]}</span></div>`).join('')).join('')+'</div><p>Umbral is vulnerable to splash and Spectral to follow-up hits. No hidden color matchup multipliers. Guards specialize against an attack style; they do not guarantee a win. Shape, evolution and formation abilities also matter.</p>'}
 const oldTile=f86Tile;f86Tile=function(u,zone,i,combat=false){let h=oldTile.apply(this,arguments);if(!combat&&roles[u.co]&&active()){
  h=h.replace(/aria-label="([^"]*)"/,(_,s)=>`aria-label="${s}, color role: ${roles[u.co]}"`);
  if(zone==='shop'){

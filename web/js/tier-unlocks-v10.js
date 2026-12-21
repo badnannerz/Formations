@@ -9,7 +9,7 @@
    if(f113Architect(p)){
     if(t===1)list.push('Normal recruit crafting');
     if(t===2)list.push('Green · Purple · Orange available');
-    if(t===3)list.push('Rainbow available','Gray Shield · 1g');
+    if(t===3)list.push('White · Black · Brown available','Rainbow available','Gray Shield · 1g');
     if(t===5)list.push('Improved Rainbow odds','Rare Gold shop recruit chance');
    }else if(!beginner){
     if(t===1)list.push('Normal recruit crafting');

@@ -1,3 +1,17 @@
+# Formations handoff — v0.13.8.65 Natural Balance Beta
+
+Working version: v0.13.8.65. Parent development and main at start: e7f9f6b6392a8e9941253be3911ebaff68816169 (.64). Commit to development only; verify refs before any requested deployment.
+Artifact: Formations-v0.13.8.65-natural-balance-beta.zip
+ZIP SHA-256: b2d7a450b6b2491286eeac6e7e012fbd80a5e383ec448791ebf56322aedcfa9f
+Source: web/ with index.html at ZIP root. Preserves .64 recruit drag and Arcane popup changes, original audio/assets and save schema. Android metadata versionCode 30/versionName .65, no APK compiled. Multiplayer protocol bumped; peers should use matching builds.
+
+Natural-balance research translated to a playable beta: disable hidden color pair affinity, ladder and Arcane color advantages in standard combat; retain intrinsic color roles, geometry, explicit attack-style abilities and Speed legacy. Red 175% direct; Yellow 70% per strike; Blue splash +50%; direct-only vampirism at 150% effectiveness; White splash recovery; Black repeated-hit thorns and reduced follow-up guard; Brown heavy-hit fortification and remove ordinary Menagerie. Base supports added to Architects and Tertiary; hybrids retain mode restrictions. Legends/tier info updated. These coefficients are provisional beta choices, not comprehensive competitive validation.
+
+Validation: syntax checks and ZIP integrity passed; 149 offline asset hashes verified. Browser smoke check and small combat/arena checks performed; not a full simulation matrix, live multiplayer, native-device or Cloudflare deployment test. Next: prioritize user playtesting and targeted adjustments over exhaustive research. Do not deploy main without explicit request. ROOTED untouched.
+
+Release pipeline: main -> Cloudflare Workers, wrangler.jsonc assets.directory ./web. Android files mobile/prepare.py, mobile/configure-android.py, mobile/package.json.
+
+## Previous .64 handoff (historical)
 # Formations handoff — v0.13.8.64
 
 Working version: v0.13.8.64, Stable Recruit Drag. Latest public main is v0.13.8.62 (f5319182189bb33c1d9016d7ac155778a3b37c37); .64 is development only. Verify refs before future edits or promotion.

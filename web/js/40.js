@@ -14,3 +14,7 @@ f171Shapes=function(){return r363ShapeGuide()+f171Card('Pure · Flip calibration
 const r363ColorGuide=p196Guide;
 p196Guide=function(){return r363ColorGuide()+f171Card('Pure · specialization calibration','<p>Chartreuse and Indigo retain 65% of their extra favorable-family specialization coefficient (not 65% of total damage). Other tertiary coefficients are unchanged.</p>');};
 
+
+// v0.13.8.65: keep intrinsic color stats but remove pairwise affinity.
+const nb65Factors=r349Factors; r349Factors=function(u,v){const k=nb65Factors(u,v);return P238_SPEED||u.speedMode||v.speedMode?k:{...k,pair:1,ladder:1,lean:1};};
+r363ArcEdge=function(){return 0;};

@@ -1,4 +1,4 @@
-# Formations roadmap — as of v0.13.8.64
+# Formations roadmap — as of v0.13.8.65
 
 ## Completed initial audits
 - GO 1: color composition, paired tribe-on/off tests; retire generic color bonuses.
@@ -19,3 +19,7 @@ Treat these as proposed next milestones, not changes already approved or complet
 
 ## Completed UI maintenance
 - .63 simplified Arena Arcane recipe popup; .64 fixed recruit-drag layout shift. Arcane balance milestones above remain pending.
+
+## Natural balance beta — current priority
+- .65 implements natural attack-style counterplay and targeted primary/support balance changes, plus versioned multiplayer and offline cache. Ship as a development beta for hands-on play; do not block progress on exhaustive simulation coverage.
+- Next: collect practical player feedback and address severe outliers, gameplay bugs, unclear descriptions and economy issues as they surface. Larger controlled research is optional when a specific balance question warrants it.
