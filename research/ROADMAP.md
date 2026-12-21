@@ -22,3 +22,6 @@ White, Black and Brown universal in standard Arena research pools; preserve hybr
 
 ## User-directed natural support identities
 Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, neutral vs Yellow, weak vs Red. Brown: strong vs Red, neutral vs Blue, weak vs Yellow. These are aggregate design goals, never explicit color-pair bonuses or guaranteed outcomes. Candidate mechanisms (not implemented): direct-hit-triggered thorns punish repeated strikes; splash protection and sustain resist dispersed damage; armor protects against heavy strikes but degrades under repeated hits. Use actual attack events, not attacker color IDs; preserve shape/formation exceptions. Diagnose per-hit thorns, splash mitigation, healing, armor stacking/depletion in solo, uniform and mixed armies.
+
+## GO2A resumed checkpoint
+672 cumulative unique battles; shapes 1–5 complete, Hexagon 3s complete and 5s partial. 528 planned battles remain. Brown's Pentagon weakness merits diagnostics. No tuning. Static Severance audit indicates dormant legacy Grand pathway in ordinary Arena; dynamic validation outstanding.
