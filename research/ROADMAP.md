@@ -69,3 +69,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5 selective checkpoint
 504 additional variants, total 6078. All three primary replacement controls per block, 36 fresh-seed blocks. Strike-strength guard, pure Brown pulse isolation, White splash guard/recovery and Black opening/follow-up budget tested. No variant achieves complete intended counter goals. Brown's Menagerie remains removed. Next shape-controlled selective trials and independent seeds, deeper White specialization, Brown defensive refinement, Black bounded consecutive-hit retaliation. GO5A-C and GO4D density open, GO5D combined pending. No playable changes.
+
+## GO5 shape-controlled checkpoint
+504 additional variants, total 6582. 36 complete matched blocks; Normal 3s Circle/Pentagon, all-primary controls. Black native and capped repeats achieve desired relative order in sampled wins, Brown size guard improves Red specialization but Yellow weakness not achieved, White Sanctuary helps Blue HP margin but no wins changed. No tuning locked. Next 5s mixed opposition, shared seed shape pairs, position and stacking; GO4D density and GO5A-D remain open. No playable changes.
