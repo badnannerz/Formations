@@ -6,7 +6,7 @@ r349Factors=function(u,v){const k=r361FactorsBefore(u,v);if(P238_SPEED||u.speedM
 const r361AffinityBefore=f97Affinity;
 f97Affinity=function(u,v){const a=r361AffinityBefore(u,v);return P238_SPEED||u.speedMode||v.speedMode||!p245Flip(u)?a:a*({3:.95,9:.94}[p241Corner(u)]??1)};
 const r361ShapeGuide=f171Shapes;
-f171Shapes=function(){return r361ShapeGuide()+f171Card('Pure · Phase 11C calibration','<p>Flipped Triangle and Nonagon receive 5% and 6% lower outgoing affinity-adjusted damage, respectively. Favorable consecutive descending ladders in three-recruit armies receive small evolution adjustments: Gold Green family +3.5%, Platinum Green family −1%, Platinum Purple/Orange families −4% to the existing ladder factor. Seven-recruit consecutive descending ladders of a single secondary family receive a 4% reduction to the existing favorable ladder factor. Reverse adjustments are reciprocal. Speed is unaffected.</p>');};
+f171Shapes=function(){return r361ShapeGuide()+f171Card('Pure · Phase 11C calibration','<p>Flipped Triangle and Nonagon receive 5% and 6% lower outgoing affinity-adjusted damage, respectively. Speed is unaffected.</p>');};
 const r361ColorGuide=p196Guide;
-p196Guide=function(){return r361ColorGuide()+f171Card('Pure · tertiary calibration','<p>Vermillion Normal outgoing affinity-adjusted damage is multiplied by 0.97. Amber Gold and Platinum outgoing affinity-adjusted damage is multiplied by 0.96. Other evolution levels and existing specialization factors remain unchanged.</p>');};
+p196Guide=function(){return r361ColorGuide()+f171Card('Pure · tertiary calibration','<p>Vermillion Normal outgoing affinity-adjusted damage is multiplied by 0.97. Amber Gold and Platinum outgoing affinity-adjusted damage is multiplied by 0.96. Other evolution levels are unchanged.</p>');};
 

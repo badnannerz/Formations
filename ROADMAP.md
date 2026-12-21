@@ -1,4 +1,4 @@
-# Formations roadmap — as of v0.13.8.65
+# Formations roadmap — as of v0.13.8.66
 
 ## Completed initial audits
 - GO 1: color composition, paired tribe-on/off tests; retire generic color bonuses.
@@ -23,3 +23,7 @@ Treat these as proposed next milestones, not changes already approved or complet
 ## Natural balance beta — current priority
 - .65 implements natural attack-style counterplay and targeted primary/support balance changes, plus versioned multiplayer and offline cache. Ship as a development beta for hands-on play; do not block progress on exhaustive simulation coverage.
 - Next: collect practical player feedback and address severe outliers, gameplay bugs, unclear descriptions and economy issues as they surface. Larger controlled research is optional when a specific balance question warrants it.
+
+## Natural balance clarity .66
+- Completed: replace old fixed color-counter instructions in guides, Arcane help, recruit descriptions and Journey; remove counter-color lesson gates without changing encounter IDs. Keep natural attack-style counterplay.
+- Next: practical playtesting and targeted fixes; no further broad balance research required before play.

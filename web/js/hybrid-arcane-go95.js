@@ -53,4 +53,4 @@ p287Catalog=function(){return new Map([...hf95OldCatalog()].filter(([,e])=>!hf95
 const hf95OldAtlas=f171Catalog;
 f171Catalog=function(){return hf95OldAtlas().filter(e=>!hf95Retired(e));};
 for(let i=F171_FAMILIES.length-1;i>=0;i--)if(['grand','mythic','dual'].includes(F171_FAMILIES[i][0]))F171_FAMILIES.splice(i,1);
-f154EndgameGuide=()=>'<details><summary>Advanced formation strategy</summary><p>Develop native shape abilities through geometric formations or discover a special Arcane recipe. Colors retain their native abilities and counter relationships. Grand, Dual and Mythic combat bonuses are retired in Arena.</p></details>';
+f154EndgameGuide=()=>'<details><summary>Advanced formation strategy</summary><p>Develop native shape abilities through geometric formations or discover a special Arcane recipe. Colors retain their native attack styles and support abilities. Grand, Dual and Mythic combat bonuses are retired in Arena.</p></details>';

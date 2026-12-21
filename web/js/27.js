@@ -14,7 +14,7 @@ r349Factors=function(u,v){if(P238_SPEED||u.speedMode||v.speedMode)return r350Bef
 const r350DamageBefore=f97DamageBase148;
 f97DamageBase148=function(u,v,raw,kind,q=0){const r=r350DamageBefore(u,v,raw,kind,q);const k=r349Factors(u,v);if(k.lean>1)r.labels.push('COLOR SPECIALIZATION');return r;};
 const r350GuideBefore=p196Guide;
-p196Guide=function(){return r350GuideBefore()+f171Card('Pure · color specialization','<p>Chromatic tertiaries inherit the counter cycle and consecutive-ladder bonuses of their parent secondary. Each tertiary inherits its parent’s favorable and unfavorable secondary-family matchups, including tertiary variants. Individual direct and splash coefficients reward the crafting investment while preserving distinct attack styles. Some tertiaries have additional reciprocal vulnerability to the family that counters them. Yellow vs Purple, Red vs Green and Blue vs Orange receive a conditional 18% outgoing affinity boost and reciprocal incoming reduction; primary-vs-primary rules are unchanged. Bonuses are per interacting recruit, not a team-wide aura, and do not apply in Speed.</p>'+f171Table(['Tertiary','Parent','Extra favorable factor N/G/P'],Object.keys(R350_LEAN).map(c=>[F77_CO[c],F77_CO[R350_FAMILY[c]],R350_LEAN[c].map(x=>x.toFixed(3)).join(' / ')]))+'<p>Balance coefficients, not guaranteed win rates. Formation, evolution and targeting still matter.</p>');};
+p196Guide=function(){return r350GuideBefore();};
 const r350ColorBefore=f171Color;
 f171Color=function(c){return r350ColorBefore(c)+([0,1,3,13,14,15,16,17,18].includes(c)?p196Guide():'');};
 

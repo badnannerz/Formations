@@ -1,3 +1,12 @@
+# Formations handoff — v0.13.8.66 Natural Balance Clarity
+
+Working version: v0.13.8.66. Parent development: 9802cb53c4ad1417f5c6c48d462d8c07bf26b2e2 (.65). Main remains .64 at start of this pass; verify before promotion. Artifact: Formations-v0.13.8.66-natural-balance-clarity.zip; ZIP SHA-256 deaaaefafdc93c150a2b59ba64c0fab0476c5a28a2c3302c37b388b1c796ad30. Android metadata versionCode 31, versionName .66; no APK compiled. Multiplayer wire unchanged from .65 because standard Arena combat is unchanged.
+
+Changes: remove the obsolete color counter triangles, historical matchup calibration cards, and Arcane fixed-affinity descriptions; replace with natural attack-style counterplay. Update Journey lessons, remove forced Red/Green counter-color gates while keeping encounter IDs, and clarify White, Black and ordinary Brown abilities; retain Triangle shape and legacy Speed combat, hybrid Menagerie and Prismatic links. No new Arena balance coefficients.
+
+Validation: 25 essential browser smoke checks passed (10 sample battles and one round in each of four Arena modes); 25 rendered guide pages and seven relevant Journey encounters checked for obsolete triangle claims; JS syntax, ZIP integrity and all 149 offline asset hashes passed. Physical device, full Journey campaign, live multiplayer and deployment not tested. No public deployment requested. Next: hands-on feedback and targeted fixes.
+
+## Previous .65 handoff (historical)
 # Formations handoff — v0.13.8.65 Natural Balance Beta
 
 Working version: v0.13.8.65. Parent development and main at start: e7f9f6b6392a8e9941253be3911ebaff68816169 (.64). Commit to development only; verify refs before any requested deployment.

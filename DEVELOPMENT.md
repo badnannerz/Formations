@@ -1,4 +1,4 @@
-# Formations — current design decisions (v0.13.8.65)
+# Formations — current design decisions (v0.13.8.66)
 
 ## Core modes and balance
 - Architects, Tertiary, Support and Wild are distinct Arena modes; standard competitive sizes are 3s and 5s. Wild respects enabled color families. Speed has independent legacy mechanics.
@@ -26,3 +26,8 @@ Design notes are subordinate to the actual verified source and latest explicit u
 - Red direct coefficient 1.75; Yellow .70 per hit; Blue splash coefficient boosted 50%. Direct vampirism heals at 1.5× effectiveness; collateral damage does not generate vampirism.
 - White restores splash damage; Black thorns punish repeated strikes with reduced follow-up guard; Brown uses heavy-hit fortification rather than ordinary Menagerie. Base supports are present in Architects and Tertiary without unlocking support hybrids there. Wild remains configurable.
 - This is a playable beta, not a claim of fully converged balance. Prioritize practical play feedback rather than large automatic screening gates.
+
+## Natural balance clarity .66
+- Remove old primary/secondary matchup-cycle claims, affinity-calibration tables and Arcane color-edge descriptions from player-facing material. Standard combat remains ability-based, without fixed pair advantages.
+- Journey primary and secondary lessons retain their saved encounter IDs, but no longer require specific counter colors. Primary asks for a full army; secondary asks for a full geometric formation. Update White/Black/Brown lessons and recruit descriptions to reflect splash recovery, repeated-hit thorns and heavy-hit Fortification. Preserve hybrid links and legacy Speed combat.
+- No new standard Arena combat coefficients. Prioritize practical gameplay and clarity.
