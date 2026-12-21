@@ -28,3 +28,6 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO2A complete / GO2B started
 1200 uniform stress tests and 96 matched mixed support tests complete (1296 unique battles). Mixed-army contribution is primary support balance measure; uniform tests secondary. Next expand matched replacements, independent seeds, diagnostics and outstanding audit before tuning. Latest portable artifact recorded in handoff.
+
+## GO2B expanded checkpoint
+480 new unique battles completed (192 four-substitution, 288 all-primary-control mixed-opposition); cumulative 1776 unique battles (1200 uniform, 576 mixed), 48 new complete matched blocks. GO2B still in progress: same-profile slot/partner sweeps, more independent seeds, Gold/Platinum and parity; outstanding conditional audit before tuning. Then GO3 event diagnostics. No game or Kingdoms changes.
