@@ -31,3 +31,6 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO2B expanded checkpoint
 480 new unique battles completed (192 four-substitution, 288 all-primary-control mixed-opposition); cumulative 1776 unique battles (1200 uniform, 576 mixed), 48 new complete matched blocks. GO2B still in progress: same-profile slot/partner sweeps, more independent seeds, Gold/Platinum and parity; outstanding conditional audit before tuning. Then GO3 event diagnostics. No game or Kingdoms changes.
+
+## GO2B controlled checkpoint
+918 new battles, cumulative 2694 (1200 uniform, 1494 mixed), 54 matched blocks. Controlled slot/count, equal Normal/Gold/Platinum, symmetric parity-on/off complete for planned screen. Proceed GO3 diagnostic instrumentation and conditional/native invariant audit before tuning. Broader independent seed and shape coverage remain later validation needs. No tuning/deployment.
