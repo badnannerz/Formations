@@ -11,24 +11,49 @@ const art=(items)=>'<div class="f06l-art">'+items.map(x=>{
  return '<div class="f06l-unit"><div class="f06l-shape rank-'+l+'">'+f77Shape(u)+'</div><b>'+esc(caption||p245Name(u))+'</b><small>'+esc(F77_CO[c]+(l>1?' · '+['','Normal','Gold','Platinum'][l]:''))+'</small></div>';
 }).join('')+'</div>';
 const table=(headers,rows)=>'<div class="f06l-tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-const pages=[
- {title:'Build · Adapt · Survive',tag:'The objective',body:()=>'<p>Build a formation, spend your round gold, then press <b>Battle</b>. Your recruits fight automatically. Losing battles costs Arena health; the last surviving army wins.</p>'+art([[4,0],[7,3],[10,1]])+'<p>Choose between growing a powerful individual recruit and building a coordinated army. Both can work.</p>'},
- {title:'Army and crafting bench',tag:'Recruitment',body:()=>'<p>The first 3, 5 or 7 recruits are your fighting formation. The four additional slots are your crafting bench: they do not fight.</p>'+art([[1,0],[3,3],[4,1],'│',[2,0,1,'Reserve'],[1,1,1,'Reserve']])+'<p>Buy from the shop, then drag or use the recruit controls to reorder. The leftmost slots enter combat. Keep spare pieces on the bench for future fusions.</p>'},
- {title:'Gold and shop tiers',tag:'Economy',body:()=>'<p>Normal recruits cost <b>3g</b>; direct Gold recruits cost 5g. Refresh costs 1g. Freeze keeps the current shop for the next round. Unspent gold does not carry over. Upgrading a tier unlocks new stock on the next refresh or round; it does not refresh the current shop.</p>'+table(['Tier','New shapes','Round gold cap'],[[1,'Circle, Moon, Triangle','7g'],[2,'Square, Pentagon','8g'],[3,'Hexagon, Lightning Bolt','9g'],[4,'Octagon, Ninja Star','10g'],[5,'Star','11g'],[6,'All shapes','13g']])+'<p>Upgrading improves the shop and next round income cap. The upgrade gets cheaper as you remain at a tier.</p>'},
- {title:'Shape identity',tag:'Combat',body:()=>'<p>Lower-corner shapes act earlier. Higher-corner shapes scale more strongly when evolved. Odd shapes generally specialize in offense, even shapes in defense or support.</p>'+art([[1,0],[2,1],[3,3],[4,0],[5,1]])+art([[6,3],[7,0],[8,1],[9,3],[10,0]])+'<p>Tap a recruit or open its Field Guide entry to see its specific powers. Parity is the only Architect who can switch a recruit to a parity stance; even shapes become more offensive, odd shapes become more defensive, and their native abilities and shape identity stay the same.</p>'},
- {title:'Primary and secondary colors',tag:'Color identity',body:()=>art([[1,0,1,'Red · Burst'],[1,1,1,'Blue · Splash'],[1,3,1,'Yellow · Multihit']])+art([[3,4,1,'Purple · blast'],[3,2,1,'Green · cascade'],[3,5,1,'Orange · barrage']])+'<p>Colors change attacks, defenses and matchups. Secondary colors have specialized strengths; mixing primaries creates secondaries. Scout the enemy before choosing your colors.</p>'},
- {title:'Support colors',tag:'Team building',body:()=>art([[3,6,1,'White · Splash guard'],[4,7,1,'Black · Multihit thorn guard'],[5,8,1,'Brown · Burst guard'],[6,21,1,'Casal']])+'<p><b>White</b> specializes in healing/vampirism and armor; <b>Black</b> in retaliation and healing suppression; <b>Brown</b> shares adjacent color powers; <b>Casal</b> collects native powers from living allies.</p><p>Hybrid supports, crafted colors and Rainbow have their own abilities. Open the Field Guide for exact details.</p>'},
- {title:'Match shapes and colors',tag:'Formations',body:()=>'<p>Three or more compatible recruits can activate formation bonuses. Combine shape and color patterns for extra synergy.</p>'+art([[3,0],[3,0],[3,0]])+'<p><b>Same shape + same color:</b> two overlapping patterns. Matching units may also be eligible to fuse, but you can decline and keep the formation.</p>'+art([[2,0],[4,1],[2,0]])+'<p><b>Alternating:</b> different neighbors can create additional patterns.</p>'},
- {title:'Ladders and pyramids',tag:'Formations',body:()=>art([[4,5],[7,5],[10,5]])+'<p><b>Ladder:</b> consistent corner increases or decreases, including legal skips. This example is 4 → 7 → 10.</p>'+art([[3,0],[6,8],[3,1]])+'<p><b>Pyramid:</b> mirrored corner counts with a distinct center. Reversing or rearranging your formation can change how it performs.</p>'},
- {title:'Evolution: Gold and Platinum',tag:'Fusion',body:()=>art([[1,0],[1,0],[1,0],'→',[1,0,2]])+art([[1,0,2],[1,0,2],[1,0,2],'→',[1,0,3]])+'<p>In Arena, collect three recruits of the same shape, color, evolution and orientation anywhere in the army or crafting bench. Rainbow can fill a missing color slot only if its shape matches. Confirm fusion, or keep them separate and use Fusion Ready later. Journey puzzles may require the original matching-shape recipe.</p><p>In new v0.6 Arenas, Gold fusion unlocks at <b>T2</b>; Platinum fusion at <b>T4</b>. Gold and Platinum cannot fuse together.</p>'},
- {title:'Modify your recruits',tag:'Crafting',body:()=>art([[2,0],'+',[3,0],'→',[5,0]])+'<p>Merge compatible colors to combine shapes, or use a valid color recipe. Adding and trimming changes the number of corners; splitting has separate eligibility rules. Shop donors cost their purchase price plus the merge fee.</p>'+table(['Evolution','Modify unlock','Trim / Add'],[['Normal','T1','1 / 2g'],['Gold','T3','3 / 5g'],['Platinum','T5','5 / 9g']])+'<p>New v0.6 Arena pricing: Gold + Normal merge 4g; Gold + Gold 3g; Platinum + Normal 8g; Platinum + Gold 7g; Platinum + Platinum 6g. Both shape and color adds 2g on evolved merges. Platinum shape merges add 1g for a 4–6 corner donor or 2g for 7–9 corners. Small donors and color-only merges are unchanged. Existing saves and Journey retain their previous rules.</p>'},
- {title:'Arcane formations',tag:'Advanced formations',body:()=>{
- const d=P261_ARC.find(x=>x[0]==='solar')||P261_ARC.find(x=>!x[7]);if(!d)return '<p>Find an exact anchor and its two required companion shapes in the Formation Book.</p>';
- return '<p>Arcane formations require a specific anchor color and shape plus two companion shapes. The anchor orientation can matter. Companions may use other colors.</p>'+art([[d[4],0,1,'Companion'],[d[3],d[2],1,'Anchor',!!d[7]],[d[5],1,1,'Companion']])+'<p><b>'+esc(d[1])+'</b> — '+esc(d[6])+'</p><p>Keep the required recruits deployed. Explore the Formation Book for more recipes and their effects.</p>';}},
- {title:'Combat and counterplay',tag:'Battle',body:()=>'<p>Experimental Thorns rules: ordinary recruits do not retaliate. Black-family and other explicit counter-granting powers retain their counters; White and other protections defend against them. Attack timing, armor, armor penetration, shields, splash and targeting all matter. Higher-corner recruits tend to draw more attacks. A taunt shield can redirect attention.</p>'+art([[4,7,1,'Protect'],[5,0,1,'Damage'],[6,6,1,'Support']])+'<p>Use the enemy preview and battle replay to see why you won or lost. A strong formation can defeat a lone platinum, especially when it has appropriate counters.</p>'},
- {title:'Keep experimenting',tag:'Reference',body:()=>'<p>Use the Legend whenever you need a quick reminder. The Field Guide explains individual abilities and formulas, the Formation Book records discoveries, and Formation Lab lets you test matchups without risking an Arena.</p><p>The new evolution rules apply to newly started Pure Arenas. Existing saves, Journey, Campaign and Speed retain their earlier rules.</p><div class="f06l-links"><button data-full-guide>Open Field Guide</button></div>'}
-];
-pages.push({title:'Architects',tag:'Optional Arena rules',body:()=>'<p>Enable Architects in Arena setup. The active roster has 16 Architects, four from each family. In 2-, 3- and 4-player Arenas, each contestant receives one choice from every family: Recruitment, Crafting, Formation and Combat. In 8-player Arenas, each receives two choices from different randomly assigned families. All offers are unique. Select one for the entire match.</p><p><b>One power per round.</b> Spend gold on recruitment, crafting, formation or combat abilities. Some require a higher shop tier or a free bench slot. Combat powers expire after the next battle; evolved modification gates still apply.</p><p>Arc discovers an unlocked-shape Arcane anchor for 5g at T3 and reveals the recipe in its Blueprints panel. The shop highlights matching recruits.</p>'});
+// The active match takes precedence over menu preferences (including online guests).
+const modeNames={architects:'Architects',tertiary:'Tertiary',support:'Support',wild:'Wild'};
+function context(requested){
+ const v=f77?f86View():null,live=v?.settings?.arenaMode110,api=window.FormationsArena110;
+ const mode=live||requested||api?.readMode()||'wild',preset=api?.presets[mode];
+ const groups=f1035Groups(live?v.settings.colorGroups1035:(preset?.groups??window.FormationsColorPool?.read()));
+ return {mode,live:!!live,groups,settings:live?v.settings:{},player:live?v.me:{progression113:mode==='architects'?1:0},architects:live?v.settings.architects06!==false:mode==='architects'||mode==='wild'&&(document.querySelector('[data-a06-toggle]')?.checked??true),fusion:live?v.settings.fusionEnabled1020!==false:mode!=='wild'||(document.querySelector('[aria-label="Enable fusion in Arena"]')?.checked??true)};
+}
+const allowed=(ctx,c)=>f1035Allowed({colorGroups1035:ctx.groups},c);
+function recipeRows(ctx){
+ const direct=allowed(ctx,8)&&(ctx.mode==='support'||ctx.mode==='wild'&&!allowed(ctx,2));
+ const rows=F87_COLORS.filter(r=>r.every(c=>allowed(ctx,c))).map(([a,b,c])=>({ingredients:[a,b],result:c}));
+ if(direct)rows.push({ingredients:[0,3,1],result:8,trio:true});
+ return rows.sort((a,b)=>a.result-b.result);
+}
+const dot=c=>`<span class="f55-dot" style="--swatch:${F77_HEX[c]}" aria-hidden="true"></span>`;
+const named=c=>`<span class="f55-color">${dot(c)}${esc(F77_CO[c])}</span>`;
+function recipeHTML(ctx){
+ const rows=recipeRows(ctx),groups=[['Secondary recipes',rows.filter(r=>[2,4,5].includes(r.result))],['Tertiary recipes',rows.filter(r=>r.result>=13&&r.result<=18)],['Support recipes',rows.filter(r=>[8,9,11,12,19,20,21].includes(r.result))]];
+ return '<p>Use <b>Merge → Color</b> to combine ingredients without adding their corner counts. The recipe consumes the ingredients; select the recruit whose shape you want to keep (the higher evolution takes priority).</p>'+groups.filter(([,r])=>r.length).map(([title,r])=>'<h3>'+title+'</h3>'+r.map(q=>'<div class="f55-recipe">'+q.ingredients.map(named).join('<span aria-hidden="true">+</span>')+'<span aria-hidden="true">→</span>'+named(q.result)+(q.trio?'<small>Craft Brown · same evolution</small>':'')+'</div>').join('')).join('')+(rows.length?'':'<p>No color recipes are available with this color pool.</p>')+(ctx.mode==='tertiary'?'<p>Tertiaries are craftable and can also appear rarely in the shop from Tier 4.</p>':ctx.mode==='wild'&&allowed(ctx,13)?'<p>Tertiaries are craftable in Wild.</p>':'')+(rows.some(r=>r.trio)?'<p>Craft Brown uses the dedicated three-primary crafting action: 2g / 6g / 12g for Normal / Gold / Platinum.</p>':'');
+}
+function colorHTML(ctx){
+ const roles=window.FormationsColorRoles?.roles||{};
+ const families=F1035_GROUPS.filter(([k])=>ctx.groups.includes(k));
+ return '<p>Each color has a native combat role. Tap a recruit for the full ability details.</p>'+families.map(([,title,cs])=>'<h3>'+esc(title)+'</h3><div class="f55-color-grid">'+cs.map(c=>'<div>'+named(c)+'<small>'+esc(roles[c]||F91_MOVES[c])+'</small></div>').join('')+'</div>').join('')+'<p><b>Primary counter cycle:</b> Red counters Blue; Blue counters Yellow; Yellow counters Red.</p>'+(allowed(ctx,2)?'<p>Red also counters Green, Blue counters Orange, and Yellow counters Purple.</p><p><b>Secondary counter cycle:</b> Green counters Purple; Purple counters Orange; Orange counters Green.'+(allowed(ctx,13)?' Tertiaries inherit the counter relationship of their secondary ingredient.':'')+'</p>':'')+(allowed(ctx,6)?'<p><b>Support counterplay:</b> White protects against Blue splash; Black protects against Yellow multihit; Brown protects against Red burst. Guards do not guarantee victory.</p>':'')+(allowed(ctx,9)?'<p>Umbral is weak against Blue / splash, Spectral against Yellow / multihit, and Astral against Red / burst.</p>':'');
+}
+function makePages(ctx){
+ const example=allowed(ctx,8)?8:1, n=ctx.settings.shapes||3;
+ const pages=[
+ {title:'Build · Adapt · Survive',tag:'Basics',body:()=>'<p>Spend your round gold to recruit and craft your army. Press <b>Battle</b> to fight automatically. Losing costs Arena health; the last surviving army wins.</p>'+art([[4,0],[7,3],[10,1]])+'<p>Scout opponents and balance strong individual recruits with formation synergy.</p>'},
+ {title:'Army and economy',tag:'Basics',body:()=>'<p>Deploy '+(ctx.live?n:'3 or 5')+' fighting recruits. The four extra slots are a crafting bench; they do not fight. Buy and reorder recruits to build your formation.</p><p>Normal recruits cost 3g; direct Gold recruits cost 5g. Refresh costs 1g. Freeze preserves shop stock for next round. Unspent gold does not carry over.</p><p>Tier up to unlock new stock on the next refresh or round. Use <b>ⓘ Unlocks</b> in Arena for the current tier details.</p>'},
+ {title:'Shape identity',tag:'Combat',body:()=>'<p>Lower-corner shapes act earlier. Higher-corner shapes scale more strongly when evolved. Each shape has a native ability; tap a recruit to inspect it.</p>'+art([[1,0],[2,1],[3,3],[4,0],[5,1]])+art([[6,3],[7,0],[8,1],[9,3],[10,0]])+(ctx.architects?'<p>Parity, when selected as your Architect, can flip one recruit without changing its original shape identity: even shapes gain attack at the cost of HP, odd shapes gain HP at the cost of attack.</p>':'')},
+ {title:'Color roles & counters',tag:'Colors',body:()=>colorHTML(ctx)},
+ ...(recipeRows(ctx).length?[{title:'Color recipes',tag:'Crafting',body:()=>recipeHTML(ctx)}]:[]),
+ {title:'Crafting',tag:'Crafting',body:()=>'<p>Merge compatible recruits to combine corners or use a color recipe. Add and Trim change corner counts; splitting requires an eligible recruit and space. Shop donors cost their purchase price in addition to crafting fees. The crafting toolbar shows available prices.</p>'+art([[2,0],'+',[3,0],'→',[5,0]])+'<p>Gold crafting unlocks at T3; Platinum crafting at T5.</p>'},
+ ...(ctx.fusion?[{title:'Gold and Platinum',tag:'Evolution',body:()=>art([[1,0],[1,0],[1,0],'→',[1,0,2]])+art([[1,0,2],[1,0,2],[1,0,2],'→',[1,0,3]])+'<p>Three recruits with matching shape, color and evolution can fuse anywhere in your inventory. '+(allowed(ctx,10)?'Rainbow can fill a missing color slot if its shape matches. ':'')+'Confirm fusion or keep the recruits separate. Gold fusion unlocks at <b>T'+f113FusionTier(ctx.player,2)+'</b>; Platinum at <b>T'+f113FusionTier(ctx.player,3)+'</b>.</p>'}]:[]),
+ {title:'Shape formations',tag:'Formations',body:()=>'<p>Matching shapes strengthen their native powers through Resonance. Alternating shapes amplify the central commander. Ladders use consistent corner steps, including skips.</p>'+art([[4,0],[4,1],[4,3]])+art([[2,0],[4,1],[6,3]])+'<p>Ascending ladders spread the commander’s ability outward; descending ladders concentrate abilities toward the commander.</p>'+(ctx.live&&n===3?'':'<p>Five-recruit formations can also form pyramids.</p>')},
+ {title:'Arcane formations',tag:'Formations',body:()=>{const d=P261_ARC.find(x=>!x[7]&&allowed(ctx,x[2]));return '<p>Arcane formations require a specific anchor color and shape with two companion shapes. Keep the required members deployed. Use <b>Arcane</b> in Arena for recipes available in this mode.</p>'+(d?art([[d[4],0,1,'Companion'],[d[3],d[2],1,'Anchor'],[d[5],1,1,'Companion']]):'');}},
+ {title:'Combat and counterplay',tag:'Battle',body:()=>'<p>Attack timing, armor, penetration, shields, splash and targeting matter. Ordinary recruits do not retaliate; only explicit Thorns powers deal reactive damage. Scout the rival and inspect recruits to understand their abilities.</p>'+art([[4,example,1,'Protect'],[5,0,1,'Damage'],[6,1,1,'Splash']])},
+ ...(ctx.architects?[{title:'Architects',tag:'Architect powers',body:()=>'<p>Choose one Architect for the match. Powers specialize in Recruitment, Crafting, Formation or Combat. Active powers have their own gold costs and unlock tiers; most are usable once per round. Passive powers work automatically.</p><p>Tap your Architect portrait to see the exact power, cost and available targets.</p>'}]:[])
+ ];return pages;
+}
+let ctx=null,pages=[];
 const css=String.raw`
 #f06-legend{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;background:#101f1a;color:#e6f0e8;color-scheme:dark;border:1px solid #567462;border-radius:10px;box-shadow:0 16px 48px #0009;font-family:var(--f12-body,system-ui,sans-serif);overflow:hidden}
 #f06-legend::backdrop{background:#030908d9}
@@ -62,6 +87,16 @@ const css=String.raw`
 #f06-legend .f06l-progress{height:4px;background:#283d31}
 #f06-legend .f06l-progress i{display:block;background:#bfa76d;height:100%}
 #f06-legend .f06l-links button{margin:5px 0}
+#f06-legend .f55-recipe{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:7px 0;border-bottom:1px solid #385346;font-size:clamp(12px,3.4vw,15px)}
+#f06-legend .f55-color{display:inline-flex;align-items:center;gap:4px;font-weight:650;color:#eef4ef;white-space:nowrap}
+#f06-legend .f55-dot{width:12px;height:12px;border-radius:50%;background:var(--swatch);border:1px solid #e6f0e899;flex:none}
+#f06-legend .f55-recipe small{flex-basis:100%;color:#b6cbbd}
+#f06-legend .f55-color-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:5px}
+#f06-legend .f55-color-grid>div{display:grid;gap:3px;padding:6px;border:1px solid #385346;border-radius:5px;min-width:0}
+#f06-legend .f55-color-grid small{color:#b6cbbd;font-size:12px}
+#f06-legend .f55-mode-picker{display:flex;gap:8px;align-items:center;padding:4px 14px;background:#101f1a;font-size:12px}
+#f06-legend header{flex-wrap:wrap}#f06-legend header b{font-size:14px}#f06-legend footer [data-f55-topic]{flex:1;min-width:0}
+
 @media(orientation:landscape) and (max-height:450px){#f06-legend header,#f06-legend footer{padding:5px 10px}#f06-legend .f06l-body{padding:8px 14px}#f06-legend h2{font-size:21px}#f06-legend p{font-size:14px;margin:5px 0}#f06-legend .f06l-art{margin:5px 0}#f06-legend .f06l-shape{width:42px;height:42px}}
 `;
 function markSeen(){seen=true;try{localStorage.setItem(seenKey,'1')}catch(_){}}
@@ -73,18 +108,19 @@ function draw(){
  dialog.querySelector('[data-progress]').style.width=((index+1)/pages.length*100)+'%';
  dialog.querySelector('[data-prev]').disabled=index===0;
  dialog.querySelector('[data-next]').textContent=index===pages.length-1?'Done':'Next →';
- dialog.querySelector('select').value=String(index);
+ dialog.querySelector('[data-f55-topic]').value=String(index);
  main.querySelector('[data-full-guide]')?.addEventListener('click',()=>{dialog.close();f171Open();});
 }
-function open(start=0,first=false){
- if(dialog)return;index=Math.max(0,Math.min(pages.length-1,start));previousFocus=document.activeElement;
+function open(start=0,first=false,requested){
+ if(dialog)return;ctx=context(requested);pages=makePages(ctx);if(typeof start==='string')start=Math.max(0,pages.findIndex(p=>p.title===start));index=Math.max(0,Math.min(pages.length-1,start));previousFocus=document.activeElement;
  const d=document.createElement('dialog');dialog=d;d.id='f06-legend';d.setAttribute('aria-labelledby','f06l-title');
- d.innerHTML='<style>'+css+'</style><div class="f06l-shell"><header><b>LEGEND</b><small data-tag></small><span style="flex:1"></span><button data-close aria-label="Close Legend">✕</button></header><div class="f06l-progress"><i data-progress></i></div><div class="f06l-body"></div><footer><button data-prev aria-label="Previous page">← Back</button><select aria-label="Jump to Legend topic">'+pages.map((p,i)=>'<option value="'+i+'">'+(i+1)+'. '+p.title+'</option>').join('')+'</select><span class="f06l-count" data-count></span><button data-next>Next →</button></footer></div>';
+ d.innerHTML='<style>'+css+'</style><div class="f06l-shell"><header><b>'+esc(modeNames[ctx.mode]||'Arena')+' LEGEND</b><small data-tag></small><span style="flex:1"></span><button data-close aria-label="Close Legend">✕</button></header>'+(ctx.live?'':'<label class="f55-mode-picker">Arena mode <select data-f55-mode aria-label="Legend Arena mode">'+Object.entries(modeNames).map(([k,n])=>'<option value="'+k+'" '+(ctx.mode===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>')+'<div class="f06l-progress"><i data-progress></i></div><div class="f06l-body"></div><footer><button data-prev aria-label="Previous page">← Back</button><select data-f55-topic aria-label="Jump to Legend topic">'+pages.map((p,i)=>'<option value="'+i+'">'+(i+1)+'. '+p.title+'</option>').join('')+'</select><span class="f06l-count" data-count></span><button data-next>Next →</button></footer></div>';
  document.body.append(d);draw();
  d.querySelector('[data-prev]').onclick=()=>{if(index>0){index--;draw();}};
  d.querySelector('[data-next]').onclick=()=>{if(index===pages.length-1)d.close();else{index++;draw();}};
  d.querySelector('[data-close]').onclick=()=>d.close();
- d.querySelector('select').onchange=e=>{index=+e.target.value;draw();};
+ d.querySelector('[data-f55-topic]').onchange=e=>{index=+e.target.value;draw();};
+ const switcher=d.querySelector('[data-f55-mode]');if(switcher)switcher.onchange=e=>{ctx=context(e.target.value);pages=makePages(ctx);index=0;d.querySelector('header b').textContent=modeNames[ctx.mode]+' LEGEND';d.querySelector('[data-f55-topic]').innerHTML=pages.map((p,i)=>'<option value="'+i+'">'+(i+1)+'. '+p.title+'</option>').join('');draw();};
  d.addEventListener('keydown',e=>{e.stopPropagation();if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){e.preventDefault();if(index<pages.length-1){index++;draw();}}if(e.key==='ArrowLeft'){e.preventDefault();if(index>0){index--;draw();}}});
  d.addEventListener('close',()=>{if(first)markSeen();d.remove();dialog=null;window.dispatchEvent(new Event('formations-legend-closed'));if(!document.querySelector('#fg171')&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});},{once:true});
  d.showModal();if(first)markSeen();d.querySelector('[data-next]').focus({preventScroll:true});
@@ -94,5 +130,5 @@ function decorate(){button(document.querySelector('.r315-home'),'r315-link');but
 const title=f77Title;f77Title=function(){const r=title();decorate();return r;};
 const render=f77Render;f77Render=function(){const r=render();if(!f77)return r;let v;try{v=f86View()}catch(_){return r;}if(!v||v.settings?.journey||v.settings?.campaign||v.settings?.tutorial08!=null||v.settings?.beginner08)return r;const bar=document.querySelector('#panel .top');button(bar);/* Legend is opt-in. */return r;};
 decorate();
-window.FormationsLegend={open,topics:pages.map(x=>x.title),isSeen:()=>seen};
+window.FormationsLegend={open,openColors:()=>open(recipeRows(context()).length?'Color recipes':'Color roles & counters'),get topics(){return makePages(context()).map(x=>x.title)},isSeen:()=>seen};
 })();
