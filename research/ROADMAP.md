@@ -84,3 +84,6 @@ Nominal Red 175 versus Yellow 140 (70x2); retain existing order and focused mult
 
 ## GO5D Black calibration checkpoint
 558 new variants, total 9624. 36 matched blocks and 78 excluded replay battles. Guard65 reduced double-Black advantage, single-Black win contribution increased in this sample; share50 did not change winners despite confirmed native activation. Guard65 provisional alternative, keep shared abilities for now; not final tuning. Finish independently crossed opposing-support screen and GO4D Blue density, then GO6 secondary colors; wider validation/advanced inheritance remains open. No playable changes.
+
+## GO5D independent support checkpoint
+594 new variants, total 10218. 36 independently crossed opposing-support blocks, 106 excluded replay battles; guard65 reduces Black aggregate advantage but intended ordering not robust. Brown mixed Blue results still driven in part by Red strike exposure; White strongest versus Blue in win contribution. Guard telemetry corrected. Carry candidates provisionally, next GO4D Blue density then GO6 secondary identities, broader holdout and advanced/mode checks remain open. No final settings or playable changes.
