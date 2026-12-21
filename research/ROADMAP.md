@@ -34,3 +34,6 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO2B controlled checkpoint
 918 new battles, cumulative 2694 (1200 uniform, 1494 mixed), 54 matched blocks. Controlled slot/count, equal Normal/Gold/Platinum, symmetric parity-on/off complete for planned screen. Proceed GO3 diagnostic instrumentation and conditional/native invariant audit before tuning. Broader independent seed and shape coverage remain later validation needs. No tuning/deployment.
+
+## GO3A first diagnostics
+192 additional unique battles, cumulative 2886; observer equality 16/16. White unused vampirism budget differs strongly by enemy profile; Brown Fortification favors heavy direct strikes. Candidate White reactive collateral recovery and Brown generic buff reductions documented in portable GO3-FINDINGS.md, not implemented. GO3 remains open for exact attribution, ablation and conditional/native invariant audit before tuning. No playable changes.
