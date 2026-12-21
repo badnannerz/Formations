@@ -3,7 +3,7 @@ Keep playable development/main unchanged until authorized integration. No impose
 - GO 1: pilot passed. GO 1B: two workers, deterministic replays, expanded affinity audit, checkpoint resume passed. GO 1C partial: eligibility, overlap validation, parity and targeted runtime tests passed. GO 1D: actual ladder/Arcane suppression, cross-batch deduplication and benchmark agreement passed; browser cleanup and exhaustive conditional audit remain open.
 - GO 2A: staged six-color primary + base support screening (same-shape 3s/5s, Normal); continue path audit alongside. GO 2B: broader baseline, mixed teams, levels and parity. No tuning before remaining gates pass.
 - GO 3: diagnostics and ability contributions.
-- GO 4–8: primary, support, secondary, tertiary/advanced, shape identities.
+- GO 4–8: primary, **GO 5 Support Rework**, secondary, tertiary/advanced, shape identities.
 - GO 9–14: mixed armies, geometry, 5s, evolution investment, Arcane, discover natural counters.
 - GO 15–18: Architects, Support, Tertiary, Wild; Speed separately.
 - GO 19–21: evolutionary army search, parameter optimization, full Arena economy/AI.
@@ -37,3 +37,10 @@ Black: strong vs Yellow, neutral vs Red, weak vs Blue. White: strong vs Blue, ne
 
 ## GO3A first diagnostics
 192 additional unique battles, cumulative 2886; observer equality 16/16. White unused vampirism budget differs strongly by enemy profile; Brown Fortification favors heavy direct strikes. Candidate White reactive collateral recovery and Brown generic buff reductions documented in portable GO3-FINDINGS.md, not implemented. GO3 remains open for exact attribution, ablation and conditional/native invariant audit before tuning. No playable changes.
+
+## GO 5 — Support Rework (user-requested; research only)
+- GO 5A — White / Sanctuary: isolate native vampirism, splash guard and personal survival; compare reactive recovery of surviving collateral HP loss (10/20/30%), greater shared splash guard, and bounded unused native vampirism redirection separately. Preserve focused-burst vulnerability.
+- GO 5B — Brown / Fortification: isolate opening protection, pulse attack, pulse armor and Menagerie; test reductions to generic attack/borrowing before faster follow-up decay. Preserve positional strength and heavy-hit defense.
+- GO 5C — Black / Thorns: investigate per-action versus per-hit counters, wound effects, and follow-up protection. Favor actual repeated-hit events rather than attacker color.
+- GO 5D — Combined support validation: matched equal-investment 3s/5s, all evolutions, center/edge, stacking, mixed attack profiles, independent seeds and shape exceptions; check hybrid inheritance, Arcane, parity, crafting, CPU and universal base-support availability across standard Arena pools. Compare contribution against primary controls, not merely raw win rate.
+- Gate: Black Yellow > Red > Blue; White Blue > Yellow > Red; Brown Red > Blue > Yellow as aggregate contribution goals (strong/neutral/weak), not enforced outcomes. Require useful neutral matchups, real weaknesses, viable single support and non-dominant stacking. No attacker-color checks, artificial matchup multipliers, or tuning before GO3 audit gates. Integrate only after holdout and user approval under GO22–26.
