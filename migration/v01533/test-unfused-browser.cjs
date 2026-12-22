@@ -11,7 +11,7 @@ const key='formations:expeditions:world:v3',profile='formations:expeditions:prof
  await frame.locator('body').evaluate((_,key)=>{const s=JSON.parse(parent.FormationsSave.getItem(key)),W=window.KingdomsWorld;s.seed=123456789;s.region=3;s.world.pos=W.districts[3].home;s.world.explored=W.visible(s.world.pos,true);s.used=[];s.spawned={};s.patrols={};s.spawnClock={};s.spawnCount={};s.surroundIds=[];s.wild={};s.fledUntil={};s.pending=null;s.battlePending=null;parent.FormationsSave.setItem(key,JSON.stringify(s));},key);
  await page.reload();await entry();await page.getByRole('button',{name:'Continue',exact:true}).click();frame=page.frameLocator('iframe[title="Formations Expeditions world"]');await frame.locator('#world-grid [data-index]').first().waitFor({timeout:30000});
  const result=await frame.locator('body').evaluate((_,key)=>{
- const C=parent.FormationsKingdomsCombat,G=parent.FormationsExpeditionGear,s=JSON.parse(parent.FormationsSave.getItem(key)),event=Object.values(window.ExpeditionWorldMode.events()).find(e=>e.boss);if(event.enemy.filter(Boolean).some(x=>x.fusionGrade>2))throw Error('Unfused enemy cap missing');
+ const C=parent.FormationsKingdomsCombat,G=parent.FormationsExpeditionGear,s=JSON.parse(parent.FormationsSave.getItem(key)),event=Object.values(window.ExpeditionWorldMode.events()).find(e=>e.boss);if(event.enemy.filter(Boolean).some(x=>x.fusionGrade!==1))throw Error('Unfused final guardian must field Normal recruits');
  const u=(shape,color)=>({shape,color,count:1,fusionGrade:1}),pad=a=>[...a,...Array(10-a.length).fill(null)],recipes=C.arcaneRecipes();
  const builds=[
  {name:'Blue Star Resonance',army:pad([u(10,'Blue'),u(10,'Blue'),u(10,'Blue')]),gear:{weapon:'trailblade',armor:'ironplate',charm:'echo'}},
@@ -23,7 +23,7 @@ const key='formations:expeditions:world:v3',profile='formations:expeditions:prof
  {name:'Mixed Star Resonance',army:pad([u(10,'Red'),u(10,'Brown'),u(10,'Blue')]),gear:{weapon:'trailblade',armor:'ironplate',charm:'echo'}}
  ];
  function simulate(b,seed,geared,opponent=event.enemy){const equip=geared?G.affinity(b.gear,b.army,3,C.arcaneMatchKeys(b.army,b.learned||[]),recipes):undefined;const a=C.create(b.army,opponent,seed,{playerFirst:true,openingSide:0,expeditionParty:true,expeditionPartySize:3,expeditionEnemyFormation:true,expeditionFusion:true,expeditionArcaneKeys:b.learned||[],expeditionGearBySlot:equip,playerFortification:1.1});try{let p=a.step(),n=0;while(!p.done&&++n<100)p=a.step();return p.done&&p.winner===0;}finally{a.close();}}
- const standard=event.enemy.map((u,i)=>u?{...u,fusionGrade:i===event.commander?3:i===0?2:1}:null);
+ const standard=event.enemy.map((u,i)=>u?{...u,fusionGrade:i===event.commander?2:i===0?2:1}:null);
  const normalBuilds=[
  {name:'Balanced Ladder',army:pad([u(6,'Yellow'),u(8,'Brown'),u(10,'Blue')]),gear:{weapon:'sunlance',armor:'ironplate',charm:'wayfarer'}},
  {name:'Star Resonance',army:pad([u(10,'Blue'),u(10,'Red'),u(10,'Blue')]),gear:{weapon:'trailblade',armor:'ironplate',charm:'echo'}},

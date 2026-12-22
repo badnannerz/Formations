@@ -18,12 +18,6 @@ jobs:
       - name: Verify replayability, Grand Expeditions and affinity equipment in native combat
         run: |
           set -euo pipefail
-          node migration/v01526/test-journey-curriculum.cjs web
-          node migration/v01525/test-combat-world-turns.cjs web
-          node migration/v01531/pacing-metrics.cjs web
-          node migration/v01531/test-regional-levers.cjs web
-          node migration/v01532/test-astral-world.cjs web
-          node migration/v01532/test-astral-ambience.cjs web
           node migration/v01533/test-replayability.cjs web
           node migration/v01533/test-keyed-vaults.cjs web
           node migration/v01533/test-gear.cjs web
@@ -34,6 +28,12 @@ jobs:
           node migration/v01533/test-gear-browser.cjs web
           node migration/v01533/test-grand-browser.cjs web
           node migration/v01533/test-unfused-browser.cjs web
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01531/pacing-metrics.cjs web
+          node migration/v01531/test-regional-levers.cjs web
+          node migration/v01532/test-astral-world.cjs web
+          node migration/v01532/test-astral-ambience.cjs web
           node migration/v01526/test-journey-browser.cjs web
           node migration/v01525/test-combat-browser.cjs web
           node migration/v01530/test-retreat-browser.cjs web
