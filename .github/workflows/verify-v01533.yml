@@ -31,12 +31,12 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
           export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
           test -x "$CHROMIUM_PATH"
+          node migration/v01533/test-gear-browser.cjs web
+          node migration/v01533/test-grand-browser.cjs web
+          node migration/v01533/test-unfused-browser.cjs web
           node migration/v01526/test-journey-browser.cjs web
           node migration/v01525/test-combat-browser.cjs web
           node migration/v01530/test-retreat-browser.cjs web
           node migration/v01531/test-pacing-browser.cjs web
           node migration/v01532/test-astral-progression-browser.cjs web
           node migration/v01532/test-astral-ambience-browser.cjs web
-          node migration/v01533/test-gear-browser.cjs web
-          node migration/v01533/test-grand-browser.cjs web
-          node migration/v01533/test-unfused-browser.cjs web
