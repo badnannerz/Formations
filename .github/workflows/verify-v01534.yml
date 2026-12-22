@@ -1,0 +1,27 @@
+name: Verify rolled equipment and Unfused Weaver v0.15.34
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01534.yml','migration/v01534/**','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual rolled gear, save migration, and native attrition battle
+        run: |
+          set -euo pipefail
+          node migration/v01534/test-rolls-world.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01534/test-rolls-browser.cjs web
+          node migration/v01534/test-native-finale.cjs web

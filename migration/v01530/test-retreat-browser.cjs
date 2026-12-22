@@ -25,7 +25,7 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
    }finally{session.close();}if(trial)break;
   }if(trial)break;}if(trial)break;}if(trial)break;}
   if(!trial)throw Error('Unable to seed opening KO without full defeat');
-  delete s.replayV;delete s.challenges;delete s.monoColor;s.world.pos=p;s.world.explored=[...new Set([...W.visible(p,true),a,b,c,d])];s.used=Object.entries(events).filter(([id])=>+id!==a&&+id!==b).map(([id])=>+id);
+  delete s.replayV;delete s.attritionV;delete s.gearRollV;delete s.gearRolls;delete s.challenges;delete s.monoColor;s.world.pos=p;s.world.explored=[...new Set([...W.visible(p,true),a,b,c,d])];s.used=Object.entries(events).filter(([id])=>+id!==a&&+id!==b).map(([id])=>+id);
   s.spawned={[a]:{kind:'fight',name:'Fixture stationary treasure guard',treasureGuard:true,enemy:trial.enemy,commander:0},[b]:{kind:'treasure',name:'Fixture guarded chest',gate:a,shape:1,type:'regular'}};s.patrols={};s.enemyTurn=0;s.spawnClock={};s.spawnCount={};s.pending=null;s.battlePending=null;s.army=trial.army;s.baseParty=trial.army.map(u=>u?{...u,kingdomHP:1}:null);s.gear=parent.FormationsExpeditionGear.empty();s.items=[];s.armed=null;s.arcaneScrolls=[];s.recovery=null;
   parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,b,c,d,fallen:trial.fallen,steps:trial.steps};
  },key);
