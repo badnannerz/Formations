@@ -1,3 +1,11 @@
+# v0.15.27 — Arcane amplification for Arc
+
+Baseline v0.15.26 main/development 49318ee9b12a0a6e45f6014579271c1cb64ad273. Arc applies a passive 1.15× multiplier to the active Arcane recipe effect coefficient on its own combat side. The purchase is unchanged: once per round from Tier 3, 3g for an eligible Normal Lesser anchor with a companion and free space. The passive applies whenever Arc has an active recipe, including one formed before Tier 3; native shape/color abilities, opening Arcane cohesion/base stats, recipe choice/availability, trigger frequency, caps and weakening/loss on companion death remain unchanged. No effect outside an Architect battle or on an opponent without Arc. Existing Greater reinforcement and living-companion scaling multiply normally. Architect descriptions and First Blueprint Journey lesson updated. Multiplayer version check advances to 0.15.27 for balance compatibility; saves remain schema-compatible.
+
+Validation: actual scoped coefficient fixture checks 9 rate/living-companion cases, sides, two Arcs, disabled Architects, Speed exclusion and scope restoration; previous Journey/Expedition/Arcane/offline/save regressions and native prepare pass. Hosted browser preflight checks 60 recipes × 3 evolutions × 3 living-companion states (540 checks), 64 paired 3s/5s examples, nonrecipe identical replay and unmodified Fury opening stats; Journey workshop preflight reruns. This is a targeted balance sanity test, not a full roster rebalance or physical Android verification. Android versionCode 41/versionName 0.15.27. Flat ZIP Formations-v0.15.27-Arc-Amplification.zip (local SHA-256 f443797c2935c54e5bfe12c6d42f7b544598eede215c2453924f617c0cb6022a); 171 offline hashes and 172 runtime entries.
+
+## Previous notes
+
 # v0.15.26 — Journey curriculum and deliberate Expedition movement
 
 Baseline v0.15.25 main/development 2b316bdb8c08b87c8fa1700ff499bc4fa81f8337. Expedition victory no longer moves the player onto the defeated enemy tile. Consuming the foe, rewards, healing, retreat movement and genuine adjacent ambushes unchanged; enemy behind defeated foe can only ambush if it actually approaches the original current hero tile.
