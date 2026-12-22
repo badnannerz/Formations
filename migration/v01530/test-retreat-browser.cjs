@@ -16,21 +16,26 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
   for(const shape of [4,3,2,1,5,6]){for(const color of ['Red','Yellow','Blue']){for(const grade of [1,2]){for(const weak of [0,1,2]){
    const army=pad([unit(4,'Red',2),unit(2,'Blue',2),unit(3,'Yellow',2)]);army[weak]={...army[weak],kingdomHP:.001,fusionGrade:1};
    const enemy=pad([unit(shape,color,grade),unit(3,'Red',1),unit(2,'Blue',1)]);
-   const session=C.create(army,enemy,(s.seed^Math.imul(a+1,2654435761)^s.region)>>>0,{playerFirst:true,openingSide:0,expeditionParty:true,expeditionArcaneKeys:[],expeditionEnemyFormation:true,expeditionFusion:true,equipment:{},playerFortification:1,enemyFortification:1,enemyReinforcement:1});let outcome;try{outcome=session.step();}finally{session.close();}
-   const fallen=outcome.survivors?.[0]?.slice(0,3).filter(u=>!u).length||0;
-   if(!outcome.done&&fallen>0&&fallen<3&&outcome.survivors[1].some(Boolean)){trial={army,enemy,fallen};break;}
+   const session=C.create(army,enemy,(s.seed^Math.imul(a+1,2654435761)^s.region)>>>0,{playerFirst:true,openingSide:0,expeditionParty:true,expeditionArcaneKeys:[],expeditionEnemyFormation:true,expeditionFusion:true,equipment:{},playerFortification:1,enemyFortification:1,enemyReinforcement:1});
+   try{let outcome=session.step(); // round 0 is only the initial frame; match the shell's automatic opening attack
+     for(let steps=1;steps<=6&&!outcome.done;steps++){outcome=session.step({taunt:{},expeditionTactics:true,target:null});
+       const fallen=outcome.survivors?.[0]?.slice(0,3).filter(u=>!u).length||0;
+       if(!outcome.done&&fallen>0&&fallen<3&&outcome.survivors[1].some(Boolean)){trial={army,enemy,fallen,steps};break;}
+     }
+   }finally{session.close();}if(trial)break;
   }if(trial)break;}if(trial)break;}if(trial)break;}
   if(!trial)throw Error('Unable to seed opening KO without full defeat');
   s.world.pos=p;s.world.explored=[...new Set([...W.visible(p,true),a,b,c,d])];s.used=Object.entries(events).filter(([id])=>+id!==a&&+id!==b).map(([id])=>+id);
   s.spawned={[a]:{kind:'fight',name:'Fixture stationary treasure guard',treasureGuard:true,enemy:trial.enemy,commander:0},[b]:{kind:'treasure',name:'Fixture guarded chest',gate:a,shape:1,type:'regular'}};s.patrols={};s.enemyTurn=0;s.spawnClock={};s.spawnCount={};s.pending=null;s.battlePending=null;s.army=trial.army;s.baseParty=trial.army.map(u=>u?{...u,kingdomHP:1}:null);s.gear=parent.FormationsExpeditionGear.empty();s.items=[];s.armed=null;s.arcaneScrolls=[];s.recovery=null;
-  parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,b,c,d,fallen:trial.fallen};
+  parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,b,c,d,fallen:trial.fallen,steps:trial.steps};
  },key);
  console.log('Seeded actual opening KO',JSON.stringify(fixture));
  await page.reload();frame=await enter(page,'Continue');
  assert.equal(await frame.evaluate(i=>window.ExpeditionWorldMode.canMove(i),fixture.b),false);
  await frame.locator('#world-grid [data-index="'+fixture.a+'"]').click();
  const flee=page.locator('#exp-round-flee');await flee.waitFor({state:'visible',timeout:60000});
- await page.waitForFunction(()=>{const b=document.querySelector('#exp-round-flee');return b&&!b.disabled&&!b.hidden;},{timeout:60000});
+ for(let step=1;step<fixture.steps;step++){await page.getByRole('button',{name:'Attack',exact:true}).click();await flee.waitFor({state:'visible',timeout:60000});}
+ await page.waitForFunction(()=>{const b=document.querySelector('#exp-round-flee');return b&&!b.disabled&&!b.hidden;},null,{timeout:60000});
  await flee.click();
  const read=()=>page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);
  await page.waitForFunction(key=>{const s=JSON.parse(window.FormationsSave.getItem(key));return !s.battlePending&&s.recovery&&s.army.slice(0,3).some(x=>!x);},key,{timeout:30000});
