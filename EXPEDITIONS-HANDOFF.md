@@ -1,3 +1,11 @@
+# v0.15.30 — Guard retreat and persistent injuries
+
+Baseline v0.15.29 main/development ffaa2b90be239814da28530969deb418661f2c91. A retreat after a recruit was knocked out created a non-null recruit with zero HP, failing the existing save validator; the catch restored the entire pre-battle run state. Represent KOs as null active slots, preserve base party, surviving health, normal four-turn cooldown and recovery on walking one/two squares. Healing potions can recover fallen members; field items and formation menus safely handle empty active slots. Stationary treasure guards stay alive and on their tile after retreat; guarded treasure tile is impassable until the guard is defeated. Waygates cannot bypass stationary guards or guarded chest locks; mobile patrols retain existing behavior. Legacy players already on a locked treasure tile can leave. Existing save schema, regular patrols, victory positions, ambushes and multiplayer combat compatibility stay unchanged.
+
+Validation: actual Flee callback with a KO, real save validation, injury/recovery, stationary guard, locked chest, co-located retreat and existing combat world-turn fixtures. New hosted Chrome test drives actual opening combat with a KO, Flee, reload, guard/chest lock and two-step recovery, with prior actual combat chain and Journey tests. Mobile package versionCode 44/versionName 0.15.30; APK not compiled. Flat ZIP Formations-v0.15.30-Expedition-Retreat.zip, local SHA-256 0f5465edc8afb71959712e57861770ea7979bd685ebc72058b4367e51f544d84; 171 offline hashes and 172 runtime entries. Astral Marsh and replayability/pacing remain in design, not included in this bugfix.
+
+## Previous notes
+
 # v0.15.26 — Journey curriculum and deliberate Expedition movement
 
 Baseline v0.15.25 main/development 2b316bdb8c08b87c8fa1700ff499bc4fa81f8337. Expedition victory no longer moves the player onto the defeated enemy tile. Consuming the foe, rewards, healing, retreat movement and genuine adjacent ambushes unchanged; enemy behind defeated foe can only ambush if it actually approaches the original current hero tile.

@@ -1,0 +1,29 @@
+name: Verify guard retreat v0.15.30
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01530.yml','migration/v01530/**','migration/v01525/test-combat-*','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retreat, guarding and native save recovery
+        run: |
+          set -euo pipefail
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01526/test-journey-browser.cjs web
+          node migration/v01525/test-combat-browser.cjs web
+          node migration/v01530/test-retreat-browser.cjs web
