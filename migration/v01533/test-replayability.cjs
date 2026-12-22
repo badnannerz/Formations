@@ -39,3 +39,7 @@ for(let region=0;region<4;region++){const fixture=F.build(12345+region,region,tr
 }
 const unfused=F.build(54321,3,true,{challenges:['noFusion']});for(const e of Object.values(unfused.events).filter(e=>e.enemy)){assert(e.enemy.filter(Boolean).every(u=>(u.fusionGrade||1)<=2));if(e.boss)assert(e.enemy.every((u,i)=>!u||i===e.commander||(u.fusionGrade||1)===1));}
 console.log('PASS 5s: unlock, 5 distinct rosters, all encounters in four regions have five recruits, fifth slot evolution, completion and Unfused enemy caps.');
+
+const uBoss=Object.values(unfused.events).find(e=>e.boss);assert(uBoss.enemy.filter(Boolean).every(u=>u.fusionGrade===1));
+const checkShop=F.shopStock(55).find(row=>row.item.kind==='consumable'&&row.item.id==='might');assert(checkShop.qty>=2);const checkChest=Object.entries(unfused.events).find(([id,e])=>e.kind==='treasure');if(checkChest){assert(F.pacedTreasureLoot(+checkChest[0],checkChest[1],[]).some(x=>x.kind==='consumable'));}
+const normal=F.build(54321,3,true,{}),nBoss=Object.values(normal.events).find(e=>e.boss);assert.equal(nBoss.enemy[nBoss.commander].fusionGrade,3);assert(nBoss.enemy.filter(Boolean).filter((u,i)=>i!==nBoss.commander).every(u=>u.fusionGrade===2));const ordinaryShop=F.shopStock(55).find(row=>row.item.kind==='consumable'&&row.item.id==='might');assert.equal(ordinaryShop.qty,1);assert(ordinaryShop.price>checkShop.price);console.log('PASS Unfused-only potion supply and final boss changes; standard Astral Weaver grade and stock unchanged.');
