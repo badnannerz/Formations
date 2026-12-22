@@ -1,0 +1,27 @@
+name: Verify Expedition turns and camera v0.15.25
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01525.yml', 'migration/v01525/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js','web/js/kingdoms-shell.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual expedition combat and camera controllers
+        run: |
+          set -euo pipefail
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01525/test-combat-browser.cjs web
