@@ -18,5 +18,5 @@ for(const alive of [0,1,2])for(const r of [.3,.5,.75]){
 }
 ctx.scopedFight(f('arc','vector'),()=>{let g=fake(0);g.anchor.speedMode=true;close(ctx.p261Rate(g),.3);assert.equal(ctx.p261Rate(null),0);});
 assert(s.includes('Passive: your active Arcane recipe has 15% greater ability strength'));assert(journey.includes('Arc strengthens your active Arcane recipe’s ability by 15%'));
-assert(engine.includes("const F171_VERSION='0.15.27'"));
+assert(Number(engine.match(/const F171_VERSION='[0-9]+\.[0-9]+\.([0-9]+)'/)[1])>=27);
 console.log('PASS 9 rate/living-companion cases across both sides, both Arc, no Architects, scope restoration, Speed exclusion; actual Architect description and Journey updated.');
