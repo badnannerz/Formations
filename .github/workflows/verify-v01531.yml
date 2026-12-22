@@ -21,6 +21,7 @@ jobs:
           node migration/v01526/test-journey-curriculum.cjs web
           node migration/v01525/test-combat-world-turns.cjs web
           node migration/v01531/pacing-metrics.cjs web
+          node migration/v01531/test-regional-levers.cjs web
           npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
           export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
           export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"

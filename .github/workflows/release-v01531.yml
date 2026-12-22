@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           root=Path('web')
           sw=(root/'sw.js').read_text()
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='6e27ba94c4143ea77ab6ea3b2960776eb7806d307f7cc861faef91361c7e4c0c'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='53d4dcbfb0a2dc9c7b85b6ac074d0fcfdd547ba01a08528c63d026a874109d57'
           assert 'Formations v0.15.31</title>' in (root/'index.html').read_text()
           assert 'formations-offline-v0.15.31' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
@@ -74,5 +74,5 @@ jobs:
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.15.31" --jq .object.sha)" = "$GITHUB_SHA"
             gh release upload v0.15.31 ./* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create v0.15.31 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.31 — Expedition pacing' --notes 'Public web beta. GO 1: shorter mandatory Expedition routes and fewer initial road patrols, with unlimited reinforcement spawning and optional guarded treasure branches retained. Early fusion and guardian rewards support shorter paths. Fresh runs use the new pacing; existing runs keep their original map. Astral Marsh, challenge modes and 5s are future milestones. Flat itch-ready ZIP of verified web assets. Android APK not compiled for this web release.'
+            gh release create v0.15.31 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.31 — Expedition pacing' --notes 'Public web beta. GO 1: modest, seeded variable routes; continuous reinforcement pressure and optional guarded equipment/fusion caches. One guarded lever in Ironroot and two in Confluence open the respective final guardian approaches. Treasure is optional. Fresh runs only; existing runs retain their original layout. Astral Marsh and replayability milestones are next. Flat itch-ready ZIP verified. Android APK not compiled.'
           fi
