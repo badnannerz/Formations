@@ -1,3 +1,7 @@
+# Current v0.15.19 maintenance
+- Done: keep highlighted Journey, remove subtitle from home only.
+- Continue existing roadmap below.
+
 # Expeditions — v0.15.17 roadmap
 - Done: tactical recovery, streamlined battle controls, targeting/taunt, recurring patrols, high ground, single-use merchants, road bypasses, Arcane guide/previews, drop and gold changes, shared color tuning.
 - Next: hands-on full runs and balance economy, harder patrols, dungeon pathing and boss difficulty; native device tests; broader Arena and multiplayer regression; old-save migration.

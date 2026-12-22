@@ -1,3 +1,11 @@
+# v0.15.19 — Simplified Journey button
+
+Baseline: development/main v0.15.18, commit 95bef8672c0faa764dbb9036d40e43af65d88c83. Removed the Home screen Journey subtitle only; retained the existing Journey highlight, full-width primary button, handler, and Alternate Modes submenu description. No changes to gameplay, saves, balance, or multiplayer wire.
+
+Validation: targeted Journey creation and CSS assertions passed, changed JS syntax passed, 171 offline asset hashes and 172-entry ZIP verified; existing save regression passed for web and native bundle. No rendered-device or native APK test in this checkpoint. Android versionCode 33/versionName 0.15.19. ZIP: Formations-v0.15.19-Journey-Label.zip (SHA-256 9aec9518294c871a2b5c0a473291a936bf443d4e90133418923ffbfe0be3e120). Development only until explicitly approved for publication.
+
+## Previous notes
+
 # v0.15.18 — Alternate Modes & Battle Hints
 Parent artifact: Formations-v0.15.17-Expeditions-Steady-Camera.zip; SHA-256 da57e2a79d09cf2cfaa5a598a21a286ecb01800611bf61df31eeb5f0b80aa539. Development 8975d252cc71f68fcdb22d592f866b15da796721 contains the staged v0.15.16 importer only; main e7f9f6b6392a8e9941253be3911ebaff68816169. Remote instructions and handoff consulted. No remote game source import in this checkpoint.
 
