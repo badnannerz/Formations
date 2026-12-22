@@ -14,7 +14,7 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
  const blocks=new Set(blocked),events={[from]:{kind:'fight',enemy:[{shape}],guardian:guard}};if(other!==null)events[other]={kind:'fight',enemy:[{shape:4}],guardian:true};
  const W={coord,depthOf:()=>0,depths:[],neighbors:i=>{const {x,y}=coord(i);return [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b])=>a>=0&&a<7&&b>=0&&b<7).map(([a,b])=>grid(a,b));},tile:i=>blocks.has(i)?'x':'r'};
  const state={world:{pos:to},used:[],sparseV:1,enemyTurn:turn,patrols:patrolled?{[from]:from}:{}};let fights=[],animations=[];
- const ctx={state,events,W,position:id=>state.patrols?.[id]??+id,commander:e=>e.enemy[0],canMove:i=>W.tile(i)==='r',available:i=>{const ent=Object.entries(events).find(([id,e])=>(state.patrols?.[id]??+id)===i);return ent?{...ent[1],id:+ent[0]}:null;},spawnPatrol(){},markSurrounded(){},save(){},map:{animateTurn:async(...a)=>animations.push(a)},turnAnimating:false,fight:(...a)=>fights.push(a),say(){}};
+ const ctx={state,events,W,position:id=>state.patrols?.[id]??+id,commander:e=>e.enemy[0],canMove:i=>W.tile(i)==='r',available:i=>{const ent=Object.entries(events).find(([id,e])=>(state.patrols?.[id]??+id)===i);return ent?{...ent[1],id:+ent[0]}:null;},spawnPatrol(){},markSurrounded(){},save(){},map:{animateTurn:async(...a)=>animations.push(a)},turnAnimating:false,fight:(...a)=>fights.push(a),say(){},clearSiteNotice(){},showSiteNotice(){}};
  vm.createContext(ctx);vm.runInContext(movement+after,ctx);return {ctx,state,fights,animations,moves:()=>JSON.parse(JSON.stringify(ctx.pursue(waiting)))};
 }
 (async()=>{

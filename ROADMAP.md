@@ -1,3 +1,7 @@
+# Current v0.15.22 maintenance
+- Done: arrival hints for interactive ground discoveries, accurate locked/passive notices.
+- Continue existing roadmap below.
+
 # Current v0.15.21 maintenance
 - Done: expedition post-turn camera dead zone, pinch zoom and map button removal.
 - Continue existing balance and progression roadmap below.

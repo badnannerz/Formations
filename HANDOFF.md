@@ -1,3 +1,11 @@
+# v0.15.22 — Discovery arrival notices
+
+Baseline: v0.15.21 main/development 956423c47a3d5ce4bf84477cb076a81d635e272b. Expeditions reuses the existing small non-blocking 2.6-second toast for every named ground discovery upon stepping onto it; text shows the name and "Tap again to interact." Covers waygates, stations, stairs, merchants, shrines, waystones, pools, treasure, crystals, fusion elements and essence. Locked gates/treasures show the specific restriction rather than a false interaction promise. Passive high ground shows its bonus; ordinary road, defeated sites, and wait turns do not pop a discovery hint. Clear arrival hints when leaving or interacting; combat/outcome messages retain priority. Stair arrival can show the destination portal. Existing routing, second-tap interaction, saves, enemy initiative, combat and Kingdoms unchanged.
+
+Validation: 15 named arrival cases, locked/unlocked gates, high ground, roads, timeout, wait, battle status and initiative tested through actual notice and after-step functions. Expedition interaction, camera/gesture and save regression passes on web and native-prepared bundle. Changed JS syntax, 171 offline hashes and 172-entry flat ZIP verified. Native APK not compiled; live smoke check follows deployment. Android versionCode 36/versionName 0.15.22. Local artifact Formations-v0.15.22-Discovery-Notices.zip, SHA-256 c01a07ed647dae0fb0700046ff6d2063e0c965e68a8cde0755e83eb004cbd88f.
+
+## Previous notes
+
 # v0.15.21 — Expedition camera and pinch zoom
 
 Baseline: v0.15.20 main/development dbc53b0215f3928353be898872b4bbc1bdadd4f4. Expedition camera follows after each complete hero/enemy movement turn, only if the hero exits the central 56% dead zone, smoothly returning the affected axis toward center over 180–260 ms. Clamp at map edges, honor reduced motion, cancel on manual interaction, and keep the instant hero-tap center. After a successful battle or retreat changes the hero tile, the camera can follow the new position before unlocking. Sidebar and zoom don't force recentering. No changes to Kingdoms camera or combat.

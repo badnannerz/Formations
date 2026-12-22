@@ -1,0 +1,67 @@
+name: Publish Formations v0.15.22 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v01522.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formations-web-release-v01522
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='f5ff993e984d31c4d6e25ffe3983d495aee4cd5d418d9edc3153fb89b70b0fbf'
+          assert 'Formations v0.15.22</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.22' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==171 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.22-Discovery-Notices.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==172
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01521/test-camera-gestures.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          node migration/v01520/test-expedition-interactions.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01521/test-camera-gestures.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01522/test-discovery-notices.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Publish exact web payload as beta release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release-output
+          sha256sum Formations-v0.15.22-Discovery-Notices.zip > SHA256SUMS-web.txt
+          if gh release view v0.15.22 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.15.22" --jq .object.sha)" = "$GITHUB_SHA"
+            gh release upload v0.15.22 ./* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v0.15.22 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.22 — Discovery arrival notices' --notes 'Public web beta. Non-blocking named discovery hints when arriving on waygates, stairs, pools and loot. Arena and Kingdoms unchanged. Flat, itch-ready ZIP of all verified web assets. Android APK not compiled for this web release.'
+          fi
