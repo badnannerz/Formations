@@ -1,3 +1,7 @@
+# Current v0.15.21 maintenance
+- Done: expedition post-turn camera dead zone, pinch zoom and map button removal.
+- Continue existing balance and progression roadmap below.
+
 # Current v0.15.20 maintenance
 - Done: expedition fullscreen, instant target tap, moon diagonal ambush animation and triangle two-space dash.
 - Continue hands-on playtests, economy and dungeon progression below.

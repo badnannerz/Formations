@@ -34,11 +34,11 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
  console.log('PASS movement: triangle 2-tile alternate ambush, moon diagonal only, path blocking, stationary guards, opening initiative');
  // Exercise actual renderer function with controlled frame timestamps to prove the corner is visited.
  const transforms=[],marker={style:{set transform(t){transforms.push(t);}}},button={style:{zIndex:'2'},querySelector:()=>marker};
- const animCtx={matchMedia:()=>({matches:false}),pt:i=>{const {x,y}=coord(i);return [x*100,y*100]},place(){},render(){},grid:{clientWidth:700,clientHeight:700},W:{W:7,regionRows:()=>7},size:100,getState:()=>({world:{pos:diagonal,expanded:true}}),buttons:{[diagonal]:button},requestAnimationFrame:(()=>{let t=-85;return cb=>queueMicrotask(()=>cb(t+=85))})()};
+ let cameraFollowed=0;const animCtx={followHero:async()=>{assert.equal(button.style.zIndex,'2');assert.equal(transforms.at(-1),'');cameraFollowed++;},matchMedia:()=>({matches:false}),pt:i=>{const {x,y}=coord(i);return [x*100,y*100]},place(){},render(){},grid:{clientWidth:700,clientHeight:700},W:{W:7,regionRows:()=>7},size:100,getState:()=>({world:{pos:diagonal,expanded:true}}),buttons:{[diagonal]:button},requestAnimationFrame:(()=>{let t=-85;return cb=>queueMicrotask(()=>cb(t+=85))})()};
  vm.createContext(animCtx);vm.runInContext(part(html,'async function animateTurn(','\n function walk()'),animCtx);
  await animCtx.animateTurn(diagonal,diagonal,[moon]);const coords=transforms.filter(Boolean).map(x=>x.slice(10,-1).split(',').map(v=>Number.parseFloat(v)));
- const mid=coords[3];assert(Math.abs(mid[0]-(c.x-b.x)*100)<0.01);assert(Math.abs(mid[1]-((c.y-b.y)*100-9))<0.01);assert.equal(button.style.zIndex,'2');
- console.log('PASS two-leg floating animation visits orthogonal corner at midpoint');
+ const mid=coords[3];assert(Math.abs(mid[0]-(c.x-b.x)*100)<0.01);assert(Math.abs(mid[1]-((c.y-b.y)*100-9))<0.01);assert.equal(button.style.zIndex,'2');assert.equal(cameraFollowed,1);
+ console.log('PASS two-leg floating animation visits orthogonal corner at midpoint and camera waits for movement');
  // Use the real battle overlay controller with a minimal DOM and deterministic session.
  class N {constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.dataset={};this.classList={toggle(){},add(){},contains(){return false}};this.hidden=false;this.disabled=false;this.attrs={};this.textContent='';} setAttribute(k,v){this.attrs[k]=v;} append(...x){this.children.push(...x);} replaceChildren(...x){this.children=x;} remove(){} querySelectorAll(sel){return sel==='[data-unit]'?this.tiles||[]:[];} querySelector(){return null;} }
  function battleFixture(taunting=false){

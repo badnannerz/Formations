@@ -1,3 +1,13 @@
+# v0.15.21 — Expedition camera and pinch zoom
+
+Baseline: v0.15.20 main/development dbc53b0215f3928353be898872b4bbc1bdadd4f4. Expedition camera follows after each complete hero/enemy movement turn, only if the hero exits the central 56% dead zone, smoothly returning the affected axis toward center over 180–260 ms. Clamp at map edges, honor reduced motion, cancel on manual interaction, and keep the instant hero-tap center. After a successful battle or retreat changes the hero tile, the camera can follow the new position before unlocking. Sidebar and zoom don't force recentering. No changes to Kingdoms camera or combat.
+
+Remove the Expeditions' Zoom out and Center hero control row. Continuous two-finger pinch scales tiles 32–88 px around the midpoint, one-finger drag pans, and pinch/drag suppress accidental tile clicks/scouting. Desktop Ctrl-wheel and +/- keys offer zoom fallback. Hero tap still recenters. Native immersive mode remains intact.
+
+Validation: actual camera/gesture functions tested for dead zone, smooth axis-only follow after actor movement, bounds, reduced motion, manual cancellation, pinch anchor and bounds, click suppression, one-finger pan, keyboard/wheel, and retained recenter/Kingdoms isolation. Prior Expedition interaction and save regressions passed on web and native-prepared bundle. Six embedded scripts, decoded world, all 171 offline hashes and 172-entry flat ZIP verified. Real mobile multitouch/physical Android APK not yet tested. Android versionCode 35/versionName 0.15.21. Local ZIP: Formations-v0.15.21-Expedition-Camera.zip, SHA-256 e837f21258a9020d70c949f240a8f36d76d54975163ef52eedd513c29062ea41. Verified releases publish to GitHub and Cloudflare by default.
+
+## Previous notes
+
 # v0.15.20 — Expedition interactions and ambushes
 
 Baseline: v0.15.19 main/development 780964c0d5814d1db3ce99a91be9d5de5dbcc037. Expeditions only: replace the existing Expedition HUD text with a compact accessible fullscreen toggle (same slot, hidden in native immersive builds); use parent-document fullscreen to keep battle overlays visible. After the automatic opening round, tapping a living enemy immediately attacks that target, preserving enemy taunt priority, item selection, and the default Attack button. Triangle commanders dash up to two traversable tiles on alternating turns and now reach a player two tiles away. Moons move one tile normally; only diagonal-adjacent ambushes travel two legal orthogonal tiles, visibly floating through the corner rather than cutting directly across it. Blocked or occupied corners cannot be crossed; stationary guardians and existing saves remain unchanged. No Arena combat or multiplayer wire changes.
