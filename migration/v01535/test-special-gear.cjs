@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict'),{ctx}=require('../v01534/native-harness.cjs'),C=ctx.FormationsKingdomsCombat,G=ctx.FormationsExpeditionGear;
+const u=(shape,color,fusionGrade=1)=>({shape,color,count:1,fusionGrade}),pad=a=>[...a,...Array(10-a.length).fill(null)];
+const name=x=>C.label(x).split(' ')[0];
+const role=G.transmuteColors,original=[u(1,'White'),u(3,'Black'),u(8,'Brown'),u(2,'Spectral'),u(5,'Astral'),u(9,'Umbral')];
+assert.deepEqual(Array.from(G.combatParty({weapon:'transmuterprism'},original),x=>x.color),['Red','Yellow','Blue','Purple','Orange','Green']);assert.deepEqual(original.map(x=>x.color),['White','Black','Brown','Spectral','Astral','Umbral']);
+assert(!G.details('transmuterprism',true,99).perfect);assert.deepEqual(JSON.parse(JSON.stringify(G.rolledEffects('transmuterprism',99))),{roleShift:1});
+function simulate(a,e,g,side=0,edits=null,seed=123){a=pad(a);e=pad(e);const c=G.combatParty(g,a),learned=C.arcaneMatchKeys(c,[]),aff=G.affinity(g,a,3,learned,C.arcaneRecipes(),{},seed);const ses=C.create(a,e,seed,{playerFirst:true,openingSide:side,expeditionParty:true,expeditionPartySize:3,expeditionEnemyFormation:true,expeditionFusion:true,expeditionArcaneKeys:[],expeditionGearBySlot:aff});try{let p=ses.step(),start=p.frames[0].b[0],events=[];for(let n=0;n<4&&!p.done;n++){for(const f of p.frames)if(f.event?.kind==='attack')events.push(f.event);p=ses.step(n===0?edits:undefined);}for(const f of p.frames)if(f.event?.kind==='attack')events.push(f.event);let rounds=0;while(!p.done&&rounds++<96)p=ses.step();return {start,events,packet:p,aff};}finally{ses.close();}}
+const party=[u(1,'White'),u(10,'Blue'),u(8,'Brown')],enemy=[u(8,'Red')];
+const base=simulate(party,enemy,{}),prism=simulate(party,enemy,{weapon:'transmuterprism',armor:'ironplate'});
+assert.deepEqual(Array.from(prism.start,name),['Red','Blue','Blue']);assert.equal(prism.start[0].a,base.start[0].a);assert.equal(prism.start[2].a,base.start[2].a);
+assert(prism.start[2].max>base.start[2].max);assert.equal(prism.aff[2].health,14);assert.equal(prism.start[0].vamp1030,null);assert.equal(prism.start[2].fortify1032,null);
+assert.equal(prism.packet.winner,0);assert.equal(prism.packet.survivors[0][0]?.color||party[0].color,party[0].color);assert.equal(prism.packet.survivors[0][2]?.color||party[2].color,party[2].color);
+const map=G.combatParty({weapon:'transmuterprism'},pad([u(1,'Brown'),u(3,'Black'),u(10,'White')]));
+assert(C.arcaneMatchKeys(map,['crown']).includes('crown'));
+const hybrids=[u(3,'Spectral'),u(6,'Astral'),u(8,'Umbral')],h0=simulate(hybrids,enemy,{}),h1=simulate(hybrids,enemy,{weapon:'transmuterprism'});assert.deepEqual(Array.from(h1.start,name),['Purple','Orange','Green']);assert.deepEqual(Array.from(h0.start,x=>x.a),Array.from(h1.start,x=>x.a));assert.equal(G.details('transmuterprism',true).tier,3);assert.equal(G.details('mirrorblade',true).tier,3);
+const mirror=simulate(party,enemy,{weapon:'mirrorblade'});
+assert.deepEqual(Array.from(mirror.start,name),['White','Blue','Brown']);
+assert.equal(mirror.start[0].vamp1030.rate,base.start[0].vamp1030.rate);assert.equal(mirror.start[1].vamp1030,null);assert.equal(mirror.start[1].fortify1032,null);assert.equal(mirror.start[2].fortify1032.personal,base.start[2].fortify1032.personal);
+const direct=b=>b.events.find(e=>e.side===0&&e.from===9900000);assert(direct(mirror).damage>direct(base).damage);assert(direct(mirror).name.includes('MIRRORBLADE'));
+const firstEnemy=b=>b.events.find(e=>e.side===1);
+const normalBlue=simulate([u(8,'Blue')],[u(7,'Red')],{},1),thornBlue=simulate([u(8,'Blue')],[u(7,'Red')],{armor:'thornmail'},1),normalBlack=simulate([u(8,'Black')],[u(7,'Red')],{},1),thornBlack=simulate([u(8,'Black')],[u(7,'Red')],{armor:'thornmail'},1);
+assert.equal(firstEnemy(normalBlue).counter,0);assert(firstEnemy(thornBlue).counter>0&&firstEnemy(thornBlue).name.includes('THORNMAIL'));assert(firstEnemy(normalBlack).counter>0&&firstEnemy(thornBlack).counter>firstEnemy(normalBlack).counter);assert(firstEnemy(thornBlack).name.includes('BLACK COUNTER')&&firstEnemy(thornBlack).name.includes('THORNMAIL'));assert.equal(thornBlue.start[0].thorns1029.reflect,12);
+const tankParty=[u(4,'Blue',3),u(6,'Red'),u(7,'Yellow')],splashEnemy=[u(10,'Blue')];
+const raw=simulate(tankParty,splashEnemy,{},1),shield=simulate(tankParty,splashEnemy,{armor:'splashmail'},1);
+const extra=(b,id)=>firstEnemy(b).extra.filter(e=>!e.shapeCollateral&&e.id===id).reduce((n,e)=>n+e.damage,0);
+assert.equal(firstEnemy(raw).to,9900000);assert.equal(firstEnemy(shield).to,9900000);assert(extra(shield,9900001)<extra(raw,9900001));assert.equal(firstEnemy(raw).damage,firstEnemy(shield).damage); // wearer isn't protected by its own aura
+const noTaunt=[u(10,'Blue'),u(10,'Red'),u(10,'Yellow')];
+let sameTarget=false;for(let seed=100;seed<110&&!sameTarget;seed++){const single=simulate(noTaunt,splashEnemy,{armor:'splashmail'},1,{taunt:{9900000:true},expeditionTactics:true},seed),double=simulate(noTaunt,splashEnemy,{armor:'splashmail'},1,{taunt:{9900000:true,9900001:true},expeditionTactics:true},seed);if(firstEnemy(single).to===9900000&&firstEnemy(double).to===9900000&&extra(single,9900002)>0){assert.equal(extra(single,9900002),extra(double,9900002));sameTarget=true;}}assert(sameTarget,'found a matching target to check strongest-source rule');
+const a=simulate(noTaunt,splashEnemy,{},1),b=simulate(noTaunt,splashEnemy,{armor:'splashmail'},1);assert.equal(JSON.stringify(firstEnemy(a).extra),JSON.stringify(firstEnemy(b).extra));
+console.log(JSON.stringify({normalWhiteDamage:direct(base).damage,mirrorWhiteDamage:direct(mirror).damage,normalBlackCounter:firstEnemy(normalBlack).counter,thornmailBlackCounter:firstEnemy(thornBlack).counter,splashBefore:extra(raw,9900001),splashAfter:extra(shield,9900001)}));
+console.log('PASS real Expedition native transmutation, original tier power, offensive Arcane match, selfish support tradeoff, stacked Black/Thornmail retaliation, living taunt splash guard and no-taunt isolation.');
