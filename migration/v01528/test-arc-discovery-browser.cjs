@@ -30,6 +30,13 @@ const out=await page.evaluate(()=>{
   else{visible++;ensure(bp.length===1&&bp[0][0]===d.key&&markup.includes('data-blueprint'),'visible blueprint missing');}
   for(const c of d.companions)ensure(A.arcShopClue(p,make(g,c,0))===(HF94_KEYS.has(d.key)?'Arcane clue':'Arcane blueprint match'),'missing clue '+d.key);
   const unrelated=Array.from({length:10},(_,i)=>i+1).find(s=>s!==d.corners&&!d.companions.includes(s));ensure(!A.arcShopClue(p,make(g,unrelated,0)),'unrelated clue');
+  const companion=make(g,d.companions[0],0),anchor=p.board[0];
+  p.board=[];ensure(!A.arcShopClue(p,companion),'sold anchor still clues '+d.key);
+  p.board=[{...anchor,co:(anchor.co+1)%22}];ensure(!A.arcShopClue(p,companion),'wrong color still clues '+d.key);
+  p.board=[{...anchor,sh:F83_CORNERS.indexOf(d.corners===1?2:1)}];ensure(!A.arcShopClue(p,companion),'wrong shape still clues '+d.key);
+  p.board=[{...anchor,lv:2}];ensure(A.arcShopClue(p,companion),'evolved exact anchor lost clue '+d.key);
+  p.board=[anchor];ensure(A.arcShopClue(p,companion),'reacquired anchor did not restore clue '+d.key);
+  p.architect06.recipes=[];ensure(!A.arcShopClue(p,companion),'ordinary non-Arc anchor gave clue '+d.key);
   draws++;
  }
  const bad=game(),p=bad.p[0];p.gold=2;ensure(!A.choices(p,3,bad.round).length,'insufficient gold');p.gold=3;p.board=Array.from({length:p219Capacity(p)},()=>make(bad,1,0));ensure(!A.choices(p,3,bad.round).length,'full army');p.board=[];p.ready=true;ensure(!A.choices(p,3,bad.round).length,'ready');p.ready=false;
@@ -47,5 +54,23 @@ assert.equal(await page.evaluate(()=>f77.g.p[0].architect06.lastRecipe),out.hidd
 assert.equal(await page.locator('.f86 [data-zone="shop"].a06-relevant').count(),1);
 assert.equal(await page.locator('.f86 [data-zone="shop"].a06-relevant').getAttribute('data-arc-clue'),'Arcane clue');
 await button.click();assert((await dialog.innerText()).includes('Follow the violet shop clues'));assert(!(await dialog.innerText()).includes(out.hiddenName));assert.equal(await dialog.locator('[data-blueprint]').count(),0);
-console.log('PASS all 60 seeded purchases, 12 tier/mode filters, forged choice rejection, payment/capacity/once-per-round, hidden clue without blueprint; actual mobile-width Arena purchase and shop highlight.');
+await dialog.getByRole('button',{name:'Close'}).click();
+await page.evaluate(()=>{const g=f77.g,p=g.p[0];window.arcTestAnchor={...p.board[0]};if(!f86Send({act:'sell',i:0}))throw Error('sell failed');});
+assert.equal(await page.locator('.f86 [data-zone="shop"].a06-relevant').count(),0);
+await page.evaluate(()=>{const g=f77.g,p=g.p[0];p.board.push({...window.arcTestAnchor,id:++g.uid});f77Render();});
+assert.equal(await page.locator('.f86 [data-zone="shop"].a06-relevant').count(),1);
+const focus=await page.evaluate(()=>{
+ const g=f77.g,p=g.p[0],A=window.FormationsArchitects,a=P261_ARC.find(d=>d[0]===p.architect06.lastRecipe);
+ const hits=(d,c)=>[d[4],d[5]].includes(c),b=P261_ARC.find(d=>!d[7]&&d[0]!==a[0]&&(d[2]!==a[2]||d[3]!==a[3])&&[a[4],a[5]].some(c=>!hits(d,c)&&c!==d[3])&&[d[4],d[5]].some(c=>!hits(a,c)&&c!==a[3]));
+ if(!b)throw Error('Missing distinct focus fixture');
+ const x=[a[4],a[5]].find(c=>!hits(b,c)&&c!==b[3]),y=[b[4],b[5]].find(c=>!hits(a,c)&&c!==a[3]),make=(s,c)=>({...f171Unit(s,c,1,1),id:++g.uid,flip245:false});
+ p.architect06.recipes.push(b[0]);p.architect06.lastRecipe=b[0];p.board.push(make(b[3],b[2]));p.shop=[make(x,0),make(y,0)];f77Render();return [a[0],b[0]];
+});
+const hinted=()=>page.locator('.f86 [data-zone="shop"].a06-relevant').evaluateAll(els=>els.map(e=>e.dataset.i));
+assert.deepEqual(await hinted(),['1']);
+await page.locator('.f86 [data-zone="party"][data-i="0"]').click();assert.deepEqual(await hinted(),['0']);assert.equal(await page.evaluate(()=>f77.arcClueFocus),focus[0]);
+await page.locator('.f86 [data-zone="party"][data-i="1"]').click();assert.deepEqual(await hinted(),['1']);assert.equal(await page.evaluate(()=>f77.arcClueFocus),focus[1]);
+await page.evaluate(()=>f77Render());assert.deepEqual(await hinted(),['1']);
+await page.evaluate(()=>{if(!f86Send({act:'sell',i:1}))throw Error('sell selected anchor failed');});assert.deepEqual(await hinted(),['0']);
+console.log('PASS all 60 seeded purchases, 12 tier/mode filters, forged choice rejection, payment/capacity/once-per-round, hidden clue without blueprint; six ownership checks per recipe and real mobile-width shop purchase/sale/reacquisition and two-anchor tap switching, persisted focus and fallback.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

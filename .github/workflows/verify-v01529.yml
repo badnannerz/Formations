@@ -1,0 +1,28 @@
+name: Verify live Arcane clues v0.15.29
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01529.yml','migration/v01529/**','web/js/architects-v06.js','web/js/engine.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Arc coefficients and paired combat examples
+        run: |
+          set -euo pipefail
+          node migration/v01527/test-arc-amplification.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01527/test-arc-browser.cjs web
+          node migration/v01528/test-arc-discovery-browser.cjs web
+          node migration/v01526/test-journey-browser.cjs web
