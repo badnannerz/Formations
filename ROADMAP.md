@@ -1,3 +1,7 @@
+# Current v0.15.20 maintenance
+- Done: expedition fullscreen, instant target tap, moon diagonal ambush animation and triangle two-space dash.
+- Continue hands-on playtests, economy and dungeon progression below.
+
 # Current v0.15.19 maintenance
 - Done: keep highlighted Journey, remove subtitle from home only.
 - Continue existing roadmap below.

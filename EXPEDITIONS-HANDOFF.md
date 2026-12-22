@@ -1,3 +1,11 @@
+# v0.15.20 — Expedition interactions and ambushes
+
+Baseline: v0.15.19 main/development 780964c0d5814d1db3ce99a91be9d5de5dbcc037. Expeditions only: replace the existing Expedition HUD text with a compact accessible fullscreen toggle (same slot, hidden in native immersive builds); use parent-document fullscreen to keep battle overlays visible. After the automatic opening round, tapping a living enemy immediately attacks that target, preserving enemy taunt priority, item selection, and the default Attack button. Triangle commanders dash up to two traversable tiles on alternating turns and now reach a player two tiles away. Moons move one tile normally; only diagonal-adjacent ambushes travel two legal orthogonal tiles, visibly floating through the corner rather than cutting directly across it. Blocked or occupied corners cannot be crossed; stationary guardians and existing saves remain unchanged. No Arena combat or multiplayer wire changes.
+
+Validation: targeted actual-controller fixtures cover triangle two-tile ambush/rest, moon diagonal path and blocked corners, first-strike initiation, two-leg animation midpoint, enemy tap/taunt/disrupt/animation guard, fullscreen same-slot/immersive guard; passed on web and native-prepared bundle. Legacy save regression passed both; JS syntax (including six embedded scripts and decoded world) and 171 offline hashes passed; 172-entry flat ZIP validated. No physical mobile or native APK test; web live smoke check follows deployment. Android versionCode 34/versionName 0.15.20. Artifact: Formations-v0.15.20-Expeditions-Interactions.zip, local SHA-256 541271a6d30cb8b96e86e7e1eade0ddcc0cc16a849129e3a6b21293496908d81. Standing workflow publishes verified changes by default.
+
+## Previous notes
+
 # v0.15.18 — Alternate Modes & Battle Hints
 Parent artifact: Formations-v0.15.17-Expeditions-Steady-Camera.zip; SHA-256 da57e2a79d09cf2cfaa5a598a21a286ecb01800611bf61df31eeb5f0b80aa539. Development 8975d252cc71f68fcdb22d592f866b15da796721 contains the staged v0.15.16 importer only; main e7f9f6b6392a8e9941253be3911ebaff68816169. Remote instructions and handoff consulted. No remote game source import in this checkpoint.
 
