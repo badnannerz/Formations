@@ -47,7 +47,7 @@ const result=await page.evaluate(()=>{
  '7-diverse':f=>{while(f.p.board.length<5){const i=f.p.shop.findIndex(u=>F83_CORNERS[u.sh]===4);act(f,{act:'buy',i});}ensure(window.FormationsArchitects.journeySatisfied(f.g,0),'Tessellation not active');},
  '7-mono':f=>{act(f,{act:'move',i:3,j:1});act(f,{act:'move',i:4,j:3});ensure(window.FormationsArchitects.journeySatisfied(f.g,0),'Amplitude not active');},
  '8-compass':f=>{arch(f,o=>o.args.shape===5);ensure(f.p.shop.some(u=>F83_CORNERS[u.sh]===5),'Compass did not guarantee shape');},
- '8-odds':f=>{arch(f,()=>true);ensure(f.p.architect06.used===f.g.round,'Apex not used');},
+ '8-odds':f=>{f.p.gold=7;act(f,{act:'tier'});ensure(f.p.tier===2,'Apex unlock requires Tier 2');arch(f,()=>true);ensure(f.p.architect06.used===f.g.round,'Apex not used');},
  '8-flawless':f=>{f.p.gold=5;act(f,{act:'buy',i:0});arch(f,()=>true);ensure(f.p.architect06.effect?.id==='reflection','Reflection not armed');},
  '8-platinum':f=>{arch(f,o=>o.args.id===f.p.board[0].id);ensure(f.p.architect06.effect?.id==='vector','Vector not armed');}
  };for(const [id,test] of Object.entries(powerChecks)){try{test(make(id));solvedNames.push(id+' power');}catch(e){failures.push(id+' power: '+e.message);}}
