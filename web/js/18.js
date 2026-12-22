@@ -34,7 +34,7 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.15.22');
+  const version=make('small','r315-ver','v0.15.23');
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}

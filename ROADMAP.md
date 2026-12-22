@@ -1,3 +1,7 @@
+# Current v0.15.23 maintenance
+- Done: Expedition scroll-gated Arcane recipes, region progression, merchant stock, illustrated anchor previews, verified main-menu update flow.
+- Next: playtest scroll availability and affordability; observe phone update experience.
+
 # Current v0.15.22 maintenance
 - Done: arrival hints for interactive ground discoveries, accurate locked/passive notices.
 - Continue existing roadmap below.
