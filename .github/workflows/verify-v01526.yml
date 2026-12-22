@@ -1,0 +1,28 @@
+name: Verify Journey curriculum and Expedition position v0.15.26
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01526.yml','migration/v01526/**','migration/v01525/test-combat-*','web/js/13.js','web/js/expeditions-world.js','web/js/architects-v06.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify current Journey stages and actual actions, then Expedition victory
+        run: |
+          set -euo pipefail
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01526/test-journey-browser.cjs web
+          node migration/v01525/test-combat-browser.cjs web

@@ -8,18 +8,18 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
  const ctx=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'}),page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port);let frame=await enter(page,'New Run');
  const fixture=await frame.evaluate(key=>{const W=window.KingdomsWorld,events=window.ExpeditionWorldMode.events(),s=JSON.parse(parent.FormationsSave.getItem(key)),valid=i=>W.depthOf(i)===0&&W.tile(i)==='r'&&!W.portalAt(i),origin=s.world.pos;
- let target=null; search:for(const p of [origin,...W.visible(origin,true)].filter(valid))for(const a of W.neighbors(p).filter(valid))for(const b of W.neighbors(a).filter(i=>i!==p&&valid(i)&&!W.neighbors(p).includes(i))){const x=W.coord(p),y=W.coord(b);if(x.x!==y.x&&x.y!==y.y)continue;target=[p,a,b];break search;}if(!target)throw Error('No three-road fixture');
- const [p,a,b]=target,enemy={kind:'fight',spawned:true,lootSalt:1,name:'Fixture patrol',enemy:[{shape:1,color:'Red',count:1,fusionGrade:1},null,null,null,null,null,null,null,null,null],commander:0};
- s.world.pos=p;s.world.explored=W.visible(p,true);s.used=Object.entries(events).filter(([id,e])=>e.kind==='fight'&&![a,b].includes(+id)).map(([id])=>+id);
- s.spawned={[a]:enemy,[b]:enemy};s.patrols={};s.enemyTurn=0;s.spawnClock={};s.pending=null;s.battlePending=null;s.army=s.army.map(u=>u?{...u,fusionGrade:3,kingdomHP:1}:null);s.baseParty=s.army.map(u=>u?{...u}:null);
- parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,b};},key);
+ let target=null; search:for(const p of [origin,...W.visible(origin,true)].filter(valid))for(const a of W.neighbors(p).filter(valid))for(const b of W.neighbors(a).filter(i=>i!==p&&valid(i)&&!W.neighbors(p).includes(i))){const x=W.coord(p),y=W.coord(b);if(x.x!==y.x&&x.y!==y.y)continue;const c=W.neighbors(p).find(i=>i!==a&&i!==b&&valid(i)&&!W.neighbors(b).includes(i));if(c===undefined)continue;target=[p,a,b,c];break search;}if(!target)throw Error('No three-road fixture');
+ const [p,a,b,c]=target,enemy={kind:'fight',spawned:true,lootSalt:1,name:'Fixture patrol',enemy:[{shape:1,color:'Red',count:1,fusionGrade:1},null,null,null,null,null,null,null,null,null],commander:0};
+ s.world.pos=p;s.world.explored=W.visible(p,true);s.used=Object.entries(events).filter(([id,e])=>e.kind==='fight'&&![a,b,c].includes(+id)).map(([id])=>+id);
+ s.spawned={[a]:enemy,[b]:{...enemy,guardian:true},[c]:enemy};s.patrols={};s.enemyTurn=0;s.spawnClock={};s.pending=null;s.battlePending=null;s.army=s.army.map(u=>u?{...u,fusionGrade:3,kingdomHP:1}:null);s.baseParty=s.army.map(u=>u?{...u}:null);
+ parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,b,c};},key);
  await page.reload();frame=await enter(page,'Continue');
  // Actual hero hit target, not just static pointer CSS: verify an intentional tap can reach the SVG.
  const hero=frame.locator('.journey-avatar');assert.equal(await hero.evaluate(el=>getComputedStyle(el).pointerEvents),'all');
  await frame.locator('#world-grid [data-index="'+fixture.a+'"]').click();
  const read=()=>page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);
  let s=await read(),observedPending=new Set(),attempts=0;
- while((!s.used.includes(fixture.a)||!s.used.includes(fixture.b)||s.battlePending)&&attempts++<24){
+ while((!s.used.includes(fixture.a)||!s.used.includes(fixture.c)||s.battlePending)&&attempts++<24){
   if(s.battlePending)observedPending.add(s.battlePending.id);
   const atk=page.getByRole('button',{name:'Attack',exact:true});
   // Next round is available only after combat playback + the world movement turn.
@@ -27,7 +27,7 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
   s=await read();
   if(s.status==='lost')throw Error('Fixture party unexpectedly lost');
  }
- assert(s.used.includes(fixture.a)&&s.used.includes(fixture.b),'adjacent patrol chain was not completed: '+JSON.stringify({fixture,used:s.used,pending:s.battlePending,patrols:s.patrols,position:s.world.pos,enemyTurn:s.enemyTurn,errors}));
- assert(s.enemyTurn>=2&&s.battlePending===null);assert.equal(s.world.pos,fixture.b);assert.equal(s.status,'active');console.log('PASS real Expedition combat chain: both patrols defeated, '+s.enemyTurn+' world turns advanced, saved party remains active. Hero SVG input is enabled.');console.log('Observed pending battles:',[...observedPending]);
+ assert(s.used.includes(fixture.a)&&s.used.includes(fixture.c)&&!s.used.includes(fixture.b),'adjacent patrol chain was not completed: '+JSON.stringify({fixture,used:s.used,pending:s.battlePending,patrols:s.patrols,position:s.world.pos,enemyTurn:s.enemyTurn,errors}));
+ assert(s.enemyTurn>=2&&s.battlePending===null);assert.equal(s.world.pos,fixture.p);assert.equal(s.status,'active');console.log('PASS real Expedition combat chain: original adjacent patrols defeated, foe behind intact, hero stays put, '+s.enemyTurn+' world turns advanced, saved party remains active. Hero SVG input is enabled.');console.log('Observed pending battles:',[...observedPending]);
  await ctx.close();
  }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
