@@ -1,3 +1,16 @@
+# Expeditions — v0.15.17 roadmap
+- Done: tactical recovery, streamlined battle controls, targeting/taunt, recurring patrols, high ground, single-use merchants, road bypasses, Arcane guide/previews, drop and gold changes, shared color tuning.
+- Next: hands-on full runs and balance economy, harder patrols, dungeon pathing and boss difficulty; native device tests; broader Arena and multiplayer regression; old-save migration.
+- Retain 1:29 Expeditions overworld, 1:37 Kingdoms overworld, uninterrupted combat music.
+- Reconcile adventure ZIP with development before release.
+
+- Done: stable collapsed-size camera, hero tap centering, Vermillion -6%.
+
+- Done in v0.15.18: alternate modes separate from main Journey; non-blocking first battle controls hint.
+
+
+## Retained pre-Expeditions roadmap
+
 # Formations roadmap — as of v0.13.8.66
 
 ## Completed initial audits

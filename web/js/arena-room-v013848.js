@@ -1,7 +1,7 @@
 /* Four-human Arena rooms. Host owns simulation; each connection owns one seat. */
 (()=>{
 'use strict';
-const wire='formations-arena-65',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
+const wire='formations-arena-144',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
 const active=()=>friend52?.arena48===true?friend52:null;
 const peers=n=>[...n.links.values()].filter(x=>x.open&&x.hello);
 const names=n=>[friendName52(),...peers(n).map(x=>x.name)];

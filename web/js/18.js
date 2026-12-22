@@ -11,7 +11,7 @@
 .a08-menu .a08-intro{color:#c9dfd0;line-height:1.4;font-size:14px;margin:0 0 12px;max-width:360px}
 .a08-menu .a08-note{display:block;color:#abc5b3;font-size:12px;line-height:1.3;margin:1px 0 9px 22px}
 .a08-menu .r315-link:focus-visible,.a08-menu .r315-back:focus-visible{outline:2px solid #dcfbb5!important;outline-offset:2px;border-radius:4px!important}
-.a08-menu .r315-brand h1{font-size:clamp(30px,9.5vw,80px);letter-spacing:.10em;max-width:100%}
+.a08-menu .a18-journey{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.a08-menu .a18-journey-sub{font-size:clamp(10px,1.5vw,12px);font-weight:500;letter-spacing:0;line-height:1.2;color:#c8dfc3}.a08-menu .r315-brand h1{font-size:clamp(30px,9.5vw,80px);letter-spacing:.10em;max-width:100%}
 .a08-menu .r315-body{box-sizing:border-box}
 @media(orientation:portrait){.a08-menu .r315-home{width:min(100%,440px);grid-template-columns:minmax(0,1fr);gap:4px}.a08-menu .r315-home .r315-link{font-size:20px}.a08-menu .r315-brand h1{font-size:clamp(30px,10vw,76px)}}
 @media(orientation:landscape) and (max-height:440px){.a08-menu .r315-brand h1{font-size:clamp(30px,6vw,48px)}.a08-menu .r315-home{gap:0 18px}.a08-menu .r315-home .r315-link{min-height:40px!important}.a08-menu .r315-home .a08-primary{min-height:44px!important}.a08-menu .a08-intro{margin-bottom:5px}.a08-menu .a08-note{margin-bottom:4px}}
@@ -34,11 +34,11 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.13.8.66');
+  const version=make('small','r315-ver','v0.15.18');
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
-  page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('analysis','Analysis Tools');page('settings','Settings');
+  page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('analysis','Analysis Tools');page('settings','Settings');page('alternate','Alternate Modes');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
   // Preserve the original live controls and handlers; only relocate them.
@@ -57,16 +57,18 @@
    else pages.arena.controls.append(n);
   }
   // A short, descriptive home menu. Preserve all original action nodes and handlers.
-  const play=button('Arena',()=>show('arena'),'r315-link a08-primary');play.id='a08-play';home.append(play);
+  if(refs.journey){const journey=linkNode(refs.journey,'Journey',home);journey.classList.add('a08-primary','a18-journey');journey.append(make('small','a18-journey-sub','Main campaign · The core Formations experience'));}
+  const play=button('Arena',()=>show('arena'));play.id='a08-play';home.append(play);
   if(refs.resume){linkNode(refs.resume,'Continue Arena',home).classList.add('a08-resume');if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
-  if(refs.journey)linkNode(refs.journey,'Journey',home);
   const multi=button(friendOpen52()?'Multiplayer · connected':'Multiplayer',()=>friendMenu52());multi.id='standalone-room';home.append(multi);
   home.append(button('Analysis Tools',()=>show('analysis')));
   const analysis=pages.analysis.actions;
   analysis.append(button('Formation Matchup Analyzer',()=>f171Open('formation-analyzer'),'r315-link a08-primary'));
   if(refs.lab)linkNode(refs.lab,'Formation Lab',analysis);else analysis.append(button('Formation Lab',()=>f171Open('lab')));
   analysis.append(button('Counter Lab',()=>window.FormationsCounterLab?.open()));
-  home.append(button('Training Grounds',()=>show('play')),button('Collection',()=>show('library')),button('Settings',()=>show('settings')));
+  home.append(button('Training Grounds',()=>show('play')),button('Collection',()=>show('library')),button('Alternate Modes',()=>show('alternate')),button('Settings',()=>show('settings')));
+  const alt=pages.alternate;alt.root.insertBefore(make('p','a08-intro','Separate game experiences with their own rules and saves. Journey is the main Formations campaign.'),alt.controls);
+  alt.actions.append(button('Expeditions',()=>window.FormationsKingdoms.openExpedition()),make('small','a08-note','Tactical roguelike · Explore, craft and survive with three recruits.'),button('Kingdoms',()=>window.FormationsKingdoms.open()),make('small','a08-note','Turn-based conquest · Build an army, explore and claim territory.'));
   const intro=make('p','a08-intro','Learn the rules and practice at your own pace.');pages.play.root.insertBefore(intro,pages.play.controls);
   const learned=window.FormationsTutorial?.progress()||0;
   const training=button(learned===5?'Replay the Basics':learned?'Continue Basics · '+learned+'/5':'Learn the Basics',()=>window.FormationsTutorial?.nextStart(),'r315-link a08-primary');training.id='a08-training';pages.play.actions.append(training,make('small','a08-note','Five short interactive lessons · recruit, arrange, attack styles, Resonance and Gold fusion · skip anytime'));
