@@ -1,0 +1,30 @@
+name: Verify Expedition ambience v0.15.24
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01524.yml', 'migration/v01524/**', 'web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare actual Expedition rendering to v0.15.23
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old" "$RUNNER_TEMP/perf"
+          git archive 7f8f41ac840dc482bcaac19800b7b8669a508f02 web | tar -x -C "$RUNNER_TEMP/old"
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01524/test-ambience.cjs web
+          node migration/v01524/test-ambience-browser.cjs "$RUNNER_TEMP/old/web" web

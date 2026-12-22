@@ -1,3 +1,11 @@
+# v0.15.24 — Living Expeditions
+
+Baseline: v0.15.23 main/development 7f8f41ac840dc482bcaac19800b7b8669a508f02. Expedition-specific terrain decoration: Seedling Grove evergreen canopies breathe while small flowers emerge and fade; Ironroot mountain clouds drift slowly; Confluence reeds sway, lilies bloom and water ripples; cavern walls have region-tinted glimmering crystals. Existing route geometry, fog, markers, tiles, movement and combat are unaffected; Kingdoms, Journey and Arena retain their original rendering.
+
+Performance: transform/opacity only on at most 16 groups selected from current sight with deterministic phases and terrain diversity. Inactive and remembered artwork is static, no new requestAnimationFrame or timers, cached terrain strings, no new asset downloads, no pointer targets, reduced motion removes animation and in-world dialogs pause it. Validation uses actual terrain helpers, embedded JS syntax, movement/camera/notice/Arcane/worker/save regression, web and Android preparation, 171 offline hashes and 172-entry flat ZIP. Node fixture measured ~0.06 ms/iteration for selecting and building 16 effects (not measured FPS). Development Actions preflight compares actual v0.15.23 vs v0.15.24 on 412x915 Chrome with 3x CPU throttle, idle and panning, all 3 regions plus caverns; publish only after passing. Real handset performance and APK compilation not established. Android versionCode 38/versionName 0.15.24. ZIP Formations-v0.15.24-Living-Expeditions.zip, local SHA-256 28cbcf4138298a9276f3bbd9284eb72edb91681d40d8b7c3b861285f71f204e0.
+
+## Previous notes
+
 # v0.15.23 — Arcane scrolls and verified update prompt
 
 Baseline: v0.15.22 main/development 1d915c6f839e7d8eef70c0262e71d295b307eefe. Expedition Arcane recipes now require the matching scroll; the native recognition gate filters before selecting a recipe, only for the Expedition player's board. Enemy and standard Arena recipes are unaffected. New runs start with no learned recipes; an older run preserves its already-matching active recipe as learned, and all others require scrolls. Learned stable recipe keys carry through saves and regions, not unrelated modes.
