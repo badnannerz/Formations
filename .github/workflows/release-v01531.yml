@@ -1,0 +1,78 @@
+name: Publish Formations v0.15.31 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v01531.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formations-web-release-v01531
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='6e27ba94c4143ea77ab6ea3b2960776eb7806d307f7cc861faef91361c7e4c0c'
+          assert 'Formations v0.15.31</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.31' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==171 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.31-Expedition-Pacing.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==172
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v01523/test-arcane-scrolls.cjs web
+          node migration/v01523/test-offline-worker.cjs
+          node migration/v01524/test-ambience.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01527/test-arc-amplification.cjs web
+          node migration/v03/test-save.cjs web
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          node migration/v01520/test-expedition-interactions.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-sticky-camera.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01522/test-discovery-notices.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01523/test-arcane-scrolls.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01524/test-ambience.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-combat-world-turns.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01526/test-journey-curriculum.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01527/test-arc-amplification.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Publish exact web payload as beta release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release-output
+          sha256sum Formations-v0.15.31-Expedition-Pacing.zip > SHA256SUMS-web.txt
+          if gh release view v0.15.31 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.15.31" --jq .object.sha)" = "$GITHUB_SHA"
+            gh release upload v0.15.31 ./* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v0.15.31 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.31 — Expedition pacing' --notes 'Public web beta. GO 1: shorter mandatory Expedition routes and fewer initial road patrols, with unlimited reinforcement spawning and optional guarded treasure branches retained. Early fusion and guardian rewards support shorter paths. Fresh runs use the new pacing; existing runs keep their original map. Astral Marsh, challenge modes and 5s are future milestones. Flat itch-ready ZIP of verified web assets. Android APK not compiled for this web release.'
+          fi
