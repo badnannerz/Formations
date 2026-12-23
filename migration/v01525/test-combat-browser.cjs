@@ -10,11 +10,11 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
  // Real touch target atop an uncollected Arcane scroll: the player disc must not swallow the tap.
  const scrollSite=await frame.evaluate(key=>{const W=window.KingdomsWorld,events=window.ExpeditionWorldMode.events(),s=JSON.parse(parent.FormationsSave.getItem(key));const row=Object.entries(events).find(([id,e])=>e.kind==='scroll'&&W.depthOf(+id)===0);if(!row)throw Error('Missing surface scroll fixture');const id=+row[0];s.world.pos=id;s.world.explored=W.visible(id,true);s.used=s.used.filter(x=>x!==id);parent.FormationsSave.setItem(key,JSON.stringify(s));return id;},key);
  await page.reload();frame=await enter(page,'Continue');
- await frame.locator('.journey-avatar circle').tap();
+ await frame.locator('.journey-avatar circle').last().tap();
  await frame.getByRole('button',{name:'Learn recipe',exact:true}).click({timeout:10000});
  const learned=await page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);assert(learned.used.includes(scrollSite),'tap through hero must collect the scroll');assert(learned.arcaneScrolls.length>0);
  await frame.getByRole('button',{name:'Close',exact:true}).click();
- await frame.locator('.journey-avatar circle').tap();assert.equal(await frame.locator('#k20-event[open], #exp-world-dialog[open]').count(),0,'used site should not reopen');console.log('PASS actual mobile hero tap opens and collects the occupied scroll, then returns to camera-only behavior.');
+ await frame.locator('.journey-avatar circle').last().tap();assert.equal(await frame.locator('#k20-event[open], #exp-world-dialog[open]').count(),0,'used site should not reopen');console.log('PASS actual mobile hero tap opens and collects the occupied scroll, then returns to camera-only behavior.');
  const fixture=await frame.evaluate(key=>{const W=window.KingdomsWorld,events=window.ExpeditionWorldMode.events(),s=JSON.parse(parent.FormationsSave.getItem(key)),valid=i=>W.depthOf(i)===0&&W.tile(i)==='r'&&!W.portalAt(i),origin=s.world.pos;
  let target=null; search:for(const p of [origin,...W.visible(origin,true)].filter(valid))for(const a of W.neighbors(p).filter(valid))for(const b of W.neighbors(a).filter(i=>i!==p&&valid(i)&&!W.neighbors(p).includes(i))){const x=W.coord(p),y=W.coord(b);if(x.x!==y.x&&x.y!==y.y)continue;const c=W.neighbors(p).find(i=>i!==a&&i!==b&&valid(i)&&!W.neighbors(b).includes(i));if(c===undefined)continue;target=[p,a,b,c];break search;}if(!target)throw Error('No three-road fixture');
  const [p,a,b,c]=target,enemy={kind:'fight',spawned:true,lootSalt:1,name:'Fixture patrol',enemy:[{shape:1,color:'Red',count:1,fusionGrade:1},null,null,null,null,null,null,null,null,null],commander:0};
