@@ -1,0 +1,30 @@
+name: Verify Rainbow color reset and Refraction v0.15.36
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01536.yml','migration/v01536/**','web/js/expeditions-world.js','web/js/kingdoms-core.js','web/js/engine.js','web/js/thorns-visual-v1029.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify seeded family and corner coverage and actual gear UI
+        run: |
+          set -euo pipefail
+          node migration/v01536/test-rainbow-native.cjs web
+          node migration/v01535/test-family-gear.cjs web
+          node migration/v01535/test-native-family-gear.cjs web
+          node migration/v01535/test-special-gear.cjs web
+          node migration/v01534/test-rolls-world.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01534/test-rolls-browser.cjs web

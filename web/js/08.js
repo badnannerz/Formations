@@ -40,7 +40,7 @@ function p259SpeedColor(a,b){
  if(primary.includes(a)&&secondary.includes(b)||primary.includes(b)&&secondary.includes(a))return 8;
  return null;
 }
-function mergeRecipe(a,b){if(!a||!b||a.id===b.id||a.lv!==b.lv||![1,2,3].includes(a.lv))return null;
+function mergeRecipe(a,b){if(!a||!b||a.id===b.id||![1,2,3].includes(a.lv))return null;if(fRainbowPair(a,b))return {...a,co:b.co};if(a.co===10||b.co===10||a.lv!==b.lv)return null;
  const c=corner(a)+corner(b),co=p259SpeedColor(a.co,b.co);if(co===null||!Number.isInteger(c)||c<2||c>10)return null;
  return {...a,sh:sh(c),co,n:1,...p186Stats(a.lv,true),tauntShield:p251MergeTaunt([a,b])};}
 function evolutionCompatible(trio){return trio.length===3&&trio[0].lv<3&&f110FusionCompatible(trio)&&new Set(trio.filter(u=>u.co!==10).map(u=>u.co)).size<=1;}

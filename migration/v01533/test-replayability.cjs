@@ -18,7 +18,7 @@ vm.runInContext(terrain,ctx);
 vm.runInContext(read('expeditions-core.js'),ctx);
 vm.runInContext(worldRaw.split('window.FormationsExpeditionWorldSource=')[0],ctx);
 // Expose pure world controller helpers without constructing DOM or booting a run.
-vm.runInContext(world.slice(0,world.indexOf("const css=el('style')")).replace('let toastTimer;const say=','let toastTimer;let say=')+"\nwindow.PaceFixture={build:(seed,region,pace,config={})=>{state=fresh(seed,config);state.region=region;state.world=newWorld(region);if(pace===false){delete state.compactPaceV;delete state.paceStarterWins;}setupWorld();return {state,events,depths:copy(W.depths),start:starts[region]};},state:()=>state,profile:()=>profile,shim:()=>{refresh=()=>{};say=()=>{};dialog=null;map={center(){}};},graph,spawnPatrol,pursue,position,available,canMove,adjacentGroups,commander,nextBattleAmbush,runLoot,pacedTreasureLoot,advanceRegion,continueLegacyMarsh,shopStock,campaignLength,setMember,battleEquipment,observe,world:W};}\nexpeditionWorld();",ctx);
+vm.runInContext(world.slice(0,world.indexOf("const css=el('style')")).replace('let toastTimer;const say=','let toastTimer;let say=')+"\nwindow.PaceFixture={build:(seed,region,pace,config={})=>{state=fresh(seed,config);state.region=region;state.world=newWorld(region);if(pace===false){delete state.compactPaceV;delete state.paceStarterWins;}setupWorld();return {state,events,depths:copy(W.depths),start:starts[region]};},state:()=>state,profile:()=>profile,shim:()=>{refresh=()=>{};say=()=>{};dialog=null;map={center(){}};},graph,spawnPatrol,pursue,position,available,canMove,adjacentGroups,commander,nextBattleAmbush,runLoot,pacedTreasureLoot,advanceRegion,continueLegacyMarsh,shopStock,campaignLength,setMember,rainbowEssenceMerge,battleEquipment,observe,world:W};}\nexpeditionWorld();",ctx);
 const W=ctx.KingdomsWorld,F=ctx.PaceFixture;
 
 
@@ -43,3 +43,9 @@ console.log('PASS 5s: unlock, 5 distinct rosters, all encounters in four regions
 const uBoss=Object.values(unfused.events).find(e=>e.boss);assert(uBoss.enemy.filter(Boolean).every(u=>u.fusionGrade===1));
 const checkShop=F.shopStock(55).find(row=>row.item.kind==='consumable'&&row.item.id==='might');assert(checkShop.qty>=2);const checkChest=Object.entries(unfused.events).find(([id,e])=>e.kind==='treasure');if(checkChest){assert(F.pacedTreasureLoot(+checkChest[0],checkChest[1],[]).some(x=>x.kind==='consumable'));}
 const normal=F.build(54321,3,true,{}),nBoss=Object.values(normal.events).find(e=>e.boss);assert.equal(nBoss.enemy[nBoss.commander].fusionGrade,3);assert(nBoss.enemy.filter(Boolean).filter((u,i)=>i!==nBoss.commander).every(u=>u.fusionGrade===2));const ordinaryShop=F.shopStock(55).find(row=>row.item.kind==='consumable'&&row.item.id==='might');assert.equal(ordinaryShop.qty,1);assert(ordinaryShop.price>checkShop.price);console.log('PASS Unfused-only potion supply and final boss changes; standard Astral Weaver grade and stock unchanged.');
+
+const rainbow=F.build(12345,2,true,{}).state;
+rainbow.essence.Rainbow=1;rainbow.essence.Spectral=1;
+const priorShape=rainbow.army[0].shape;
+assert(F.rainbowEssenceMerge(0,'Rainbow'));assert.equal(rainbow.army[0].color,'Rainbow');assert.equal(rainbow.essence.Rainbow,0);assert(ctx.FormationsExpeditionRogueValid(rainbow));
+assert(F.rainbowEssenceMerge(0,'Spectral'));assert.equal(rainbow.army[0].color,'Spectral');assert.equal(rainbow.army[0].shape,priorShape);assert.equal(rainbow.essence.Spectral,0);assert(ctx.FormationsExpeditionRogueValid(rainbow));assert(F.shopStock(55).some(r=>r.item.color==='Rainbow'));console.log('PASS Expedition portable Rainbow reset and Spectral binding, save, and merchant stock.');

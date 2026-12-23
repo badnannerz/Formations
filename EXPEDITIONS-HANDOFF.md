@@ -1,3 +1,7 @@
+## v0.15.36 — Rainbow identity
+
+Rainbow retains matching-shape/evolution wildcard fusion and Refraction retains its special fusion. Directional color merges preserve the recipient’s shape and evolution; consuming a Rainbow resets a color, consuming another color on a Rainbow binds that color. No Rainbow shape addition. Combat uses a deterministic battle-local primary roll, or an enabled non-Rainbow color and +15% attack for Refraction. Expeditions adds portable reset/binding essences, and Kingdoms adds a Prismatic Sanctuary. Journey explains both crafting and fusion.
+
 # v0.15.35 — Expedition color-family and corner-affinity gear
 
 Baseline v0.15.34 431b190a92870edc663e0075fcb06156210d81f1. Equipment catalog grows from 26 stable IDs to 40 base types (14 weapons, 11 armor, 15 charms). Broad chromatic role families include matching secondaries and tertiaries: Red/Orange/Purple/Vermillion/Magenta, Yellow/Orange/Green/Amber/Chartreuse, Blue/Green/Purple/Cyan/Indigo. Support families include White/Spectral/Astral, Black/Astral/Umbral, Brown/Spectral/Umbral. Rainbow benefits from Prismatic Lens/Spectrum Charm and universal/corner rolls. Literal specialties such as Blue-only Ironroot Plate, Red-only Ruby Ward, fixed shape charms, Gold and learned Arcane conditions remain unchanged.
