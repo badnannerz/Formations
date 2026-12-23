@@ -1,3 +1,7 @@
+## v0.15.38 — Shape aura stacking
+
+Shape auras from living native, inherited and Architect-copied donors stack across modes, retaining each mode's coverage and formation direction. Triangle incoming damage caps at 40%; Moon mitigation at 50%; Octagon shares post-shield HP loss across guardians (65% total, no recursive interception). Hexagon lifesteal stacks up to the existing combined cap; Pentagon grants up to two extra neighboring strike sets. Square and Star existing additive rules remain. A reverse 3–2–1 Circle inherits 6% personal Empower, projects a 3% attack aura and 2.4% Moon aura at full neighbor coverage.
+
 ## v0.15.37 — Expedition occupied-tile interaction
 
 Hero and occupied-tile taps share one route. An available discovery is opened before camera centering; passive, empty and consumed tiles center and re-enable follow. Interaction leaves manual pan/zoom in place. Movement, combat and gesture locks are unchanged. Seedling Grove now has Normal enemies through its surface and first two dungeon floors, including all reinforcements. Gold begins on the final floor; Platinum is reserved for later regions. Existing party evolutions and loot remain available.
