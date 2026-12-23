@@ -1,3 +1,7 @@
+# v0.15.48 — Spectate
+
+Stage 1 friend-room spectator mode: up to four read-only spectators can join via the code (including after start), switch live human recruitment views and watch actual battle frames; host may disable watching before start. Spectators occupy no player seats, cannot send actions or end the room, and cannot delay round completion. Names/restore compatibility retained. Browser test exercises disabled permission, live recruiting and shop roll, switching players, forged actions and cancel, late join, battle playback, leaving, and player/host resume. Stage 2: persistent friend codes, mutual friend relationships, opt-in online and game activity status, click spectate for a permitted Arena room. Stage 3: watch solo Arena and live Expeditions, without using a game seat. VersionCode 62.
+
 # v0.15.47 — Prism
 
 Prism permanent recolor targets only primaries for 1/2/3g by grade and secondaries for 2/4/6g, existing Tier 3 secondary/Gold and Tier 5 Platinum gates. Support destinations removed; Dispersion retains temporary support recolor. VersionCode 61 and previous room resume compatibility.
