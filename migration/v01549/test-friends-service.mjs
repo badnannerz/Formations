@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import worker,{FriendsPresence} from '../../workers/friends.mjs';
-const db=new DatabaseSync(':memory:');const service=new FriendsPresence({storage:{sql:{exec:(q,...args)=>{const st=db.prepare(q);return {toArray:()=>st.all(...args)} && (q.trim().startsWith('SELECT')?{toArray:()=>st.all(...args)}:(st.run(...args),{toArray:()=>[]}));}}}},{});
+const db=new DatabaseSync(':memory:');const service=new FriendsPresence({storage:{sql:{exec:(q,...args)=>{const st=db.prepare(q);return {toArray:()=>st.all(...args)} && (/^(SELECT|PRAGMA)/.test(q.trim())?{toArray:()=>st.all(...args)}:(st.run(...args),{toArray:()=>[]}));}}}},{});
 const env={FRIENDS:{idFromName:n=>n,get:()=>service},ASSETS:{fetch:async()=>new Response('static')}};
 const t1='1'.repeat(64),t2='2'.repeat(64),t3='3'.repeat(64);let now=2000000;service.now=()=>now;
 async function call(a,t,b={}){const r=await worker.fetch(new Request('https://formations.test/api/friends/'+a,{method:'POST',headers:{Authorization:'Bearer '+t,Origin:'https://formations.test','Content-Type':'application/json','CF-Connecting-IP':'127.0.0.1'},body:JSON.stringify(b)}),env);return {status:r.status,...await r.json()};}
@@ -10,10 +10,10 @@ assert.equal((await call('friends','4'.repeat(64))).status,401);
 await call('presence',t1,{activity:'Arena recruiting',kind:'architects',size:3,watch:'A1B2C3'});assert.deepEqual((await call('friends',t3)).friends,[]);
 assert.equal((await call('request',t1,{code:b.me.code})).outgoing[0].code,b.me.code);assert.equal((await call('friends',t2)).incoming[0].code,a.me.code);assert.equal((await call('accept',t1,{code:b.me.code})).status,409);
 const accepted=await call('accept',t2,{code:a.me.code});assert.equal(accepted.friends[0].activity,'Arena recruiting');assert.equal(accepted.friends[0].watch,'A1B2C3');assert.equal(accepted.friends[0].kind,'architects');assert.equal(accepted.friends[0].size,3);
-await call('presence',t1,{activity:'Expeditions',watch:'A1B2C3'});assert.equal((await call('friends',t2)).friends[0].activity,'Expeditions');assert.equal((await call('friends',t2)).friends[0].watch,'');
+await call('presence',t1,{activity:'Expeditions',watch:'A1B2C3',solo:'a'.repeat(32)});assert.equal((await call('friends',t2)).friends[0].activity,'Expeditions');assert.equal((await call('friends',t2)).friends[0].watch,'');assert.equal((await call('friends',t2)).friends[0].solo,'a'.repeat(32));assert.deepEqual((await call('friends',t3)).friends,[]);
 now+=121000;assert.equal((await call('friends',t2)).friends[0].online,false);
 await call('presence',t1,{activity:'Arena battle',kind:'support',size:5,watch:'Z8Y9X7'});assert.equal((await call('friends',t2)).friends[0].kind,'support');
-await call('disconnect',t1);assert.equal((await call('friends',t2)).friends[0].watch,'');
+await call('disconnect',t1);assert.equal((await call('friends',t2)).friends[0].watch,'');assert.equal((await call('friends',t2)).friends[0].solo,'');
 await call('remove',t2,{code:a.me.code});assert.deepEqual((await call('friends',t1)).friends,[]);
 await call('request',t1,{code:c.me.code});await call('request',t3,{code:a.me.code});assert.equal((await call('friends',t1)).friends[0].code,c.me.code);
 await call('delete',t1);assert.equal((await call('friends',t1)).status,401);assert.deepEqual((await call('friends',t3)).friends,[]);
