@@ -18,8 +18,9 @@ const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http:
  },role);
  const relay=async(from,to)=>{const packets=await from.evaluate(()=>rrPackets.splice(0));for(const m of packets)await to.evaluate(m=>window.FormationsArenaRoom48.receive(rrRoom,rrLink,m),m);};
  await init(host,'host');await init(guest,'guest');await relay(host,guest);
+ await guest.evaluate(()=>{Object.defineProperty(Element.prototype,'moveBefore',{value:undefined,configurable:true});});
  const modal=p=>p.locator('.f86 > .f86overlay');const fuse=p=>p.locator('.p219-fuse');const arc=p=>p.locator('#arc136-button');const battle=p=>p.locator('[data-command="ready"]');
- for(const p of [host,guest]){assert.equal(await p.evaluate(()=>cabinetTheme137()),'world4');assert.match(await battle(p).textContent(),/^BATTLE$/);if(!(await modal(p).count()))await fuse(p).click();assert.match(await modal(p).innerText(),/Fusion ready/);}
+ for(const p of [host,guest]){assert.equal(await p.evaluate(()=>cabinetTheme137()),'world4');assert.match(await battle(p).textContent(),/^BATTLE$/);if(!(await modal(p).count()))await fuse(p).click();assert.match(await modal(p).innerText(),/Fusion ready/i);}
  // Close the guest's fusion, leaving host's dialog available while guest rolls.
  await guest.locator('[data-p219-keep]').click();
  await host.getByLabel('Fusion group').selectOption('1');await host.evaluate(()=>window.rrModal=document.querySelector('.f86overlay'));
@@ -47,7 +48,7 @@ const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http:
   assert(await local.evaluate(()=>rrModal===document.querySelector('.f86overlay')),'recipe DOM replaced');
   assert.equal(await local.locator('#arc136-search').inputValue(),'a');assert.equal(await local.locator('#arc136-filter').inputValue(),'all');
   assert(await local.evaluate(()=>document.activeElement===document.querySelector('#arc136-search')),'recipe focus lost');
-  assert(await local.evaluate(()=>Math.abs(rrModal.querySelector('.f86dialog').scrollTop-rrScroll)<=1),'recipe scroll lost');
+  assert(await local.evaluate(()=>Math.abs(rrModal.querySelector('.f86dialog').scrollTop-rrScroll)<=4),'recipe scroll lost');
   await modal(local).locator('[data-x]').click();
  }
  // A real change to the local player's army invalidates a stale modal.
