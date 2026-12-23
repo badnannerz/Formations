@@ -1,0 +1,31 @@
+name: Verify Moonlight v0.15.46
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01546.yml','migration/v01546/**','web/js/engine.js','web/js/architects-v06.js','web/js/evolution-v06.js','web/js/arena-room-v013848.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  multiplayer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01544/test-surge-native.cjs web
+          node migration/v01545/test-dispersion.cjs web
+          node migration/v01546/test-moon-scaling.cjs web
+          node migration/v01538/test-aura-stack-native.cjs web
+          node migration/v01526/test-journey-browser.cjs web
+          node migration/v01543/test-balance-native.cjs web
+          node migration/v01543/test-rejoin-browser.cjs web
+          node migration/v01542/test-multiplayer-dialogs-browser.cjs web

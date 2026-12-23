@@ -1,3 +1,7 @@
+# v0.15.46 — Aura Scaling
+
+Moon aura strength 8/14/20% by evolution (previously 8/12/16%). Normal unchanged, additive living donor coverage and 50% cap retained. Triangle aura becomes 8/16/24% (previously 10/15/20%), 40% cap and personal 20/30/40% retained. Speed no longer applies an additional legacy 5% Triangle aura, so the displayed aura matches all modes. Native aura and guide updated; tests span Arena, Speed and Expeditions. VersionCode 60; existing room resume data retained.
+
 # v0.15.45 — Support Specialist
 
 Dispersion retains 1g once-per-round active ability from T1, but targets enabled White, Black or Brown instead of secondary colors. Existing and temporarily converted support recruits receive 10% maximum HP in battle even if the power is unused. The original color returns after combat. Journey Borrowed Palette lesson and validation updated. Phi remains free at T2. Compatible with prior room resumes after all players update; versionCode 59.

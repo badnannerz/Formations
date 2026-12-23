@@ -14,10 +14,10 @@ moons[0].h=0;const deadMoon=f130DefenseInfo(moons[1],moons).moon;
 const high=team([2,2,2,2,2],3,true);hfAssignFormation(high,5,{groups:[]});const cap=f130DefenseInfo(high[2],high).moon;
 return {rr,aa,lostTriangle,lostMoon,bothMoon,bothTriangle,bothHex,bothPent,bothGuardian,speedMoon,deadMoon,cap};
 })()`);
-near(result.rr[0].damage,.215);near(result.rr[1].damage,.13);near(result.rr[2].damage,.11);near(result.rr[0].defense.moon,.092);near(result.rr[1].defense.moon,.024);near(result.rr[2].defense.moon,.08);near(result.rr[2].defense.ownMoon,.024);assert.equal(result.rr[2].info.donors.length,2);
+near(result.rr[0].damage,.212);near(result.rr[1].damage,.104);near(result.rr[2].damage,.1);near(result.rr[0].defense.moon,.092);near(result.rr[1].defense.moon,.024);near(result.rr[2].defense.moon,.08);near(result.rr[2].defense.ownMoon,.024);assert.equal(result.rr[2].info.donors.length,2);
 near(result.lostTriangle,0);near(result.lostMoon.moon,0);near(result.lostMoon.ownMoon,0);
-near(result.aa[0],.14);near(result.aa[1],.19);near(result.aa[2],.245);
-near(result.bothMoon,.16);near(result.bothTriangle,.20);near(result.bothHex,.20);near(result.bothPent,2);assert.equal(result.bothGuardian.length,2);result.bothGuardian.forEach(x=>near(x,15));near(result.speedMoon,.16);near(result.deadMoon,.08);near(result.cap,.50);
+near(result.aa[0],.124);near(result.aa[1],.164);near(result.aa[2],.236);
+near(result.bothMoon,.16);near(result.bothTriangle,.16);near(result.bothHex,.20);near(result.bothPent,2);assert.equal(result.bothGuardian.length,2);result.bothGuardian.forEach(x=>near(x,15));near(result.speedMoon,.16);near(result.deadMoon,.08);near(result.cap,.50);
 const C=ctx.FormationsKingdomsCombat,u=(shape,color)=>({shape,color,count:1,fusionGrade:1}),pad=a=>[...a,...Array(10-a.length).fill(null)];
 const enemy=pad([u(2,'Red'),u(3,'Red'),u(4,'Red')]);
 function actual(army){const session=C.create(pad(army),enemy,933,{playerFirst:true,openingSide:0,expeditionParty:true,expeditionPartySize:3,expeditionEnemyFormation:true,expeditionFusion:true,expeditionArcaneKeys:[]});try{return session.step().frames;}finally{session.close();}}
