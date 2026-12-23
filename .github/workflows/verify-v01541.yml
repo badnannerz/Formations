@@ -1,0 +1,22 @@
+name: Verify Red damage balance v0.15.41
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01541.yml','migration/v01541/**','web/js/engine.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01541/test-red-damage.cjs web
+          node migration/v01539/test-first-strike-native.cjs web
+          node migration/v01538/test-aura-stack-native.cjs web

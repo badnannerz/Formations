@@ -381,3 +381,6 @@ See HANDOFF.md for integration source provenance and testing. Standard Arena and
 
 ### v0.15.40 — Regional Expedition floors
 Surface and nonfinal floors retain the regional ambience/scenery and regional music (Seedling Grove keeps Expedition overworld; all other regions use their own tracks). Only the last floor uses dungeon visuals and the dungeon track, except Astral Marsh floor 2 uses the Eternal Root track and a dark violet-black dungeon palette, with readable roads and luminous crystals. Outdoor art remaps cavern-wall visuals without changing terrain collision, paths, event seeds or save format.
+
+### v0.15.41 — Red damage balance
+Apply a 0.94 outgoing direct/splash attack multiplier to pure Red across shapes, tiers and modes, including Expedition enemy attacks, inherited collateral and Rainbow rolls that actually become Red. Other colors and Circle first-strike scaling remain unchanged; armor and mitigation resolve normally. Red outgoing attack power estimates and codex coefficients reflect the adjustment.
