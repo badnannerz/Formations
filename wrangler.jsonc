@@ -1,9 +1,9 @@
 {
-  // Deploy the verified v0.13.8.1 web release from main.
   "name": "formations",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
-  "assets": {
-    "directory": "./web"
-  }
+  "main": "workers/friends.mjs",
+  "assets": {"directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/friends/*"]},
+  "durable_objects": {"bindings": [{"name": "FRIENDS", "class_name": "FriendsPresence"}]},
+  "migrations": [{"tag": "friends-v1", "new_sqlite_classes": ["FriendsPresence"]}]
 }
