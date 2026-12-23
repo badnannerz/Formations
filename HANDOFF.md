@@ -1,3 +1,7 @@
+# v0.15.45 — Support Specialist
+
+Dispersion retains 1g once-per-round active ability from T1, but targets enabled White, Black or Brown instead of secondary colors. Existing and temporarily converted support recruits receive 10% maximum HP in battle even if the power is unused. The original color returns after combat. Journey Borrowed Palette lesson and validation updated. Phi remains free at T2. Compatible with prior room resumes after all players update; versionCode 59.
+
 # v0.15.44 — Crimson Surge
 
 Baseline v0.15.43, main/development 367735171d615e4822e9ce8f2eb6c593222aebb5. Crimson Surge is a unique Lesser Arcane with Red Lightning Bolt anchor and Pentagon + Star companions (5–7–10). A defeated opponent from the anchor's direct strike or native chain triggers a cooldown reset once per scheduled attack (one surviving companion halves remaining interval, both alive grants next action one tick later). The bonus action cannot reset, revival does not count as defeat, no reset when anchor falls, native chain only, no Arcane activation in Speed. In learned Expeditions the full reset takes place within the same exchange. No duplicate anchor or shape trio exists in the prior catalogue; 64 standard recipes now. No new Greater branches yet. Formation Book omits empty transformation branches. VersionCode 58; wire formations-arena-1544; v0.15.43 resumable room save can carry forward when all clients upgrade. Web/itch release, no APK compiled.

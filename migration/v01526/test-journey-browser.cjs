@@ -41,7 +41,7 @@ const result=await page.evaluate(()=>{
  try{const f=make('3-wall'),i=f.p.shop.findIndex(u=>F83_CORNERS[u.sh]===4);act(f,{act:'buy',i});const u=f.p.board[0];ensure(f113Taunt(u),'Square taunt missing');act(f,{act:'shield',i:0});ensure(!f113Taunt(f.p.board[0]),'Gray Shield did not toggle taunt');solvedNames.push('Gray Shield');}catch(e){failures.push('Gray Shield: '+e.message);}
  const powerChecks={
  '7-seven':f=>{arch(f,o=>o.args.ids?.length===2);ensure(f.p.board.length===5,'Intersection did not buy two');},
- '7-counter':f=>{arch(f,o=>o.args.id===f.p.board[0].id&&o.args.color===4);ensure(f.p.architect06.effect?.color===4,'Dispersion not armed');},
+ '7-counter':f=>{arch(f,o=>o.args.id===f.p.board[0].id&&o.args.color===7);ensure(f.p.architect06.effect?.color===7,'Dispersion not armed');},
  '2-flip':f=>{arch(f,o=>o.args.id===f.p.board[0].id);ensure(f.p.board[0].parityDefense37,'Parity not enabled');},
  '7-arcane':f=>{arch(f,()=>true);ensure(f.p.board.length===5&&p261Find(f.p.board).some(g=>g.key==='crown'),'Arc recipe not active');},
  '7-diverse':f=>{while(f.p.board.length<5){const i=f.p.shop.findIndex(u=>F83_CORNERS[u.sh]===4);act(f,{act:'buy',i});}ensure(window.FormationsArchitects.journeySatisfied(f.g,0),'Tessellation not active');},
