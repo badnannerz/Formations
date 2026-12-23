@@ -1,7 +1,7 @@
 /* Four-human Arena rooms. Host owns simulation; each connection owns one seat. */
 (()=>{
 'use strict';
-const wire='formations-arena-1552',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
+const wire='formations-arena-1553',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
 const active=()=>friend52?.arena48===true?friend52:null;
 const peers=n=>[...n.links.values()].filter(x=>x.open&&x.hello&&!x.watch);
 const watchers=n=>[...n.links.values()].filter(x=>x.open&&x.hello&&x.watch);
@@ -11,20 +11,20 @@ const validName=x=>typeof x==='string'?x.trim().slice(0,24)||'Friend':'Friend';
 const roomId=c=>wire+'-'+c.toLowerCase();
 let intentRules=null,resumeIntent=null;
 const saveKey='formations:arena-resume:1543',token=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
-function loadResume(){try{const x=JSON.parse(localStorage.getItem(saveKey));if([wire,'formations-arena-1551','formations-arena-1550','formations-arena-1549','formations-arena-1548','formations-arena-1547','formations-arena-1546','formations-arena-1545','formations-arena-1544','formations-arena-1543'].includes(x?.wire)&&roomCode74(x.code)===x.code&&['host','guest','spectator'].includes(x.role))return x;}catch{}return null;}
+function loadResume(){try{const x=JSON.parse(localStorage.getItem(saveKey));if([wire,'formations-arena-1552','formations-arena-1551','formations-arena-1550','formations-arena-1549','formations-arena-1548','formations-arena-1547','formations-arena-1546','formations-arena-1545','formations-arena-1544','formations-arena-1543'].includes(x?.wire)&&roomCode74(x.code)===x.code&&['host','guest','spectator'].includes(x.role))return x;}catch{}return null;}
 function clearResume(){try{localStorage.removeItem(saveKey)}catch{}}
 function saveResume(n){if(!n.code74)return;try{
  const x={wire,code:n.code74,role:n.role,token:n.token,rules:n.rules,roster:n.roster,seats:n.seats,allowSpectators:n.allowSpectators};
- // Replay frames can be huge. The battle outcome and all player state already
- // exist after resolution; restore resolved battles at the following round.
- if(n.role==='host'&&n.started&&f77?.g){const g=f77.g;x.game={...g,results:{},replays:{}};}
+ // Save resolved combat and explicit Continue acknowledgements, retaining only
+ // initial/final replay frames on disk to bound the checkpoint size.
+ if(n.role==='host'&&n.started&&f77?.g){const g=f77.g,results={};if(g.phase==='battle'&&Array.isArray(g.resultReady53))for(const [seat,r] of Object.entries(g.results||{})){const frames=r.frames||[];results[seat]={...r,frames:frames.length>1?[frames[0],frames.at(-1)]:frames.slice()};}x.game={...g,results,replays:{}};}
  localStorage.setItem(saveKey,JSON.stringify(x));return true;
  }catch(e){console.warn('Arena resume save unavailable',e);return false;}}
 function returnToMenu(n,msg){if(active()!==n)return;if(n.started||!loadResume())saveResume(n);friend52=null;shutdown(n);if(f77||f77Wait)oldStop(false);roomError74=msg;friendMenu52();toast(msg);}
 function rejoinButton(){if(active())return;const x=loadResume();if(!x)return;const card=$('panel')?.querySelector('.card');if(!card||$('a48-resume'))return;const b=document.createElement('button');b.id='a48-resume';b.type='button';b.className='primary';b.textContent=(x.role==='host'?'Restore room ':'Rejoin room ')+x.code;b.onclick=()=>{resumeIntent=x;roomStart74(x.role)};card.prepend(b);}
 function resumeGame(n,g){f77={mode:'online',side:0,g,selected:-1};f77Wait=false;n.started=true;n.stage74='connected';
- if(g.phase==='battle'){if(g.champion!==null){g.phase='over';g.rematch=Array(g.humans).fill(false);}else f89Round(g);}
- f77Send();f77Render();}
+ if(g.phase==='battle'){if(Array.isArray(g.resultReady53)&&g.resultReady53.length===g.humans&&Object.keys(g.results||{}).length){f77.replayDone=g.resultReady53;}else{if(g.champion!==null){g.phase='over';g.rematch=Array(g.humans).fill(false);}else f89Round(g);}}
+ f77Send();f77Render();if(g.phase==='battle'){const r=f89Replay(g,0);if(r?.frames?.length)f77Animate(r.frames,g.settings.speed);else resultGate(f77,f86View(),$('f77battle'));}}
 
 function rulesNow(){return f115HostRules()||f115Rules(window.FormationsArena110.settings({...f77Settings,arena:4,flipEnabled:false,architects06:true,fusionEnabled1020:true},window.FormationsArena110.readMode(),true));}
 function transport(n,c){const l={c,open:false,hello:false,queue:[],timer:0,seq:0,incoming:null,ack:0,name:'Friend',seat:null};
@@ -88,7 +88,7 @@ function receive(n,l,m){if(!m||typeof m.type!=='string')return;
   if(old?.f1111Pending&&(changed||Number.isSafeInteger(m.ack1111)&&m.ack1111>=old.f1111Pending.packet.req1111))f1111ClearPending(old);
   if(changed&&old){clearTimeout(old.f1111ReplayTimer);old.f1111ReplayTimer=0;old.f1111ReplayPlayed=false;old.f1111ReplayTries=0;old.frames=null;}
   if(!old||prior?.id!==v.id)f77={mode:'online',side:s,selected:-1};n.started=true;n.stage74='connected';clearTimeout(n.timer74);f77Wait=false;f77.view=v;f77.side=s;saveResume(n);
-  if(changed||v.phase!=='battle')f77Render();if(v.phase==='battle'&&!f77.f1111ReplayPlayed&&!f77.f1111ReplayTimer)f1111ReplayWatch(f77);return;
+  if(changed||v.phase!=='battle')f77Render();if(v.phase==='battle'){updateResultGate(f77,v);if(!f77.f1111ReplayPlayed&&!f77.f1111ReplayTimer)f1111ReplayWatch(f77);}return;
  }
  if(m.type==='frames'&&n.started&&f77?.view?.id===m.id&&f77.view.round===m.round&&f77.view.phase==='battle'&&Array.isArray(m.frames)){const d=f77;if(d.f1111ReplayPlayed||!Number.isInteger(m.start)||m.start<0||m.frames.length<1||m.frames.length>4)return;if(m.start===0)d.frames=[];if(!d.frames||m.start!==d.frames.length){f1111ReplayWatch(d);return;}d.frames.push(...m.frames);if(m.final){const frames=d.frames;d.frames=null;d.f1111ReplayPlayed=true;clearTimeout(d.f1111ReplayTimer);d.f1111ReplayTimer=0;f77Animate(frames,d.view.settings.speed);}return;}
  if(m.type==='f77cancel')abort(n,'Host ended the Arena.');
@@ -105,7 +105,15 @@ p285Ready=function(){if(friend52&&!active())return oldReady.apply(this,arguments
 friendSend52=function(m){const n=active();if(!n)return oldSend.apply(this,arguments);if(n.role==='guest'){const l=peers(n)[0];return l?.send(m)||false;}return false;};
 f77Send=function(){const n=active();if(!n)return oldState.apply(this,arguments);if(n.role!=='host'||!n.started||!f77?.g)return true;const g=f77.g;saveResume(n);for(const l of peers(n))if(l.seat!=null)l.send({type:'state',seat:l.seat,view:f77View(g,l.seat),ack1111:l.ack,allowSpectators:n.allowSpectators});for(const l of watchers(n))watchState(n,l,g);return true;};
 f77Start=function(mode,s){const n=active();if(n&&mode==='online'&&n.role==='host')return start(n,s);return oldGame.apply(this,arguments);};
-f77Resolve=function(){const n=active();if(!n)return oldResolve.apply(this,arguments);if(n.role!=='host'||!f77?.g)return;const d=f77,g=d.g;f89ResolveCore(g);d.replayDone=Array(g.humans).fill(false);f77Send();f77Render();let longest=0;for(const l of peers(n)){const r=f89Replay(g,l.seat);if(r?.frames){longest=Math.max(longest,r.frames.length);sendFrames(n,l,g);}}for(const l of watchers(n))sendFrames(n,l,g,l.watchSeat||0,true);const round=g.round;f77Timer=setTimeout(()=>{if(f77===d&&g.phase==='battle'&&g.round===round){for(let s=1;s<g.humans;s++)f112ReplayDone(d,s);}},Math.max(60000,longest*200+15000));const r=f89Replay(g,0);if(r?.frames?.length)f77Animate(r.frames,g.settings.speed);else f112ReplayDone(d,0);};
+const previousView=f77View;f77View=function(g,s){const v=previousView.apply(this,arguments);if(g.phase==='battle'&&Array.isArray(g.resultReady53))v.resultReady53=g.resultReady53.slice();return v;};
+const oldReplayDone=f112ReplayDone;f112ReplayDone=function(d,seat){const n=active();if(!n)return oldReplayDone.apply(this,arguments);const g=d?.g;if(n.role!=='host'||f77!==d||g?.phase!=='battle'||!Array.isArray(g.resultReady53)||!Number.isInteger(seat)||seat<0||seat>=g.humans)return;
+ if(g.resultReady53[seat]){f77Send();return;}g.resultReady53[seat]=true;d.replayDone=g.resultReady53;if(g.resultReady53.every(Boolean))return oldReplayDone(d,seat);f77Send();updateResultGate(d,f86View());};
+function updateResultGate(d,v){const gate=d?.resultGate53;if(!gate||!gate.root.isConnected||gate.key!==v?.id+':'+v?.round)return;const ready=v.resultReady53||[],submitted=gate.submitted||ready[d.side],left=ready.filter((x,i)=>i!==d.side&&!x).length;gate.button.disabled=!!submitted;gate.button.textContent=submitted?'Waiting for other players…':'Continue';gate.status.textContent=submitted?(left?'Waiting for '+left+' other player'+(left===1?'':'s')+' to Continue.':'Waiting for round to advance…'):'Continue when you are ready. Everyone must Continue.';}
+function resultGate(d,v,el){const n=active();if(!n||n.role==='spectator'||d?.mode!=='online'||v?.phase!=='battle'||!Array.isArray(v.resultReady53)||!el)return false;
+ const root=el.querySelector('.run309-round')||el.querySelector('.f78result')||el.appendChild(document.createElement('div'));root.classList.add('a53-result');const key=v.id+':'+v.round;if(d.resultGate53?.key===key&&d.resultGate53.root.isConnected){updateResultGate(d,v);return true;}
+ const note=root.querySelector(':scope > p');if(note)note.textContent=note.textContent.replace(' · Next recruitment shortly.','');const status=document.createElement('p');status.className='a53-wait';status.setAttribute('role','status');const analyzer=document.createElement('button');analyzer.type='button';analyzer.textContent='Battle Analyzer';analyzer.className='a53-analyzer';analyzer.onclick=()=>window.FormationsBattleRounds?.open();const button=document.createElement('button');button.type='button';button.className='primary run309-continue a53-continue';root.append(analyzer,button,status);d.resultGate53={key,root,status,button,submitted:false};button.onclick=()=>{const gate=d.resultGate53,latest=f86View();if(!gate||gate.key!==key||gate.submitted||latest?.id+':'+latest?.round!==key||latest.phase!=='battle')return;gate.submitted=true;updateResultGate(d,latest);if(n.role==='host')f112ReplayDone(d,0);else if(!friendSend52({type:'f77action',act:'replaydone',id:v.id,round:v.round})){gate.submitted=false;updateResultGate(d,latest);status.textContent='Connection interrupted. Try Continue again or rejoin the room.';}};updateResultGate(d,v);return true;}
+const afterReplay=window.run309AfterReplay;window.run309AfterReplay=function(d,v,el){const handled=afterReplay?.apply(this,arguments)||false;return resultGate(d,v,el)||handled;};
+f77Resolve=function(){const n=active();if(!n)return oldResolve.apply(this,arguments);if(n.role!=='host'||!f77?.g)return;const d=f77,g=d.g;clearTimeout(f77Timer);f77Timer=0;f89ResolveCore(g);g.resultReady53=Array(g.humans).fill(false);d.replayDone=g.resultReady53;f77Send();f77Render();for(const l of peers(n))sendFrames(n,l,g);for(const l of watchers(n))sendFrames(n,l,g,l.watchSeat||0,true);const r=f89Replay(g,0);if(r?.frames?.length)f77Animate(r.frames,g.settings.speed);else resultGate(d,f86View(),$('f77battle'));};
 f77Stop=function(notify=true){const n=active();if(n?.role==='spectator'){abort(n,'Stopped spectating.',false);return;}if(n?.started){if(notify){for(const l of [...peers(n),...watchers(n)])l.send({type:'f77cancel'});}abort(n,'Arena ended.',false);return;}return oldStop.apply(this,arguments);};
 friendDisconnect52=function(msg){const n=active();if(n){if(n.role!=='spectator')for(const l of [...peers(n),...watchers(n)])l.send({type:'f77cancel'});return abort(n,msg||'Disconnected.');}return oldDisconnect.apply(this,arguments);};
 // An active room must use the Arena lobby, not the old two-player speed-match menu.
