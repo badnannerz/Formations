@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http:
  await host.evaluate(()=>{f89Round(f77.g);f77Render();});
  await head.click();await host.getByRole('heading',{name:'Battle Analyzer'}).waitFor();assert.equal(await host.locator('.br51-card').count(),2);assert.equal(await host.locator('.br51-card svg').count(),12);
  await host.locator('.br51-card').nth(1).click();assert.equal(await host.locator('.br51-card').nth(1).getAttribute('aria-pressed'),'true');
- await host.getByRole('button',{name:'Re-simulate actual matchup'}).click();await host.waitForFunction(()=>document.querySelector('#br51-result').textContent.includes('/20 wins'));await host.getByRole('button',{name:'Open in Formation Matchup Analyzer'}).click();await host.getByRole('heading',{name:'Formation Matchup Analyzer'}).waitFor();assert.match(await host.locator('#ma-import-note').textContent(),/Imported completed round/);
+ await host.getByRole('button',{name:'Re-simulate actual matchup'}).click();await host.waitForFunction(()=>document.querySelector('#br51-result').textContent.includes('/20 wins'));await host.getByRole('button',{name:'Load both teams'}).click();await host.getByRole('heading',{name:'Formation Matchup Analyzer'}).waitFor();assert.match(await host.locator('#ma-import-note').textContent(),/Imported completed round/);
  await host.locator('#fg171 header').getByRole('button',{name:'Battle Analyzer'}).click();assert.equal(await host.locator('.br51-card').count(),2);
  // Remote player receives completed round, but a spectator must not save it or see interactive header.
  await guest.goto(url);await guest.getByRole('button',{name:'Journey',exact:true}).waitFor({timeout:60000});
