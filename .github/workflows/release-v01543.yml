@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           root=Path('web')
           sw=(root/'sw.js').read_text()
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='579c16824bfe803a9e526eed990bc763e1a5fb2f8208a59d5a14de0242afb779'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='f4e4702bde4aa0caf9a10ec6d7df8414c3137cf2d899f7044b3965f2599af4c6'
           assert 'Formations v0.15.43</title>' in (root/'index.html').read_text()
           assert 'formations-offline-v0.15.43' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
@@ -91,5 +91,5 @@ jobs:
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.15.43" --jq .object.sha)" = "$GITHUB_SHA"
             gh release upload v0.15.43 ./* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create v0.15.43 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.43 — Room Recovery and Arcane' --notes 'Rejoin and restore multiplayer rooms, restrict splitting, introduce the Hexagon Arcane family and hollow companion art, improve Apex and Prism and reduce color-only merge cost. New multiplayer protocol.'
+            gh release create v0.15.43 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.43 — Room Recovery and Arcane' --notes 'Rejoin and restore multiplayer rooms, restrict splitting, introduce the Hexagon Arcane family, rebuild Pulse Engine charge mechanics and hollow companion art, improve Apex and Prism and reduce color-only merge cost. New multiplayer protocol.'
           fi

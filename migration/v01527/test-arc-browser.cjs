@@ -14,7 +14,7 @@ const out=await page.evaluate(()=>{
   F.fight(scope,()=>{close(p261Rate(own),r*1.15,d[0]+' amplified');close(p261Rate(foe),r,d[0]+' enemy unchanged');});
   close(p261Rate(own),r,'scope restored');rates++;
  }
- ensure(all.length===60,'catalogue count '+all.length);
+ ensure(all.length===63,'catalogue count '+all.length);
  // No bonus if no active recipe; compare exact seeded battle frames for identical normal armies.
  function populate(g,blueprint){for(const p of g.p){p.board=blueprint.map(u=>({...u,id:++g.uid}));p.tier=5;p.architect06.chosen='compass';p.architect06.effect=null;}}
  const no=game(3,123);populate(no,[make(1,0),make(1,0),make(1,0)]);ensure(!p261Find(no.p[0].board).length,'nonrecipe fixture somehow arcane');
@@ -42,5 +42,5 @@ const out=await page.evaluate(()=>{
  ensure(changed>0,'actual Arcane battles never changed');
  const arc=A.roster.find(a=>a.id==='arc');ensure(arc.cost===3&&arc.tier===3&&arc.desc.includes('15%'),'recruiting altered or description absent');
  return {rates,total,changed,results};
-});console.log(JSON.stringify(out,null,2));assert.equal(out.rates,540);assert.equal(out.total,64);console.log('PASS real 60-recipe catalogue, 540 rate cases, identical no-recipe replay, unchanged Fury opening stats, 64 paired battle examples.');
+});console.log(JSON.stringify(out,null,2));assert.equal(out.rates,567);assert.equal(out.total,64);console.log('PASS real 63-recipe catalogue, 567 rate cases, identical no-recipe replay, unchanged Fury opening stats, 64 paired battle examples.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

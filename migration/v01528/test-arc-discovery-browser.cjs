@@ -8,7 +8,7 @@ const out=await page.evaluate(()=>{
  const make=(g,s,c)=>({...f171Unit(s,c,1,1),id:++g.uid,flip245:false});
  const seedFor=(n,i)=>{for(let seed=0;seed<100000;seed++){const v=((Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;if(Math.floor(v*n)===i)return seed;}throw Error('No seed for '+i);};
  const base=game(),all=P261_ARC.filter(d=>!d[7]),pool=A.arcOptions(base.p[0]);
- ensure(all.length===60&&pool.length===60,'All enabled catalogue entries must be available '+pool.length);
+ ensure(all.length===63&&pool.length===63,'All enabled catalogue entries must be available '+pool.length);
  let tiers=0,draws=0,hidden=0,visible=0;
  for(const mode of ['wild','architects'])for(let tier=1;tier<=6;tier++){
   const g=game(mode),p=g.p[0];p.tier=tier;
@@ -47,7 +47,7 @@ const out=await page.evaluate(()=>{
  f77={mode:'cpu',side:0,g,selected:-1,playSpeed:0,animId:null};f77Render();
  return {tiers,draws,hidden,visible,hiddenName:d.name,hiddenKey:d.key};
 });
-console.log(JSON.stringify(out));assert.equal(out.draws,60);assert.equal(out.tiers,12);assert(out.hidden>0&&out.visible>0);
+console.log(JSON.stringify(out));assert.equal(out.draws,63);assert.equal(out.tiers,12);assert(out.hidden>0&&out.visible>0);
 const button=page.locator('.a106-architect');await button.click();const dialog=page.locator('#architect06-dialog');await dialog.getByRole('button',{name:'Discover a random anchor · 3g'}).click();
 await page.waitForFunction(()=>f77.g.p[0].architect06.recipes.length===1);
 assert.equal(await page.evaluate(()=>f77.g.p[0].architect06.lastRecipe),out.hiddenKey);
@@ -72,5 +72,5 @@ await page.locator('.f86 [data-zone="party"][data-i="0"]').click();assert.deepEq
 await page.locator('.f86 [data-zone="party"][data-i="1"]').click();assert.deepEqual(await hinted(),['1']);assert.equal(await page.evaluate(()=>f77.arcClueFocus),focus[1]);
 await page.evaluate(()=>f77Render());assert.deepEqual(await hinted(),['1']);
 await page.evaluate(()=>{if(!f86Send({act:'sell',i:1}))throw Error('sell selected anchor failed');});assert.deepEqual(await hinted(),['0']);
-console.log('PASS all 60 seeded purchases, 12 tier/mode filters, forged choice rejection, payment/capacity/once-per-round, hidden clue without blueprint; six ownership checks per recipe and real mobile-width shop purchase/sale/reacquisition and two-anchor tap switching, persisted focus and fallback.');
+console.log('PASS all 63 seeded purchases, 12 tier/mode filters, forged choice rejection, payment/capacity/once-per-round, hidden clue without blueprint; six ownership checks per recipe and real mobile-width shop purchase/sale/reacquisition and two-anchor tap switching, persisted focus and fallback.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

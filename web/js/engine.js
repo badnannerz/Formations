@@ -3592,10 +3592,10 @@ function p287StripReason(g,b){const e=p287Identity(g,b);if(!e)return '';const sl
 const HF92_LESSER = [
  ['furyengine','Fury Engine',0,3,1,4,'Each companion action charges the next direct strike: +6/10/15% damage per charge, up to 3; consumed on the next direct strike.'],
  ['sunderingblade','Sundering Blade',0,5,2,4,'Direct hits against enemies with armor or resistance gain 9/15/22.5 percentage points of penetration.'],
- ['bloodwell','Bloodwell',0,6,2,4,'Direct HP damage restores 6/10/15% to the anchor, in addition to native lifesteal.'],
+ ['bloodwell','Bloodwell',0,6,4,7,'Direct HP damage restores 6/10/15% to the anchor, in addition to native lifesteal.'],
  ['redricochet','Crimson Ricochet',0,9,3,5,'Native Ninja Star ricochet gains 24/40/60% damage and 6/10/15 percentage points of penetration.'],
  ['crown','Solar Crown',0,10,1,3,'First action direct strikes gain 36/60/90% damage with both companions alive.'],
- ['pulseengine','Pulse Engine',3,1,2,4,'Companion actions charge the next attack interval: +4.5/7.5/11.25% cadence per charge, up to 3.'],
+ ['pulseengine','Pulse Engine',3,1,2,4,'Each HP-damaging hit on either companion charges the Circle, up to 3. Its next volley after First Strike releases one bonus direct hit worth 6/10/15% of the triggering strike’s HP damage per charge.'],
  ['flurryengine','Flurry Engine',3,5,1,4,'Follow-up strikes gain 3.6/6/9% damage per prior strike in the current action, up to 4.'],
  ['stormrelay','Storm Relay',3,7,1,5,'Companion follow-up strikes charge the next chain-lightning action: +6/10/15% chain damage per charge, up to 3.'],
  ['goldshuriken','Golden Shuriken',3,9,1,6,'Every third HP-damaging direct strike releases a bonus ricochet to the farthest other living enemy, for 15/25/37.5% of the three strikes’ HP damage.'],
@@ -3619,11 +3619,8 @@ const hf92StartBefore=f148ActionStart;
 f148ActionStart=function(u){hf92StartBefore(u);u.hf92StrikeCount=0;u.hf92Lunar=0;u.hf92StormAction=u.hf92Storm||0;u.hf92Storm=0;
  for(const g of u.p261Arcs||[]){if(!HF92_KEYS.has(g.key)||g.anchor===u||!g.members.includes(u)||!p261Own(g.anchor,g.key))continue;
  if(hf93Family(g.key)==='furyengine')hf92Charge(g.anchor,'hf92Fury',3);
- if(hf93Family(g.key)==='pulseengine')hf92Charge(g.anchor,'hf92Pulse',3);
  }
 };
-const hf92NextBefore=f131Next;
-f131Next=function(u,after){const next=hf92NextBefore(u,after),g=p261Own(u,'pulseengine');if(!g||!after||!u.hf92Pulse)return next;const m=1+p261Rate(g)*.15*u.hf92Pulse;u.hf92Pulse=0;return after+Math.max(1,Math.round((next-after)/m));};
 const hf92PenBefore=p242Pen;
 p242Pen=function(u,type=p242Native(u)){return Math.min(.85,hf92PenBefore(u,type)+(u.hf92Pen||0));};
 const hf92DamageBefore=f97Damage;
@@ -3641,6 +3638,7 @@ const hf92MoonBefore=f130MoonRate;
 f130MoonRate=function(u){const g=p261Own(u,'lunarsanctuary');return hf92MoonBefore(u)*(1+p261Rate(g)*.20*(u.hf92Lunar||0));};
 const hf92AfterBefore=p264AfterHit;
 p264AfterHit=function(u,source,lost,kind,old,enemies,events){hf92AfterBefore(u,source,lost,kind,old,enemies,events);if(!(lost>0))return;
+ for(const g of u.p261Arcs||[])if(hf93Family(g.key)==='pulseengine'&&g.anchor!==u&&g.members.includes(u)&&p261Own(g.anchor,g.key))hf92Charge(g.anchor,'hf92Pulse',3);
  for(const g of u.p261Arcs||[])if(hf93Family(g.key)==='lunarsanctuary'&&g.anchor!==u&&g.members.includes(u)&&p261Own(g.anchor,g.key))hf92Charge(g.anchor,'hf92Lunar',4);
  const tide=p261Own(source,'tidalbastion');if(tide&&kind==='splash'&&source.h>0){const a=Math.min(lost*p261Rate(tide)*.5,Math.max(0,source.max*.25-(source.hf92ArmorMade||0)));if(a>0){source.armor+=a;source.hf92ArmorMade=(source.hf92ArmorMade||0)+a;events.push({id:source.id,buff:a,arcane:true});}}
 };
@@ -3657,8 +3655,8 @@ const HF93_BRANCHES=[
  ['redricochet',4,'amethystricochet','Amethyst Ricochet','Native ricochets release reduced splash around their destination.'],
  ['crown',5,'imperialcrown','Imperial Crown','Opening action adds one reduced-strength follow-up strike.'],
  ['crown',4,'cataclysmcrown','Cataclysm Crown','Opening direct strikes also release reduced splash.'],
- ['pulseengine',5,'combustionengine','Combustion Engine','Cadence charges empower the next direct strike.'],
- ['pulseengine',2,'cascadeengine','Cascade Engine','Cadence charges grant additional splash on the next attack action.'],
+ ['pulseengine',5,'combustionengine','Combustion Engine','Each stored charge also empowers the first direct hit of the charged volley by 4.5/7.5/11.25%.'],
+ ['pulseengine',2,'cascadeengine','Cascade Engine','The first damaging strike of a charged volley also splashes nearby enemies for 3.6/6/9% of its HP damage per charge.'],
  ['flurryengine',5,'infernalflurry','Infernal Flurry','Follow-up strikes accumulate armor penetration.'],
  ['flurryengine',2,'emeraldflurry','Emerald Flurry','Follow-up strikes release reduced collateral damage.'],
  ['stormrelay',5,'thunderfirerelay','Thunderfire Relay','Charged chain lightning gains armor penetration.'],
@@ -3687,7 +3685,7 @@ const hf93Own=u=>u?.p261Arcs?.find(g=>HF93_BY_KEY.has(g.key)&&g.anchor===u&&p261
 const hf93Rate=u=>p261Rate(hf93Own(u));
 const hf93Cap=(u,n)=>Math.min(u.max*.25,Math.max(0,n));
 const hf93StartBefore=f148ActionStart;
-f148ActionStart=function(u){hf93StartBefore(u);u.hf93PulseAction=u.hf92Pulse||0;u.hf93SplashPool=u.hf93Stored||0;u.hf93SplashRemaining=u.hf93SplashPool;u.hf93SplashSeen=new Set();u.hf93Stored=0;u.hf93FuryHit=0;u.hf93PenCount=0;u.hf93PenTarget=null;u.hf93RicochetAction=u.hf93Ricochet||0;u.hf93Ricochet=0;};
+f148ActionStart=function(u){hf93StartBefore(u);u.hf93PulseAction=u.f148ActionID>1?(u.hf92Pulse||0):0;if(u.hf93PulseAction)u.hf92Pulse=0;u.f1543PulseFired=false;u.hf93SplashPool=u.hf93Stored||0;u.hf93SplashRemaining=u.hf93SplashPool;u.hf93SplashSeen=new Set();u.hf93Stored=0;u.hf93FuryHit=0;u.hf93PenCount=0;u.hf93PenTarget=null;u.hf93RicochetAction=u.hf93Ricochet||0;u.hf93Ricochet=0;};
 const hf93PenBefore=p242Pen;
 p242Pen=function(u,type=p242Native(u)){return Math.min(.85,hf93PenBefore(u,type)+(u.hf93Pen||0));};
 const hf93DamageBefore=f97Damage;
@@ -3717,7 +3715,6 @@ p264Strike=function(u,v,damage,enemies,hit,extra,support,labels){const g=hf93Own
  u.hf93FuryHit=0;
  if(k==='imperialcrown'&&u.f148ActionID===1&&q===0)hf93Extra(u,v.h>0?v:enemies.find(x=>x.h>0),damage*r*.45,'direct',hit,extra,labels,g);
  if(k==='cataclysmcrown'&&u.f148ActionID===1)hf93Splash(u,v,enemies,damage*r*.3,hit,extra,labels,g);
- if(k==='cascadeengine'&&q===0&&u.hf93PulseAction)hf93Splash(u,v,enemies,damage*r*.12*u.hf93PulseAction,hit,extra,labels,g);
  if(k==='emeraldflurry'&&q>0)hf93Splash(u,v,enemies,damage*r*.10*Math.min(q,4),hit,extra,labels,g);
  if(k==='amethystricochet')for(const e of extra.slice(0,prior).filter(e=>e.shapeCollateral&&e.damage>0)){const x=(v.f148Team||enemies).find(x=>x.id===e.id);if(x)hf93Splash(u,x,enemies,e.damage*r*.35,hit,extra,labels,g);}
  if(k==='emeraldshuriken')for(const e of extra.slice(prior).filter(e=>e.arcane&&e.damage>0)){const x=(v.f148Team||enemies).find(x=>x.id===e.id);if(x)hf93Splash(u,x,enemies,e.damage*r*.35,hit,extra,labels,g);}
@@ -3726,6 +3723,12 @@ p264Strike=function(u,v,damage,enemies,hit,extra,support,labels){const g=hf93Own
 const f1543BloodwellStrike=p264Strike;
 p264Strike=function(u,v,damage,enemies,hit,extra,support,labels){
  f1543BloodwellStrike(u,v,damage,enemies,hit,extra,support,labels);
+ const pulse=p261Own(u,'pulseengine');
+ if(pulse&&damage>0&&u.h>0&&u.hf93PulseAction&&!u.f1543PulseFired&&!u.hf93Bonus){
+  u.f1543PulseFired=true;const r=p261Rate(pulse),charges=u.hf93PulseAction;
+  hf93Extra(u,v.h>0?v:enemies.find(x=>x.h>0),damage*r*.20*charges,'direct',hit,extra,labels,pulse);
+  if(pulse.key==='cascadeengine')hf93Splash(u,v,enemies,damage*r*.12*charges,hit,extra,labels,pulse);
+ }
  const g=p261Own(u,'bloodwell');if(!g||!(damage>0)||u.h<=0||u.hf93Bonus)return;
  const budget=damage*p261Rate(g)*.20,left=p261Heal(u,budget,enemies,support);
  if(g.key==='emberwell'){const target=g.members.slice(1).filter(x=>x.h>0).sort((a,b)=>a.h/a.max-b.h/b.max||a.order-b.order)[0];if(target)p261Heal(target,budget*.5,enemies,support);}
