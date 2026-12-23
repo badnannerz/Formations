@@ -400,3 +400,6 @@ Checks: 69 quick recruit model assertions; portrait 360×792 and landscape 792×
 - Previous development: 8975d252cc71f68fcdb22d592f866b15da796721. Previous public main: e7f9f6b6392a8e9941253be3911ebaff68816169.
 - Web files imported byte-for-byte; Android metadata versionCode 32/versionName 0.15.18. No native APK compiled in this import.
 - Previous source-transfer notes are historical. Preserve both campaign modes and existing saves.
+
+### v0.15.40 — Regional Expedition floors
+Surface and nonfinal floors retain the regional ambience/scenery and regional music (Seedling Grove keeps Expedition overworld; all other regions use their own tracks). Only the last floor uses dungeon visuals and the dungeon track, except Astral Marsh floor 2 uses the Eternal Root track and a dark violet-black dungeon palette, with readable roads and luminous crystals. Outdoor art remaps cavern-wall visuals without changing terrain collision, paths, event seeds or save format.

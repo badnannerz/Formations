@@ -1,0 +1,27 @@
+name: Verify regional Expedition floors v0.15.40
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01540.yml','migration/v01540/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js','web/js/kingdoms-shell.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01540/test-regional-floors.cjs web
+          node migration/v01532/test-astral-world.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01540/test-regional-floors-browser.cjs web

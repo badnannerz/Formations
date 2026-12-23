@@ -378,3 +378,6 @@ Checks: 69 quick recruit model assertions; portrait 360×792 and landscape 792×
 
 # Unified development notes — v0.14.0
 See HANDOFF.md for integration source provenance and testing. Standard Arena and Journey follow .66 Natural Balance Clarity; Kingdoms and Expeditions preserve .94 numbered-army profiles and rules. Preserve mode boundaries and saves. No artificial color matchup damage boosts in either standard Arena or adventure combat. No hero equipment in Kingdoms; equipment belongs in Expeditions. Existing branch docs and mode handoffs remain historical references. Maintain one authoritative development baseline after verified source import.
+
+### v0.15.40 — Regional Expedition floors
+Surface and nonfinal floors retain the regional ambience/scenery and regional music (Seedling Grove keeps Expedition overworld; all other regions use their own tracks). Only the last floor uses dungeon visuals and the dungeon track, except Astral Marsh floor 2 uses the Eternal Root track and a dark violet-black dungeon palette, with readable roads and luminous crystals. Outdoor art remaps cavern-wall visuals without changing terrain collision, paths, event seeds or save format.

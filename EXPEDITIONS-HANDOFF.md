@@ -407,3 +407,6 @@ All 24 route runs (six routes × four seeds) won, so difficulty and urgency are 
 
 ## Next — EXP GO 2
 Make one region compelling: longer meaningful branching routes, boss arrives on countdown expiry, meaningful risk/reward and loss cases, visible boss strengths, more recruit choices and shared shape conversion/frontline controls, meaningful item decisions. Test natural playthroughs rather than expanding to five regions first. EXP GO 3 random routes/events; GO 4 multi-region; GO 5 run progression and polish. Kingdoms GO 28 and 28.1 six-player and pass-and-play remain parked.
+
+### v0.15.40 — Regional Expedition floors
+Surface and nonfinal floors retain the regional ambience/scenery and regional music (Seedling Grove keeps Expedition overworld; all other regions use their own tracks). Only the last floor uses dungeon visuals and the dungeon track, except Astral Marsh floor 2 uses the Eternal Root track and a dark violet-black dungeon palette, with readable roads and luminous crystals. Outdoor art remaps cavern-wall visuals without changing terrain collision, paths, event seeds or save format.

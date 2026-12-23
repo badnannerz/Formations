@@ -70,7 +70,7 @@ window.FormationsKingdoms=Object.freeze({fullscreenAvailable:()=>!document.getEl
 
 // Preserve the built-in audio player, catalogue, sound bus, preferences and files. No second audio player.
 const oldTheme=cabinetTheme137,oldSync=f136Sync;
-const musicFiles={merchant:'kingdoms-arcade-cozy.mp3',pool:'kingdoms-merging-pool.mp3',overworld:'kingdoms-overworld.mp3','exp-overworld':'kingdoms-overworld-new.mp3',dungeon:'kingdoms-dungeon.mp3','astral-marsh':'astral-marsh-hq.mp3'};
+const musicFiles={merchant:'kingdoms-arcade-cozy.mp3',pool:'kingdoms-merging-pool.mp3',overworld:'kingdoms-overworld.mp3','exp-overworld':'kingdoms-overworld-new.mp3',ironroot:'ironroot-mountains-hq.mp3',confluence:'confluence-valley-hq.mp3','eternal-root':'eternal-root-hq.mp3',dungeon:'kingdoms-dungeon.mp3','astral-marsh':'astral-marsh-hq.mp3'};
 const FADE=6,LOCATION_FADE=1.5;let voice=null,incoming=null,retiring=[],musicGain=null,retryAt=0,suspended=null;
 const scoped=()=>!!host||!!window.FormationsExpeditions?.active();
 function trackContext(){if(!host&&window.FormationsExpeditions?.active())return window.FormationsExpeditions.musicContext();if(host?.dataset.mode==='expedition'){try{return frame?.contentWindow?.KingdomsMusicContext?.()||'exp-overworld';}catch(_){return 'exp-overworld';}}if(battle)return 'practice';try{return frame?.contentWindow?.KingdomsMusicContext?.()||'castle';}catch(_){return 'castle';}}
@@ -84,7 +84,7 @@ function newVoice(src,now,context,fade=false,offset=0,fadeDuration=FADE){const m
 function kingdomSync(gesture){const now=performance.now()/1000;if(!av.music||document.hidden){suspended=null;finishMusic();return;}if(musicGain)musicGain.gain.value=.8*av.musicMix/100;const context=trackContext(),src=trackFile(context);if(!src)return;if(gesture)retryAt=0;
  if(voice?.failed){stop(voice);voice=null;}
  if(incoming&&(incoming.failed||incoming.src!==src)){stop(incoming);incoming=null;}
- const base=c=>['overworld','exp-overworld','dungeon','astral-marsh'].includes(c),interlude=c=>['pool','merchant'].includes(c);
+ const base=c=>['overworld','exp-overworld','ironroot','confluence','dungeon','astral-marsh','eternal-root'].includes(c),interlude=c=>['pool','merchant'].includes(c);
  if(voice&&voice.src===src){voice.context=context;if(incoming&&incoming.context!==context)incoming.context=context;}
  if(voice&&voice.src!==src&&now>=retryAt&&!incoming){
   if(interlude(context)&&base(voice.context))suspended={context:voice.context,src:voice.src,time:voice.media.currentTime||0};
