@@ -1,3 +1,9 @@
+# v0.15.42 — Multiplayer dialog stability and soundtrack
+Baseline v0.15.41, main/development commit 20d753eb6c13356c9e4e1d49fe3d7dec24689e0a. Pure Red 6% balance adjustment and regional Expedition floors remain unchanged.
+Recruitment dialogs keep their actual DOM, controls, listeners, selection and scroll when another human acts without changing local state. Actual local changes, battle/round transitions and rematches invalidate stale actions. BATTLE locks in and a lock icon marks the reversible waiting state. Multiplayer Arena music has an independent Confluence Valley default and optional local soundtrack selection. Wire compatibility unchanged (formations-arena-1541); Android versionCode 56. Web/itch release; APK not compiled.
+
+## Previous notes
+
 ## v0.15.36 — Rainbow identity
 
 Rainbow retains matching-shape/evolution wildcard fusion and Refraction retains its special fusion. Directional color merges preserve the recipient’s shape and evolution; consuming a Rainbow resets a color, consuming another color on a Rainbow binds that color. No Rainbow shape addition. Combat uses a deterministic battle-local primary roll, or an enabled non-Rainbow color and +15% attack for Refraction. Expeditions adds portable reset/binding essences, and Kingdoms adds a Prismatic Sanctuary. Journey explains both crafting and fusion.

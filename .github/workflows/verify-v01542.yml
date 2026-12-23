@@ -1,0 +1,24 @@
+name: Verify multiplayer dialog stability v0.15.42
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01542.yml','migration/v01542/**','web/js/22.js','web/js/17.js','web/js/41-formations-standalone-shell.js','web/js/arena-room-v013848.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  multiplayer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01542/test-multiplayer-dialogs-browser.cjs web

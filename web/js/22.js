@@ -60,16 +60,41 @@ function r341Bind(root){
     if(g.phase!=='recruit'||g.humans<2||s<0||s>=g.humans||!p||p.hp<=0||!p.ready||p.auto)return false;
     p.ready=false;return true;
   }return action(g,s,m)};
+  // Snapshot the *local* recruit state after rendering. A remote player can
+  // change standings and ready state without invalidating local modal controls.
+  const localDialogKey=v=>v&&JSON.stringify([v.id,v.round,v.phase,v.me]);
+  let rendered=null;
   const render=f77Render;
   f77Render=function(){const v=current();
     if(press){if(valid(press)){pending=true;return}cleanup();}pending=false;
-    const root=document.querySelector('.f86'),scope=v&&v.id+':'+v.round,scout=root?.querySelector('.f86overlay:has(.p217-scout)');
-    const keep=scout&&v?.phase==='recruit'&&root.dataset.r341Round===scope&&!v.me.auto;
-    if(keep)scout.remove();render();
-    const fresh=document.querySelector('.f86');if(!fresh||!v)return;
-    fresh.dataset.r341Round=scope;
-    if(keep&&!fresh.querySelector('.f86overlay'))fresh.append(scout);
-    if(f77Online()&&v.phase==='recruit'&&v.me.hp>0&&!v.me.auto){const b=fresh.querySelector('[data-command="ready"]');if(b){b.disabled=false;b.textContent=v.me.ready?'🔓 Unlock':'🔒 Lock in';b.setAttribute('aria-pressed',String(!!v.me.ready));b.onclick=()=>f86Send({act:v.me.ready?'unready':'ready'});}}
+    const root=document.querySelector('.f86'),scope=v&&v.id+':'+v.round,overlay=root?.querySelector(':scope > .f86overlay');
+    const session=f77,sameRound=overlay&&v?.phase==='recruit'&&root.dataset.r341Round===scope&&!v.me.auto;
+    const scout=overlay?.querySelector('.p217-scout');
+    const stableLocal=sameRound&&f77Online()&&rendered?.session===session&&rendered.key===localDialogKey(v);
+    const keep=sameRound&&(scout||stableLocal);
+    // Move the existing dialog instead of rebuilding its HTML: keep selected
+    // fusion choices, search/filter values, scroll, listeners, and focus.
+    let focus,selection,scrolls,parking;
+    if(keep){
+      focus=overlay.contains(document.activeElement)?document.activeElement:null;
+      if(focus&&typeof focus.selectionStart==='number')selection=[focus.selectionStart,focus.selectionEnd,focus.selectionDirection];
+      scrolls=[overlay,...overlay.querySelectorAll('*')].filter(n=>n.scrollTop||n.scrollLeft).map(n=>[n,n.scrollTop,n.scrollLeft]);
+      // moveBefore preserves focus, selection and keyboard when both parents
+      // are connected. Older browsers restore focus/scroll after reattachment.
+      if(typeof document.body.moveBefore==='function'){parking=document.createElement('div');parking.style.display='contents';document.body.append(parking);parking.moveBefore(overlay,null);}else overlay.remove();
+    }
+    try{render();}catch(err){parking?.remove();throw err;}
+    const live=current(),fresh=document.querySelector('.f86');
+    if(!fresh||!live){parking?.remove();rendered=null;return;}
+    fresh.dataset.r341Round=live.id+':'+live.round;
+    rendered={session:f77,key:localDialogKey(live)};
+    if(keep&&f77===session&&live.phase==='recruit'&&live.id===v.id&&live.round===v.round&&!fresh.querySelector('.f86overlay')){
+      if(parking)fresh.moveBefore(overlay,null);else fresh.append(overlay);
+      if(focus?.isConnected&&document.activeElement!==focus){try{focus.focus({preventScroll:true});if(selection)focus.setSelectionRange(...selection);}catch(_){}}
+      for(const [n,y,x] of scrolls){n.scrollTop=y;n.scrollLeft=x;}
+    }
+    parking?.remove();
+    if(f77Online()&&live.phase==='recruit'&&live.me.hp>0&&!live.me.auto){const b=fresh.querySelector('[data-command="ready"]');if(b){const locked=!!live.me.ready;b.disabled=false;b.textContent=locked?'🔒 BATTLE':'BATTLE';b.title=locked?'Locked in · tap to unlock':'Lock in for battle';b.setAttribute('aria-label',locked?'Battle locked · tap to unlock':'Battle · lock in');b.setAttribute('aria-pressed',String(locked));b.onclick=()=>f86Send({act:f86View().me.ready?'unready':'ready'});}}
   };
 })();
 
