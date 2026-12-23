@@ -1,6 +1,8 @@
 # v0.15.46 — Aura Scaling
 
 Moon aura strength 8/14/20% by evolution (previously 8/12/16%). Normal unchanged, additive living donor coverage and 50% cap retained. Triangle aura becomes 8/16/24% (previously 10/15/20%), 40% cap and personal 20/30/40% retained. Speed no longer applies an additional legacy 5% Triangle aura, so the displayed aura matches all modes. Native aura and guide updated; tests span Arena, Speed and Expeditions. VersionCode 60; existing room resume data retained.
+Room lobby now reuses the Grove presentation for host waiting and guest joining. Player name defaults to Player, not Pilgrim; the name field is visible and saved immediately on room creation or join. Save name no longer calls removed ROOTED cabinet functions. Phone-size browser test creates and joins rooms with typed names, checks Grove and Back UI, and repeats host/guest recovery.
+Crimson Surge is now Hidden, independent of a visible family. No public blueprint or undiscovered name; Arc draws the Red Bolt with clues for Pentagon and Star, with existing discovery records preserved. Browser tests cover 64 recipes including the seeded Crimson Surge clue draw.
 
 # v0.15.45 — Support Specialist
 

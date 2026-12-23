@@ -29,11 +29,11 @@ const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http:
   roomLoadPeer74=async()=>Peer;
  },nonce);}
  for(const p of [host,guest,intruder])await boot(p);
- await host.evaluate(()=>{friendMenu52();roomStart74('host')});
+ await host.evaluate(()=>friendMenu52());assert.equal(await host.locator('#cabinetName65').inputValue(),'Player');await host.locator('#cabinetName65').fill('Stephen');await host.locator('#roomHost74').click();
  await host.locator('#a48-start:enabled').waitFor({timeout:10000});
- const code=await host.locator('#roomCode74').inputValue();
- await guest.evaluate(code=>{friendMenu52();roomInput74=code;document.querySelector('#roomInput74').value=code;roomStart74('guest')},code);
- await host.getByText('2/4 human players connected').waitFor({timeout:10000});
+ assert(await host.locator('.f15-mp').isVisible());assert(await host.locator('text=Host · Stephen').isVisible());assert(await host.locator('#formations-mp-back').isVisible());const code=await host.locator('#roomCode74').inputValue();
+ await guest.evaluate(()=>friendMenu52());await guest.locator('#cabinetName65').fill('Friend Test');await guest.locator('#cabinetSaveName65').click();assert.equal(await guest.locator('#cabinetName65').inputValue(),'Friend Test');await guest.locator('#roomInput74').fill(code);await guest.locator('#roomJoin74').click();
+ await host.getByText('2/4 human players connected').waitFor({timeout:10000});assert(await host.getByText('Player 2 · Friend Test').isVisible());assert(await guest.locator('.f15-mp').isVisible());
  await host.locator('#a48-start').click();
  await guest.locator('[data-command="ready"]').waitFor({timeout:10000});
  await host.evaluate(()=>{for(const p of f77.g.p){if(p.architect06&&!p.architect06.chosen)p.architect06.chosen=p.architect06.offers[0];p.gold=40;}f77Send();f77Render()});

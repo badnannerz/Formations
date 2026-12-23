@@ -42,7 +42,7 @@ const out=await page.evaluate(()=>{
  const bad=game(),p=bad.p[0];p.gold=2;ensure(!A.choices(p,3,bad.round).length,'insufficient gold');p.gold=3;p.board=Array.from({length:p219Capacity(p)},()=>make(bad,1,0));ensure(!A.choices(p,3,bad.round).length,'full army');p.board=[];p.ready=true;ensure(!A.choices(p,3,bad.round).length,'ready');p.ready=false;
  // Test actual player-facing entry point: render a real solo arena, buy a known
  // seeded hidden draw through the on-screen Arc button, then reopen it.
- const g=game(),v=g.p[0],hiddenIndex=pool.findIndex(d=>HF94_KEYS.has(d.key)),d=pool[hiddenIndex],r=all.find(x=>x[0]===d.key);
+ const g=game(),v=g.p[0],hiddenIndex=pool.findIndex(d=>d.key==='crimsonsurge'&&HF94_KEYS.has(d.key)),d=pool[hiddenIndex],r=all.find(x=>x[0]===d.key);
  g.seed=seedFor(pool.length,hiddenIndex);v.shop=[make(g,d.companions[0],0),make(g,Array.from({length:10},(_,i)=>i+1).find(s=>s!==d.corners&&!d.companions.includes(s)),0)];
  f77={mode:'cpu',side:0,g,selected:-1,playSpeed:0,animId:null};f77Render();
  return {tiers,draws,hidden,visible,hiddenName:d.name,hiddenKey:d.key};

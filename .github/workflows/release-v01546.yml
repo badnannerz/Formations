@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           root=Path('web')
           sw=(root/'sw.js').read_text()
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='09e0a4e94748f9cc56b901ba007e2c2160f14834fbb6f56cfcf20a114cba3a30'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='f1d989471b30a182bba292c71b115531cd3eaa3cf5c265053d230ccf4eed68b4'
           assert 'Formations v0.15.46</title>' in (root/'index.html').read_text()
           assert 'formations-offline-v0.15.46' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
@@ -94,5 +94,5 @@ jobs:
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.15.46" --jq .object.sha)" = "$GITHUB_SHA"
             gh release upload v0.15.46 ./* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create v0.15.46 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.46 — Aura Scaling' --notes 'Moon aura 8/14/20%; Triangle aura 8/16/24%. Personal Empower unchanged; additive coverage and caps retained.'
+            gh release create v0.15.46 ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.46 — Aura Scaling' --notes 'Moon aura 8/14/20%; Triangle aura 8/16/24%. Personal Empower unchanged; additive coverage and caps retained. Multiplayer Grove presentation restored and player name saved correctly. Crimson Surge now classified Hidden.'
           fi
