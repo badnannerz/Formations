@@ -1,3 +1,7 @@
+## v0.15.37 — Expedition occupied-tile interaction
+
+Hero and occupied-tile taps share one route. An available discovery is opened before camera centering; passive, empty and consumed tiles center and re-enable follow. Interaction leaves manual pan/zoom in place. Movement, combat and gesture locks are unchanged. Seedling Grove now has Normal enemies through its surface and first two dungeon floors, including all reinforcements. Gold begins on the final floor; Platinum is reserved for later regions. Existing party evolutions and loot remain available.
+
 ## v0.15.36 — Rainbow identity
 
 Rainbow retains matching-shape/evolution wildcard fusion and Refraction retains its special fusion. Directional color merges preserve the recipient’s shape and evolution; consuming a Rainbow resets a color, consuming another color on a Rainbow binds that color. No Rainbow shape addition. Combat uses a deterministic battle-local primary roll, or an enabled non-Rainbow color and +15% attack for Refraction. Expeditions adds portable reset/binding essences, and Kingdoms adds a Prismatic Sanctuary. Journey explains both crafting and fusion.

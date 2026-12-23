@@ -5,16 +5,16 @@ const s=JSON.parse(source.split('window.KingdomsCampaignDocument=')[1].trim().sl
 const block=s.slice(s.indexOf('let cameraEpoch=0'),s.indexOf(' function line(path)'));
 const centerBlock=s.slice(s.indexOf('function center(enableFollow=false)'),s.indexOf(' function render(){const w=getState().world;if(w.view'));
 assert(block.includes('mountExpeditionGestures'));
-function fixture({left=100,top=100,x=250,y=265,reduced=false,width=300,height=300,exp=true}={}){
- let scale=52,position={x,y},frame=0,frames=[],events={},heldTimer=false,heroEvents={};
+function fixture({left=100,top=100,x=250,y=265,reduced=false,width=300,height=300,exp=true,actionable=false}={}){
+ let interactions=0,scale=52,position={x,y},frame=0,frames=[],events={},heldTimer=false,heroEvents={};
  const scroll={clientWidth:width,clientHeight:height,scrollLeft:left,scrollTop:top,style:{},get scrollWidth(){return scale*20},get scrollHeight(){return scale*20},getBoundingClientRect(){return {left:0,top:0,width,height}},addEventListener(k,fn){(events[k]??=[]).push(fn)}};
  const grid={get clientWidth(){return scale*20},get clientHeight(){return scale*20},style:{setProperty(k,v){assert.equal(k,'--tile-size');scale=parseFloat(v)}},getBoundingClientRect(){return {left:-scroll.scrollLeft,top:-scroll.scrollTop}},setAttribute(){}};
  const avatar={style:{},addEventListener:(k,fn)=>{heroEvents[k]=fn;}};
- const ctx={avatar,camera:(x,y)=>{scroll.scrollLeft=x*scale/64-width/2;scroll.scrollTop=y*scale/64-height/2;},root:{ExpeditionWorldMode:exp?{}:null},scroll,grid,$:()=>({hidden:false}),pt:()=>[position.x/scale*64,position.y/scale*64],getState:()=>({world:{pos:1,expanded:false}}),W:{W:20,regionRows:()=>20},size:64,matchMedia:()=>({matches:reduced}),requestAnimationFrame:cb=>{frames.push(cb)},locked:()=>false,moving:false,stop:false,hold:null,held:false,clearTimeout(){heldTimer=true}};
+ const ctx={avatar,camera:(x,y)=>{scroll.scrollLeft=x*scale/64-width/2;scroll.scrollTop=y*scale/64-height/2;},root:{ExpeditionWorldMode:exp?{interactHere(i){assert.equal(i,1);if(!actionable)return false;interactions++;return true;}}:null},scroll,grid,$:()=>({hidden:false}),pt:()=>[position.x/scale*64,position.y/scale*64],getState:()=>({world:{pos:1,expanded:false}}),W:{W:20,regionRows:()=>20},size:64,matchMedia:()=>({matches:reduced}),requestAnimationFrame:cb=>{frames.push(cb)},locked:()=>false,moving:false,stop:false,hold:null,held:false,chosen:null,clearTimeout(){heldTimer=true}};
  vm.createContext(ctx);vm.runInContext(block+centerBlock,ctx);
  async function animate(p){let n=0;while(frames.length){const cb=frames.shift();frame+=50;cb(frame);if(++n>30)throw Error('camera animation did not settle');}await p;return n;}
  function fire(k,touches=[],extra={}){const e={touches,cancelable:true,preventDefault(){this.prevented=true;},stopImmediatePropagation(){this.stopped=true;},...extra};for(const fn of events[k]||[])fn(e);return e;}
- return {ctx,scroll,grid,events,avatar,tapHero:()=>heroEvents.click({stopPropagation(){}}),fire,animate,frames,get scale(){return scale},get canceledHold(){return heldTimer},position};
+ return {ctx,scroll,grid,events,avatar,tapHero:()=>heroEvents.click({stopPropagation(){}}),fire,animate,frames,get scale(){return scale},get canceledHold(){return heldTimer},get interactions(){return interactions},set actionable(v){actionable=v},position};
 }
 const touch=(x,y)=>({clientX:x,clientY:y});
 (async()=>{
@@ -30,6 +30,7 @@ const touch=(x,y)=>({clientX:x,clientY:y});
  f.position.x=750;await f.ctx.followHero();assert.equal(f.scroll.scrollLeft,600,'next turn follows again');
  f=fixture({x:390,y:265});f.ctx.mountExpeditionGestures();const pendingDrag=f.ctx.followHero();f.fire('touchstart',[touch(50,70)]);f.fire('touchmove',[touch(80,70)]);const partial=f.scroll.scrollLeft;await f.animate(pendingDrag);assert.equal(f.scroll.scrollLeft,partial,'real pan cancels pending animation');f.fire('touchend',[]);
  f=fixture({x:390,y:265,reduced:true});f.ctx.mountExpeditionGestures();f.fire('touchstart',[touch(50,70)]);f.fire('touchmove',[touch(52,71)]);f.fire('touchend',[]);await f.ctx.followHero();assert.equal(f.scroll.scrollLeft,240,'small tap jitter does not disable follow');
+ f=fixture({x:390,y:265,reduced:true,actionable:true});f.ctx.mountExpeditionGestures();f.fire('touchstart',[touch(50,70)]);f.fire('touchmove',[touch(80,70)]);f.fire('touchend',[]);const before=f.scroll.scrollLeft;f.tapHero();assert.equal(f.interactions,1,'hero tap activates occupied tile');assert.equal(f.scroll.scrollLeft,before,'interaction does not recenter');assert.equal(vm.runInContext('autoFollow',f.ctx),false);f.ctx.tapExpeditionCurrent();assert.equal(f.interactions,2,'tile and hero share interaction route');f.actionable=false;f.tapHero();assert.equal(f.scroll.scrollLeft,240);assert.equal(vm.runInContext('autoFollow',f.ctx),true,'empty or consumed site restores ordinary hero recenter');
  console.log('PASS central dead zone, eased per-axis pan, clamping, reduced motion, manual cancellation, Kingdoms isolation');
  f=fixture();f.ctx.mountExpeditionGestures();assert.equal(f.scroll.style.touchAction,'none');
  f.fire('touchstart',[touch(50,120)]);f.fire('touchend',[]);assert(!f.fire('click').prevented,'plain tap still reaches tile');
@@ -41,7 +42,7 @@ const touch=(x,y)=>({clientX:x,clientY:y});
  f.fire('keydown',[],{key:'+'});assert(f.scale>32,'keyboard zoom fallback');
  f.fire('wheel',[],{ctrlKey:true,deltaY:-30,clientX:150,clientY:150});assert(f.scale>32,'trackpad wheel zoom fallback');
  assert(s.includes("if(root.ExpeditionWorldMode){const tools=zoom.closest('.k15-map-tools');if(tools)tools.remove()"));
- assert(s.includes("avatar.addEventListener('click'")&&s.includes("e.stopPropagation();center(true);"));
+ assert(s.includes("avatar.addEventListener('click'")&&s.includes("tapExpeditionCurrent();"));
  assert.equal(vm.runInContext('autoFollow',f.ctx),false,'real zoom selects sticky manual mode');
  f.tapHero();assert.equal(vm.runInContext('autoFollow',f.ctx),true);f.fire('wheel',[],{deltaY:30});assert.equal(vm.runInContext('autoFollow',f.ctx),false,'native wheel pan disables follow');
  f.tapHero();f.fire('keydown',[],{key:'-'});assert.equal(vm.runInContext('autoFollow',f.ctx),false,'keyboard zoom disables follow');
