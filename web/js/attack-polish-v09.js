@@ -57,9 +57,16 @@
    if(damage>0){node('circle',{r:pt.r*.85,class:kind==='direct'?'f13-impact':'f20-splash-impact',fill:'none',stroke:color,'stroke-width':2.4,'stroke-dasharray':kind==='direct'?'none':'3 3'},g);const ring=node('circle',{r:pt.r*.35,fill:'none',stroke:color,'stroke-width':1.6},g);node('animate',{attributeName:'r',from:pt.r*.35,to:pt.r*1.20,begin:at+'ms',dur:Math.max(15,ms-at)+'ms',fill:'freeze'},ring);for(let i=0;i<5;i++){const q=i*2*Math.PI/5;node('circle',{cx:Math.cos(q)*pt.r*.9,cy:Math.sin(q)*pt.r*.9,r:1.8,fill:color,stroke:'#fff2d5','stroke-width':.4},g);}}
    else node('path',{d:'M0 -'+pt.r+' L'+pt.r*.75+' -'+pt.r*.6+' V0 Q0 '+pt.r*1.3+' -'+pt.r*.75+' 0 V-'+pt.r*.6+'Z',class:'f13-block-contact',fill:'none','stroke-width':2},g);
   }
-  const multi=(e.strikeCount||1)>1,flight=opts?opts.flight:ms*.68,scale=multi?1.30:p.c===4||p.c===8?1.72:1.55;
+  const opening=(e.shapeFX||[]).find(z=>z.kind==='rush'&&z.rate>0),multi=(e.strikeCount||1)>1,flight=opts?opts.flight:ms*.68,scale=(multi?1.30:p.c===4||p.c===8?1.72:1.55)*(opening?1.25:1);
   travel(s,t,p.c,'direct',0,flight,scale);contact(t,e.damage,'direct',flight);
   const markers=e.shapeFX||[];
+  // A distinct warm-white burst on the source and impact, per recorded opening strike.
+  if(opening){
+   const first=node('g',{class:'f1539-first-strike',opacity:0});
+   for(const [pos,start] of [[s,0],[t,flight]]){const ring=node('circle',{cx:pos.x,cy:pos.y,r:pos.r*.55,fill:'none',stroke:'#fff2b4','stroke-width':3,opacity:0},first);node('animate',{attributeName:'opacity',values:'0;.95;0',begin:start+'ms',dur:Math.max(50,ms-start)+'ms',fill:'freeze'},ring);node('animate',{attributeName:'r',from:pos.r*.55,to:pos.r*1.45,begin:start+'ms',dur:Math.max(50,ms-start)+'ms',fill:'freeze'},ring);}
+   first.setAttribute('opacity','1');
+  }
+
   if(markers.some(z=>z.kind==='flurry')){const g=node('g',{class:'f133-flurry',transform:`translate(${s.x} ${s.y})`,opacity:0});for(let k=-1;k<=1;k++)node('path',{d:`M${-s.r*.7+k*5} ${-s.r} l5 -5 l5 5`,fill:'none',stroke:'#ffd89d','stroke-width':2,'stroke-linecap':'round'},g);node('animate',{attributeName:'opacity',values:'0;1;0',dur:Math.max(60,flight)+'ms',fill:'freeze'},g);}
 
   if(markers.some(z=>z.kind==='rush')&&!e.strikeIndex){const g=node('g',{class:'f132-rush',opacity:0});const ux=dx/(len||1),uy=dy/(len||1);for(let k=-1;k<=1;k++){const X=s.x-uy*k*5,Y=s.y+ux*k*5;node('path',{d:`M${X-ux*22} ${Y-uy*22} L${X+ux*3} ${Y+uy*3}`,fill:'none',stroke:color,'stroke-width':k?1.8:3,'stroke-linecap':'round'},g);}node('animate',{attributeName:'opacity',values:'0;.9;0',dur:Math.max(60,flight)+'ms',fill:'freeze'},g);}

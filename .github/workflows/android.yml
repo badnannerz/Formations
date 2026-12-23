@@ -1,4 +1,4 @@
-name: Build Formations Android v0.15.38
+name: Build Formations Android v0.15.39
 on:
   workflow_dispatch:
 permissions:
@@ -49,25 +49,25 @@ jobs:
       - name: Validate packaged assets and APK signature
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.15.38-debug.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.15.38-debug.apk
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.15.38-debug.apk | tee /tmp/formations-badging.txt
-          grep -q "versionCode='52' versionName='0.15.38'" /tmp/formations-badging.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Formations-v0.15.39-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose output/Formations-v0.15.39-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/Formations-v0.15.39-debug.apk | tee /tmp/formations-badging.txt
+          grep -q "versionCode='53' versionName='0.15.39'" /tmp/formations-badging.txt
           python3 - <<'PY'
           import zipfile
           from pathlib import Path
-          with zipfile.ZipFile('output/Formations-v0.15.38-debug.apk') as z:
+          with zipfile.ZipFile('output/Formations-v0.15.39-debug.apk') as z:
               for f in Path('www').rglob('*'):
                   if f.is_file():
                       assert z.read('assets/public/'+f.relative_to('www').as_posix())==f.read_bytes(), f
-              assert b'Formations v0.15.38</title>' in z.read('assets/public/index.html')
-              assert b"'r315-ver','v0.15.38'" in z.read('assets/public/js/18.js')
+              assert b'Formations v0.15.39</title>' in z.read('assets/public/index.html')
+              assert b"'r315-ver','v0.15.39'" in z.read('assets/public/js/18.js')
               assert z.testzip() is None
           PY
-          sha256sum output/Formations-v0.15.38-debug.apk > output/SHA256SUMS-android.txt
+          sha256sum output/Formations-v0.15.39-debug.apk > output/SHA256SUMS-android.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.38-debug
+          name: Formations-v0.15.39-debug
           path: mobile/output/*
           if-no-files-found: error
       - name: Publish test-only prerelease
@@ -75,8 +75,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.15.38-android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v0.15.38-android output/* --clobber --repo "$GITHUB_REPOSITORY"
+          if gh release view v0.15.39-android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v0.15.39-android output/* --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v0.15.38-android output/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.38 Android test build' --notes 'Debug-signed sideload APK for device testing only. Not a Google Play release. Bundled offline gameplay. Export progress before uninstalling or replacing a debug build signed with a different key.'
+            gh release create v0.15.39-android output/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Formations v0.15.39 Android test build' --notes 'Debug-signed sideload APK for device testing only. Not a Google Play release. Bundled offline gameplay. Export progress before uninstalling or replacing a debug build signed with a different key.'
           fi
