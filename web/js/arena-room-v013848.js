@@ -1,7 +1,7 @@
 /* Four-human Arena rooms. Host owns simulation; each connection owns one seat. */
 (()=>{
 'use strict';
-const wire='formations-arena-1550',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
+const wire='formations-arena-1551',oldMenu=friendMenu52,oldStart=roomStart74,oldReady=p285Ready,oldSend=friendSend52,oldState=f77Send,oldResolve=f77Resolve,oldGame=f77Start,oldStop=f77Stop,oldDisconnect=friendDisconnect52;
 const active=()=>friend52?.arena48===true?friend52:null;
 const peers=n=>[...n.links.values()].filter(x=>x.open&&x.hello&&!x.watch);
 const watchers=n=>[...n.links.values()].filter(x=>x.open&&x.hello&&x.watch);
@@ -11,7 +11,7 @@ const validName=x=>typeof x==='string'?x.trim().slice(0,24)||'Friend':'Friend';
 const roomId=c=>wire+'-'+c.toLowerCase();
 let intentRules=null,resumeIntent=null;
 const saveKey='formations:arena-resume:1543',token=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
-function loadResume(){try{const x=JSON.parse(localStorage.getItem(saveKey));if([wire,'formations-arena-1549','formations-arena-1548','formations-arena-1547','formations-arena-1546','formations-arena-1545','formations-arena-1544','formations-arena-1543'].includes(x?.wire)&&roomCode74(x.code)===x.code&&['host','guest','spectator'].includes(x.role))return x;}catch{}return null;}
+function loadResume(){try{const x=JSON.parse(localStorage.getItem(saveKey));if([wire,'formations-arena-1550','formations-arena-1549','formations-arena-1548','formations-arena-1547','formations-arena-1546','formations-arena-1545','formations-arena-1544','formations-arena-1543'].includes(x?.wire)&&roomCode74(x.code)===x.code&&['host','guest','spectator'].includes(x.role))return x;}catch{}return null;}
 function clearResume(){try{localStorage.removeItem(saveKey)}catch{}}
 function saveResume(n){if(!n.code74)return;try{
  const x={wire,code:n.code74,role:n.role,token:n.token,rules:n.rules,roster:n.roster,seats:n.seats,allowSpectators:n.allowSpectators};
