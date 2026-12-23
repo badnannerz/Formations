@@ -1,3 +1,7 @@
+# v0.15.47 — Prism
+
+Prism permanent recolor targets only primaries for 1/2/3g by grade and secondaries for 2/4/6g, existing Tier 3 secondary/Gold and Tier 5 Platinum gates. Support destinations removed; Dispersion retains temporary support recolor. VersionCode 61 and previous room resume compatibility.
+
 # v0.15.46 — Aura Scaling
 
 Moon aura strength 8/14/20% by evolution (previously 8/12/16%). Normal unchanged, additive living donor coverage and 50% cap retained. Triangle aura becomes 8/16/24% (previously 10/15/20%), 40% cap and personal 20/30/40% retained. Speed no longer applies an additional legacy 5% Triangle aura, so the displayed aura matches all modes. Native aura and guide updated; tests span Arena, Speed and Expeditions. VersionCode 60; existing room resume data retained.
