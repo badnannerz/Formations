@@ -1,0 +1,8 @@
+const {ctx}=require('../v01534/native-harness.cjs'),assert=require('node:assert/strict'),C=ctx.FormationsKingdomsCombat;
+const pad=a=>[...a,...Array(10-a.length).fill(null)],u=(shape,flipped=false)=>({shape,color:'Blue',count:1,fusionGrade:1,flipped});
+function sample(a,b,flip,openingSide,who=1){
+ const s=C.create(pad([u(a,who===0&&flip)]),pad([u(b,who===1&&flip)]),42,{expeditionParty:true,expeditionPartySize:3,expeditionEnemyFormation:true,expeditionFusion:true,playerFirst:true,openingSide});try{let p=s.step(),first=p.frames[0],hits=[];for(let i=0;i<10&&!p.done;i++){for(const f of p.frames){for(const x of f.b.flat())if(x.id===9900000+who*100)assert.equal(x.expeditionEnemyFlip===true,flip);if(f.event?.kind==='attack')hits.push(f.event);}p=s.step();}return {unit:first.b[who][0],hits};}finally{s.close();}}
+const normal=sample(10,4,false,1),diamond=sample(10,4,true,1),plain=sample(2,5,false,0),shield=sample(2,5,true,0),mirrored=sample(4,10,true,0,0);
+const direct=(s,side)=>s.hits.find(x=>x.side===side).damage;
+assert(diamond.unit.expeditionEnemyFlip);assert(!normal.unit.expeditionEnemyFlip);assert.equal(C.label(diamond.unit),'Blue Diamond');assert.equal(C.label(shield.unit),'Blue Shield');assert(diamond.unit.penetration>normal.unit.penetration);assert(shield.unit.armorRating>plain.unit.armorRating);assert(direct(diamond,1)>direct(normal,1));assert(direct(shield,0)<direct(plain,0));assert(mirrored.unit.expeditionEnemyFlip);
+console.log('PASS exact explicit alternate art and identity both sides, actual even outgoing attack '+direct(normal,1)+' → '+direct(diamond,1)+', odd incoming '+direct(plain,0)+' → '+direct(shield,0)+', native penetration/armor changes and persistent frame flags.');

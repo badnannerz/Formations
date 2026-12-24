@@ -1,0 +1,25 @@
+name: Verify Expedition Flip v0.15.55
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01555.yml','migration/v01555/**','web/js/engine.js','web/js/battle-flow-v108.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01555/test-expedition-flip-native.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01555/test-expedition-flip-browser.cjs web
