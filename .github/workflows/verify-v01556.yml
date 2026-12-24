@@ -1,0 +1,25 @@
+name: Verify Expedition Trim v0.15.56
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01556.yml','migration/v01556/**','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01556/test-trim-native.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01556/test-trim-browser.cjs web
