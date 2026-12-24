@@ -1,0 +1,25 @@
+name: Verify Triangle Stock v0.15.57
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01557.yml','migration/v01557/**','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01557/test-triangle-stock.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01557/test-triangle-stock-browser.cjs web
