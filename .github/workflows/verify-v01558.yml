@@ -1,0 +1,20 @@
+name: Verify Rare Square v0.15.58
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01558.yml','migration/v01558/**','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  patrols:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node migration/v01558/test-rare-square.cjs web
+          node migration/v01557/test-triangle-stock.cjs web

@@ -1,3 +1,6 @@
+# v0.15.58 — Rare Square
+Baseline v0.15.57 main cd9c598deb286ab4573ef4d9b3b2c650efc9f558. Seedling Grove second descent now rolls a 6% chance for Square leaders on ordinary patrols, replacing Triangle outcomes in the same random roll. Treasure guards, Arcane rules, guardian, other floors and final dungeon evolution rules unchanged; all enemies remain Normal before depth 3. Android versionCode 72, multiplayer wire unchanged. ZIP Formations-v0.15.58-Rare-Square.zip.
+
 # v0.15.57 — Triangle Stock
 Baseline v0.15.56 main 8f0826a27fab9241b76b0b6b7d89732e21499638. Grove merchants no longer offer Triangle fusion elements; Ironroot and later regions retain standard regular and greater Triangle stock/prices. This is a post-stock filter, so prior purchases/index keys and existing inventory remain unchanged; first-area enemy and treasure loot, Circle/Moon stock and shape shards unaffected. Existing save shop views and stale purchase keys enforce the same rule. Native tests across four regions and legacy shop fixtures passed, plus actual mobile existing-save Grove merchant and Ironroot normal 33g purchase. Android versionCode 71, APK not compiled; multiplayer wire unchanged. ZIP Formations-v0.15.57-Triangle-Stock.zip.
 
