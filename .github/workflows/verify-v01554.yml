@@ -1,0 +1,27 @@
+name: Verify Expedition Paths v0.15.54
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01554.yml','migration/v01554/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01554/test-map-variety.cjs web
+          node migration/v01532/test-astral-world.cjs web
+          node migration/v01533/test-keyed-vaults.cjs web
+          node migration/v01533/test-grand-browser.cjs web
