@@ -602,3 +602,7 @@ Flee exposes Retreat back/Flee forward/Cancel only against a straight adjacent o
 
 ### v0.15.94 — Equipment reward action and full recovery starter
 Gear acquisition cards offer Equip now in place, with current party slot replacement and affinity details; old gear stays owned. Merchant purchase opens same card then returns to shop. No extra turn or fee; transactional commit respects Unarmed. New runs receive one field-only Full Recovery Potion replacing the starting ordinary healing potion; fully revives and heals the entire party, consumes once, no later drops/merchant stock and no grant on existing saves. Ordinary Healing Potion remains +40% and unchanged.
+
+
+### v0.15.95 — Real backward retreat landing
+Flee now always physically relocates to a legal open neighboring tile (safe-first, opposite enemy when safe) or an explicitly chosen valid forward landing. If only an exposed back tile exists, the chooser warns adjacent patrols may ambush; if neither direction is legal, Flee is disabled with a clear reason. No rewards/healing, original pursuit pause and existing ambush/retreat rules retained. Works on existing saved maps.
