@@ -1,3 +1,6 @@
+## v0.15.79 — Patrol density, fusion and Crown Crest
+Ordinary initial patrols 873→436 across 192 seeded floors (49.94%); 323 mandatory guards/bosses unchanged, all other event IDs stable. Ordinary reinforcement cadence 20 actual spent turns, cap four surface / three Astral surface / two depth; original ten-turn Alpha/ritual checks retained. Existing explored floors preserve their placed enemies; unvisited and future floors thin. Normal fusion drops restored to 5%, evolved odds unchanged. Crown Crest keeps trianglecrest ID, existing rolled attack but now applies to Triangle and Pentagon. Package as verified Actions backup rather than retry denied Release endpoint.
+
 ## v0.15.78 — Persistent Expedition merchants
 Merchants no longer disappear on closing. Existing consumed marker migrated without touching stock keys or purchase counts. All goods retain finite initial stock and sold-out UI; revisit and reload do not restock. Actual mobile legacy save resumed, walked away and back, bought all 28 remaining stocked items, and reloaded sold-out shop. Updated relocated-patrol ritual fixture to use real positions.
 

@@ -1,0 +1,47 @@
+name: Verify Patrol Density v0.15.79
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01579.yml','migration/v01579/**','migration/v01577/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01523/test-arcane-scrolls.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          node migration/v01579/test-patrol-density.cjs web
+          node migration/v01579/test-crown-crest.cjs web
+          node migration/v01565/test-fusion-economy.cjs web
+          node migration/v01577/test-safe-entrances.cjs web
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          node migration/v01575/test-support-gear.cjs web
+          node migration/v01574/test-mastery.cjs web
+          node migration/v01573/test-scroll-random.cjs web
+          node migration/v01572/test-black-hole.cjs web
+          node migration/v01571/test-field-gear.cjs web
+          node migration/v01570/test-ritual.cjs web
+          node migration/v01569/test-alphas.cjs web
+          node migration/v01568/test-love.cjs web
+          node migration/v01568/test-love-chain.cjs web
+          node migration/v01566/test-veil.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01579/test-patrol-density-browser.cjs web
+          node migration/v01578/test-persistent-shop-browser.cjs web
+          node migration/v01577/test-safe-entrances-browser.cjs web
