@@ -18,7 +18,7 @@ vm.runInContext('create(army,army,123,{expeditionParty:true,expeditionArcaneKeys
 console.log('PASS real Arcane catalogue ('+recipes.length+' recipes), native matching gate, locked vs learned, player-only battle wiring, enemy & Arena unrestricted');
 const rng=between(world,'const rng=','// The inherited world');
 const helpers=between(world,'const arcRecipes=','function scrollPanel(');
-const stock=between(world,'function loveRare(','function loveCandidates(')+between(world,'function shopStock(','let shopVisit=');
+const stock=between(world,'function loveRare(','function loveCandidates(')+between(world,'function shopStock(','function shopPanel(');
 const loot=between(world,'function grantLoot(','function fusionLabel(');
 const primary=['Red','Yellow','Blue'],secondary=['Orange','Green','Purple'];
 const first=20,events={};const state={seed:123,region:0,world:{pos:20},arcaneScrolls:[],used:[],gold:100,shopBought:{},descentV:1,items:[],essence:{}};

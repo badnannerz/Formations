@@ -1,3 +1,6 @@
+## v0.15.78 — Persistent Expedition merchants
+Merchants no longer disappear on closing. Existing consumed marker migrated without touching stock keys or purchase counts. All goods retain finite initial stock and sold-out UI; revisit and reload do not restock. Actual mobile legacy save resumed, walked away and back, bought all 28 remaining stocked items, and reloaded sold-out shop. Updated relocated-patrol ritual fixture to use real positions.
+
 ## v0.15.77 — Safe Expedition entrances
 Each entrance keeps two independent four-step escape routes with onward continuation; minimally add roads only when needed. Mobile patrols near arrival are relocated without removing identities/rewards to eight or more path steps, first visit gets three spent turns of localized grace (no battle, no reset on return/reload). Tested 288 floors and actual mobile return into three adjacent Triangle patrols. Gates and merchant routes preserved.
 
