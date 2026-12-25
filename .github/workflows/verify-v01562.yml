@@ -1,0 +1,27 @@
+name: Verify Late Grove v0.15.62
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01562.yml','migration/v01562/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01562/test-late-grove.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01562/test-late-grove-browser.cjs web
