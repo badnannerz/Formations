@@ -1718,15 +1718,28 @@ function hfLadderOpening(team,limit,opening){
 }
 function hfLadderDonors(u){const team=u?.f148Team,ds=u?.hfLadderDonors;if(P238_SPEED||!ds||u.speedMode||p245Flip(u)||!(u.h>0)||!team?.includes(u))return [];return ds.filter(x=>team.includes(x)&&x.h>0&&!p245Flip(x));}
 function hfLadderDonor(u,c){return hfLadderDonors(u).find(x=>p241Corner(x)===c);}
-function hfShareRate(u){return u?.f148Team?.length===5?HF_LADDER_SHARE*.6:HF_LADDER_SHARE;}
+// One local ladder in a 5-slot team. Equal steps of 1–4; prefer the longest, then leftmost.
+function hfLocalLadder(team,limit,opening){
+ if(P238_SPEED||limit!==5||team.length<3||team.length>5||opening?.groups?.some(g=>g.arcane)||team.every(u=>f1025Off(u,'formation')))return null;
+ if(hfFullEligible(team,5)&&(p195Type(team)||f148Shape(team.map(p241Corner))==='peak'))return null;
+ for(const size of [4,3])for(let start=0;start+size<=team.length;start++){
+  const members=team.slice(start,start+size);if(members.some(u=>u.speedMode||p245Flip(u)||u.token||f1025Off(u,'formation')))continue;
+  if(members.some((u,i)=>i>0&&(u.expeditionParty&&members[i-1].expeditionParty?u.id-members[i-1].id!==1:Number.isFinite(u.order)&&Number.isFinite(members[i-1].order)&&u.order-members[i-1].order!==100)))continue;
+  const dir=f148Shape(members.map(p241Corner));if(dir==='up'||dir==='down')return {members,dir,rate:HF_LADDER_SHARE*2/(size-1),size,start};
+ }return null;
+}
+function hfAssignLocalLadder(team,limit,opening){const local=hfLocalLadder(team,limit,opening);if(!local)return;const {members,dir,rate}=local,cmd=members.at(-1);for(const u of members){u.hfLocalLadder=local;u.hfLadderRate=rate;u.hfLadderDonors=dir==='up'&&u!==cmd?[cmd]:dir==='down'&&u===cmd?members.slice(0,-1):null;}}
+function hfShareRate(u){return u?.hfLadderRate??(u?.f148Team?.length===5?HF_LADDER_SHARE*.6:HF_LADDER_SHARE);}
 function hfLadderTier(u,c,values){const d=hfLadderDonor(u,c);return d?p241Tier(d,values)*hfShareRate(u):0;}
-function hfAssignFormation(team,limit,opening){if(team.some(u=>u.expeditionParty)){const n=team.some(u=>u.expeditionPartySize===5)?5:3,mid=(n-1)/2,last=n-1,full=hfFullEligible(team,n),arcane=n===5&&opening.groups.some(g=>g.arcane===true),dir=full&&!arcane?p195Type(team):null,peak=full&&!arcane&&n===5&&f148Shape(team.map(u=>F83_CORNERS[u.sh]))==='peak';const cmd=team[last];for(const [i,u] of team.entries()){u.f148Team=team;u.hfGo3Uniform=dir==='S';u.hfGo4Followers=dir==='A'&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='U'&&i<last?[cmd]:dir==='D'&&i===last?team.slice(0,last):peak&&i!==mid?[team[mid]]:null;}return;}if(team.some(u=>u.kingdomCount)){for(const u of team){u.f148Team=team;u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;}return;}const mid=(team.length-1)/2,last=team.length-1,dir=opening.groups.find(g=>g.hfLadderDirection)?.hfLadderDirection,uniform=hfGo3Eligible(team,limit)&&(limit===3||opening.groups.some(g=>g.name==='Same shape'&&g.ix.length===limit)),alt=opening.groups.some(g=>g.hfGo4Commander);for(let i=0;i<team.length;i++){const u=team[i];u.f148Team=team;u.hfGo3Uniform=uniform;u.hfGo4Followers=alt&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='up'&&i<last?[team[last]]:dir==='down'&&i===last?team.slice(0,last):dir==='pyramid'&&i!==mid?[team[mid]]:null;}}
+function hfAssignFormation(team,limit,opening){for(const u of team){delete u.hfLocalLadder;delete u.hfLadderRate;}if(team.some(u=>u.expeditionParty)){const n=team.some(u=>u.expeditionPartySize===5)?5:3,mid=(n-1)/2,last=n-1,full=hfFullEligible(team,n),arcane=n===5&&opening.groups.some(g=>g.arcane===true),dir=full&&!arcane?p195Type(team):null,peak=full&&!arcane&&n===5&&f148Shape(team.map(u=>F83_CORNERS[u.sh]))==='peak';const cmd=team[last];for(const [i,u] of team.entries()){u.f148Team=team;u.hfGo3Uniform=dir==='S';u.hfGo4Followers=dir==='A'&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='U'&&i<last?[cmd]:dir==='D'&&i===last?team.slice(0,last):peak&&i!==mid?[team[mid]]:null;}hfAssignLocalLadder(team,n,opening);return;}if(team.some(u=>u.kingdomCount)){for(const u of team){u.f148Team=team;u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;}return;}const mid=(team.length-1)/2,last=team.length-1,dir=opening.groups.find(g=>g.hfLadderDirection)?.hfLadderDirection,uniform=hfGo3Eligible(team,limit)&&(limit===3||opening.groups.some(g=>g.name==='Same shape'&&g.ix.length===limit)),alt=opening.groups.some(g=>g.hfGo4Commander);for(let i=0;i<team.length;i++){const u=team[i];u.f148Team=team;u.hfGo3Uniform=uniform;u.hfGo4Followers=alt&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='up'&&i<last?[team[last]]:dir==='down'&&i===last?team.slice(0,last):dir==='pyramid'&&i!==mid?[team[mid]]:null;}hfAssignLocalLadder(team,limit,opening);}
 // GO 8: small serializable view of the actual combat formation, never a gameplay input.
 function hfVisualInfo(u){if(u?.kingdomCount&&!u.expeditionParty)return null;
  const t=u?.f148Team;if(!t?.includes(u)||!(u.h>0)||P238_SPEED)return null;
+ if(!u.hfLocalLadder&&t.some(x=>x.hfLocalLadder))return null;
+ if(u.hfLocalLadder){const g=u.hfLocalLadder,cmd=g.members.at(-1),id=x=>x.id,donors=hfLadderDonors(u).map(x=>({id:id(x),shape:p241Corner(x),name:p245Name(x),lv:x.lv})),links=g.members.filter(x=>x!==u&&x.h>0&&hfLadderDonors(x).includes(u)).map(id);return {kind:g.dir,slot:u.expeditionParty?u.id%100:Number.isFinite(u.order)?u.order/100:t.indexOf(u),size:g.size,partial:true,commander:cmd===u,commanderId:id(cmd),amp:0,share:Math.round(hfShareRate(u)*100),donors,links};}
  const rate=hfShareRate(u), mid=(t.length-1)/2, last=t.length-1, i=t.indexOf(u), id=x=>x.id;
  const live=x=>x.h>0, alt=t[mid]?.hfGo4Followers, down=t[last]?.hfLadderDonors?.length===last,
- up=t.slice(0,last).some(x=>x.hfLadderDonors?.[0]===t[last]), pyramid=t.some(x=>x!==t[mid]&&x.hfLadderDonors?.[0]===t[mid]);
+ up=t.slice(0,last).some(x=>x.hfLadderDonors?.[0]===t[last]), pyramid=!!t[mid]&&t.some(x=>x!==t[mid]&&x.hfLadderDonors?.[0]===t[mid]);
  const kind=u.hfGo3Uniform?'uniform':alt?'alternating':down?'down':up?'up':pyramid?'pyramid':null;
  if(!kind)return null;
  const cmd=kind==='alternating'||kind==='pyramid'?t[mid]:kind==='up'||kind==='down'?t[last]:null;
@@ -2483,7 +2496,7 @@ f99Hint=function(p){const key=JSON.stringify([p.combatSlots,p.gold,p.tier,p.tier
 f154EndgameGuide=function(){return '<details data-f154-endgame open><summary><b>Strategy guide · practical progression</b></summary><p><b>Early:</b> Matching shapes amplify their native powers. Alternating shapes amplify the central commander. Keep active slots filled and use color counterplay.</p><p><b>Mid:</b> Ascending ladders distribute the high-corner commander’s native ability; descending ladders concentrate the other shapes’ native abilities into the low-corner commander. Skip steps unlock different combinations, not different sharing rules.</p><p><b>Arcane:</b> Build a Lesser recipe from a primary anchor and its two companion shapes. Color-only Merge can transform that anchor into either Greater branch while preserving shape and evolution. One active Arcane recipe replaces geometric tactical bonuses; color alliances remain.</p><p><b>Late:</b> Preserve useful Gold and Platinum investments. Five-recruit pyramids distribute the central commander’s ability. Try a new shape or color when its actual combat ability suits your opponent.</p><p><b>Coach:</b> compares estimated power, hybrid relationships, affordable crafting and evolution investment. Power is a heuristic, not a predicted win rate. Verify close matchups in Lab.</p></details>';};
 
 // v2.69 Pure: illustrated, independent field guide; all numerical previews use combat rules.
-const F171_VERSION='0.15.83', F171_TIERS=['','Normal','Gold','Platinum'];
+const F171_VERSION='0.15.84', F171_TIERS=['','Normal','Gold','Platinum'];
 let f171ID=8000000;
 const f171Pct=x=>`${+(100*x).toFixed(2)}%`, f171Num=x=>Number.isFinite(x)?+(x.toFixed(2)):'—';
 function f171Unit(s=1,c=0,n=1,l=1){return {id:++f171ID,sh:F83_CORNERS.indexOf(s),co:c,n,lv:l,...f86Base(n,l,c)}}

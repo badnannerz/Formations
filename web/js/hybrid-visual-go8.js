@@ -5,14 +5,14 @@ const names={uniform:'Resonance',alternating:'Amplification',up:'Dispersal',down
 const ns='http://www.w3.org/2000/svg';
 const pct=n=>`${n}%`;
 function preview(board,limit){
- if(!hfFullEligible(board,limit))return [];
- const opening=hfLadderOpening(board,limit,hfGo4Opening(board,limit,f1025Opening(board)));
+ const combo=f1025Opening(board);if(!hfFullEligible(board,limit)&&!hfLocalLadder(board,limit,combo))return [];
+ const opening=hfLadderOpening(board,limit,hfGo4Opening(board,limit,combo));
  const team=board.map((u,i)=>({...u,h:Math.max(1,u.h||1),order:i*100}));
  hfAssignFormation(team,limit,opening);return team.map(u=>({...u,hfVisual8:hfVisualInfo(u)})).map(({id,sh,co,lv,hfVisual8})=>({id,sh,co,lv,hfVisual8}));
 }
-function description(u,team){const x=u?.hfVisual8;if(!x)return '';if(x.kind==='arcane')return `${x.arcaneName} · Arcane ${x.commander?'commander':'companion'}. ${x.potency}% living ability potency. Opening cohesion stats persist.`;const label=names[x.kind],cmd=team.find(q=>q.id===x.commanderId),own=p245Name(u),parts=[label+(x.commander?' commander':x.kind==='uniform'?' member':' follower')+'.'];
+function description(u,team){const x=u?.hfVisual8;if(!x)return '';if(x.kind==='arcane')return `${x.arcaneName} · Arcane ${x.commander?'commander':'companion'}. ${x.potency}% living ability potency. Opening cohesion stats persist.`;const label=(x.partial?x.size+'-piece ':'')+names[x.kind],cmd=team.find(q=>q.id===x.commanderId),own=p245Name(u),parts=[label+(x.commander?' commander':x.kind==='uniform'?' member':' follower')+'.'];
  if(x.kind==='uniform')parts.push(`Native ${own} ability +${pct(x.amp)} from living matching allies.`);
- if(x.kind==='alternating')parts.push(x.commander?`Native ${own} ability +${pct(x.amp)} from living followers.`:x.links.length?`Provides +${pct(x.size===5?15:30)} native ability strength to the ${cmd?p245Name(cmd):''} commander.`:'Commander defeated; no active contribution.');
+ if(x.kind==='alternating')parts.push(x.commander?`Native ${own} ability +${pct(x.amp)} from living followers.`:x.links.length?`Provides +${pct(x.size===5?18:30)} native ability strength to the ${cmd?p245Name(cmd):''} commander.`:'Commander defeated; no active contribution.');
  if(x.donors.length)parts.push('Borrowing '+x.donors.map(d=>`${pct(x.share)} of ${d.name} (tier ${d.lv})`).join(', ')+'.');
  if(['up','down','pyramid'].includes(x.kind)&&x.links.length)parts.push(`Shares ${pct(x.share)} of native ${own} with ${x.links.length} living ${x.links.length===1?'ally':'allies'}.`);
  if(['up','down','pyramid'].includes(x.kind)&&!x.donors.length&&!x.links.length)parts.push('No active sharing links.');

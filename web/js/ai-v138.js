@@ -4,10 +4,10 @@ const active=(b,n)=>f183Active(b,n),clamp=(x,a,z)=>Math.max(a,Math.min(z,x));
 // GO 10: estimate marginal hybrid ability value using the same living links as combat.
 // Clone the recruits so the circular combat metadata never enters recruitment/save state.
 function hybridValue(b,p,enemy,power,combo=f77Combos(b,false,true)){
- if(!hfFullEligible(b,p.combatSlots||b.length)||!power||combo.groups.some(g=>g.arcane)||b.every(u=>f1025Off(u,'formation')))return 0;
+ const limit=p.combatSlots||b.length;if((!hfFullEligible(b,limit)&&!hfLocalLadder(b,limit,combo))||!power||combo.groups.some(g=>g.arcane)||b.every(u=>f1025Off(u,'formation')))return 0;
  const team=b.map(u=>({...u,h:Math.max(1,u.h||1)}));
- const opening=hfLadderOpening(team,team.length,hfGo4Opening(team,team.length,combo));
- hfAssignFormation(team,team.length,opening);
+ const opening=hfLadderOpening(team,limit,hfGo4Opening(team,limit,combo));
+ hfAssignFormation(team,limit,opening);
  if(!team.some(u=>u.hfGo3Uniform||u.hfGo4Followers||u.hfLadderDonors?.length))return 0;
  const targetCount=Math.max(1,enemy.length||team.length),collateral=Math.min(2,targetCount-1);
  const utility=(u,t)=>{const role=f110Role(u),hits=role.count[u.co],extra=p241Extra(u,t,hits),a=Math.max(1,u.a)*f112ColorAtk(u)*p209DPS(u),h=Math.max(1,u.h)*f112ColorHP(u);
@@ -22,7 +22,7 @@ function hybridValue(b,p,enemy,power,combo=f77Combos(b,false,true)){
  };
  const intrinsic=team.reduce((v,u)=>v+Math.max(1,u.a)*f112ColorAtk(u)+Math.max(1,u.h)*f112ColorHP(u),0)||1;
  const withLinks=team.reduce((v,u)=>v+utility(u,team),0);
- for(const u of team){u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;}
+ for(const u of team){u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;delete u.hfLocalLadder;delete u.hfLadderRate;}
  const without=team.reduce((v,u)=>v+utility(u,team),0);
  return Math.round(clamp(power*(withLinks-without)/intrinsic*.85,0,power*.18));
 }
