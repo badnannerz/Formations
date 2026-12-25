@@ -552,3 +552,7 @@ Correct stale fixed-preset menu label from Arcane off to Arcane on. Actual prese
 
 ### v0.15.87 — Arcane companion balance and search
 16 of 64 recipes have redistributed companions; Circles 34→18, Octagons 8→17. Existing identities, anchors, abilities and hidden unlocks remain; no new ordinary ladders. Current saved Arena/Expeditions runs keep their original layout through a versioned catalogue, while new runs use the revised layout. Owned Anchor and corner-count chips support quick lookup without revealing undiscovered hidden recipes.
+
+
+### v0.15.88 — Dispersion palette
+Tap Dispersion, tap a deployed eligible recruit, choose White/Black/Brown from a small anchored palette. Cancel is free; the existing 1g next-battle recolor charges once and the original recruit remains unchanged. Passive +10% support HP unchanged.

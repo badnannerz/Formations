@@ -1,0 +1,123 @@
+name: Verify and package Formations v0.15.88 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v01588.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formations-web-release-v01588
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='af5b5876170afeb07a377c15ff8cf45512f5f4520f9ca1dc2081556f2e4c9b1e'
+          assert 'Formations v0.15.88</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.88' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==174 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.88-Dispersion-Palette.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==len(hashes)+1
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v01587/test-arcane-redistribution.cjs web
+          node migration/v01523/test-arcane-scrolls.cjs web
+          node migration/v01523/test-offline-worker.cjs
+          node migration/v01524/test-ambience.cjs web
+          node migration/v01532/test-astral-ambience.cjs web
+          node migration/v01532/test-astral-world.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01527/test-arc-amplification.cjs web
+          node migration/v03/test-save.cjs web
+          node migration/v01533/test-replayability.cjs web
+          node migration/v01533/test-keyed-vaults.cjs web
+          node migration/v01533/test-gear.cjs web
+          node migration/v01534/test-rolls-world.cjs web
+          node migration/v01535/test-family-gear.cjs web
+          node migration/v01535/test-native-family-gear.cjs web
+          node migration/v01535/test-special-gear.cjs web
+          node migration/v01536/test-rainbow-native.cjs web
+          node migration/v01538/test-aura-stack-native.cjs web
+          node migration/v01539/test-first-strike-native.cjs web
+          node migration/v01540/test-regional-floors.cjs web
+          node migration/v01541/test-red-damage.cjs web
+          node migration/v01555/test-expedition-flip-native.cjs web
+          node migration/v01556/test-trim-native.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          node migration/v01558/test-rare-square.cjs web
+          node migration/v01559/test-shard-grades.cjs web
+          node migration/v01562/test-late-grove.cjs web
+          node migration/v01564/test-pressure.cjs web
+          node migration/v01565/test-fusion-economy.cjs web
+          node migration/v01566/test-veil.cjs web
+          node migration/v01567/test-guard-pressure.cjs web
+          node migration/v01568/test-love.cjs web
+          node migration/v01568/test-love-chain.cjs web
+          node migration/v01569/test-alphas.cjs web
+          node migration/v01570/test-ritual.cjs web
+          node migration/v01571/test-field-gear.cjs web
+          node migration/v01572/test-black-hole.cjs web
+          node migration/v01573/test-scroll-random.cjs web
+          node migration/v01574/test-mastery.cjs web
+          node migration/v01575/test-support-gear.cjs web
+          node migration/v01577/test-safe-entrances.cjs web
+          node migration/v01579/test-patrol-density.cjs web
+          node migration/v01579/test-crown-crest.cjs web
+          node migration/v01580/test-enemy-recovery.cjs web
+          node migration/v01581/test-victory-pause.cjs web
+          node migration/v01583/test-five-payoff.cjs web
+          node migration/v01584/test-local-ladders.cjs web
+          node migration/v01585/test-arena-defaults.cjs web
+          node migration/v01543/test-balance-native.cjs
+          node migration/v01544/test-surge-native.cjs web
+          node migration/v01545/test-dispersion.cjs web
+          node migration/v01546/test-moon-scaling.cjs web
+          node migration/v01549/test-friends-service.mjs
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          node migration/v01520/test-expedition-interactions.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-sticky-camera.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01522/test-discovery-notices.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01523/test-arcane-scrolls.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01524/test-ambience.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01532/test-astral-ambience.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01532/test-astral-world.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-combat-world-turns.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01526/test-journey-curriculum.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01527/test-arc-amplification.cjs "$RUNNER_TEMP/native-preflight"
+      - name: Archive verified web backup
+        run: |
+          cd release-output
+          sha256sum Formations-v0.15.88-Dispersion-Palette.zip > SHA256SUMS-web.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.88-web
+          path: release-output/*
+          if-no-files-found: error
