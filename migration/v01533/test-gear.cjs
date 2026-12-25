@@ -23,9 +23,9 @@ const formation=[u(1,'Blue'),u(3,'White'),u(10,'Orange',3)],recipes=[{key:'imper
 assert.deepEqual(E({weapon:'suncrest',charm:'resonance'},formation,3,[],recipes),[{},{},{}]);
 assert.deepEqual(E({weapon:'suncrest',charm:'resonance'},formation,3,['imperialcrown'],recipes),[{resonance:16},{},{attack:13}]);
 const ids=Object.keys(G.catalog),counts=[0,0,0,0];for(const id of ids){const x=G.details(id,true);counts[x.tier]++;assert(x.desc.length&&x.label.includes(' · '));}
-assert.equal(G.legacyIds.length,26);assert.equal(G.currentIds.length,40);assert.equal(counts.reduce((a,b)=>a+b),44);assert(counts.every(n=>n>=3));
+assert.equal(G.legacyIds.length,26);assert.equal(G.currentIds.length,40);assert.equal(counts.reduce((a,b)=>a+b),47);assert(counts.every(n=>n>=3));
 for(let region=0;region<4;region++){
   const bins=[0,0,0,0];for(let i=0;i<1000;i++){const group=G.pickTier(ids,region,(i+.5)/1000,'treasure');assert(group.length);const tier=G.details(group[0],true).tier;bins[tier]++;assert(group.every(id=>G.details(id,true).tier===tier));}
   assert(region>0?bins[3]>0:bins[3]===0);assert(G.pickTier(ids,region,.9999,'drop').every(id=>G.details(id,true).tier!==3));
 }
-console.log('PASS GO5: 26 original stable items, 40 ordinary + 4 active, legacy stats, compound matches, 3/5 formations, KO/Arcane requirements, stacked mitigation and penetration caps, 4,000 deterministic regional loot rolls.');
+console.log('PASS GO5: 26 original stable items, 40 ordinary + 4 active + 3 support, legacy stats, compound matches, 3/5 formations, KO/Arcane requirements, stacked mitigation and penetration caps, 4,000 deterministic regional loot rolls.');
