@@ -2,7 +2,7 @@ name: Verify Persistent Merchants v0.15.78
 on:
   push:
     branches: [development]
-    paths: ['.github/workflows/verify-v01578.yml','migration/v01578/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+    paths: ['.github/workflows/verify-v01578.yml','migration/v01578/**','migration/v01577/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
   workflow_dispatch:
 permissions:
   contents: read
