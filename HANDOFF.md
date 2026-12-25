@@ -1,3 +1,6 @@
+# v0.15.59 — Shard Grades
+Baseline v0.15.58 main fc0257a190e948d834f9ff316a53184877de77a7. Shard growth: Normal 1, Gold 2, Platinum 3 per corner; whole party costs sum, no stale or insufficient spends, atomically rollback if save fails. Free trim returns at most one shard with Normal 25%, Gold 50%, Platinum 100% using same persisted seeded serial. Distinct Growth Potion retains existing one-corner effect and consumption. Android versionCode 73, multiplayer wire unchanged.
+
 # v0.15.58 — Rare Square
 Baseline v0.15.57 main cd9c598deb286ab4573ef4d9b3b2c650efc9f558. Seedling Grove second descent now rolls a 6% chance for Square leaders on ordinary patrols, replacing Triangle outcomes in the same random roll. Treasure guards, Arcane rules, guardian, other floors and final dungeon evolution rules unchanged; all enemies remain Normal before depth 3. Android versionCode 72, multiplayer wire unchanged. ZIP Formations-v0.15.58-Rare-Square.zip.
 
