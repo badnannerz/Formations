@@ -586,3 +586,7 @@ Sunny opens on the actual current formation with per-recruit color/shape role, s
 
 ### v0.15.90 — Arena recruitment playback speed
 Compact 1×, 3×, 8× cycle control beside Battle. Uses the real local animation setting only, remembers the preference, updates the existing in-battle control, and never transmits an authoritative room action or changes battle outcomes.
+
+
+### v0.15.91 — Fresh Arena defaults, temporarily hidden Speed, two zoom levels
+All four ordinary Arena setups always begin at 3s/100HP regardless of former persisted 5s choices; explicit selections remain within a setup and active/saved games retain their actual sizes. Speed Formations has no launch entry or active deep link for now; its native engine and history are retained. Expeditions cycles Normal (52px) and Wide (32px) only, preserving anchored camera, pinch suppression, and no turn cost.
