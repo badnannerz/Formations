@@ -1691,7 +1691,7 @@ function p241Corner(u){return F83_CORNERS[u.sh]||1;}
 const HF_GO3_PER_ALLY=.15;
 function hfFullEligible(team,limit){return !P238_SPEED&&[3,5].includes(limit)&&team?.length===limit&&team.every(u=>!u.speedMode&&!p245Flip(u)&&!u.token);}
 function hfGo3Eligible(team,limit){return hfFullEligible(team,limit)&&team.every(u=>u.sh===team[0].sh);}
-function hfGo3Scale(u){const team=u?.f148Team;if(P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||u.h<=0||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO3_PER_ALLY/2:HF_GO3_PER_ALLY)*Math.min(team.length===5?4:2,team.filter(x=>x!==u&&x.hfGo3Uniform&&x.h>0).length);}
+function hfGo3Scale(u){const team=u?.f148Team;if(P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||u.h<=0||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO3_PER_ALLY*.6:HF_GO3_PER_ALLY)*Math.min(team.length===5?4:2,team.filter(x=>x!==u&&x.hfGo3Uniform&&x.h>0).length);}
 // GO 4: alternate A-B-A in a full, unflipped 3s battle. Keep original followers by identity.
 const HF_GO4_PER_FOLLOWER=.30;
 function hfGo4Eligible(team,limit){return hfFullEligible(team,limit)&&p195Type(team)==='A';}
@@ -1703,7 +1703,7 @@ function hfGo4Opening(team,limit,opening){
  // Retain the discovered recipe name and stats, but replace its old whole-team shape perk.
  return {...opening,groups:opening.groups.map(g=>g===group?{...g,bonus,shapeTitle:f95Label(g),hfGo4Commander:true}:g)};
 }
-function hfGo4Scale(u){const team=u?.f148Team,followers=u?.hfGo4Followers;if(P238_SPEED||!followers||u.speedMode||p245Flip(u)||!(u.h>0)||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO4_PER_FOLLOWER/2:HF_GO4_PER_FOLLOWER)*followers.filter(x=>team.includes(x)&&x.h>0).length;}
+function hfGo4Scale(u){const team=u?.f148Team,followers=u?.hfGo4Followers;if(P238_SPEED||!followers||u.speedMode||p245Flip(u)||!(u.h>0)||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO4_PER_FOLLOWER*.6:HF_GO4_PER_FOLLOWER)*followers.filter(x=>team.includes(x)&&x.h>0).length;}
 // GO 5/6: native ability sharing; direction controls who gives, not the interval.
 const HF_LADDER_SHARE=.30;
 const F1539_OPENING=[.12,.24,.36];
@@ -1718,7 +1718,7 @@ function hfLadderOpening(team,limit,opening){
 }
 function hfLadderDonors(u){const team=u?.f148Team,ds=u?.hfLadderDonors;if(P238_SPEED||!ds||u.speedMode||p245Flip(u)||!(u.h>0)||!team?.includes(u))return [];return ds.filter(x=>team.includes(x)&&x.h>0&&!p245Flip(x));}
 function hfLadderDonor(u,c){return hfLadderDonors(u).find(x=>p241Corner(x)===c);}
-function hfShareRate(u){return u?.f148Team?.length===5?HF_LADDER_SHARE/2:HF_LADDER_SHARE;}
+function hfShareRate(u){return u?.f148Team?.length===5?HF_LADDER_SHARE*.6:HF_LADDER_SHARE;}
 function hfLadderTier(u,c,values){const d=hfLadderDonor(u,c);return d?p241Tier(d,values)*hfShareRate(u):0;}
 function hfAssignFormation(team,limit,opening){if(team.some(u=>u.expeditionParty)){const n=team.some(u=>u.expeditionPartySize===5)?5:3,mid=(n-1)/2,last=n-1,full=hfFullEligible(team,n),arcane=n===5&&opening.groups.some(g=>g.arcane===true),dir=full&&!arcane?p195Type(team):null,peak=full&&!arcane&&n===5&&f148Shape(team.map(u=>F83_CORNERS[u.sh]))==='peak';const cmd=team[last];for(const [i,u] of team.entries()){u.f148Team=team;u.hfGo3Uniform=dir==='S';u.hfGo4Followers=dir==='A'&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='U'&&i<last?[cmd]:dir==='D'&&i===last?team.slice(0,last):peak&&i!==mid?[team[mid]]:null;}return;}if(team.some(u=>u.kingdomCount)){for(const u of team){u.f148Team=team;u.hfGo3Uniform=false;u.hfGo4Followers=null;u.hfLadderDonors=null;}return;}const mid=(team.length-1)/2,last=team.length-1,dir=opening.groups.find(g=>g.hfLadderDirection)?.hfLadderDirection,uniform=hfGo3Eligible(team,limit)&&(limit===3||opening.groups.some(g=>g.name==='Same shape'&&g.ix.length===limit)),alt=opening.groups.some(g=>g.hfGo4Commander);for(let i=0;i<team.length;i++){const u=team[i];u.f148Team=team;u.hfGo3Uniform=uniform;u.hfGo4Followers=alt&&i===mid?team.filter(x=>x!==u):null;u.hfLadderDonors=dir==='up'&&i<last?[team[last]]:dir==='down'&&i===last?team.slice(0,last):dir==='pyramid'&&i!==mid?[team[mid]]:null;}}
 // GO 8: small serializable view of the actual combat formation, never a gameplay input.
@@ -2483,7 +2483,7 @@ f99Hint=function(p){const key=JSON.stringify([p.combatSlots,p.gold,p.tier,p.tier
 f154EndgameGuide=function(){return '<details data-f154-endgame open><summary><b>Strategy guide · practical progression</b></summary><p><b>Early:</b> Matching shapes amplify their native powers. Alternating shapes amplify the central commander. Keep active slots filled and use color counterplay.</p><p><b>Mid:</b> Ascending ladders distribute the high-corner commander’s native ability; descending ladders concentrate the other shapes’ native abilities into the low-corner commander. Skip steps unlock different combinations, not different sharing rules.</p><p><b>Arcane:</b> Build a Lesser recipe from a primary anchor and its two companion shapes. Color-only Merge can transform that anchor into either Greater branch while preserving shape and evolution. One active Arcane recipe replaces geometric tactical bonuses; color alliances remain.</p><p><b>Late:</b> Preserve useful Gold and Platinum investments. Five-recruit pyramids distribute the central commander’s ability. Try a new shape or color when its actual combat ability suits your opponent.</p><p><b>Coach:</b> compares estimated power, hybrid relationships, affordable crafting and evolution investment. Power is a heuristic, not a predicted win rate. Verify close matchups in Lab.</p></details>';};
 
 // v2.69 Pure: illustrated, independent field guide; all numerical previews use combat rules.
-const F171_VERSION='0.15.82', F171_TIERS=['','Normal','Gold','Platinum'];
+const F171_VERSION='0.15.83', F171_TIERS=['','Normal','Gold','Platinum'];
 let f171ID=8000000;
 const f171Pct=x=>`${+(100*x).toFixed(2)}%`, f171Num=x=>Number.isFinite(x)?+(x.toFixed(2)):'—';
 function f171Unit(s=1,c=0,n=1,l=1){return {id:++f171ID,sh:F83_CORNERS.indexOf(s),co:c,n,lv:l,...f86Base(n,l,c)}}

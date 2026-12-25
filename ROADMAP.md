@@ -345,3 +345,7 @@ New Expeditions runs also start with one basic healing potion; existing saves ar
 
 ### v0.15.82 — Sunny pocket coach
 Tap Sunny in ordinary 3s/5s Arena recruiting for a concise current formation effect naming its actual commander and shape abilities, next affordable purchase/reorder, and alternative build using displayed offers and public previously revealed scouting. Native formation resolver and strength estimates, not battle win predictions. No automatic action and no undiscovered hidden recipe preview; detailed advice, Build Paths, Legend, Journey and Speed retain their existing routes. Expand the seven-line formation cheat sheet for a quick reference.
+
+
+### v0.15.83 — Five-piece geometry payoff
+Complete standard five-piece formations get +20% formation-derived bonus magnitudes only. Resonance +9% per surviving ally (36% max), Alternation +18% per follower (72% max), ladder/pyramid sharing 18% per living link. Ordered 5s Arena formation-only starting-stat cohesion changes 3%→3.6% and pattern pool 5%→6% (minimum 1.5→1.8 average Normal, proportionate evolution); no global base stat change. Three-piece, incomplete, plain freestyle, Arcane, and Speed rules unchanged. Hard aura caps unchanged. Architect specialization multiplies new eligible base; text synchronized in Sunny, Book, Legend, Journey and Expeditions.

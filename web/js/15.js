@@ -72,7 +72,7 @@ function bubble(mood,text,extra=''){return `<div class="sun307-buddy">${face(moo
 function warning(top,v){const ideas=counterIdeas(top.a,v);return `${top.x.name} is looking particularly strong! Think about building ${ideas[0]||'a stronger formation'}${ideas[1]?' or '+ideas[1]:''}. ${choose(['Let’s rain on their parade!','We can out-geometrize that!','Time to put a dent in that swagger!'],v.round)}`;}
 // Sunny's pocket coach: only the player's board, displayed shop/held offer, and previously revealed scouting.
 const pocketRules=[
- ['Resonance · 1–1–1','Each matching shape gains up to 30% stronger native ability while teammates live.'],
+ ['Resonance · 1–1–1','Each matching shape gains up to 30% (3s) or 36% (5s) stronger native ability while teammates live.'],
  ['Alternating · 1–2–1','The middle recruit strengthens its own shape ability for each living follower.'],
  ['Ascending ladder · 1–2–3','The highest-corner recruit shares its shape ability with the others.'],
  ['Descending ladder · 3–2–1','The lowest-corner recruit borrows the others’ shape abilities.'],
@@ -95,8 +95,8 @@ function pocketFormation(board,n,settings={}){
   return result('arcane',arc.name,point(arc.ix[0])+' is the anchor. '+(desc?desc+' ':'')+'Keep both companion shapes alive.');
  }
  if(!hfFullEligible(b,n)||b.every(u=>f1025Off(u,'formation')))return result('free','Native abilities','This lineup does not qualify for a standard shared shape pattern.');
- const k=p195Type(b),m=(n-1)/2,last=n-1,share=n===5?'15%':'30%';
- if(k==='S')return result('same','Resonance',p245Name(b[0])+' recruits strengthen their own '+nativeAbility(b[0])+' by '+(n===5?'7.5%':'15%')+' per living ally (up to 30%).');
+ const k=p195Type(b),m=(n-1)/2,last=n-1,share=n===5?'18%':'30%';
+ if(k==='S')return result('same','Resonance',p245Name(b[0])+' recruits strengthen their own '+nativeAbility(b[0])+' by '+(n===5?'9%':'15%')+' per living ally (up to '+(n===5?'36%':'30%')+').');
  if(k==='A')return result('alt','Alternating',point(m)+' in the middle amplifies its '+nativeAbility(b[m])+' by '+share+' per living follower.');
  if(k==='U')return result('up','Ascending ladder',point(last)+' shares '+share+' of its '+nativeAbility(b[last])+' with each follower.');
  if(k==='D')return result('down','Descending ladder',point(last)+' borrows '+share+' of '+b.slice(0,last).map(u=>p245Name(u)+' '+nativeAbility(u)).join(' and ')+'.');
