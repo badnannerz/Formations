@@ -1,0 +1,25 @@
+name: Verify Ambush HP v0.15.63
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01563.yml','migration/v01563/**','web/js/expeditions-world.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ambush:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01525/test-combat-world-turns.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01563/test-chain-hp-browser.cjs web
