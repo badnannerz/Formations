@@ -12,7 +12,7 @@ const entries=[
 ['Intersection',5,2,'Buy two selected normal shop recruits together for 5g.','M37 13A28 28 0 1 0 37 69A28 28 0 1 0 37 13M59 27A28 28 0 1 0 59 83A28 28 0 1 0 59 27'],
 ['Prism',1,1,'Recolor to a primary for 1g, a secondary for 2g (T3). Gold costs double at T3; Platinum costs triple at T5.','M48 12L82 36 69 78H27L14 36ZM48 12V56M14 36L48 56 82 36M48 56V78'],
 ['Eclipse',4,3,'Recolor a normal recruit to Black or White.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M48 12Q12 48 48 84'],
-['Dilation',4,2,'Add one corner to every shop recruit below ten; evolved crafting gates apply.','M48 9L87 48 48 87 9 48ZM48 25L71 48 48 71 25 48ZM48 40L56 48 48 56 40 48ZM48 9V25M87 48H71M48 87V71M9 48H25'],
+['Dilation',3,2,'Add one corner to every shop recruit below ten; evolved crafting gates apply.','M48 9L87 48 48 87 9 48ZM48 25L71 48 48 71 25 48ZM48 40L56 48 48 56 40 48ZM48 9V25M87 48H71M48 87V71M9 48H25'],
 ['Section',3,1,'Split an even-corner chromatic secondary or tertiary recruit into two half-corner recruits of exactly the same color. Evolved: 6g/10g.','M43 14L12 32V64L43 82ZM53 14L84 32V64L53 82ZM48 9V87'],
 ['Radius',3,1,'Add two corners to one recruit. Gold 7g at T3; Platinum 12g at T5.','M48 15A33 33 0 1 0 48 81A33 33 0 1 0 48 15M48 48L71 25M60 25H71V36M45 48H51M48 45V51'],
 ['Axis',2,1,'Exchange shapes of two normal owned recruits; retain their colors.','M48 10V86M13 29H35V66H13ZM72 24L87 66H57ZM21 14H74L66 8M74 14L66 20M74 82H21L29 76M21 82L29 88'],
@@ -530,7 +530,7 @@ function cpuPower(g,side,late=false,preview=false){
   else if(a.id==='fractal')v=u?b.filter(y=>y.co===u.co&&y.sh===u.sh&&y.lv===1).length+(target===u.co?2:0):0;
   else if(a.id==='arc')v=b.length>=g.settings.shapes&&p.tier>=3?2:0;
   else if(a.id==='intersection')v=capacity(p)>=2?4:0;
-  else if(a.id==='dilation')v=p.shop.length>=3&&p.gold>=7?3:0;
+  else if(a.id==='dilation')v=p.shop.length>=3&&p.gold>=a.cost+3?3:0;
   else if(a.id==='spectrum')v=p.gold>=o.cost+3?(x.color===target?4:p.board.filter(y=>y.co===x.color&&y.lv<3).length>=2?2:0):0;
   else if(a.id==='compass')v=x.shape===1&&p.cpuStyle06==='platinum'?3:0;
   else if(a.id==='origin')v=p.cpuStyle06==='platinum'?3:0;

@@ -540,3 +540,7 @@ Complete standard five-piece formations get +20% formation-derived bonus magnitu
 
 ### v0.15.84 — Local ladders
 Standard five-slot Arena and Grand Expeditions can form the longest contiguous 3- or 4-piece ladder (leftmost tie), with 30% or 20% native ability sharing per living link. Only actual ladder members borrow abilities; native aura coverage remains normal. Complete five-piece pattern takes precedence (18% per ladder link, full five bonus), active Arcane suppresses local geometry, Speed and 3s unchanged. Gaps/fallen slots cannot bridge a new ladder at combat start and existing donor links cease when a donor falls. Existing Arena partial stat groups unchanged; no full-five premium for local ladders. Sunny, Book, visual links and Grand Expedition sidebar match the native controller.
+
+
+### v0.15.85 — Arena defaults and Dilation
+All four standard Arena presets and Speed Arena fresh defaults are 3s (standard 100HP); existing explicit 5s preferences and saved/current matches remain unchanged. Mode switches update the underlying multiplayer host shape and HP settings without saving default choices as intentional edits. Speed keeps eight contestants. Dilation price 4g→3g in shared Architect choice and execution, CPU affordability threshold respects actual cost, normal roster membership unchanged.
