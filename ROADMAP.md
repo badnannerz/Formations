@@ -1,3 +1,6 @@
+## v0.15.80 — Enemy retreat recovery
+Unresolved foe retains exact surviving slot HP (absolute cap plus fraction) and fallen slots after Flee, even on reload/re-engagement. First safe spent world turn heals half missing toward original or Black Hole field-adjusted maximum (revives fallen halfway), second restores baseline. No menus/reload/combat-round healing or rewards; stationary guards and bosses remain. Native and actual mobile Flee/reload/scout/walk/wait tests verified. No global balance changes.
+
 ## v0.15.79 — Patrol density, fusion and Crown Crest
 Ordinary initial patrols 873→436 across 192 seeded floors (49.94%); 323 mandatory guards/bosses unchanged, all other event IDs stable. Ordinary reinforcement cadence 20 actual spent turns, cap four surface / three Astral surface / two depth; original ten-turn Alpha/ritual checks retained. Existing explored floors preserve their placed enemies; unvisited and future floors thin. Normal fusion drops restored to 5%, evolved odds unchanged. Crown Crest keeps trianglecrest ID, existing rolled attack but now applies to Triangle and Pentagon. Package as verified Actions backup rather than retry denied Release endpoint.
 
