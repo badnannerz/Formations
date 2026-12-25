@@ -568,3 +568,7 @@ Compact 1×, 3×, 8× cycle control beside Battle. Uses the real local animation
 
 ### v0.15.91 — Fresh Arena defaults, temporarily hidden Speed, two zoom levels
 All four ordinary Arena setups always begin at 3s/100HP regardless of former persisted 5s choices; explicit selections remain within a setup and active/saved games retain their actual sizes. Speed Formations has no launch entry or active deep link for now; its native engine and history are retained. Expeditions cycles Normal (52px) and Wide (32px) only, preserving anchored camera, pinch suppression, and no turn cost.
+
+
+### v0.15.92 — Fallen teammate color merge
+The run-items color-essence merge list now includes fallen party recruits, labeled Fallen. Legal color changes update their persistent base recruit only, leaving HP/fallen state and recovery unchanged; Rainbow reset/binding is supported. Material spending and save commit are atomic with stale action validation and rollback. Shape growth/fusion restrictions unchanged.
