@@ -1,3 +1,6 @@
+## v0.15.77 — Safe Expedition entrances
+Each entrance keeps two independent four-step escape routes with onward continuation; minimally add roads only when needed. Mobile patrols near arrival are relocated without removing identities/rewards to eight or more path steps, first visit gets three spent turns of localized grace (no battle, no reset on return/reload). Tested 288 floors and actual mobile return into three adjacent Triangle patrols. Gates and merchant routes preserved.
+
 ## v0.15.76 — Combat playback and camera
 Expeditions 1×/3× attack animation setting persists; 3× replays the exact same simulation frames. Triangle second step follows first cardinal vector. Discrete zoom (32/52/88 pixels), pinch ignored, manual pan/Center retained. Mobile Chromium benchmark 2647→943ms on 9 identical frames.
 
