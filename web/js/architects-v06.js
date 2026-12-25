@@ -121,13 +121,13 @@ function newUnit(g,p,s,c){return {id:++g.uid,sh:F83_CORNERS.indexOf(s),co:c,n:1,
 f77Shop=function(g,p,kept=[]){const r=oldShop(g,p,kept);const c=p.architect06?.spectrum;if(p.tier>=3&&secondary.includes(c)&&f1035Allowed(p,c)&&p.architect06.used===g.round&&!p.shop.some(u=>u.co===c)){const i=p.shop.findIndex((u,i)=>i>=kept.length&&normal(u));if(i>=0)p.shop[i]=fresh(p.shop[i],corners(p.shop[i]),c);else if(p.shop.length>kept.length){const i=kept.length;p.shop[i]=newUnit(g,p,corners(p.shop[i]),c);}}return r;};
 f77Upgrade=function(p){const raw=oldUpgrade(p);return p.architect06?.discount===p.roundNow&&Number.isFinite(raw)?Math.max(1,raw-3):raw;};
 const specialistKind=(b,n)=>{if(!hfFullEligible(b,n))return '';const k=p195Type(b)||(n===5&&f148Shape(b.map(corners))==='peak'?'P':'');return k&&!f77Combos(b,false,true).groups.some(g=>g.arcane)?k:'';};
-function arcPool(p){return FormationsArcDiscovery.eligible(p.tier,!!p.flip245).filter(d=>f1035Allowed(p,d.color));}
+function arcPool(p){return FormationsArcDiscovery.eligible(p.tier,!!p.flip245,!!p.arcRecipeLegacy).filter(d=>f1035Allowed(p,d.color));}
 // Every recipe with a tier-legal anchor and enabled color is equally likely.
 function arcOptions(p){const pool=arcPool(p),guided=p.architect06?.tutorialRecipe;return guided?pool.filter(d=>d.key===guided):pool;}
 const arcHidden=d=>HF94_KEYS.has(d[0]);
-function arcBlueprints(p){return (p.architect06?.recipes||[]).map(k=>P261_ARC.find(d=>d[0]===k)).filter(d=>d&&!arcHidden(d));}
+function arcBlueprints(p){return (p.architect06?.recipes||[]).map(k=>f87ArcCatalogue(!!p.arcRecipeLegacy).find(d=>d[0]===k)).filter(d=>d&&!arcHidden(d));}
 const arcMatches=(u,d)=>!!u&&u.co===d[2]&&corners(u)===d[3]&&p245Flip(u)===!!d[7];
-function arcOwnedRecipes(p){return (p.architect06?.recipes||[]).map(k=>P261_ARC.find(d=>d[0]===k)).filter(d=>d&&p.board.some(u=>arcMatches(u,d)));}
+function arcOwnedRecipes(p){return (p.architect06?.recipes||[]).map(k=>f87ArcCatalogue(!!p.arcRecipeLegacy).find(d=>d[0]===k)).filter(d=>d&&p.board.some(u=>arcMatches(u,d)));}
 function arcFocusedRecipe(p,key){const owned=arcOwnedRecipes(p);return owned.find(d=>d[0]===key)||owned.find(d=>d[0]===p.architect06?.lastRecipe)||owned.at(-1);}
 function arcShopClue(p,u,key){const d=arcFocusedRecipe(p,key);if(!d)return '';
  return corners(u)===d[4]||corners(u)===d[5]||arcMatches(u,d)?(arcHidden(d)?'Arcane clue':'Arcane blueprint match'):'';}
@@ -326,7 +326,7 @@ function tierValue07b(g,p,b){
  return 0;
 }
 function arcNeeds07b(p,b){
- const recipes=(p.architect06?.recipes||[]).map(k=>P261_ARC.find(d=>d[0]===k)).filter(Boolean),out=[];
+ const recipes=(p.architect06?.recipes||[]).map(k=>f87ArcCatalogue(!!p.arcRecipeLegacy).find(d=>d[0]===k)).filter(Boolean),out=[];
  for(const d of recipes){
   const anchors=b.filter(u=>u.co===d[2]&&corners(u)===d[3]&&!!p245Flip(u)===!!d[7]).sort((a,b)=>b.lv-a.lv);
   if(!anchors.length)continue;
@@ -629,7 +629,7 @@ function powerUI(v){
  d.querySelector('[data-blueprint]')?.addEventListener('click',()=>blueprint(v));
 }
 function recipeStatus(p,n,d){const b=active(p,n),matches=x=>x.co===d[2]&&corners(x)===d[3]&&p245Flip(x)===!!d[7],progress=arr=>{const a=arr.find(matches);const remaining=arr.filter(x=>x!==a);const one=remaining.find(x=>corners(x)===d[4]);const two=remaining.find(x=>x!==one&&corners(x)===d[5]);return [+!!a,+!!one,+!!two];};return {deployed:progress(b),owned:progress(p.board)};}
-function arcDiscoveryMarkup(p){const visible=arcBlueprints(p),hidden=(p.architect06.recipes||[]).length-visible.length,last=P261_ARC.find(d=>d[0]===p.architect06.lastRecipe);
+function arcDiscoveryMarkup(p){const visible=arcBlueprints(p),hidden=(p.architect06.recipes||[]).length-visible.length,last=f87ArcCatalogue(!!p.arcRecipeLegacy).find(d=>d[0]===p.architect06.lastRecipe);
  return (last?'<p>Last discovery: '+esc(F77_CO[last[2]]+' '+P245_NAMES[last[3]][+!!last[7]])+(arcHidden(last)?' · Hidden Arcane. Follow the violet shop clues.':' · '+esc(last[1]))+'</p>':'')+(hidden?'<p>'+hidden+' Hidden recipe'+(hidden===1?'':'s')+' · Follow the violet shop clues while you own a matching anchor. No blueprint revealed.</p>':'')+(visible.length?'<button data-blueprint>Blueprints ('+visible.length+')</button>':'');}
 function blueprint(v){const p=v.me,rs=arcBlueprints(p),d=dialog('Arcane blueprints',rs.length?rs.map(r=>{const q=recipeStatus(p,v.settings.shapes,r),u=f171Unit(r[3],r[2],1,1);u.flip245=!!r[7];return '<div class="a06-rec"><b>'+esc(r[1])+'</b><p>'+q.deployed.reduce((a,b)=>a+b,0)+'/3 deployed · '+q.owned.reduce((a,b)=>a+b,0)+'/3 owned</p><div class="a06-recipe-art"><span>'+f77Shape(u)+esc(label(u))+'</span>'+[r[4],r[5]].map(c=>'<span>'+f1543RecipeShape(f171Unit(c,0,1,1),false)+esc(P245_NAMES[c][0])+' · any color</span>').join('')+'</div><p>'+esc(p271Detail(r[0],r[6]))+'</p></div>';}).join(''):'<p>Visible discoveries appear here. Hidden Arcane recipes offer shop clues instead.</p>');return d;}
 function decorateMenu(){const settingsPage=document.querySelector('.r315-menu [aria-label="Settings"] .r315-controls');if(settingsPage&&!settingsPage.querySelector('[data-architect-dev]')){const label=document.createElement('label');label.className='a105-auto-setting';label.innerHTML='<input type="checkbox" data-architect-dev aria-label="Developer Architects"> <span>Developer Architects<small>Off: sixteen released Architects. On: choose any Architect directly in Arena setup. Applies to new solo Arenas only.</small></span>';const check=label.querySelector('input');check.checked=devPref();check.onchange=()=>{try{localStorage.setItem(devKey,check.checked?'1':'0')}catch(_){}};settingsPage.append(label);}const select=document.querySelector('#f183shapes');if(select){const was=select.value||String(f77Settings.shapes??3);select.querySelector('option[value="7"]')?.remove();select.value=String(playableSize07(was));f77Settings.shapes=+select.value;const info=Array.from(document.querySelectorAll('.r315-menu small,.f86setup small')).find(x=>x.textContent.includes('7s 150'));if(info)info.textContent=info.textContent.replace(/\s*\/\s*7s 150/,'');}const root=document.querySelector('.r315-menu [aria-label="Arena"] .r315-controls');if(!root||root.querySelector('[data-a06-toggle]'))return;const l=document.createElement('label');l.innerHTML='<span>Architects</span> <input type="checkbox" data-a06-toggle '+(enabled?'checked':'')+'>';l.querySelector('input').onchange=e=>pref(e.target.checked);(root.querySelector('.a105-settings-body')||root).append(l);}

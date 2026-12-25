@@ -22,7 +22,7 @@ function saveResume(n){if(!n.code74)return;try{
  }catch(e){console.warn('Arena resume save unavailable',e);return false;}}
 function returnToMenu(n,msg){if(active()!==n)return;if(n.started||!loadResume())saveResume(n);friend52=null;shutdown(n);if(f77||f77Wait)oldStop(false);roomError74=msg;friendMenu52();toast(msg);}
 function rejoinButton(){if(active())return;const x=loadResume();if(!x)return;const card=$('panel')?.querySelector('.card');if(!card||$('a48-resume'))return;const b=document.createElement('button');b.id='a48-resume';b.type='button';b.className='primary';b.textContent=(x.role==='host'?'Restore room ':'Rejoin room ')+x.code;b.onclick=()=>{resumeIntent=x;roomStart74(x.role)};card.prepend(b);}
-function resumeGame(n,g){f77={mode:'online',side:0,g,selected:-1};f77Wait=false;n.started=true;n.stage74='connected';
+function resumeGame(n,g){g=p137RefreshSavedArmy(g);f77={mode:'online',side:0,g,selected:-1};f77Wait=false;n.started=true;n.stage74='connected';
  if(g.phase==='battle'){if(Array.isArray(g.resultReady53)&&g.resultReady53.length===g.humans&&Object.keys(g.results||{}).length){f77.replayDone=g.resultReady53;}else{if(g.champion!==null){g.phase='over';g.rematch=Array(g.humans).fill(false);}else f89Round(g);}}
  f77Send();f77Render();if(g.phase==='battle'){const r=f89Replay(g,0);if(r?.frames?.length)f77Animate(r.frames,g.settings.speed);else resultGate(f77,f86View(),$('f77battle'));}}
 

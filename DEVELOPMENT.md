@@ -548,3 +548,7 @@ All four standard Arena presets and Speed Arena fresh defaults are 3s (standard 
 
 ### v0.15.86 — Arcane preset label
 Correct stale fixed-preset menu label from Arcane off to Arcane on. Actual preset engine and multiplayer host already enable Arcane; no gameplay/configuration change. Verified actual Architects entry and Arcane recipe panel, host rules, native Arc power and Fury Engine.
+
+
+### v0.15.87 — Arcane companion balance and search
+16 of 64 recipes have redistributed companions; Circles 34→18, Octagons 8→17. Existing identities, anchors, abilities and hidden unlocks remain; no new ordinary ladders. Current saved Arena/Expeditions runs keep their original layout through a versioned catalogue, while new runs use the revised layout. Owned Anchor and corner-count chips support quick lookup without revealing undiscovered hidden recipes.
