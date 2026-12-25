@@ -3,12 +3,17 @@
 'use strict';
 const copy=x=>JSON.parse(JSON.stringify(x)),weight=u=>[0,1,3,9][u.lv]||0,pts=b=>b.reduce((n,u)=>n+weight(u),0),standard=v=>!!v?.settings?.arenaMode110&&!v.settings.journey&&!v.settings.campaign&&!v.settings.beginner08&&v.settings.tutorial08==null;
 const oldRender=f77Render;
+// Playback preference is local; never sends a room action or changes authoritative settings.
+const playbackKey='formations:arena:play-speed:v1',playbackValue=x=>Number.isInteger(Number(x))&&Number(x)>=0&&Number(x)<=2?Number(x):null;
+function playbackGet(){try{const raw=FormationsSave.getItem(playbackKey);return raw===null?null:playbackValue(raw);}catch(_){return null;}}
+function playbackSet(speed){const n=playbackValue(speed);if(n===null)return;try{FormationsSave.setItem(playbackKey,String(n));}catch(_){}}
+window.FormationsArenaPlaybackSpeed={get:playbackGet,set:playbackSet};
 function compact(root,v){
  if(root.classList.contains('f1389-compact'))return;
  root.classList.add('f1389-compact');
  const title=root.querySelector('.f189title'),name=title?.querySelector('strong'),bottom=root.querySelector(':scope > .f86bottom'),strip=root.querySelector(':scope > .f99strip'),ready=bottom?.querySelector('[data-command="ready"]'),controls=root.querySelector(':scope > .f86controls'),head=root.querySelector('.f89head .f86top')||root.querySelector('.f86top');
  // Retain original DOM hooks for legacy render/selection, but take these rows out of layout.
- if(ready&&controls){ready.classList.add('f1389-ready');controls.append(ready);}
+ if(ready&&controls){ready.classList.add('f1389-ready');const group=document.createElement('div');group.className='f90-battle-controls';const speed=document.createElement('button');speed.type='button';speed.className='f90-recruit-speed';const d=f77;if(d.playSpeed===undefined||d.playSpeed===null)d.playSpeed=playbackGet()??v.settings?.speed??0;const paint=()=>{const i=playbackValue(d.playSpeed)??0;speed.textContent=['1×','3×','8×'][i];speed.title='Battle playback · '+F112_SPEED_LABEL[i]+' · tap to cycle';speed.setAttribute('aria-label','Battle speed: '+F112_SPEED_LABEL[i]+'. Tap to cycle.');};paint();speed.onclick=()=>{if(f77!==d)return;d.playSpeed=((playbackValue(d.playSpeed)??0)+1)%3;playbackSet(d.playSpeed);paint();if(typeof p290Write==='function')p290Write(d);};group.append(speed,ready);controls.append(group);}
  const sunny=root.querySelector('.f86shop>.f86keeper .p280-keeper');if(sunny&&controls){sunny.classList.add('f13811-sunny');sunny.setAttribute('aria-label','Sunny: Coach and Build Paths');sunny.title='Sunny · Coach and Build Paths';const caption=sunny.querySelector('small');if(caption)caption.textContent='Sunny';controls.prepend(sunny);}
  if(bottom)bottom.hidden=true;if(strip)strip.hidden=true;
  const rules=root.querySelector(':scope > .f110-ruleset-label');if(rules&&head){rules.classList.add('f1389-rules-inline');const label=rules.querySelector('span');if(label)label.textContent=label.textContent.replace(/ Arena$/,'');const arc=rules.querySelector('#arc136-button');if(arc){arc.title=arc.textContent;arc.textContent=arc.textContent.replace('Arcane recipes','Arcane');}head.append(rules);}
@@ -32,7 +37,7 @@ html body #panel .f1389-compact .f189title>strong{min-width:0!important;flex:1 1
 html body #panel .f1389-compact .f189title .f1389-team-name{display:flex!important;align-items:center;justify-content:space-between;gap:4px!important;max-width:100%;min-width:0;width:100%;white-space:nowrap;overflow:hidden}
 html body #panel .f1389-compact .f1389-team-name .f13810-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 html body #panel .f1389-compact .f1389-team-name .f13810-power{flex:none;white-space:nowrap;color:#f7d482;font-variant-numeric:tabular-nums;font-weight:800}
-html body #panel .f1389-compact .f86controls .f1389-ready{flex:0 0 auto!important;white-space:nowrap;order:99!important;margin-left:auto!important}html body #panel .f1389-compact .f86controls .f21-unlocks{font-size:10px!important;padding:3px!important;max-width:30px!important;overflow:hidden!important;white-space:nowrap!important}
+html body #panel .f1389-compact .f86controls .f90-battle-controls{display:flex;align-items:center;gap:3px;flex:0 0 auto!important;order:99!important;margin-left:auto!important}html body #panel .f1389-compact .f86controls .f90-recruit-speed{flex:none!important;min-width:29px!important;font-variant-numeric:tabular-nums;color:#e8d39c!important}html body #panel .f1389-compact .f86controls .f1389-ready{flex:0 0 auto!important;white-space:nowrap;order:0!important;margin-left:0!important}html body #panel .f1389-compact .f86controls .f21-unlocks{font-size:10px!important;padding:3px!important;max-width:30px!important;overflow:hidden!important;white-space:nowrap!important}
 html body #panel .f1389-compact .f1389-rules-inline{display:inline-flex!important;align-items:center;gap:3px;min-width:0;max-width:100%;padding:0!important;margin:0!important;font-size:10px;white-space:nowrap}
 html body #panel .f1389-compact .f1389-rules-inline svg{width:14px!important;height:14px!important}html body #panel .f1389-compact #arc136-button{min-height:24px!important;padding:2px 4px!important;font-size:10px!important}
 html body #panel .f1389-compact .f86top{gap:3px!important;flex-wrap:wrap!important;padding:1px 3px!important}

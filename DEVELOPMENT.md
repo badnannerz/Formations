@@ -560,3 +560,7 @@ Tap Dispersion, tap a deployed eligible recruit, choose White/Black/Brown from a
 
 ### v0.15.89 — Sunny current team and shop splits
 Sunny opens on the actual current formation with per-recruit color/shape role, shared native ability links, nearby attack/mitigation bonuses and a brief game plan. Advice follows. Legal paid in-shop splits can expand to eight displayed recruits (four columns on mobile); the ninth is rejected before any charge. Normal shop refresh sizes and existing eligibility are unchanged.
+
+
+### v0.15.90 — Arena recruitment playback speed
+Compact 1×, 3×, 8× cycle control beside Battle. Uses the real local animation setting only, remembers the preference, updates the existing in-battle control, and never transmits an authoritative room action or changes battle outcomes.
