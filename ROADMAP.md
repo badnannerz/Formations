@@ -336,3 +336,8 @@ Treat these as proposed next milestones, not changes already approved or complet
 ## Natural balance clarity .66
 - Completed: replace old fixed color-counter instructions in guides, Arcane help, recruit descriptions and Journey; remove counter-color lesson gates without changing encounter IDs. Keep natural attack-style counterplay.
 - Next: practical playtesting and targeted fixes; no further broad balance research required before play.
+
+
+### v0.15.81 — Recovery breathing room
+After a victory without an immediate ambush, nonadjacent ordinary patrol pursuit pauses for two spent world turns. Adjacent ambushes, special enemies, direct fights, and the global threat clock remain active; waits consume the pause and never heal the party. Grove ordinary enemy shard chance is 12% (formerly 8%), taking the extra 4% from the no-drop interval only. The first four total run wins each grant +1 spendable gold if an ordinary Grove enemy; threat uses baseline gold plus victories, no changes to fusion, gear, essence or guard rates.
+New Expeditions runs also start with one basic healing potion; existing saves are unaffected.

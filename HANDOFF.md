@@ -545,3 +545,8 @@ Surface and nonfinal floors retain the regional ambience/scenery and regional mu
 
 ### v0.15.41 — Red damage balance
 Apply a 0.94 outgoing direct/splash attack multiplier to pure Red across shapes, tiers and modes, including Expedition enemy attacks, inherited collateral and Rainbow rolls that actually become Red. Other colors and Circle first-strike scaling remain unchanged; armor and mitigation resolve normally. Red outgoing attack power estimates and codex coefficients reflect the adjustment.
+
+
+### v0.15.81 — Recovery breathing room
+After a victory without an immediate ambush, nonadjacent ordinary patrol pursuit pauses for two spent world turns. Adjacent ambushes, special enemies, direct fights, and the global threat clock remain active; waits consume the pause and never heal the party. Grove ordinary enemy shard chance is 12% (formerly 8%), taking the extra 4% from the no-drop interval only. The first four total run wins each grant +1 spendable gold if an ordinary Grove enemy; threat uses baseline gold plus victories, no changes to fusion, gear, essence or guard rates.
+New Expeditions runs also start with one basic healing potion; existing saves are unaffected.

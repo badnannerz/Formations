@@ -1,0 +1,31 @@
+// Real Expedition entry/playback smoke in mobile-sized Chromium; isolated localhost save fixture.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(process.argv[2]||'web'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mp3':'audio/mpeg','.wav':'audio/wav','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',f=path.resolve(root,name);if(!f.startsWith(root+path.sep))throw Error();const b=fs.readFileSync(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(b);}catch{res.writeHead(404);res.end();}});
+const key='formations:expeditions:world:v3';
+async function enter(page,btn){await page.getByRole('button',{name:'Alternate Modes',exact:true}).click();await page.getByRole('button',{name:'Expeditions',exact:true}).click();await page.getByRole('button',{name:btn,exact:true}).click();const frame=page.frameLocator('iframe[title="Formations Expeditions world"]');await frame.locator('#world-grid .world-tile').first().waitFor({state:'visible',timeout:60000});return page.frames().find(f=>f.url()==='about:srcdoc');}
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const ctx=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'}),page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:'+server.address().port);let frame=await enter(page,'New Run');
+ const fixture=await frame.evaluate(key=>{
+  const W=window.KingdomsWorld,events=window.ExpeditionWorldMode.events(),s=JSON.parse(parent.FormationsSave.getItem(key)),C=parent.FormationsKingdomsCombat,valid=i=>W.depthOf(i)===0&&W.tile(i)==='r'&&!W.portalAt(i)&&events[i]?.kind!=='highground',origin=s.world.pos; if(s.consumables.heal!==1)throw Error('New runs must start with one healing potion');
+  const distance=new Map([[origin,0]]),q=[origin];for(let k=0;k<q.length;k++)for(const j of W.neighbors(q[k]))if(valid(j)&&!distance.has(j)){distance.set(j,distance.get(q[k])+1);q.push(j);}let tiles=null;search:for(const p of q.filter(i=>distance.get(i)>=10&&!events[i]))for(const a of W.neighbors(p).filter(valid))for(const b of W.neighbors(a).filter(i=>i!==p&&valid(i)))for(const c of W.neighbors(p).filter(i=>i!==a&&i!==b&&valid(i))){const d=W.neighbors(c).find(i=>i!==p&&i!==a&&i!==b&&valid(i)&&!W.neighbors(p).includes(i));if(d===undefined)continue;tiles=[p,a,b,c,d];break search;}if(!tiles)throw Error('No guard fixture path');
+  const [p,a,b,c,d]=tiles,unit=(shape,color,fusionGrade=1,hp=1)=>({shape,color,count:1,fusionGrade,kingdomHP:hp}),pad=x=>[...x,...Array(10-x.length).fill(null)];
+
+  const distant=q.find(i=>i!==p&&i!==a&&i!==b&&i!==c&&i!==d&&!events[i]&&Math.abs(W.coord(i).x-W.coord(p).x)+Math.abs(W.coord(i).y-W.coord(p).y)>=5);
+  if(distant===undefined)throw Error('No distant patrol');
+  delete s.replayV;delete s.attritionV;delete s.gearRollV;delete s.gearRolls;delete s.challenges;delete s.monoColor;
+  s.world.pos=p;s.world.explored=[...new Set([...W.visible(p,true),a,b,c,d,distant])];s.used=Object.keys(events).map(Number).filter(i=>i!==a&&i!==distant);
+  s.spawned={[a]:{kind:'fight',spawned:true,pressureSpawn:true,lootSalt:123,name:'Fixture opponent',enemy:pad([unit(1,'Red',1)]),commander:0},[distant]:{kind:'fight',spawned:true,pressureSpawn:true,lootSalt:124,name:'Fixture patrol',enemy:pad([unit(1,'Blue',1)]),commander:0}};
+  s.patrols={};s.enemyTurn=20;s.spawnClock={0:1};s.spawnCount={};s.arrivalGrace=null;s.pending=null;s.battlePending=null;s.army=pad([unit(4,'Red',2,.70),unit(2,'Blue',2,.70),unit(3,'Yellow',2,.70)]);s.baseParty=s.army.map(u=>u?{...u,kingdomHP:1}:null);s.gear=parent.FormationsExpeditionGear.empty();s.items=[];s.armed=null;s.arcaneScrolls=[];s.recovery=null;s.enemyRecovery={};
+  parent.FormationsSave.setItem(key,JSON.stringify(s));return {p,a,c,d,distant};
+ },key);
+ await page.reload();frame=await enter(page,'Continue');
+ await frame.locator('#world-grid [data-index="'+fixture.a+'"]').tap();
+ const read=()=>page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);
+ await page.waitForFunction(({key,id})=>JSON.parse(FormationsSave.getItem(key)).used.includes(id),{key,id:fixture.a},{timeout:60000});let s=await read();assert.equal(s.victoryPauseUntil,s.enemyTurn+2);assert(s.recovery);assert.equal(s.gold,s.pressureBattleGold+1);
+ const turn=s.enemyTurn,expiry=s.victoryPauseUntil,patrol=s.patrols[fixture.distant]??fixture.distant;
+ await page.reload();frame=await enter(page,'Continue');assert.equal((await read()).victoryPauseUntil,expiry);
+ await frame.locator('#world-grid [data-index="'+fixture.c+'"]').tap();await page.waitForFunction(({key,turn})=>JSON.parse(FormationsSave.getItem(key)).enemyTurn===turn+1,{key,turn});await page.waitForFunction(key=>JSON.parse(FormationsSave.getItem(key)).recovery?.stage===1,key);s=await read();assert.equal(s.patrols[fixture.distant]??fixture.distant,patrol);
+ await frame.locator('#world-grid [data-index="'+fixture.d+'"]').tap();await page.waitForFunction(({key,turn})=>JSON.parse(FormationsSave.getItem(key)).enemyTurn===turn+2,{key,turn});await page.waitForFunction(key=>!JSON.parse(FormationsSave.getItem(key)).recovery,key);s=await read();assert.equal(s.patrols[fixture.distant]??fixture.distant,patrol);assert.equal(s.victoryPauseUntil,s.enemyTurn);assert(s.army.filter(Boolean).every(u=>u.kingdomHP===1));assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS actual mobile victory, persisted pause, two safe steps restore full HP, no extra turn or pause reset.');await ctx.close();
+ }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
