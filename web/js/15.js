@@ -70,11 +70,82 @@ const cache=new WeakMap();
 function read(v){const d=f77;const key=JSON.stringify([v.id,v.round,v.me.gold,v.me.ready,v.me.auto,v.me.tier,v.me.board,v.me.shop,v.me.held,(v.standings||[]).map(x=>[x.i,x.hp,x.lastScout])]);let old=cache.get(d);if(old?.key===key)return old;const a=describe(f183Active(v.me.board,v.settings.shapes)),rs=rivals(v),top=standout(a,rs),r=recommendation(v,a);old={key,a,rs,top,r};cache.set(d,old);return old;}
 function bubble(mood,text,extra=''){return `<div class="sun307-buddy">${face(mood)}<div class="sun307-speech"><b>Sunny</b><p>${escText(text)}</p>${extra}</div></div>`;}
 function warning(top,v){const ideas=counterIdeas(top.a,v);return `${top.x.name} is looking particularly strong! Think about building ${ideas[0]||'a stronger formation'}${ideas[1]?' or '+ideas[1]:''}. ${choose(['Let’s rain on their parade!','We can out-geometrize that!','Time to put a dent in that swagger!'],v.round)}`;}
-function openBuddy(v,advanced){const {a,rs,top,r}=read(v),slots=f183Limit(v.settings.shapes),q=choose(quips[a.kind],v.round+a.b.length),rating=relative(a,rs,slots);
+// Sunny's pocket coach: only the player's board, displayed shop/held offer, and previously revealed scouting.
+const pocketRules=[
+ ['Resonance · 1–1–1','Each matching shape gains up to 30% stronger native ability while teammates live.'],
+ ['Alternating · 1–2–1','The middle recruit strengthens its own shape ability for each living follower.'],
+ ['Ascending ladder · 1–2–3','The highest-corner recruit shares its shape ability with the others.'],
+ ['Descending ladder · 3–2–1','The lowest-corner recruit borrows the others’ shape abilities.'],
+ ['Pyramid · 2–4–6–4–2 (5s)','The middle recruit shares its shape ability with all others.'],
+ ['Arcane','One exact color-and-shape anchor plus two companion shapes; its special ability replaces the geometry bonus.'],
+ ['Freestyle','No full pattern. Color and native shape abilities still work.']
+];
+const pocketShape=['','first-strike damage','nearby damage protection','damage aura','taunt and health','extra hits','life steal','chain lightning','damage sharing','ricochet','finishing damage'];
+const shortName=u=>F77_CO[u.co]+' '+p245Name(u);
+const nativeAbility=u=>pocketShape[p241Corner(u)]||'shape ability';
+const pocketActive=(b,n)=>f183Active(b,n);
+function pocketFormation(board,n,settings={}){
+ const b=pocketActive(board,n).map(u=>settings.arcane110===false?{...u,arcaneDisabled110:true}:u),seq=b.map(p241Corner).join('–'),c=f77Combos(b,false,true),arc=c.groups.find(g=>g.arcane),point=(i)=>shortName(b[i]);
+ const result=(kind,title,detail)=>({kind,title,detail,seq,combo:c,arc});
+ if(!b.length)return result('empty','No recruits','Fill your active slots first.');
+ if(b.length!==n)return result('partial','Building '+b.length+'/'+n,'Native abilities work now. Fill every slot to unlock a full pattern.');
+ if(arc&&!hf94Visible(arc.key))return result('hidden','Special formation','Your recruits have an active special formation. Discover its details in the game.');
+ if(arc&&hfFullEligible(b,n)){
+  const desc=String(P261_ARC.find(d=>d[0]===arc.key)?.[6]||arc.detail||'').replace(/^(?:Lesser|Greater|Hidden) Arcane · /,'').split(/(?<=[.!?])\s+/)[0];
+  return result('arcane',arc.name,point(arc.ix[0])+' is the anchor. '+(desc?desc+' ':'')+'Keep both companion shapes alive.');
+ }
+ if(!hfFullEligible(b,n)||b.every(u=>f1025Off(u,'formation')))return result('free','Native abilities','This lineup does not qualify for a standard shared shape pattern.');
+ const k=p195Type(b),m=(n-1)/2,last=n-1,share=n===5?'15%':'30%';
+ if(k==='S')return result('same','Resonance',p245Name(b[0])+' recruits strengthen their own '+nativeAbility(b[0])+' by '+(n===5?'7.5%':'15%')+' per living ally (up to 30%).');
+ if(k==='A')return result('alt','Alternating',point(m)+' in the middle amplifies its '+nativeAbility(b[m])+' by '+share+' per living follower.');
+ if(k==='U')return result('up','Ascending ladder',point(last)+' shares '+share+' of its '+nativeAbility(b[last])+' with each follower.');
+ if(k==='D')return result('down','Descending ladder',point(last)+' borrows '+share+' of '+b.slice(0,last).map(u=>p245Name(u)+' '+nativeAbility(u)).join(' and ')+'.');
+ if(n===5&&f148Shape(b.map(p241Corner))==='peak')return result('peak','Pyramid',point(m)+' shares '+share+' of its '+nativeAbility(b[m])+' with all followers.');
+ return result('free','Freestyle','No full shape pattern. Use a consistent corner step, matching shapes or alternating shapes.');
+}
+function pocketPlan(v){
+ const p=v.me,n=f183Limit(v.settings.shapes),b=pocketActive(p.board,n),own=pocketFormation(p.board,n,v.settings);
+ if(![3,5].includes(n)||p.ready||p.auto||v.phase!=='recruit')return {own,next:'Review your formation; recruiting actions are unavailable.',pivot:null};
+ const gold=Number(p.gold)||0,offers=[...(p.shop||[]).filter(Boolean).map(u=>({u,held:false})),...(p.held?[{u:p.held,held:true}]:[])],options=[];
+ const score=board=>{const active=pocketActive(board,n),form=pocketFormation(board,n,v.settings);if(form.kind==='hidden')return null;const base=f99ArmyPower(active,form.combo).total;return {form,power:base+(window.FormationsAI138?.hybridValue(active,{...p,combatSlots:n},[],base,form.combo)||0)};};
+ const old=score(p.board),oldPower=old?.power||0;
+ function add(board,text,cost,unit,kind){const test=score(board);if(!test||!old)return;if(own.arc&&!test.form.arc&&kind==='sell')return;
+  if(kind==='sell'&&test.form.kind==='partial')return;
+  const diff=test.power-oldPower,pattern=test.form.kind!==own.kind&&!['free','partial','empty'].includes(test.form.kind);
+  if(kind==='buy'&&b.length<n||diff>1||pattern&&diff>=-1){options.push({text,cost,unit,kind,form:test.form,gain:diff,score:diff/(1+cost*.13)+(kind==='buy'&&b.length<n?1000:0)+(pattern?2:0)});}
+ }
+ if(b.length===p.board.length){
+  for(let i=0;i<b.length;i++)for(let j=0;j<b.length;j++)if(i!==j){const test=b.slice();test.splice(j,0,test.splice(i,1)[0]);add(test,'Move '+shortName(b[i])+' from slot '+(i+1)+' to '+(j+1)+'.',0,null,'move');}
+  for(const {u,held} of offers){const price=f102Cost(u),label=(held?'Buy held ':'Buy ')+name(u);
+   if(b.length<n&&p.board.length<p219Capacity(p)&&gold>=price)for(let j=0;j<=b.length;j++){const test=b.slice();test.splice(j,0,u);add(test,label+' ('+price+'g)'+(j===b.length?'.':'; place in slot '+(j+1)+'.'),price,u,'buy');}
+   if(b.length===n&&p.board.length>=n)for(let i=0;i<b.length;i++){if(b[i].lv!==1||u.lv<b[i].lv)continue;const net=Math.max(0,price-f106Sell(b[i]));if(gold<net)continue;const test=b.slice();test[i]=u;add(test,'Sell slot '+(i+1)+' '+shortName(b[i])+', then '+label.toLowerCase()+' ('+price+'g); place in slot '+(i+1)+'.',net,u,'sell');}
+  }
+ }
+ options.sort((a,z)=>z.score-a.score);
+ const best=options[0],next=best?best.text: b.length<n?'Fill open slots when you can afford a recruit.': Number.isFinite(f77Upgrade(p))&&gold>=f77Upgrade(p)?'Upgrade shop to Tier '+(p.tier+1)+' ('+f77Upgrade(p)+'g) for new options.':'Keep this team; no clear affordable upgrade is visible.';
+ let why=best?(best.form.kind!==own.kind&&best.form.seq?best.form.title+' · '+best.form.seq+'. '+best.form.detail:best.unit?'Adds '+nativeAbility(best.unit)+'.':'Improves the estimated team power.'):'';
+ // Public recorded opponent board only. Never use current secret recruiting state.
+ const rival=(v.standings||[]).find(x=>x.i===v.other?.i&&x.i!==f77.side&&x.lastScout?.board?.length);
+ let pivot=null;
+ if(rival){const enemy=rival.lastScout.board,primary=enemy.filter(u=>u.co===1).length>enemy.length/2?'splash':enemy.filter(u=>u.co===3).length>enemy.length/2?'multi':enemy.filter(u=>u.co===0).length>enemy.length/2?'burst':null;
+  const wants=u=>primary==='splash'?u.co===6||p241Corner(u)===8:primary==='multi'?u.co===7:primary==='burst'?u.co===8||p241Corner(u)===2:false;
+  const counter=options.find(x=>x.unit&&wants(x.unit)&&x!==best);
+  if(counter)pivot={text:counter.text,why:'Last revealed rival used mostly '+(primary==='multi'?'repeated strikes':primary==='burst'?'direct hits':'splash')+'. '+(primary==='multi'?'Black thorns punish repeat hits.':primary==='burst'?'Protection helps absorb burst.':'Splash protection or damage sharing helps.')};
+ }
+ if(!pivot){const alternate=options.find(x=>x!==best&&x.form.kind!==best?.form.kind&&!['partial','hidden'].includes(x.form.kind));if(alternate)pivot={text:alternate.text,why:alternate.form.title+' · '+alternate.form.seq+'. '+alternate.form.detail};}
+ return {own,next,why,pivot,preview:best?.form.seq};
+}
+function pocketBuddy(v,advanced){
+ const p=pocketPlan(v),rows=pocketRules.map(([a,b])=>'<div><b>'+escText(a)+'</b><span>'+escText(b)+'</span></div>').join('');
+ const html='<section class="sun82"><header>'+face('happy')+'<div><h3>Sunny’s coach</h3><small>Round '+escText(v.round)+' · '+escText(v.me.gold)+'g</small></div></header><section><b>YOUR FORMATION</b><strong>'+escText(p.own.title)+(p.own.seq?' · '+escText(p.own.seq):'')+'</strong><p>'+escText(p.own.detail)+'</p></section><section><b>NEXT MOVE</b><strong>'+escText(p.next)+'</strong>'+(p.why?'<p>'+escText(p.why)+'</p>':'')+'</section>'+(p.pivot?'<section><b>ANOTHER OPTION</b><strong>'+escText(p.pivot.text)+'</strong><p>'+escText(p.pivot.why)+'</p></section>':'')+'<small>Advice uses your current offers and revealed scouting. Estimated strength is not a win prediction.</small><details><summary>Formation cheat sheet</summary>'+rows+'<small>Equal corner steps of 1–4 work, including skips. Full standard 3s/5s; living links weaken as members fall.</small></details><div class="sun307-tools"><button type="button" data-sun-more>Detailed advice &amp; settings</button><button type="button" data-sun-paths>Build Paths</button></div></section>';
+ f159Clear();const panel=f86Dialog(html);if(!panel)return;panel.classList.add('p280-dialog','sun307-dialog');panel.querySelector('[data-sun-more]').onclick=advanced;panel.querySelector('[data-sun-paths]').onclick=()=>window.p218Test?.showPaths();
+}
+const pocketMode=v=>v?.phase==='recruit'&&[3,5].includes(f183Limit(v.settings.shapes))&&!v.settings.journey&&!v.settings.campaign&&!v.settings.modeTraining114&&!v.settings.beginner08&&!v.settings.speedMode&&!P238_SPEED;
+function openBuddy(v,advanced){if(pocketMode(v))return pocketBuddy(v,advanced);const {a,rs,top,r}=read(v),slots=f183Limit(v.settings.shapes),q=choose(quips[a.kind],v.round+a.b.length),rating=relative(a,rs,slots);
  const html=bubble(r?.exceptional?'excited':top?'alert':'happy',q+' '+a.summary,`<p class="sun307-rating">${escText(rating)}</p><small>Estimated power ${Math.round(a.power)} · compared with last revealed builds, not a win prediction.</small>`)+(top?`<div class="sun307-warning"><b>⚠ Rival watch</b><p>${escText(warning(top,v))}</p></div>`:'')+(r?.text?`<div class="sun307-next ${r.exceptional?'sun307-big':''}"><b>${r.exceptional?'OHO! Big opportunity!':'A little shop talk'}</b><p>${escText(r.text)}</p></div>`:'')+`<div class="sun307-tools"><button type="button" data-sun-more>Detailed advice &amp; settings</button><button type="button" data-sun-paths>Build Paths</button></div>`;
  f159Clear();const panel=f86Dialog(html+(window.FormationsLearning?.coach(v)||''));if(!panel)return;panel.classList.add('p280-dialog','sun307-dialog');panel.querySelector('[data-sun-more]').onclick=advanced;panel.querySelector('[data-sun-paths]').onclick=()=>window.p218Test?.showPaths();}
 const scout=p217ScoutHTML;p217ScoutHTML=function(x,details=false){const html=scout(x,details);if(!details)return html;const v=f86View();if(!v||x.i===f77.side)return html;let advice;if(!x.lastScout?.board?.length){advice=bubble('happy',`My crystal ball is a potato! ${x.name} has no revealed army yet. Let's scout after a battle.`);}else{const a=describe(f183Active(x.lastScout.board,v.settings.shapes)),own=describe(f183Active(v.me.board,v.settings.shapes)),ideas=counterIdeas(a,v),strong=a.power>own.power*1.22;advice=bubble(strong?'alert':'happy',`${x.name}${strong?' is looking particularly strong!':' — here’s the scoop.'} ${choose(quips[a.kind],v.round+x.i)} ${a.summary}`,`<p><b>Try:</b> ${escText(ideas.join(' or '))}.</p><small>Last revealed build · Round ${Number(x.lastScout.round)||0}</small>`);}f159Clear();const tier=html.indexOf('</p>',html.indexOf('p305-scout-tier'));const pos=tier>=0?tier+4:html.indexOf('</h3>')+5;return pos>0?html.slice(0,pos)+advice+html.slice(pos):advice+html;};
-const render=f77Render;f77Render=function(){render();const v=f77&&f86View(),root=document.querySelector('.f91board'),btn=root?.querySelector('.p280-keeper');if(!btn||v?.phase!=='recruit')return;const advanced=btn.onclick;const puzzle=root.classList.contains('j298-workshop');const on=!!f99Hint(v.me)?.text;let data=null;if(on&&!puzzle)data=read(v);const big=!!data?.r?.exceptional;
- btn.classList.add('sun307-button');btn.classList.toggle('sun307-glow',big);btn.innerHTML=face(big?'excited':data?.top?'alert':'happy')+`<b>Sunny</b><small>${big?'✦ Great idea!':data?.top?'Rival watch':'Your buddy'}</small>`;btn.setAttribute('aria-label',big?'Sunny: exceptional recommendation':'Sunny: team summary and advice');btn.title=big?'Sunny has a big opportunity for you':'Talk to Sunny';btn.onclick=()=>openBuddy(f86View(),advanced);if(!big)root.querySelectorAll('.f99wanted').forEach(e=>e.classList.remove('f99wanted'));};
-window.sun307Test={describe,counterIdeas,standout,relative,recommendation,read,face};
+const render=f77Render;f77Render=function(){render();const v=f77&&f86View(),root=document.querySelector('.f91board'),btn=root?.querySelector('.p280-keeper');if(!btn||v?.phase!=='recruit'||f77.mode==='spectator')return;const advanced=btn.onclick;const puzzle=root.classList.contains('j298-workshop');const on=!!f99Hint(v.me)?.text;let data=null;if(on&&!puzzle&&!pocketMode(v))data=read(v);const big=!!data?.r?.exceptional;
+ btn.classList.add('sun307-button');btn.classList.toggle('sun307-glow',big);btn.innerHTML=face(big?'excited':data?.top?'alert':'happy')+`<b>Sunny</b><small>${big?'✦ Great idea!':data?.top?'Rival watch':'Coach'}</small>`;btn.setAttribute('aria-label',big?'Sunny: exceptional recommendation':'Sunny: team summary and advice');btn.title=big?'Sunny has a big opportunity for you':'Talk to Sunny';btn.onclick=()=>openBuddy(f86View(),advanced);if(!big)root.querySelectorAll('.f99wanted').forEach(e=>e.classList.remove('f99wanted'));};
+window.sun307Test={describe,counterIdeas,standout,relative,recommendation,read,face,pocketPlan,pocketFormation,pocketRules};
 })();

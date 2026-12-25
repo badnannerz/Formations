@@ -341,3 +341,7 @@ Treat these as proposed next milestones, not changes already approved or complet
 ### v0.15.81 — Recovery breathing room
 After a victory without an immediate ambush, nonadjacent ordinary patrol pursuit pauses for two spent world turns. Adjacent ambushes, special enemies, direct fights, and the global threat clock remain active; waits consume the pause and never heal the party. Grove ordinary enemy shard chance is 12% (formerly 8%), taking the extra 4% from the no-drop interval only. The first four total run wins each grant +1 spendable gold if an ordinary Grove enemy; threat uses baseline gold plus victories, no changes to fusion, gear, essence or guard rates.
 New Expeditions runs also start with one basic healing potion; existing saves are unaffected.
+
+
+### v0.15.82 — Sunny pocket coach
+Tap Sunny in ordinary 3s/5s Arena recruiting for a concise current formation effect naming its actual commander and shape abilities, next affordable purchase/reorder, and alternative build using displayed offers and public previously revealed scouting. Native formation resolver and strength estimates, not battle win predictions. No automatic action and no undiscovered hidden recipe preview; detailed advice, Build Paths, Legend, Journey and Speed retain their existing routes. Expand the seven-line formation cheat sheet for a quick reference.

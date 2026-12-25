@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(process.argv[2]||'web'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mp3':'audio/mpeg','.wav':'audio/wav','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',f=path.resolve(root,name);if(!f.startsWith(root+path.sep))throw Error();const b=fs.readFileSync(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(b);}catch{res.writeHead(404);res.end();}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const url='http://127.0.0.1:'+server.address().port;
+ const opts={viewport:{width:412,height:915},hasTouch:true,serviceWorkers:'block'};
+
+ const host=await browser.newPage(opts),errors=[];host.on('pageerror',e=>errors.push(e.message));
+ await host.goto(url);await host.getByRole('button',{name:'Journey',exact:true}).waitFor({timeout:60000});
+ 
+ await host.getByRole('button',{name:'Arena',exact:true}).click();
+ await host.getByRole('button',{name:'Enter Wild Arena',exact:true}).click();const choose=host.locator('#architect06-dialog button').filter({hasText:/Beginner|Intermediate|Advanced/}).first();
+ if(await choose.count()){await choose.click();await host.locator('#architect06-dialog [data-confirm]').click();}
+ const sunny=host.locator('.f91board .p280-keeper');await sunny.waitFor({state:'visible'});await sunny.click();await host.getByText('YOUR FORMATION',{exact:true}).waitFor();assert.match(await host.locator('.sun82').textContent(),/No recruits/);await host.locator('.sun82 summary').click();assert.equal(await host.locator('.sun82 details>div').count(),7);await host.locator('.f86overlay [data-x]').click();
+ // Actual native recruit screen with controlled fixture board and legal shop, then inspect via Sunny.
+ const snapshot=await host.evaluate(()=>{const g=f89New({arena:4,shapes:3,hp:100,difficulty:1,speed:0,architects06:false,arenaMode110:'wild'},1,321);f77={mode:'cpu',side:0,g,selected:-1};const p=g.p[0];p.board=[1,2,3].map((n,j)=>({...f171Unit(n,[0,1,3][j],1,j+1),id:100+j}));p.shop=[{...f171Unit(4,0),id:800},{...f171Unit(2,6),id:801}];p.gold=3;f77Render();return JSON.stringify(p);});
+ await sunny.click();let txt=await host.locator('.sun82').textContent();assert.match(txt,/Ascending ladder/);assert.match(txt,/Yellow Triangle shares 30% of its damage aura/);assert.match(txt,/NEXT MOVE/);assert.equal(await host.evaluate(()=>JSON.stringify(f77.g.p[0])),snapshot);
+ await host.locator('.f86overlay [data-x]').click();
+ const state=await host.evaluate(()=>{const v=f86View(),api=sun307Test,unit=(n,c=0)=>f171Unit(n,c,1),forms=[[3,2,1],[1,2,1],[1,1,1],[2,4,6,4,2],[1,3,2]].map(a=>api.pocketFormation(a.map(n=>unit(n)),a.length));let empty={...v,me:{...v.me,board:[unit(1)],shop:[unit(2,1),unit(3,3)],gold:3}};const first=api.pocketPlan(empty);empty.me.gold=0;const poor=api.pocketPlan(empty);return {forms:forms.map(({kind,title,detail})=>({kind,title,detail})),first:first.next,poor:poor.next};});assert.deepEqual(state.forms.map(a=>a.kind),['down','alt','same','peak','free']);assert.match(state.forms[0].detail,/Circle borrows/);assert.match(state.forms[1].detail,/Moon in the middle/);assert.match(state.forms[2].detail,/15%.*30%/);assert.match(state.first,/Buy .*3g/);assert.doesNotMatch(state.poor,/Buy/);
+ await host.evaluate(()=>{const p=f77.g.p[0];p.board.reverse();f77Render();});await sunny.click();assert.match(await host.locator('.sun82').textContent(),/Descending ladder.*Red Circle borrows/s);await host.locator('.f86overlay [data-x]').click();
+ assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual new Arena entry, opt-in Sunny, 7 concise formation types, specific commander sharing and changed order, actual affordable suggestions, no action mutation.');
+}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
