@@ -594,3 +594,7 @@ All four ordinary Arena setups always begin at 3s/100HP regardless of former per
 
 ### v0.15.92 — Fallen teammate color merge
 The run-items color-essence merge list now includes fallen party recruits, labeled Fallen. Legal color changes update their persistent base recruit only, leaving HP/fallen state and recovery unchanged; Rainbow reset/binding is supported. Material spending and save commit are atomic with stale action validation and rollback. Shape growth/fusion restrictions unchanged.
+
+
+### v0.15.93 — Directional flee
+Flee exposes Retreat back/Flee forward/Cancel only against a straight adjacent ordinary patrol if the immediately opposite road tile is clear, passable, has no active interactable or other adjacent enemy, and the party is not surrounded. No forward through guardian, boss, treasure/lever guard, Alpha, Arcane or ritual Ascendant. Existing retreat occurs directly otherwise. Forward retreat grants no rewards/healing/free progression, retains wounds and 4-turn fleeing enemy pause; saves real landing.
