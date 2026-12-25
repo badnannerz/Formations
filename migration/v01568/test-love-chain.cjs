@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const dir=process.argv[2]||'web',read=n=>fs.readFileSync(path.join(dir,'js',n),'utf8'),src=JSON.parse(read('expeditions-world.js').split('window.FormationsExpeditionWorldSource=')[1].trim().slice(0,-1)),shell=read('kingdoms-shell.js');
 const part=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i,a);return s.slice(i,j);};
 new vm.Script(src);new vm.Script(shell);
-const terrain=src.split('\n').find(l=>l.startsWith('function arrivalMobile('))+'\n'+part(src,'function ordinaryPatrol(','function ordinaryPatrolCap(')+part(src,'const position=id=>','function highGround(')+part(src,'function enemyIdAt(','let castleOpen=')+part(src,'function pursue(','const locked=')+part(src,'function graph(','function generate(');
+const terrain=src.split('\n').find(l=>l.startsWith('const rng='))+'\n'+src.split('\n').find(l=>l.startsWith('function arrivalMobile('))+'\n'+part(src,'function ordinaryPatrol(','function ordinaryPatrolCap(')+part(src,'const position=id=>','function highGround(')+part(src,'function enemyIdAt(','let castleOpen=')+part(src,'function pursue(','const locked=')+part(src,'function graph(','function generate(');
 const fight=part(src,'function bargainFortification(','function stationPanel(')+part(src,'async function fight(','function showLoot(')+part(src,'function loveRare(','function loveOfferPanel(');
 const retreatHealth=part(src,'function battleHealth(','function updateSidebarHealth(');
 const movement=part(src,'const lockedTreasure=','function consume(');

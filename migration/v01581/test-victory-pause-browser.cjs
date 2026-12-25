@@ -24,7 +24,7 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
  await page.reload();frame=await enter(page,'Continue');
  await frame.locator('#world-grid [data-index="'+fixture.a+'"]').tap();
  const read=()=>page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);
- await page.waitForFunction(({key,id})=>JSON.parse(FormationsSave.getItem(key)).used.includes(id),{key,id:fixture.a},{timeout:60000});let s=await read();assert.equal(s.victoryPauseUntil,s.enemyTurn+2);assert(s.recovery);assert.equal(s.gold,s.pressureBattleGold+1);
+ await page.waitForFunction(({key,id})=>JSON.parse(FormationsSave.getItem(key)).used.includes(id),{key,id:fixture.a},{timeout:60000});let s=await read();assert.equal(s.victoryPauseUntil,s.enemyTurn+2);assert(s.recovery);assert(s.gold>=1&&s.gold<=3);assert.equal(s.floorBattleWins['0:0'],1);
  const turn=s.enemyTurn,expiry=s.victoryPauseUntil,patrol=s.patrols[fixture.distant]??fixture.distant;
  await page.reload();frame=await enter(page,'Continue');assert.equal((await read()).victoryPauseUntil,expiry);
  await frame.locator('#world-grid [data-index="'+fixture.c+'"]').tap();await page.waitForFunction(({key,turn})=>JSON.parse(FormationsSave.getItem(key)).enemyTurn===turn+1,{key,turn});await page.waitForFunction(key=>JSON.parse(FormationsSave.getItem(key)).recovery?.stage===1,key);s=await read();assert.equal(s.patrols[fixture.distant]??fixture.distant,patrol);
