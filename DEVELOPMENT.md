@@ -1,3 +1,6 @@
+# v0.15.60 — Projectile Performance
+Baseline v0.15.59 main d4854e26d97db8fa0c23a5dcd7d2083e31a22ffb. Replay presentation only: dense volleys and large splash use reduced decorative contact dots, droplets, ring duplication, filter and lingering splash tail; preserve ten glyphs, direct impacts, every splash target, chain/ricochet/first-strike cues, motion setting and authoritative replay cadence. Hard cap 20 effect layers with cancelled eviction timers, cleanup 0. Mobile-width Chromium synthetic 150× four-target attacks every 12ms, peak SVG descendants 1675→715–718, layer peak 19→14, draw P95 6.2→1.9–2.3ms; frame P95 variable, no device FPS claim. Actual First Strike browser regression passed. Android versionCode 74, wire unchanged.
+
 # v0.15.59 — Shard Grades
 Baseline v0.15.58 main fc0257a190e948d834f9ff316a53184877de77a7. Shard growth: Normal 1, Gold 2, Platinum 3 per corner; whole party costs sum, no stale or insufficient spends, atomically rollback if save fails. Free trim returns at most one shard with Normal 25%, Gold 50%, Platinum 100% using same persisted seeded serial. Distinct Growth Potion retains existing one-corner effect and consumption. Android versionCode 73, multiplayer wire unchanged.
 

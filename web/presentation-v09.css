@@ -158,6 +158,8 @@ html body .r315-menu .r315-art{background-image:linear-gradient(90deg,#030908ef 
 /* Individual moving projectiles, never a continuous connection between cards. */
 .f20-projectile{pointer-events:none}
 .f20-glyph{filter:drop-shadow(0 0 0.7px var(--f13-color))}
+/* Dense volleys retain colored outlined glyphs without one filter surface per projectile. */
+.f13-attack-layer[data-detail="compact"] .f20-glyph{filter:none}
 .f20-splash-impact{stroke:var(--f13-color)}
 .f13-modern .p291-burst,.f13-modern .p241-fx,.f13-modern .p292-strike{display:none!important}
 .f19-fusion-choices{display:flex;gap:8px;margin:10px 0;justify-content:center;flex-wrap:wrap}
