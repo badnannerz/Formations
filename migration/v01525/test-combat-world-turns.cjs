@@ -3,7 +3,7 @@ const dir=process.argv[2]||'web',read=n=>fs.readFileSync(path.join(dir,'js',n),'
 const part=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i,a);return s.slice(i,j);};
 new vm.Script(src);new vm.Script(shell);
 const terrain=src.split('\n').find(l=>l.startsWith('function arrivalMobile('))+'\n'+part(src,'function ordinaryPatrol(','function ordinaryPatrolCap(')+part(src,'const position=id=>','function highGround(')+part(src,'function enemyIdAt(','let castleOpen=')+part(src,'function pursue(','const locked=')+part(src,'function graph(','function generate(');
-const fight=part(src,'async function fight(','function showLoot(');
+const fight=part(src,'function bargainFortification(','function stationPanel(')+part(src,'async function fight(','function showLoot(');
 const retreatHealth=part(src,'function battleHealth(','function updateSidebarHealth(');
 const movement=part(src,'const lockedTreasure=','function consume(');
 const validation=part(read('expeditions-world.js'),'window.FormationsExpeditionWorldValid=','window.FormationsExpeditionFusion=');
@@ -61,6 +61,9 @@ function fixture(pos,events,plans=[],blocked=[],ground=null,actualRetreat=false)
  console.log('PASS retreat moves away, picks safe tile before exposure; a genuinely exposed only route still allows existing immediate ambush and wounds.');
  f=fixture(hero,{[hero]:foe(),[g(4,3)]:foe(),[g(4,5)]:foe(),[g(3,4)]:foe()},[],[g(5,4)]);assert.equal(f.ctx.canRetreat(hero,hero),false);assert.equal(f.ctx.canRetreat(g(4,3),hero),false);
  console.log('PASS no legal physical retreat tile disables Flee for adjacent and co-located enemies.');
+ f=fixture(hero,{[right]:foe(),[north]:foe()},[{rounds:1},{rounds:1}]);f.state.bargainCurse=2;await f.ctx.fight(f.available(right),right);assert.deepEqual(f.logs.opening.map(x=>x.fortification),[.8,.8]);assert.equal(f.state.bargainCurse,0);
+ f=fixture(hero,{[right]:foe()},[{rounds:1,fled:true}]);f.state.bargainCurse=2;await f.ctx.fight(f.available(right),right);assert.equal(f.logs.opening[0].fortification,.8);assert.equal(f.state.bargainCurse,1);
+ console.log('PASS curse applies exact 80% max HP on two actual consecutive fights including ambush, and flee consumes one cursed fight.');
  // Real shell round control: automatic opening, async world motion lock, duplicate animation callback guard, final round counted.
  class N{constructor(){this.children=[];this.style={};this.dataset={};this.classList={toggle(){},add(){},contains(){return false}};this.hidden=false;this.disabled=false;}setAttribute(){}append(...x){this.children.push(...x);}replaceChildren(...x){this.children=x;}remove(){}querySelectorAll(sel){return sel==='[data-unit]'?this.tiles||[]:[];}querySelector(){return null;}}
  const own=[{id:1,h:10,max:10}],enemy=[{id:2,h:10,max:10}];let round=-1,finishes=[],roundCallbacks=[],resolveTurn,body=new N();

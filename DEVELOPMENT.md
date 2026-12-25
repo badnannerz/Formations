@@ -584,3 +584,7 @@ Gear acquisition cards offer Equip now in place, with current party slot replace
 
 ### v0.15.95 — Real backward retreat landing
 Flee now always physically relocates to a legal open neighboring tile (safe-first, opposite enemy when safe) or an explicitly chosen valid forward landing. If only an exposed back tile exists, the chooser warns adjacent patrols may ambush; if neither direction is legal, Flee is disabled with a clear reason. No rewards/healing, original pursuit pause and existing ambush/retreat rules retained. Works on existing saved maps.
+
+
+### v0.15.96 — Bargain Altar
+Potion altar map slots now offer three stable choices: 4–8g for a seed-selected rare consumable; trade a chosen regular fusion element for 1–2 shaped shards; accept −20% max HP in your next two completed fights (including retreat and ambush) for a high-roll region-appropriate item. One transaction consumes the altar; leaving/reloading never rerolls; costs and rewards are visible, failed save rolls back, curse cannot stack. Consumed old sites remain consumed. Updated Love Chain fixture to use a genuinely exposed retreat tile.
