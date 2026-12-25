@@ -566,3 +566,7 @@ Standard five-slot Arena and Grand Expeditions can form the longest contiguous 3
 
 ### v0.15.85 — Arena defaults and Dilation
 All four standard Arena presets and Speed Arena fresh defaults are 3s (standard 100HP); existing explicit 5s preferences and saved/current matches remain unchanged. Mode switches update the underlying multiplayer host shape and HP settings without saving default choices as intentional edits. Speed keeps eight contestants. Dilation price 4g→3g in shared Architect choice and execution, CPU affordability threshold respects actual cost, normal roster membership unchanged.
+
+
+### v0.15.86 — Arcane preset label
+Correct stale fixed-preset menu label from Arcane off to Arcane on. Actual preset engine and multiplayer host already enable Arcane; no gameplay/configuration change. Verified actual Architects entry and Arcane recipe panel, host rules, native Arc power and Fury Engine.
