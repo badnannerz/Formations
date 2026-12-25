@@ -21,8 +21,9 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
  const from=grid(2,2),straight=grid(4,2),diagonal=grid(3,3),far=grid(4,3);
  const dash=fixture(3,from,straight,{turn:0}).moves()[0];assert.equal(dash.to,straight);assert.deepEqual(dash.path,[grid(3,2),straight]);
  assert.equal(fixture(3,from,straight,{turn:1}).moves().length,0,'alternate turn rests');
- const cornerDash=fixture(3,from,diagonal).moves()[0];assert.equal(cornerDash.to,diagonal);assert.equal(cornerDash.path.length,2);
+ const cornerDash=fixture(3,from,diagonal).moves()[0];assert.notEqual(cornerDash.to,diagonal);assert.equal(cornerDash.path.length,1,'triangle cannot turn a corner');
  const farDash=fixture(3,from,far).moves()[0];assert.equal(farDash.path.length,2);assert.notEqual(farDash.to,far);
+ const blockedForward=fixture(3,from,far,{blocked:[grid(4,2)]}).moves()[0];assert.equal(blockedForward.path.length,1,'triangle stops if straight second tile is blocked');
  const stopped=fixture(3,from,straight,{other:grid(3,2)}).moves();assert(!stopped.some(x=>x.to===straight),'cannot dash through occupied tile');
  assert.equal(fixture(3,from,straight,{guard:true}).moves().length,0);
  const moon=fixture(2,from,diagonal).moves()[0];assert.equal(moon.to,diagonal);assert.equal(moon.path.length,2);const c=coord(moon.path[0]),a=coord(from),b=coord(diagonal);assert.equal(Math.abs(c.x-a.x)+Math.abs(c.y-a.y),1);assert.equal(Math.abs(c.x-b.x)+Math.abs(c.y-b.y),1);

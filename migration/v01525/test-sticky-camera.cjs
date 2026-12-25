@@ -10,11 +10,11 @@ function fixture({left=100,top=100,x=250,y=265,reduced=false,width=300,height=30
  const scroll={clientWidth:width,clientHeight:height,scrollLeft:left,scrollTop:top,style:{},get scrollWidth(){return scale*20},get scrollHeight(){return scale*20},getBoundingClientRect(){return {left:0,top:0,width,height}},addEventListener(k,fn){(events[k]??=[]).push(fn)}};
  const grid={get clientWidth(){return scale*20},get clientHeight(){return scale*20},style:{setProperty(k,v){assert.equal(k,'--tile-size');scale=parseFloat(v)}},getBoundingClientRect(){return {left:-scroll.scrollLeft,top:-scroll.scrollTop}},setAttribute(){}};
  const avatar={style:{},addEventListener:(k,fn)=>{heroEvents[k]=fn;}};
- const ctx={avatar,camera:(x,y)=>{scroll.scrollLeft=x*scale/64-width/2;scroll.scrollTop=y*scale/64-height/2;},root:{ExpeditionWorldMode:exp?{waitTurn(){waits++;},interactHere(i){assert.equal(i,1);if(!actionable)return false;interactions++;return true;}}:null},scroll,grid,$:()=>({hidden:false}),pt:()=>[position.x/scale*64,position.y/scale*64],getState:()=>({world:{pos:1,expanded:false}}),W:{W:20,regionRows:()=>20},size:64,matchMedia:()=>({matches:reduced}),requestAnimationFrame:cb=>{frames.push(cb)},locked:()=>false,moving:false,stop:false,hold:null,held:false,chosen:null,clearTimeout(){heldTimer=true}};
+ const zoomButton={};const ctx={avatar,camera:(x,y)=>{scroll.scrollLeft=x*scale/64-width/2;scroll.scrollTop=y*scale/64-height/2;},root:{ExpeditionWorldMode:exp?{waitTurn(){waits++;},interactHere(i){assert.equal(i,1);if(!actionable)return false;interactions++;return true;}}:null},scroll,grid,$:id=>id==='exp-zoom'?zoomButton:({hidden:false}),pt:()=>[position.x/scale*64,position.y/scale*64],getState:()=>({world:{pos:1,expanded:false}}),W:{W:20,regionRows:()=>20},size:64,matchMedia:()=>({matches:reduced}),requestAnimationFrame:cb=>{frames.push(cb)},locked:()=>false,moving:false,stop:false,hold:null,held:false,chosen:null,clearTimeout(){heldTimer=true}};
  vm.createContext(ctx);vm.runInContext(block+centerBlock,ctx);
  async function animate(p){let n=0;while(frames.length){const cb=frames.shift();frame+=50;cb(frame);if(++n>30)throw Error('camera animation did not settle');}await p;return n;}
  function fire(k,touches=[],extra={}){const e={touches,cancelable:true,preventDefault(){this.prevented=true;},stopImmediatePropagation(){this.stopped=true;},...extra};for(const fn of events[k]||[])fn(e);return e;}
- return {ctx,scroll,grid,events,avatar,tapHero:()=>heroEvents.click({stopPropagation(){}}),fire,animate,frames,get scale(){return scale},get canceledHold(){return heldTimer},get interactions(){return interactions},get waits(){return waits},set actionable(v){actionable=v},position};
+ return {ctx,scroll,grid,events,avatar,zoomButton,tapHero:()=>heroEvents.click({stopPropagation(){}}),fire,animate,frames,get scale(){return scale},get canceledHold(){return heldTimer},get interactions(){return interactions},get waits(){return waits},set actionable(v){actionable=v},position};
 }
 const touch=(x,y)=>({clientX:x,clientY:y});
 (async()=>{
@@ -36,18 +36,19 @@ const touch=(x,y)=>({clientX:x,clientY:y});
  f.fire('touchstart',[touch(50,120)]);f.fire('touchend',[]);assert(!f.fire('click').prevented,'plain tap still reaches tile');
  f.fire('touchstart',[touch(50,120)]);f.fire('touchmove',[touch(80,140)]);assert.equal(f.scroll.scrollLeft,70);assert.equal(f.scroll.scrollTop,80);f.fire('touchend',[]);assert(f.fire('click').stopped,'drag cannot trigger tile move');
  f=fixture();f.ctx.mountExpeditionGestures();f.ctx.hold={t:1};const start=f.fire('touchstart',[touch(100,150),touch(200,150)]);assert(start.prevented&&f.canceledHold);const anchorX=(100+150)/52,anchorY=(100+150)/52;
- f.fire('touchmove',[touch(70,150),touch(230,150)]);assert(Math.abs(f.scale-83.2)<.01);assert(Math.abs(anchorX*f.scale-f.scroll.scrollLeft-150)<.01);assert(Math.abs(anchorY*f.scale-f.scroll.scrollTop-150)<.01);
- f.fire('touchmove',[touch(0,150),touch(300,150)]);assert.equal(f.scale,88,'max bound');f.fire('touchmove',[touch(145,150),touch(155,150)]);assert.equal(f.scale,32,'min bound');f.fire('touchend',[]);assert(f.fire('click').stopped,'pinch cannot move character');
+ f.fire('touchmove',[touch(70,150),touch(230,150)]);assert.equal(f.scale,52);f.fire('touchend',[]);assert(f.fire('click').stopped,'pinch cannot move character');
  f.fire('touchstart',[touch(50,120)]);f.fire('touchend',[]);assert(!f.fire('click').prevented,'next intentional tap works');
- f.fire('keydown',[],{key:'+'});assert(f.scale>32,'keyboard zoom fallback');
- f.fire('wheel',[],{ctrlKey:true,deltaY:-30,clientX:150,clientY:150});assert(f.scale>32,'trackpad wheel zoom fallback');
+ f.zoomButton.onclick();assert.equal(f.scale,88);assert.equal(f.zoomButton.textContent,'Zoom: Close');assert(Math.abs(anchorX*f.scale-f.scroll.scrollLeft-150)<.01);assert(Math.abs(anchorY*f.scale-f.scroll.scrollTop-150)<.01);
+ f.zoomButton.onclick();assert.equal(f.scale,32);f.zoomButton.onclick();assert.equal(f.scale,52);
+ f.fire('keydown',[],{key:'+'});assert.equal(f.scale,88,'keyboard cycles discrete zoom');
+ f.fire('wheel',[],{ctrlKey:true,deltaY:-30,clientX:150,clientY:150});assert.equal(f.scale,88,'trackpad pinch ignored');
  assert(s.includes("if(root.ExpeditionWorldMode){const tools=zoom.closest('.k15-map-tools');if(tools)tools.remove()"));
  assert(s.includes("avatar.addEventListener('click'")&&s.includes("tapExpeditionCurrent();"));
  assert.equal(vm.runInContext('autoFollow',f.ctx),false,'real zoom selects sticky manual mode');
  f.ctx.center(true);assert.equal(vm.runInContext('autoFollow',f.ctx),true);f.fire('wheel',[],{deltaY:30});assert.equal(vm.runInContext('autoFollow',f.ctx),false,'native wheel pan disables follow');
  f.ctx.center(true);f.fire('keydown',[],{key:'-'});assert.equal(vm.runInContext('autoFollow',f.ctx),false,'keyboard zoom disables follow');
  f.ctx.center(true);f.fire('touchstart',[touch(100,150),touch(200,150)]);f.fire('touchmove',[touch(101,150),touch(200,151)]);f.fire('touchend',[]);assert.equal(vm.runInContext('autoFollow',f.ctx),true,'two contacts with slight jitter do not stick to manual mode');
- f.fire('touchstart',[touch(100,150),touch(200,150)]);f.fire('touchmove',[touch(70,150),touch(230,150)]);f.fire('touchend',[]);assert.equal(vm.runInContext('autoFollow',f.ctx),false,'pinch does stick to manual mode');
+ f.fire('touchstart',[touch(100,150),touch(200,150)]);f.fire('touchmove',[touch(70,150),touch(230,150)]);f.fire('touchend',[]);assert.equal(vm.runInContext('autoFollow',f.ctx),true,'pinch does not alter follow mode');
 
- console.log('PASS pinch anchored under fingers, zoom bounds, single-finger pan, click suppression, keyboard/trackpad fallback, removal of both map buttons and explicit camera recenter and hero wait');
+ console.log('PASS discrete anchored map zoom, pinch ignored, one-finger pan, click suppression, keyboard cycle, explicit center and hero wait');
 })().catch(e=>{console.error(e);process.exit(1)});
