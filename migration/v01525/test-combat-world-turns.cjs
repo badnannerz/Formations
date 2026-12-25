@@ -28,8 +28,11 @@ function fixture(pos,events,plans=[],blocked=[],ground=null,actualRetreat=false)
  const right=g(5,4),after=g(6,4),north=g(4,3);
  f=fixture(hero,{[right]:foe(),[after]:foe()},[{rounds:2}]);
  await f.ctx.fight(f.available(right),right);
- assert.deepEqual(f.logs.opening.map(x=>x.side),[0]);assert.equal(f.state.enemyTurn,2);assert.deepEqual(f.state.used,[right]);assert.equal(f.state.world.pos,hero);assert.equal(f.available(after).kind,'fight');assert.equal(f.state.gold,2);assert.deepEqual(f.logs.hp,['healed']);assert.equal(f.logs.loot[0].length,1);assert.equal(f.state.battlePending,null);assert.equal(f.ctx.busy,false);assert.equal(f.logs.errors.length,0);
+ assert.deepEqual(f.logs.opening.map(x=>x.side),[0]);assert.equal(f.state.enemyTurn,2);assert.deepEqual(f.state.used,[right]);assert.equal(f.state.world.pos,hero);assert.equal(f.available(after).kind,'fight');assert.equal(f.state.gold,1);assert.deepEqual(f.logs.hp,['healed']);assert.equal(f.logs.loot[0].length,1);assert.equal(f.state.battlePending,null);assert.equal(f.ctx.busy,false);assert.equal(f.logs.errors.length,0);
  console.log('PASS victory consumes foe, grants loot/gold, restores health, and retains hero tile without ambush from foe behind defeated enemy.');
+ f=fixture(hero,{[right]:foe(),[after]:foe(1,{guardian:true})},[{rounds:1},{rounds:1}]);f.ctx.battleGold=()=>3;f.state.pressureV=1;f.state.gold=10;
+ await f.ctx.fight(f.available(right),right);assert.equal(f.state.gold,11);assert.equal(f.state.battleIncomeRemainder,1);f.state.world.pos=right;await f.ctx.fight(f.available(after),after);assert.equal(f.state.gold,13);assert.equal(f.state.battleIncomeRemainder,0);assert.equal(f.state.pressureWins,2);assert.equal(f.state.pressureBattleGold,3);console.log('PASS fractional battle income halves exactly across odd awards and counts only actual earned battle gold; starting balance preserved.');
+
  f=fixture(hero,{[right]:foe(),[north]:foe(),[after]:foe(1,{guardian:true})},[{rounds:2},{rounds:1}],[],hero);
  await f.ctx.fight(f.available(right),right);
  assert.deepEqual(f.logs.opening.map(x=>x.side),[0,1]);assert(f.logs.opening.every(x=>x.fortification===1.1));assert.equal(f.state.enemyTurn,3);assert.deepEqual(f.state.used,[right,north]);assert.equal(f.state.world.pos,hero);assert.equal(f.available(after).kind,'fight');assert.equal(f.logs.loot.length,1);assert.equal(f.logs.loot[0].length,2);assert.equal(f.state.battlePending,null);assert.equal(f.ctx.busy,false);assert.equal(f.logs.errors.length,0);
