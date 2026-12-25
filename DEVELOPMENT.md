@@ -592,3 +592,7 @@ Potion altar map slots now offer three stable choices: 4–8g for a seed-selecte
 
 ### v0.15.97 — Scarce path caches and individual loot
 New runs independently roll 20% per floor for one unguarded modest cache on a normal safe road, excluding entrance, guard pockets and mandatory sites. Decision, tile and reward saved once; old maps untouched. Actual 144-floor sample found 24 caches. Each defeated ordinary Normal recruit now independently rolls a matching fusion element at Circle 3%, Moon 2%, Triangle/higher 1%; multiple successes possible; evolved 15%/25% cumulative roll and special encounters unchanged. All defeated ordinary recruits independently roll shape shards: Circle 2%, Moon 3%, Triangle 4%, +0.5 percentage points per additional corner through Star 7.5%; +1pp per recruit in Grove ordinary patrols. Shards and fusion can coexist; gear/essence marginal frequencies retained.
+
+
+### v0.15.98 — Boxed-in forward flee
+A safe, straight forward landing past an ordinary patrol remains legal even if another enemy blocks all backward routes. Origin surrounded status no longer prevents a valid forward option; destination safety, locked gates, guard/boss/Alpha exclusions, and all retreat costs/wounds/cooldown remain. When no backward tile exists, direction chooser only shows Forward/Cancel.
