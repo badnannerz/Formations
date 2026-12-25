@@ -598,3 +598,7 @@ The run-items color-essence merge list now includes fallen party recruits, label
 
 ### v0.15.93 — Directional flee
 Flee exposes Retreat back/Flee forward/Cancel only against a straight adjacent ordinary patrol if the immediately opposite road tile is clear, passable, has no active interactable or other adjacent enemy, and the party is not surrounded. No forward through guardian, boss, treasure/lever guard, Alpha, Arcane or ritual Ascendant. Existing retreat occurs directly otherwise. Forward retreat grants no rewards/healing/free progression, retains wounds and 4-turn fleeing enemy pause; saves real landing.
+
+
+### v0.15.94 — Equipment reward action and full recovery starter
+Gear acquisition cards offer Equip now in place, with current party slot replacement and affinity details; old gear stays owned. Merchant purchase opens same card then returns to shop. No extra turn or fee; transactional commit respects Unarmed. New runs receive one field-only Full Recovery Potion replacing the starting ordinary healing potion; fully revives and heals the entire party, consumes once, no later drops/merchant stock and no grant on existing saves. Ordinary Healing Potion remains +40% and unchanged.
