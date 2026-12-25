@@ -1,6 +1,6 @@
 {
   "name": "formations-mobile",
-  "version": "0.15.102",
+  "version": "0.15.103",
   "private": true,
   "scripts": {
     "prepare:web": "python3 prepare.py",
