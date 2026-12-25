@@ -1,0 +1,28 @@
+name: Verify Recovery and Fusion v0.15.65
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v01565.yml','migration/v01565/**','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01565/test-fusion-economy.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01565/test-safe-recovery-browser.cjs web
+          node migration/v01565/test-fusion-economy-browser.cjs web
