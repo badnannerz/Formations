@@ -5,7 +5,7 @@ const part=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);assert(i>=0&&
 const notice=part('let toastTimer;','const rng='),after=part('async function afterStep(','async function waitTurn(');
 function fixture(e,opts={}){
  const nodes={notice:{textContent:''}};let timers=[],order=[],battles=[];
- const ctx={state:{used:opts.used||[]},events:{4:e},$:id=>nodes[id]||null,el:()=>({dataset:{},hidden:true,setAttribute(k,v){this[k]=v}}),document:{body:{append(n){nodes[n.id]=n}}},setTimeout:(f,ms)=>{timers.push({f,ms,active:true});return timers.length;},clearTimeout:id=>{if(timers[id-1])timers[id-1].active=false;},available:()=>e,spawnPatrol(){},pursue:()=>opts.moves||[],markSurrounded(){},save(){},turnAnimating:false,map:{animateTurn:async()=>{order.push('movement');}},fight:(...a)=>battles.push(a)};
+ const ctx={state:{used:opts.used||[]},events:{4:e},$:id=>nodes[id]||null,el:()=>({dataset:{},hidden:true,setAttribute(k,v){this[k]=v}}),document:{body:{append(n){nodes[n.id]=n}}},setTimeout:(f,ms)=>{timers.push({f,ms,active:true});return timers.length;},clearTimeout:id=>{if(timers[id-1])timers[id-1].active=false;},available:()=>e,spawnPatrol(){},takeVeilSlip:()=>false,veilMoveStep(){},pursue:()=>opts.moves||[],markSurrounded(){},save(){},turnAnimating:false,map:{animateTurn:async()=>{order.push('movement');}},fight:(...a)=>battles.push(a)};
  vm.createContext(ctx);vm.runInContext(notice+after,ctx);return {ctx,nodes,timers,order,battles};
 }
 (async()=>{
