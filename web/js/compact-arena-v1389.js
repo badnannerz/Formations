@@ -53,7 +53,7 @@ html body #panel .f1389-compact .f86shoprow{gap:2px!important;padding:2px!import
 html body #panel .f1389-compact .f86controls .f156shield{display:inline-flex!important;align-items:center;justify-content:center;gap:1px;min-width:32px!important;width:auto!important;height:27px!important}
 html body #panel .f1389-compact .f86controls .f156shield svg{width:14px!important;height:14px!important}
 html body #panel.f78-full:has(.f1389-compact)>.top{gap:2px!important;flex-wrap:nowrap!important}html body #panel.f78-full:has(.f1389-compact)>.top button{font-size:clamp(9px,2.4vw,12px)!important;padding:3px 4px!important;min-width:0!important;white-space:nowrap}html body #panel.f78-full:has(.f1389-compact)>.top h2{font-size:11px!important;white-space:nowrap}
-@media(orientation:portrait) and (max-width:500px){html body #panel .f1389-compact .f86shoprow[style*="--count:6"],html body #panel .f1389-compact .f86shoprow[style*="--count:7"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(orientation:portrait) and (max-width:500px){html body #panel .f1389-compact .f86shoprow[style*="--count:6"],html body #panel .f1389-compact .f86shoprow[style*="--count:7"],html body #panel .f1389-compact .f86shoprow[style*="--count:8"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 
 html body #panel .f1389-compact .f86shoprow .f86tile{padding:2px!important;min-height:0!important;justify-content:center!important;overflow:hidden!important}
 html body #panel .f1389-compact .f86shoprow .f86tile>svg{width:min(88%,88px)!important;max-height:74%!important;height:auto!important;aspect-ratio:1;flex:0 1 auto!important;min-height:0!important}

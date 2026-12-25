@@ -556,3 +556,7 @@ Correct stale fixed-preset menu label from Arcane off to Arcane on. Actual prese
 
 ### v0.15.88 — Dispersion palette
 Tap Dispersion, tap a deployed eligible recruit, choose White/Black/Brown from a small anchored palette. Cancel is free; the existing 1g next-battle recolor charges once and the original recruit remains unchanged. Passive +10% support HP unchanged.
+
+
+### v0.15.89 — Sunny current team and shop splits
+Sunny opens on the actual current formation with per-recruit color/shape role, shared native ability links, nearby attack/mitigation bonuses and a brief game plan. Advice follows. Legal paid in-shop splits can expand to eight displayed recruits (four columns on mobile); the ninth is rejected before any charge. Normal shop refresh sizes and existing eligibility are unchanged.
