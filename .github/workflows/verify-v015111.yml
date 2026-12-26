@@ -2,7 +2,7 @@ name: Verify Expedition-Tips v0.15.111
 on:
   push:
     branches: [development]
-    paths: ['.github/workflows/verify-v015111.yml','migration/v01585/**','migration/v01584/**','migration/v01583/**','migration/v01582/**','migration/v01581/**','migration/v01580/**','migration/v01577/**','web/js/arena-colors-v1035.js','web/js/08.js','web/js/architects-v06.js','web/js/engine.js','web/js/hybrid-formations-go2.js','web/js/15.js','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
+    paths: ['.github/workflows/verify-v015111.yml','migration/v015107-entry/**','migration/v015111/**','migration/v01585/**','migration/v01584/**','migration/v01583/**','migration/v01582/**','migration/v01581/**','migration/v01580/**','migration/v01577/**','web/js/arena-colors-v1035.js','web/js/08.js','web/js/architects-v06.js','web/js/engine.js','web/js/hybrid-formations-go2.js','web/js/15.js','web/js/expeditions-world.js','web/js/kingdoms-campaign-document.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,6 +63,8 @@ jobs:
           node migration/v015102/test-traps-browser.cjs web
           node migration/v015103/test-elemental-potions-browser.cjs web
           node migration/v015107-entry/test-wait-hint.cjs web
+          node migration/v015111/test-tips-mobile.cjs web
+          node migration/v015111/test-tips-controller.cjs web
           node migration/v015104/test-arcane-knowledge-browser.cjs web
           node migration/v01581/test-victory-pause-browser.cjs web
           node migration/v01582/test-sunny-browser.cjs web
