@@ -32,3 +32,10 @@ function render(){host.replaceChildren();const art=window.FormationsWorldArt?.im
  right.prepend(choices);right.insertBefore(status,choices);partyTools(right);right.append(text('p',state.log.slice(-4).join(' · '),'exp-log'));host.append(codex());}
 window.FormationsExpeditions=Object.freeze({open,close,musicContext,active:()=>!!host});
 })();
+
+// Optional external deep link. Always enter the existing resume/new-run menu;
+// do not start a run, touch progress, or override another explicit hash route.
+document.addEventListener('DOMContentLoaded',()=>{
+ if(location.hash||new URLSearchParams(location.search).get('mode')!=='expeditions')return;
+ window.FormationsKingdoms?.openExpedition();
+},{once:true});

@@ -636,3 +636,6 @@ Two matching elements upgrade to one next shape; one breaks down to one previous
 
 ### v0.15.111 — Contextual Expedition onboarding
 Five short one-time, dismissible context tips with persistent local profile; recipe diagram marks owned vs missing pieces using current anchor rules. Keep wait hint. Update old field-gear example seed search for expanded entry geometry, retaining independent rarity and real early chest tests.
+
+### v0.15.112 — Direct Expeditions link
+Optional ?mode=expeditions launches the existing menu (never auto-starts or resets a run), for links from external apps. Explicit hash routes take precedence; Main menu returns normally.
