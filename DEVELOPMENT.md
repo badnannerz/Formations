@@ -627,3 +627,6 @@ Fresh maps reserve entrance space and carve at least three independent routes to
 
 ### v0.15.108 — Gamepad navigation
 Standard browser Gamepad API with spatial focus, recruit pick/drop, Expedition map movement and tactical controls, cancel/modal isolation, camera and zoom; physical Steam Deck not tested.
+
+### v0.15.109 — Expedition Gold fusion
+Two matching regular elements evolve Normal to Gold; Platinum still requires three greater elements. Other modes, drop rates and existing inventories unchanged.
