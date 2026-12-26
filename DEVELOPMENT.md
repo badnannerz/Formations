@@ -618,3 +618,6 @@ Expeditions only. Learning an authored Lesser Arcane scroll grants its correspon
 
 ### v0.15.105 — Steel spike visuals
 Expedition spike tile markers now render faceted slate-gray steel spikes on a restrained metal socket plate; lowered state shows empty dark sockets. Existing next-turn raised/lowered logic, damage, placement and all saved maps are unchanged. Actual 3s/5s mobile-browser trap workflow and tile visuals verified.
+
+### v0.15.106 — More gradual ordinary enemy colors
+At a threat tier boundary ordinary patrol colors blend 35% of the new palette and 65% of the previous palette; ramp smoothly to full target by next boundary (100 pressure for the final tier). Secondary onset 8.75% vs 25%; supports 2.8% vs8%; tertiaries 1.75% vs5%; hybrids 1.75% vs5%. New floor initial patrols freeze actual pressure score; already visited floors retain their exact palettes, fresh reinforcements blend live. Ordinary companion colors also gradually blend; authored bosses, optional guards/Alpha, shape and grade thresholds and 40-local-victory opening Gold rule unchanged. Native 12k samples and actual 3s/5s mobile descent passed.
