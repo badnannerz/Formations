@@ -630,3 +630,6 @@ Standard browser Gamepad API with spatial focus, recruit pick/drop, Expedition m
 
 ### v0.15.109 — Expedition Gold fusion
 Two matching regular elements evolve Normal to Gold; Platinum still requires three greater elements. Other modes, drop rates and existing inventories unchanged.
+
+### v0.15.110 — Adjacent fusion element conversion
+Two matching elements upgrade to one next shape; one breaks down to one previous shape. Same tier always, explicit confirmation, saved atomically, no out-of-range or profitable cycles.
