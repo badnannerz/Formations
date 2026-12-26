@@ -646,3 +646,6 @@ At a threat tier boundary ordinary patrol colors blend 35% of the new palette an
 
 ### v0.15.107 — Useful entrances, wounded map bars, aimed Fire, and first-wait hint
 Fresh maps reserve entrance space and carve at least three independent routes to meaningful continuations; 288 tested floors all three/four ways, guard geometry and ≥8 patrol separation preserved. Old maps unchanged. Visible wounded groups show a small health bar, weighted by actual combat HP maxima when known, removed at full recovery and hidden in fog. Fire Potion now selects a visible road square within three steps, previews radius-two blast and requires explicit Cast Fire; cancellation free, permanent damage and potion cost unchanged. First self-wait hint points at hero and dismisses only after successful wait, persisted across reloads. Actual mobile 3s/5s aim, cancellation, bars, traps, Veil and first-wait hint verified.
+
+### v0.15.108 — Gamepad navigation
+Standard browser Gamepad API with spatial focus, recruit pick/drop, Expedition map movement and tactical controls, cancel/modal isolation, camera and zoom; physical Steam Deck not tested.
