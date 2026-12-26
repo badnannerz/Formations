@@ -655,3 +655,6 @@ Two matching regular elements evolve Normal to Gold; Platinum still requires thr
 
 ### v0.15.110 — Adjacent fusion element conversion
 Two matching elements upgrade to one next shape; one breaks down to one previous shape. Same tier always, explicit confirmation, saved atomically, no out-of-range or profitable cycles.
+
+### v0.15.111 — Contextual Expedition onboarding
+Five short one-time, dismissible context tips with persistent local profile; recipe diagram marks owned vs missing pieces using current anchor rules. Keep wait hint. Update old field-gear example seed search for expanded entry geometry, retaining independent rarity and real early chest tests.
