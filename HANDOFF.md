@@ -755,3 +755,7 @@ Compact shape-art row with health and formation links, touch drag to reorder or 
 
 ### v0.15.142 — Fusion workbench
 Expeditions Fusion page shows the actual party and horizontal material carousel. Select a material to highlight legal Gold/Platinum targets, or drag down/stage to a bench. Split 1, merge 2 matching, or promote 3 matching regular elements; explicit Craft commits inventory atomically, no turn. Main Army Add/Trim unchanged. Existing direct conversions retained below. Real 320px touch tests cover swipe, drag, crafting and normal/dev isolation.
+
+
+### v0.15.143 — Ironroot continuity
+New Ironroot ordinary encounters use local progression plus floor offsets (0/60/120) and bounded carryover of 45% of earned Grove pressure above 120, max 180. Shape pool allows Square through Hexagon commonly, with a weighted Lightning Bolt commander lottery on floors 2/3. Canonical budget bands 15–23 → 35–57, genuine formations, preserved high Gold and Platinum gates; prior floor snapshots are unchanged. Umbral essence can recolor any of six tertiary colors without changing shape, grade, or fallen HP. Other regions and authored boss/guard/alpha generation unchanged.
