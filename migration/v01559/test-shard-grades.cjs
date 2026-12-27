@@ -28,10 +28,10 @@ assert(Math.abs(rates[0]-.25)<.012);assert(Math.abs(rates[1]-.5)<.012);assert.eq
 const {state}=F.build(12345,0,true);F.shim();
 const a=state.army,b=state.baseParty;
 for(let i=0;i<3;i++){a[i].fusionGrade=b[i].fusionGrade=i+1;a[i].kingdomHP=.42;}
-const all=()=>[0,1,2].map(F.growthSpec),snap=()=>JSON.stringify(state);state.shapeItems=5;
+const all=()=>[0,1,2].map(F.growthSpec),snap=()=>JSON.stringify(state);state.shapeItems=2;
 const initial=snap();assert.equal(F.growMembers(all()),false);assert.equal(snap(),initial);
-state.shapeItems=6;const specs=all();assert(F.growMembers(specs));assert.equal(state.shapeItems,0);assert.equal(F.growMembers(specs),false);for(let i=0;i<3;i++){assert.equal(a[i].shape,specs[i].shape+1);assert.equal(a[i].fusionGrade,i+1);assert.equal(a[i].kingdomHP,.42);assert.equal(a[i].color,b[i].color);}
-for(let i=0;i<3;i++){state.shapeItems=i;assert.equal(F.growMembers([F.growthSpec(i)]),false);state.shapeItems=i+1;assert(F.growMembers([F.growthSpec(i)]));assert.equal(state.shapeItems,0);}
-state.shapeItems=3;const old=ctx.FormationsSave.setItem,prior=snap();ctx.FormationsSave.setItem=()=>{throw Error('full')};assert.equal(F.growMembers([F.growthSpec(2)]),false);assert.equal(snap(),prior);ctx.FormationsSave.setItem=old;
+state.shapeItems=3;const specs=all();assert(F.growMembers(specs));assert.equal(state.shapeItems,0);assert.equal(F.growMembers(specs),false);for(let i=0;i<3;i++){assert.equal(a[i].shape,specs[i].shape+1);assert.equal(a[i].fusionGrade,i+1);assert.equal(a[i].kingdomHP,.42);assert.equal(a[i].color,b[i].color);}
+for(let i=0;i<3;i++){state.shapeItems=0;assert.equal(F.growMembers([F.growthSpec(i)]),false);state.shapeItems=1;assert(F.growMembers([F.growthSpec(i)]));assert.equal(state.shapeItems,0);}
+state.shapeItems=1;const old=ctx.FormationsSave.setItem,prior=snap();ctx.FormationsSave.setItem=()=>{throw Error('full')};assert.equal(F.growMembers([F.growthSpec(2)]),false);assert.equal(snap(),prior);ctx.FormationsSave.setItem=old;
 delete state.trimCount;state.shapeItems=0;for(let i=0;i<3;i++){const before=state.shapeItems,t=F.trimMember(i,a[i].shape);assert(t);assert.equal(t.recovered,F.trimRoll(state.seed,i+1,i+1));assert.equal(state.shapeItems-before,Number(t.recovered));}assert.equal(state.trimCount,3);
-console.log('PASS 20k deterministic trim rates '+rates.map(x=>(100*x).toFixed(2)+'%').join(', ')+', mixed party growth 6 total, individual 1/2/3, insufficient/repeated/failed save rollback, old-save serial, HP and grade preserved.');
+console.log('PASS 20k deterministic trim rates '+rates.map(x=>(100*x).toFixed(2)+'%').join(', ')+', mixed party growth 3 total, individual 1/1/1, insufficient/repeated/failed save rollback, old-save serial, HP and grade preserved.');

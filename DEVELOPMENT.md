@@ -676,3 +676,6 @@ Wayfarer’s Spark previews straight revealed free roads in four directions; con
 
 ### v0.15.124 — Three Expedition zoom levels
 Normal 52px → Medium 42px → Wide 32px → Normal. LT/keyboard minus zoom wider; RT/plus zoom closer, both wrap. Zoom anchors viewport center, manual panning and Center camera behavior unchanged, no pinch or spent turn. Existing saved runs still open Normal.
+
+### v0.15.125 — One-shard growth and Gold Greater drops
+Each Expedition shape increase costs one shard at every grade; full formation costs one per member. Trim remains free with 25/50/100% recovery. Each defeated Gold recruit independently rolls matching Greater element at 4.5% Circle, 3% Moon, 1.5% all higher shapes; original regular/evolved, shard, and other drop rates preserved, no additional reward in NoFusion.
