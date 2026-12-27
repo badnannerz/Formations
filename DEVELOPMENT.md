@@ -664,3 +664,6 @@ Ordinary reinforcement cadence 20→15 spent turns; dungeon roaming cap 2→3, s
 
 ### v0.15.120 — Flipped Expedition ladders
 Flipped Expedition units qualify by actual corner count for standard full or partial ascending/descending ladders. Stance remains, and flipped recipients inherit actual unflipped native donor powers. Flipped donors do not falsely grant their unflipped equivalents. Same/alternating shape and other modes unchanged.
+
+### v0.15.121 — Stable Expedition battle artwork
+Fixed SVG art dimensions independent of live buffs or remaining HP; dedicated compact non-overlapping badge rows and health bar in both battle layouts, responsive 3s/5s and landscape. Combat logic unchanged.
