@@ -722,3 +722,6 @@ All Expedition equipment color affinities no longer restrict corner count; famil
 
 ## v0.15.132 – Varied budgeted patrols
 Grove unchanged; later ordinary budgeted patrols now choose real same-shape, alternating, ascending, descending, skip ladders and five-piece pyramids (83% category target), with occasional nonqualifying shapes (17% target). Same budget caps, grade restrictions, authored encounters, equipment and combat unchanged; Ironroot target selection slightly moderated to match previous median rather than systematically filling the entire budget. Existing budget floor snapshots without the new variety marker regenerate precisely as before; new floors and new reinforcements use variety. Native 3s/5s comparison and mobile scout regression.
+
+## v0.15.133 – Narrow portrait battle badge correction
+At 320–360px portrait, full-width single-column buffs replace half-width cells; this prevents system-font fallback clipping percentages while preserving existing fixed shape art dimensions, HP bars, labels, targeting, and combat math. Existing layout regression additionally stresses wider font fallback at 320px without weakening any clipping/overlap assertions.

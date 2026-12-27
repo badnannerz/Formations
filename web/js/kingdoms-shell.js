@@ -56,6 +56,13 @@ const expeditionBattleUnitCSS=`
 #exp-arena-overlay #k12-arena .f86tile[data-unit]>:is(b,small){grid-column:1/-1;order:3;font-size:10px;line-height:12px;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #exp-arena-overlay #k12-arena .f86tile[data-unit]>.f10-unit-health{position:absolute;left:8%;right:8%;bottom:2px!important;height:5px!important}
 #exp-arena-overlay #k12-arena .f86tile[data-unit]>.f156equip{position:absolute;top:1px;left:1px}
+/* Narrow portrait cells need a full tile width per badge: font fallback can
+   make even a compact heart + percentage wider than half a tile. Keep art
+   and HP dimensions independent; wrap only as an emergency fallback. */
+@media(max-width:360px) and (orientation:portrait){
+ #exp-arena-overlay{--exp-badge-cols:1;--exp-badge-space:65px}
+ #exp-arena-overlay #k12-arena .f86tile[data-unit]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge,.f130-defense-badge,.f131-empower-badge,.f129shield){white-space:normal;overflow-wrap:anywhere;text-align:center;letter-spacing:-.3px}
+}
 @media(min-width:560px){#exp-arena-overlay[data-exp-party="5"]{--exp-badge-cols:2;--exp-badge-space:44px}}
 @media(max-height:500px) and (orientation:landscape){#exp-arena-overlay{--exp-art:39px;--exp-badge-space:62px}#exp-arena-overlay[data-exp-party="5"]{--exp-art:37px;--exp-badge-space:62px}#exp-arena-overlay #k12-arena .f86tile[data-unit]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge,.f130-defense-badge,.f131-empower-badge,.f129shield){font-size:9px!important;line-height:10px!important}#exp-arena-overlay .f78arena{padding:2px;gap:2px}#exp-arena-overlay #k12-arena .f86tile.exp-boss-unit[data-unit]>svg.exp-boss-art{width:65px!important;height:65px!important;min-height:65px!important}}
 `;
