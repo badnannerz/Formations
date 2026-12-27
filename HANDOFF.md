@@ -695,3 +695,6 @@ Player and enemy flipped recruits use Arena parity: even 120% attack/80% HP, odd
 
 ### v0.15.123 — Aimed Dash, Greater prices and Fire Stomp recharge
 Wayfarer’s Spark previews straight revealed free roads in four directions; confirms the full ray to the last legal square, fast-glides each real spent movement step, stops at discoveries, obstacles, traps or ambush. Touch and controller targeting. Greater Circle/Moon/Triangle price 30/45/60g in modern Expeditions; lower legacy prices and normal prices/stock unchanged. Fire Stomp restores its charge on committed battle completion including retreat after a spent round, never opening/cancel. Mixed 2–3–4 parity ladder arrow regression covered.
+
+### v0.15.124 — Three Expedition zoom levels
+Normal 52px → Medium 42px → Wide 32px → Normal. LT/keyboard minus zoom wider; RT/plus zoom closer, both wrap. Zoom anchors viewport center, manual panning and Center camera behavior unchanged, no pinch or spent turn. Existing saved runs still open Normal.
