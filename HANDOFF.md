@@ -680,3 +680,6 @@ Equipped active gear shelf icons open current ability panel directly, with Ready
 
 ### v0.15.118 — Third-floor market and direct Spectral essence
 Every region with a third floor receives one reachable stationary market with regional stock and persistent purchase keys; existing surface market unchanged. Spectral essence directly recolors a selected recruit, including fallen recruits, after confirmation. Other attributes and ordinary merge rules unchanged.
+
+### v0.15.119 — Patrol replenishment
+Ordinary reinforcement cadence 20→15 spent turns; dungeon roaming cap 2→3, surface unchanged. Fresh initial patrol count and special checks unchanged. Prefer spawn within pursuit distance, with longer connected fallback; keep arrival and gate safety.
