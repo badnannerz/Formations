@@ -701,3 +701,6 @@ Normal 52px → Medium 42px → Wide 32px → Normal. LT/keyboard minus zoom wid
 
 ### v0.15.125 — One-shard growth and Gold Greater drops
 Each Expedition shape increase costs one shard at every grade; full formation costs one per member. Trim remains free with 25/50/100% recovery. Each defeated Gold recruit independently rolls matching Greater element at 4.5% Circle, 3% Moon, 1.5% all higher shapes; original regular/evolved, shard, and other drop rates preserved, no additional reward in NoFusion.
+
+### v0.15.126 — Merchant inventory selling
+At any Expedition merchant Sell items: choose unequipped gear, fusion elements, shape shards, essences or consumables, then confirm a quantity; equipped gear and starter full recovery potion protected. Stable conservative resale prices prevent cross-region and conversion arbitrage. Sale mutates inventory and gold atomically, never restocks merchant or advances a turn. Sold gear clears its own roll/charge metadata.
