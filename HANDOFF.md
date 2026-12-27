@@ -674,3 +674,6 @@ Expeditions ordinary Arcane anchor slots accept equivalent flipped shapes while 
 
 ### v0.15.116 — Moon receives half of its own aura
 Normal/Gold/Platinum 4/7/10% personal mitigation; existing ally 8/14/20% and additive cap 50% unchanged. Inherited/alternate shape rules unchanged; existing Arcane companion-only callbacks exclude self. Updated shape descriptions and Sunny advice.
+
+### v0.15.117 — Field gear shortcut and compact equipment
+Equipped active gear shelf icons open current ability panel directly, with Ready/Spent/No target/Needs ally/step recharge status. Existing turn and charge rules unchanged; equipment Details expand on demand and action controls wrap below.
