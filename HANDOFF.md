@@ -763,3 +763,7 @@ New Ironroot ordinary encounters use local progression plus floor offsets (0/60/
 
 ### v0.15.144 — Expedition discovery variety
 The guaranteed surface Grove primary recolor remains. Other primary station rolls are retained only 20% of Grove dungeon selections or 8% elsewhere, and replaced one-for-one by existing utility/family discoveries with region-appropriate access and no repeated primary in a floor. Floor edition is saved; visited prior-version floors retain their original station roster. Map coordinates and ordinary fight rosters are identical; auxiliary altar/waygate placement may be slightly less frequent due to existing duplicate-avoidance. Actual generated 288-floor test showed later-region primary count 22→1, all 24 guaranteed Grove surface pools preserved. Mobile normal and DEV pool interactions remain one-use and isolated.
+
+
+### v0.15.145 — Correct fusion shop tier pricing
+Ironroot, Confluence and Astral regular Circle/Moon/Triangle elements now cost 15/20/25 gold; Greater cost 30/45/60 as before. Grove 10/14 and no Triangle, legacy 13/21/30 and 25/38/50 unchanged. Stable purchase keys, stock caps and resale values remain; no purchase/sale/adjacent conversion arbitrage. Native all-region merchant prices/sales and real mobile Grove, Ironroot and Confluence exact purchase tests passed.
