@@ -1,0 +1,19 @@
+// Real Expedition entry/playback smoke in mobile-sized Chromium; isolated localhost save fixture.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(process.argv[2]||'web'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mp3':'audio/mpeg','.wav':'audio/wav','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',f=path.resolve(root,name);if(!f.startsWith(root+path.sep))throw Error();const b=fs.readFileSync(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(b);}catch{res.writeHead(404);res.end();}});
+const key='formations:expeditions:world:v3';
+async function enter(page,btn){await page.getByRole('button',{name:'Alternate Modes',exact:true}).click();await page.getByRole('button',{name:'Expeditions',exact:true}).click();await page.getByRole('button',{name:btn,exact:true}).click();const frame=page.frameLocator('iframe[title="Formations Expeditions world"]');await frame.locator('#world-grid .world-tile').first().waitFor({state:'visible',timeout:60000});return page.frames().find(f=>f.url()==='about:srcdoc');}
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const ctx=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'}),page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:'+server.address().port);let frame=await enter(page,'New Run');
+ const read=()=>page.evaluate(key=>JSON.parse(window.FormationsSave.getItem(key)),key);
+
+
+
+ await frame.evaluate(key=>{const W=KingdomsWorld,s=JSON.parse(parent.FormationsSave.getItem(key));s.region=1;s.world.pos=W.districts[1].home;s.world.explored=W.visible(s.world.pos,true);s.used=[];s.patrols={};s.spawned={};s.pending=null;s.battlePending=null;s.enemyTurn=800;s.pressureWins=70;s.pressureBattleGold=100;s.floorBattleWins={'0:0':80,'1:0':20,'1:1':14};s.pressureFloors={};s.pressureFloorVersions={};s.pressureColorScores={};s.arrivalFloors={};delete s.ironrootHighCapFloors;parent.FormationsSave.setItem(key,JSON.stringify(s));},key);await page.reload();frame=await enter(page,'Continue');
+ const snapshot=()=>frame.evaluate(()=>Object.fromEntries(Object.entries(ExpeditionWorldMode.events()).filter(([id,e])=>!KingdomsWorld.depthOf(+id)&&e.kind==='fight'&&!e.guardian&&!e.boss&&!e.treasureGuard&&!e.switchGuard&&!e.arcane&&!e.alpha).map(([id,e])=>[id,e.enemy])));
+ const first=await snapshot(),s=await read();assert(Object.keys(first).length>0);assert.equal(s.ironrootHighCapFloors['1:0'],true);for(const enemy of Object.values(first))assert(enemy.filter(u=>u&&u.shape>=5&&(u.fusionGrade||1)>1).length<=1);
+ await frame.evaluate(key=>{const s=JSON.parse(parent.FormationsSave.getItem(key));s.floorBattleWins['1:2']=1;parent.FormationsSave.setItem(key,JSON.stringify(s));},key);
+ await page.reload();frame=await enter(page,'Continue');assert.deepEqual(await snapshot(),first);assert.equal((await read()).ironrootHighCapFloors['1:0'],true);assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS actual mobile resume of stage7 Ironroot: '+Object.keys(first).length+' ordinary surface patrols capped, old generated rosters remain stable after reaching 35 recorded regional wins and reload.');
+}finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

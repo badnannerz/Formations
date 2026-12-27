@@ -704,3 +704,6 @@ Each Expedition shape increase costs one shard at every grade; full formation co
 
 ### v0.15.126 — Merchant inventory selling
 At any Expedition merchant Sell items: choose unequipped gear, fusion elements, shape shards, essences or consumables, then confirm a quantity; equipped gear and starter full recovery potion protected. Stable conservative resale prices prevent cross-region and conversion arbitrage. Sale mutates inventory and gold atomically, never restocks merchant or advances a turn. Sold gear clears its own roll/charge metadata.
+
+## v0.15.127 – Ironroot patrol cap
+Ordinary freshly generated Ironroot patrols are limited to one evolved (Gold or Platinum) recruit with 5+ corners until 35 total victories within Ironroot across all depths. The primary commander keeps its original grade; only excess high-corner evolved companions become Normal. New floor templates freeze this policy on entry and reinforcements evaluate current regional wins. Previous saved floor snapshots/placed enemies are preserved; authored guardians, treasure guards, levers, Alpha encounters, and Arcane formations are exempt. Other regions, loot rates, shape and color progression unchanged. Native seeded comparisons plus mobile resume verification.
