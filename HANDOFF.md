@@ -661,3 +661,7 @@ Five short one-time, dismissible context tips with persistent local profile; rec
 
 ### v0.15.112 — Direct Expeditions link
 Optional ?mode=expeditions launches the existing menu (never auto-starts or resets a run), for links from external apps. Explicit hash routes take precedence; Main menu returns normally.
+
+### v0.15.113 — Expedition fusion shop prices
+Grove Circle 7g and Moon 10g; no Triangle. Later normal 21/35/50g and greater 42/63/84g. Existing purchase counts, stock quantities, non-fusion prices, drops and fusion requirements unchanged.
+Party menu shows Fusion ready only when a legal fusion is currently possible. Opens existing selection without spending, and offers Back to party.
