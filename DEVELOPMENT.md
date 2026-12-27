@@ -737,3 +737,7 @@ Expeditions Fusion page shows the actual party and horizontal material carousel.
 
 ### v0.15.143 — Ironroot continuity
 New Ironroot ordinary encounters use local progression plus floor offsets (0/60/120) and bounded carryover of 45% of earned Grove pressure above 120, max 180. Shape pool allows Square through Hexagon commonly, with a weighted Lightning Bolt commander lottery on floors 2/3. Canonical budget bands 15–23 → 35–57, genuine formations, preserved high Gold and Platinum gates; prior floor snapshots are unchanged. Umbral essence can recolor any of six tertiary colors without changing shape, grade, or fallen HP. Other regions and authored boss/guard/alpha generation unchanged.
+
+
+### v0.15.144 — Expedition discovery variety
+The guaranteed surface Grove primary recolor remains. Other primary station rolls are retained only 20% of Grove dungeon selections or 8% elsewhere, and replaced one-for-one by existing utility/family discoveries with region-appropriate access and no repeated primary in a floor. Floor edition is saved; visited prior-version floors retain their original station roster. Map coordinates and ordinary fight rosters are identical; auxiliary altar/waygate placement may be slightly less frequent due to existing duplicate-avoidance. Actual generated 288-floor test showed later-region primary count 22→1, all 24 guaranteed Grove surface pools preserved. Mobile normal and DEV pool interactions remain one-use and isolated.
