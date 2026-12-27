@@ -665,3 +665,6 @@ Optional ?mode=expeditions launches the existing menu (never auto-starts or rese
 ### v0.15.113 — Expedition fusion shop prices
 Grove Circle 7g and Moon 10g; no Triangle. Later normal 21/35/50g and greater 42/63/84g. Existing purchase counts, stock quantities, non-fusion prices, drops and fusion requirements unchanged.
 Party menu shows Fusion ready only when a legal fusion is currently possible. Opens existing selection without spending, and offers Back to party.
+
+### v0.15.114 — Stronger fusion shop prices
+Grove Circle 10g and Moon 14g; no Triangle. Later normal 30/50/70g and greater 60/90/120g. Legacy 13/21/30 and 25/38/50. Stock, drops, fusion count and party shortcut unchanged.
