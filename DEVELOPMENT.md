@@ -646,3 +646,6 @@ Party menu shows Fusion ready only when a legal fusion is currently possible. Op
 
 ### v0.15.114 — Stronger fusion shop prices
 Grove Circle 10g and Moon 14g; no Triangle. Later normal 30/50/70g and greater 60/90/120g. Legacy 13/21/30 and 25/38/50. Stock, drops, fusion count and party shortcut unchanged.
+
+### v0.15.115 — Expedition flipped Arcane anchors and controller hint
+Expeditions ordinary Arcane anchor slots accept equivalent flipped shapes while keeping real alternate identity, combat stats, color, learned gates and explicit flip requirements. Companions already matched by corner count. Controller input updates the first hero wait hint to Press X to wait; touch or controller disconnect restores Tap hero to wait.
