@@ -10,7 +10,7 @@ const cleanName=()=>{const s=profile21().name.trim();return s&&s!=='Pilgrim'?s:'
 const visible=()=>screen==='Friends'&&!!$id('friends-panel');
 function activity(){
  const room=window.FormationsArenaRoom48?.active(),g=f77&&(f77.g||f77.view),s=g?.settings||room?.rules||{};
- let activity='Idle',kind='',size=0,watch='',solo='';
+ let activity='Idle',kind='',size=0,watch='',solo='';if(document.querySelector('#k12-shell[data-dev="1"]'))return {activity,kind,size,watch,solo,name:cleanName()};
  if(window.FormationsSoloWatch?.watching())activity=window.FormationsSoloWatch.watching()==='Expeditions'?'Watching Expeditions':'Watching Arena';
  else if(window.FormationsExpeditions?.active()||document.querySelector('#k12-shell[data-mode=expedition]'))activity='Expeditions';
  else if(document.querySelector('#k12-shell[data-mode=kingdoms]'))activity='Kingdoms';

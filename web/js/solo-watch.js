@@ -5,7 +5,7 @@
 const protocol='formations-solo-watch-1',hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join(''),valid=t=>/^[a-f0-9]{32}$/.test(t),origin=location.origin;
 let host=null,viewer=null;
 function surface(){
- if(viewer||window.FormationsArenaRoom48?.active())return null;
+ if(viewer||window.FormationsArenaRoom48?.active()||document.querySelector('#k12-shell[data-dev="1"]'))return null;
  const exp=document.querySelector('#k12-shell[data-mode="expedition"]');
  if(exp){const battle=document.querySelector('#exp-arena-overlay,#k12-combat');if(battle)return {mode:'Expeditions',doc:document,root:battle};try{const d=exp.querySelector('iframe')?.contentDocument;if(d?.body)return {mode:'Expeditions',doc:d,root:d.body}}catch{}return null;}
  if(f77?.mode==='cpu'&&f77.g&&!f77.g.settings.journey&&!f77.g.settings.campaign){const root=document.querySelector('#overlay');if(root&&!root.hidden)return {mode:'Arena',doc:document,root};}

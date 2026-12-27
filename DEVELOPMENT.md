@@ -703,3 +703,6 @@ Grove unchanged; later ordinary budgeted patrols now choose real same-shape, alt
 
 ## v0.15.133 – Narrow portrait battle badge correction
 At 320–360px portrait, full-width single-column buffs replace half-width cells; this prevents system-font fallback clipping percentages while preserving existing fixed shape art dimensions, HP bars, labels, targeting, and combat math. Existing layout regression additionally stresses wider font fallback at 320px without weakening any clipping/overlap assertions.
+
+## v0.15.134 – Separate Expedition developer sandbox
+Discreet PIN-gated entry from the Expedition menu. Client PIN is a casual gate only; no plaintext PIN in runtime. Dedicated local dev world, profile and hint storage; no automatic import or export into normal progress. Sandbox permits every starting kit and 5s, searchable inventory grants for all current item classes, quantities up to 100,000 per operation, unique gear/recipe knowledge and one starter potion maximum; full-party healing and region/floor jumps. Private activity and solo watch blocked. All tools only active in explicitly marked sandbox. Mobile native browser regression compares normal save/profile and previous revisions byte-for-byte through sandbox start, grants, jump, resume and reset.
