@@ -7,6 +7,7 @@ const chromatic=c=>['Green','Purple','Orange','Chartreuse','Cyan','Magenta','Ind
 const colorPower=c=>['Green','Purple','Orange','White','Black','Brown'].includes(c)?2:['Chartreuse','Cyan','Magenta','Indigo','Vermillion','Amber','Spectral','Astral','Umbral','Pink','Olive','Casal'].includes(c)?3:1;
 const unitPower=u=>2**(u.shape-1)*colorPower(u.color)*(u.gold?1.25:1);
 const expeditionPower=u=>1.5**(u.shape-1)*colorPower(u.color)*([0,1,3.5,10][u.fusionGrade??1]||1);
+const expeditionBudget=a=>a.reduce((n,u)=>n+(u?expeditionPower(u)*(u.count??1):0),0);
 // Ability weights are independent of the intrinsic 1/2/3 power curve.
 const colorWeights={Red:[1,0,0],Yellow:[0,1,0],Blue:[0,0,1],Orange:[.5,.5,0],Green:[0,.5,.5],Purple:[.5,0,.5],Vermillion:[2,0,0],Magenta:[2,0,0],Amber:[0,2,0],Chartreuse:[0,2,0],Cyan:[0,0,2],Indigo:[0,0,2]};
 function colorProfile(color){const w=colorWeights[color];if(!w)return null;const [red,yellow,blue]=w;
@@ -78,5 +79,5 @@ function expeditionArcaneRequirements(army,r,legacy=false){const b=army.filter(B
 function arcaneMatches(army,learned,legacy=false){return expeditionArcaneGroups(army,learned,legacy).map(g=>g.name);}
 function arcaneMatchKeys(army,learned,legacy=false){return expeditionArcaneGroups(army,learned,legacy).map(g=>g.key);}
 function shapeGuide(){return '<h3>Shape abilities · Normal / Gold / Platinum</h3>'+F83_CORNERS.slice().sort((a,b)=>a-b).map(c=>`<p><b>${F77_SH[F83_CORNERS.indexOf(c)]} · ${P241_DESC[c][0]}</b> — ${P241_DESC[c][1]}</p>`).join('')+'<h3>Flipped stance</h3><p>Flipped shapes keep their original abilities and formation identity. Even corners: 120% attack, 80% maximum HP. Odd corners: 80% attack, 120% maximum HP. Their artwork changes to show the stance.</p>';}
-window.FormationsKingdomsCombat=Object.freeze({shapeGuide,arcaneRecipes,arcaneMatches,arcaneMatchKeys,expeditionArcaneRequirements,expeditionArcaneAnchors,expeditionArcaneEnemy,expeditionPreview,create,unitPower,expeditionPower,colorProfile,art:u=>f77Shape(raw(u)),nativeInitiative:u=>f131Next(raw(u,true),0),taunts:u=>f113Taunt(u),label:u=>F77_CO[u.co]+' '+(u.lv===2?'Gold ':'')+p245Name(u)+(u.parityDefense37?' · '+(p241Corner(u)%2===0?'Offensive':'Defensive')+' stance':'')});
+window.FormationsKingdomsCombat=Object.freeze({shapeGuide,arcaneRecipes,arcaneMatches,arcaneMatchKeys,expeditionArcaneRequirements,expeditionArcaneAnchors,expeditionArcaneEnemy,expeditionPreview,create,unitPower,expeditionPower,expeditionBudget,colorProfile,art:u=>f77Shape(raw(u)),nativeInitiative:u=>f131Next(raw(u,true),0),taunts:u=>f113Taunt(u),label:u=>F77_CO[u.co]+' '+(u.lv===2?'Gold ':'')+p245Name(u)+(u.parityDefense37?' · '+(p241Corner(u)%2===0?'Offensive':'Defensive')+' stance':'')});
 })();
