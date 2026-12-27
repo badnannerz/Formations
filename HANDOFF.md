@@ -677,3 +677,6 @@ Normal/Gold/Platinum 4/7/10% personal mitigation; existing ally 8/14/20% and add
 
 ### v0.15.117 — Field gear shortcut and compact equipment
 Equipped active gear shelf icons open current ability panel directly, with Ready/Spent/No target/Needs ally/step recharge status. Existing turn and charge rules unchanged; equipment Details expand on demand and action controls wrap below.
+
+### v0.15.118 — Third-floor market and direct Spectral essence
+Every region with a third floor receives one reachable stationary market with regional stock and persistent purchase keys; existing surface market unchanged. Spectral essence directly recolors a selected recruit, including fallen recruits, after confirmation. Other attributes and ordinary merge rules unchanged.
