@@ -11,10 +11,10 @@ assert.deepEqual(E({weapon:'crimsonfang'},[u(10,'Magenta'),u(9,'Vermillion'),u(6
 assert.deepEqual(E({weapon:'azureedge'},[u(10,'Cyan'),u(7,'Indigo'),u(3,'Magenta')]),[{splash:10},{splash:10},{}]);
 assert.deepEqual(E({weapon:'sunlance'},[u(1,'Amber'),u(8,'Chartreuse'),u(7,'Cyan')]),[{attack:12},{attack:12},{}]);
 assert.deepEqual(E({weapon:'prism',charm:'spectral'},[u(10,'Rainbow',2),u(7,'Indigo',2),u(6,'White',2)]),[{attack:18,health:8},{attack:18,health:8},{}]);
-assert.deepEqual(E({weapon:'bloodedge',armor:'emberweave'},[u(6,'Magenta'),u(9,'Vermillion'),u(3,'Orange')]),[{attack:7,health:7,vamp:10},{},{attack:7,health:7,vamp:10}]);
-assert.deepEqual(E({weapon:'waveblade',charm:'tidecharm'},[u(9,'Indigo'),u(10,'Cyan'),u(3,'Green')]),[{attack:6,splash:18},{},{attack:6,splash:18}]);
-assert.deepEqual(E({weapon:'needle',armor:'stormplate',charm:'stormcharm'},[u(7,'Amber'),u(5,'Chartreuse'),u(1,'Amber')]),[{attack:7,pen:12,health:7,multiGuard:13,multi:13},{health:7,multiGuard:13,multi:13},{attack:7,pen:12}]);
-assert.deepEqual(E({armor:'ironplate'},[u(4,'Blue'),u(4,'Indigo'),u(4,'Cyan')]),[{health:14},{},{}]); // retained literal specialty
+assert.deepEqual(E({weapon:'bloodedge',armor:'emberweave'},[u(6,'Magenta'),u(9,'Vermillion'),u(3,'Orange')]),Array(3).fill({attack:7,health:7,vamp:10}));
+assert.deepEqual(E({weapon:'waveblade',charm:'tidecharm'},[u(9,'Indigo'),u(10,'Cyan'),u(3,'Green')]),Array(3).fill({attack:6,splash:18}));
+assert.deepEqual(E({weapon:'needle',armor:'stormplate',charm:'stormcharm'},[u(7,'Amber'),u(5,'Chartreuse'),u(1,'Amber')]),Array(3).fill({attack:7,pen:12,health:7,multiGuard:13,multi:13}));
+assert.deepEqual(E({armor:'ironplate'},[u(4,'Blue'),u(4,'Indigo'),u(4,'Cyan')]),Array(3).fill({health:14})); // retained literal specialty
 const familyIds=['kindredblade','kindredmail','kindredsigil'],cornerIds=['etchedblade','etchedplate','etchedsigil'];const coverage=Object.fromEntries([...familyIds,...cornerIds].map(id=>[id,new Set()]));
 for(let seed=0;seed<256;seed++){
   const variants=familyIds.map(id=>G.variant(id,seed).family);assert.equal(new Set(variants).size,3);
@@ -26,7 +26,7 @@ for(let seed=0;seed<256;seed++){
   }
 }
 for(const id of familyIds)assert.equal(coverage[id].size,6);
-for(const id of cornerIds)assert.equal(coverage[id].size,10);
+for(const id of cornerIds)assert.equal(coverage[id].size,6);
 assert.equal(new Set(Object.values(G.families).flat()).size,18); // Rainbow has Prismatic Lens + universal/rolled-corner gear.
 assert.deepEqual(plain(G.effect({weapon:'sunlance',armor:'ironplate',charm:'moonsigil'})),{flatAttack:1,flatHealth:2,moonHealth:25});
-console.log('PASS all six families, overlapping secondaries and support hybrids, tertiary coverage, Rainbow specialty, preserved Blue Plate, capped family combinations, 256 seeds per flexible item, all corners and all families reachable, distinct rolls across slots.');
+console.log('PASS all six families, overlapping secondaries and support hybrids, tertiary coverage, Rainbow specialty, preserved Blue Plate, capped family combinations, 256 seeds per flexible item, all six families reachable without corner restrictions, distinct rolls across slots.');

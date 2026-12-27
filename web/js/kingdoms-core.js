@@ -24,7 +24,7 @@ function withStacks(fn){const donor=hfLadderDonor,share=hfShareRate,shapeTier=hf
  p242Pen=u=>u.expeditionParty&&u.kingdomEquipment?.pen?Math.min(.75,penBefore(u)+u.kingdomEquipment.pen/100):penBefore(u);
  p203Aura=(u,b)=>u.expeditionParty&&u.kingdomEquipment?.vamp?Math.min(.90,vampBefore(u,b)+u.kingdomEquipment.vamp/100):vampBefore(u,b);
  f117Stats=(u,n)=>{if(!u.kingdomCount)return stats(u,n);const c=n===u.kingdomCount?n:1,p=powerNative(u),e=u.kingdomEquipment||{},x=u.expeditionParty,boost=(e.attack||0)+((u.kingdomGold||x&&u.lv>1)?(e.golden||0):0)+(chromatic(F77_CO[u.co])?(e.prism||0):0)+(x&&p241Corner(u)===1?(e.circleAttack||0):0)+(x&&[3,5].includes(p241Corner(u))?(e.triangleAttack||0):0),health=(e.health||0)+(x&&p241Corner(u)===2?(e.moonHealth||0):0)+(x&&p241Corner(u)===4?(e.squareHealth||0):0);return {a:(p*(1+boost/100)+(x?e.flatAttack||0:0))*c*(u.kingdomReinforcement||1)/f112ColorAtk(u)*f112ParityAtk(u),h:(2*p*(1+health/100)+(x?e.flatHealth||0:0))*c*(u.kingdomFortification||1)/(f104HP(u)*f112ColorHP(u))*f112ParityHP(u)};};
- const ring=u=>u.kingdomEquipment?.resonance&&p241Corner(u)===1&&!p245Flip(u)?u.kingdomEquipment.resonance/100:0;
+ const ring=u=>u.kingdomEquipment?.resonance&&(u.expeditionParty||p241Corner(u)===1)&&!p245Flip(u)?u.kingdomEquipment.resonance/100:0;
  const ringDonor=(u,c)=>ring(u)?u.f148Team?.find(x=>x!==u&&x.h>0&&!p245Flip(x)&&p241Corner(x)===c):undefined;
  // Native ladder inheritance paths also drive equipment sharing (no copied ability becomes a new donor).
  hfLadderDonor=(u,c)=>donor(u,c)||ringDonor(u,c);
