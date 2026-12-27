@@ -47,7 +47,7 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
    const session={step:edits=>{calls.push(edits);round++;return {round,done:false,frames:[{b:[own.map(x=>({...x})),enemy.map(x=>({...x}))]}]};},heal:()=>({h:20})};
    const Nbody=new N('body'),doc={body:Nbody,createElement:t=>new N(t)};
    const ctx={host:{},battle:null,document:doc,C:{taunts:u=>!!u.taunt},f78BattleDraw:(arena,f)=>{arena.tiles=f.b.flat().map(u=>{const n=new N('button');n.dataset.unit=''+u.id;return n;});},window:{FormationsBattle108:{play:(frames,n,opts)=>finishes.push(opts.complete)}},setTimeout:()=>1,clearTimeout:()=>{},Promise};
-   vm.createContext(ctx);vm.runInContext(part(shell,'function playExpeditionRounds(','\nwindow.FormationsKingdoms='),ctx);
+   vm.createContext(ctx);vm.runInContext(part(shell,'const expeditionBattleUnitCSS=','\nwindow.FormationsKingdoms='),ctx);
    void ctx.playExpeditionRounds(session,'First strike',{bag:()=>({heal:1,silence:1}),canFlee:()=>true,spend:()=>true});
    const overlay=Nbody.children[0],arena=overlay.children[1],controls=overlay.children[2],tap=id=>arena.tiles.find(x=>x.dataset.unit===''+id).onclick();
    return {calls,finishes,overlay,arena,controls,tap};

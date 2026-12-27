@@ -692,3 +692,6 @@ Fixed SVG art dimensions independent of live buffs or remaining HP; dedicated co
 
 ### v0.15.122 — Generic Expedition parity stance
 Player and enemy flipped recruits use Arena parity: even 120% attack/80% HP, odd 80% attack/120% HP. Original native abilities, formation eligibility and alternate art retained; alternate-ability implementation remains available but disabled in Expeditions. Existing save flags continue to work.
+
+### v0.15.123 — Aimed Dash, Greater prices and Fire Stomp recharge
+Wayfarer’s Spark previews straight revealed free roads in four directions; confirms the full ray to the last legal square, fast-glides each real spent movement step, stops at discoveries, obstacles, traps or ambush. Touch and controller targeting. Greater Circle/Moon/Triangle price 30/45/60g in modern Expeditions; lower legacy prices and normal prices/stock unchanged. Fire Stomp restores its charge on committed battle completion including retreat after a spent round, never opening/cancel. Mixed 2–3–4 parity ladder arrow regression covered.
