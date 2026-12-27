@@ -739,3 +739,6 @@ Grove ordinary cap is 20 through 25 earned Grove victories, then grows exception
 
 ## v0.15.137 – Noticeable Grove floor progression
 New ordinary Grove rosters have effective pressure minima 0/150/235 for floor1/2/3, affecting candidate generation and cap, never global pressure or later regions. No Gold before actual pressure85 or surface 40 local wins; no ordinary Platinum. .136 earned-win slow cap retained; existing .135/.136 frozen floor snapshots regenerate their original cap logic. Boss unchanged. Native 14,400 sample benchmark shows rushed floor medians 3/5.5/7, actual pressure100 medians4.5/6/8. Mobile entry tests verify each floor cap and saved roster.
+
+## v0.15.138 – Confluence floor budgets
+Confluence ordinary patrol 3s target bands at local progress 0/80/160/280: floor1 35–60 /60–90 /85–130 /120–180; floor2 90–140 /110–175 /150–230 /200–280; floor3 210–290 /230–320 /250–350 /270–350. 5s ×5/3; floor3 stage7 and Platinum promotion eligibility within exact team cap so actual native rosters reach target. Distinct 83% valid formations preserved. Authored boss/guard/alpha, Grove, Ironroot, Astral unchanged. Existing saved snapshots without confluenceV regenerate prior roster exactly; unvisited floors and fresh reinforcements use new floor marker. 3,840 native roster and actual developed floor3 mobile snapshot/reload tests passed.

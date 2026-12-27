@@ -1,0 +1,133 @@
+name: Verify Confluence-Budget v0.15.138
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v015138.yml','migration/v015107-entry/**','migration/v01557/**','migration/v015113/**','migration/v015115/**','migration/v015116/**','migration/v015117/**','migration/v015118/**','migration/v015119/**','migration/v015120/**','migration/v015121/**','migration/v015123/**','migration/v015124/**','migration/v015125/**','migration/v015126/**','migration/v015127/**','migration/v015128/**','migration/v015129/**','migration/v015130/**','migration/v015131/**','migration/v015132/**','migration/v015134/**','migration/v015135/**','migration/v015136/**','migration/v015137/**','migration/v015138/**','migration/v01559/**','migration/v01565/**','migration/v01571/**','migration/v01572/**','migration/v015112/**','migration/v015111/**','migration/v01585/**','migration/v01584/**','migration/v01583/**','migration/v01582/**','migration/v01581/**','migration/v01580/**','migration/v01577/**','web/js/arena-colors-v1035.js','web/js/08.js','web/js/architects-v06.js','web/js/engine.js','web/js/hybrid-formations-go2.js','web/js/15.js','web/js/expeditions-world.js','web/js/kingdoms-shell.js','web/js/kingdoms-core.js','web/js/controller-navigation.js','migration/v01555/**','web/js/kingdoms-campaign-document.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node migration/v01589/test-shop-split.cjs web
+          node migration/v01587/test-arcane-redistribution.cjs web
+          node migration/v015115/test-flipped-arcane.cjs web
+          node migration/v015120/test-flipped-ladders.cjs web
+          node migration/v01555/test-expedition-flip-native.cjs web
+          node migration/v015116/test-moon-self.cjs web
+          node migration/v015118/test-market-spectral.cjs web
+          node migration/v01523/test-arcane-scrolls.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          node migration/v01580/test-enemy-recovery.cjs web
+          node migration/v01564/test-pressure.cjs web
+          node migration/v015106/test-gradual-colors.cjs web
+          node migration/v015101/test-open-rooms.cjs web
+          node migration/v015102/test-traps.cjs web
+          node migration/v015103/test-elemental-potions.cjs web
+          node migration/v015104/test-arcane-knowledge.cjs web
+          node migration/v01581/test-victory-pause.cjs web
+          node migration/v01583/test-five-payoff.cjs web
+          node migration/v01584/test-local-ladders.cjs web
+          node migration/v01585/test-arena-defaults.cjs web
+          node migration/v01579/test-patrol-density.cjs web
+          node migration/v01579/test-crown-crest.cjs web
+          node migration/v01565/test-fusion-economy.cjs web
+          node migration/v01577/test-safe-entrances.cjs web
+          node migration/v015107-entry/test-three-routes.cjs web
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          node migration/v01575/test-support-gear.cjs web
+          node migration/v01574/test-mastery.cjs web
+          node migration/v01573/test-scroll-random.cjs web
+          node migration/v01572/test-black-hole.cjs web
+          node migration/v01571/test-field-gear.cjs web
+          node migration/v01570/test-ritual.cjs web
+          node migration/v01569/test-alphas.cjs web
+          node migration/v01568/test-love.cjs web
+          node migration/v01568/test-love-chain.cjs web
+          node migration/v01566/test-veil.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          npm install --prefix "$RUNNER_TEMP/perf" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/perf/node_modules"
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROMIUM_PATH"
+          node migration/v01580/test-enemy-recovery-browser.cjs web
+          node migration/v01564/test-pressure-browser.cjs web
+          node migration/v01566/test-veil-browser.cjs web
+          node migration/v015101/test-open-rooms-browser.cjs web
+          node migration/v015102/test-traps-browser.cjs web
+          node migration/v015103/test-elemental-potions-browser.cjs web
+          node migration/v015107-entry/test-wait-hint.cjs web
+          node migration/v015111/test-tips-mobile.cjs web
+          node migration/v015111/test-tips-controller.cjs web
+          node migration/v015112/test-deeplink-browser.cjs web
+          node migration/v015134/test-dev-sandbox-browser.cjs web
+          node migration/v01557/test-triangle-stock-browser.cjs web
+          node migration/v015113/test-party-fusion-mobile.cjs web
+          node migration/v015113/test-party-fusion-controller.cjs web
+          node migration/v015115/test-flipped-arcane-browser.cjs web
+          node migration/v015116/test-moon-self-browser.cjs web
+          node migration/v01571/test-field-browser.cjs web
+          node migration/v01572/test-black-hole-browser.cjs web
+          node migration/v015117/test-field-controller.cjs web
+          node migration/v015118/test-market-spectral-browser.cjs web
+          node migration/v015119/test-replenishment-browser.cjs web
+          node migration/v015120/test-flipped-ladders-browser.cjs web
+          node migration/v01555/test-expedition-flip-browser.cjs web
+          node migration/v015121/test-buff-layout-browser.cjs web
+          node migration/v015123/test-dash-controller.cjs web
+          node migration/v015128/test-dash-mobile.cjs web
+          node migration/v015129/test-trail-discoveries-browser.cjs web
+          node migration/v015130/test-encounter-budget-browser.cjs web
+          node migration/v015132/test-budget-variety-browser.cjs web
+          node migration/v015135/test-grove-budget-browser.cjs web
+          node migration/v015137/test-grove-floor-steps-mobile.cjs web
+          node migration/v015138/test-confluence-budget-mobile.cjs web
+          node migration/v015110/test-conversion-mobile.cjs web
+          node migration/v015136/test-tier-conversion-mobile.cjs web
+          node migration/v015128/test-spike-entry-browser.cjs web
+          node migration/v015124/test-three-zoom-browser.cjs web
+          node migration/v015125/test-single-growth-browser.cjs web
+          node migration/v015125/test-gold-greater-browser.cjs web
+          node migration/v015126/test-merchant-sell-browser.cjs web
+          node migration/v015127/test-ironroot-cap-browser.cjs web
+          node migration/v015127/test-ironroot-cap.cjs web
+          node migration/v015129/test-trail-discoveries.cjs web
+          node migration/v015130/test-encounter-budget.cjs web
+          node migration/v015131/test-family-only.cjs web
+          node migration/v015132/test-budget-variety.cjs web
+          node migration/v015135/test-grove-budget.cjs web
+          node migration/v015136/test-tier-conversion.cjs web
+          node migration/v015136/test-grove-ceiling.cjs web
+          node migration/v015137/test-grove-floor-steps.cjs web
+          node migration/v015138/test-confluence-budget.cjs web
+          node migration/v015126/test-merchant-sell-controller.cjs web
+          node migration/v015123/test-stance-links-stomp.cjs web
+          node migration/v015104/test-arcane-knowledge-browser.cjs web
+          node migration/v01581/test-victory-pause-browser.cjs web
+          node migration/v01582/test-sunny-browser.cjs web
+          node migration/v01584/test-local-ladders-browser.cjs web
+          node migration/v01585/test-arena-defaults-browser.cjs web
+          node migration/v01587/test-arcane-search-browser.cjs web
+          node migration/v01588/test-dispersion-palette-browser.cjs web
+          node migration/v01589/test-sunny-shop-browser.cjs web
+          node migration/v01590/test-recruit-speed-browser.cjs web
+          node migration/v01576/test-speed-zoom-browser.cjs web
+          node migration/v01592/test-fallen-color-merge-browser.cjs web
+          node migration/v01593/test-directional-flee-browser.cjs web
+          node migration/v01594/test-equip-now-browser.cjs web
+          node migration/v01594/test-starter-potion-browser.cjs web
+          node migration/v01596/test-bargain-altar-browser.cjs web
+          node migration/v01597/test-path-cache-browser.cjs web
+          node migration/v01578/test-persistent-shop-browser.cjs web
+          node migration/v01577/test-safe-entrances-browser.cjs web
