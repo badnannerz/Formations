@@ -667,3 +667,6 @@ Flipped Expedition units qualify by actual corner count for standard full or par
 
 ### v0.15.121 — Stable Expedition battle artwork
 Fixed SVG art dimensions independent of live buffs or remaining HP; dedicated compact non-overlapping badge rows and health bar in both battle layouts, responsive 3s/5s and landscape. Combat logic unchanged.
+
+### v0.15.122 — Generic Expedition parity stance
+Player and enemy flipped recruits use Arena parity: even 120% attack/80% HP, odd 80% attack/120% HP. Original native abilities, formation eligibility and alternate art retained; alternate-ability implementation remains available but disabled in Expeditions. Existing save flags continue to work.
