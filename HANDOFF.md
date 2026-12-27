@@ -683,3 +683,6 @@ Every region with a third floor receives one reachable stationary market with re
 
 ### v0.15.119 — Patrol replenishment
 Ordinary reinforcement cadence 20→15 spent turns; dungeon roaming cap 2→3, surface unchanged. Fresh initial patrol count and special checks unchanged. Prefer spawn within pursuit distance, with longer connected fallback; keep arrival and gate safety.
+
+### v0.15.120 — Flipped Expedition ladders
+Flipped Expedition units qualify by actual corner count for standard full or partial ascending/descending ladders. Stance remains, and flipped recipients inherit actual unflipped native donor powers. Flipped donors do not falsely grant their unflipped equivalents. Same/alternating shape and other modes unchanged.
