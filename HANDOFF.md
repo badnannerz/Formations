@@ -751,3 +751,7 @@ DEV-only visible-enemy power label uses canonical roster cost, separate from HP 
 
 ## v0.15.141 – Visual Army workbench and direct fusion
 Compact shape-art row with health and formation links, touch drag to reorder or drop actual available essence and ready Gold/Platinum tokens onto exact legal targets, tap/keyboard/controller fallback. Explicit Add/Trim modes highlight valid targets, grade-specific costs and existing trim recovery, no drag while tool active. Failed/invalid drop free, no extra turn. Formation and mastery details collapsed, active Arcane visible. Fusion Use Now on a selected reward opens matching recruit actions first, material conversions underneath. Existing same-tier and tier-up conversion costs and Army shortcut unchanged. Actual CDP touch at 320×720 normal + DEV, invalid drop, both evolutions, Add/Trim and ordinary save isolation, actual chest reward and controller shortcut tests passed.
+
+
+### v0.15.142 — Fusion workbench
+Expeditions Fusion page shows the actual party and horizontal material carousel. Select a material to highlight legal Gold/Platinum targets, or drag down/stage to a bench. Split 1, merge 2 matching, or promote 3 matching regular elements; explicit Craft commits inventory atomically, no turn. Main Army Add/Trim unchanged. Existing direct conversions retained below. Real 320px touch tests cover swipe, drag, crafting and normal/dev isolation.

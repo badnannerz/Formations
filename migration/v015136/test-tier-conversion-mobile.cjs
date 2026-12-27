@@ -15,9 +15,10 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
  await page.reload();frame=await enter(page,'Continue');
 
  await frame.locator('#exp-merge').click();await frame.getByRole('button',{name:/^Fusion elements ·/}).click();
+ const open=async()=>{await frame.getByText('Direct conversions',{exact:true}).click();await frame.getByText('Upgrade Gold elements to Platinum',{exact:true}).click();};await open();
  const circle=()=>frame.getByRole('button',{name:'3 × Circle → 1 × Greater Circle',exact:true});
  assert(await frame.getByRole('button',{name:'3 × Moon → 1 × Greater Moon',exact:true}).isDisabled());
  await circle().click();await frame.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal((await read()).fusion.regular[1],3);
- await circle().click();await frame.getByRole('button',{name:'Confirm conversion',exact:true}).click();const saved=await read();assert.equal(saved.fusion.regular[1],0);assert.equal(saved.fusion.regular[2],2);assert.equal(saved.fusion.greater[1],1);assert.equal(saved.fusion.greater[10],1);assert.equal(saved.enemyTurn||0,starter.enemyTurn||0);
+ await open();await circle().click();await frame.getByRole('button',{name:'Confirm conversion',exact:true}).click();const saved=await read();assert.equal(saved.fusion.regular[1],0);assert.equal(saved.fusion.regular[2],2);assert.equal(saved.fusion.greater[1],1);assert.equal(saved.fusion.greater[10],1);assert.equal(saved.enemyTurn||0,starter.enemyTurn||0);
  await page.reload();frame=await enter(page,'Continue');assert.equal((await read()).fusion.greater[1],1);assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual mobile Gold-to-Platinum tier conversion: disabled insufficient, cancel free, exact same shape/cost, persisted, no turn.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
