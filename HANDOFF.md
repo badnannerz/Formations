@@ -671,3 +671,6 @@ Grove Circle 10g and Moon 14g; no Triangle. Later normal 30/50/70g and greater 6
 
 ### v0.15.115 — Expedition flipped Arcane anchors and controller hint
 Expeditions ordinary Arcane anchor slots accept equivalent flipped shapes while keeping real alternate identity, combat stats, color, learned gates and explicit flip requirements. Companions already matched by corner count. Controller input updates the first hero wait hint to Press X to wait; touch or controller disconnect restores Tap hero to wait.
+
+### v0.15.116 — Moon receives half of its own aura
+Normal/Gold/Platinum 4/7/10% personal mitigation; existing ally 8/14/20% and additive cap 50% unchanged. Inherited/alternate shape rules unchanged; existing Arcane companion-only callbacks exclude self. Updated shape descriptions and Sunny advice.

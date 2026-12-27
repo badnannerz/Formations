@@ -49,7 +49,7 @@ function counterIdeas(a,v){
  if(a.kind==='counter'||a.counter>.45){if(cap>=3)add('guard',(p.tier<3?'White support (Tier 3+)':'White support')+' to protect against retaliation');add('splash',can(7)?'Blue Lightning Bolts for damage across the line':'Blue recruits for splash damage');}
  if(a.kind==='wall'||pr.armor>=22){add('pen',can(5)?'Pentagons for armor penetration':'Red Circles for focused damage');if(cap>=2)add('orange','Orange recruits for repeated hits and armor penetration');}
  if(a.kind==='links'||a.kind==='splash'||(t.support||0)>.5){add('splash',can(7)?'Blue Lightning Bolts to pressure the whole line':'Blue recruits for splash damage');if(can(4))add('square','Squares to shield and toughen your team');}
- if(a.kind==='burst'){if(can(4))add('square','Squares for extra health and armor');add('moon','Moons for nearby shields');if(cap>=3)add('heal',(p.tier<3?'White support (Tier 3+)':'White support')+' for sustain');}
+ if(a.kind==='burst'){if(can(4))add('square','Squares for extra health and armor');add('moon','Moons for nearby protection plus half-strength self-defense');if(cap>=3)add('heal',(p.tier<3?'White support (Tier 3+)':'White support')+' for sustain');}
  if(pr.pen<.20&&can(4))add('square','Squares for armor and health');
  if(pr.armor>=22)add('pen','Offensive shapes and multihits for armor penetration');
  if(can(3))add('triangle','Triangles next to your strongest damage dealers');if(cap>=2)add('splash','Blue or Purple splash damage');else add('splash','Blue splash damage');
