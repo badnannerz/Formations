@@ -785,3 +785,6 @@ Recruiting header Quests disclosure shows all six rotating progress bars, resets
 
 ### v0.15.157 – Sunny voice
 Warm, cheeky, concise Sunny voice across actual current-team coach, next move/pivot, Build Paths, recruitment details, contextual initial tips, mode advice and sampled post-match report. “Set phasers to bonkerize!” and occasional bonk quips, without changing recommendations, native facts, match outcomes, gold or underlying game rules. Actual mobile 3s/5s coach and Build Paths/inspection snapshots passed.
+
+### v0.15.158 – Grove Friends and Home quest scroll
+Friends uses native Grove artwork and matching greens/gold, clear friend code, requests/presence cards and privacy section. Home and Multiplayer Back return to originating entry; actual two-account service, spectate handoff, opt-out and saved identity pass. Home quest parchment-scroll disclosure collapses/expands inline with daily/weekly progress, remaining credits and Play Arena shortcut. 320/390/1280 and synthetic gamepad verified. No game-rule, worker-service or audio changes.
