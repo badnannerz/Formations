@@ -32,7 +32,7 @@ jobs:
           assert 'formations-offline-v0.15.168' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
           actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
-          assert len(hashes)==176 and hashes==actual
+          assert len(hashes)==177 and hashes==actual
           out=Path('release-output')
           out.mkdir()
           target=out/'Formations-v0.15.168-Approved-Swords.zip'
