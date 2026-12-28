@@ -3,14 +3,14 @@ const root=path.resolve(process.argv[2]||'web'),read=f=>fs.readFileSync(path.joi
 const doc=JSON.parse(read('kingdoms-campaign-document.js').split('window.KingdomsCampaignDocument=')[1].trim().slice(0,-1));
 const w=JSON.parse(read('expeditions-world.js').split('window.FormationsExpeditionWorldSource=')[1].trim().slice(0,-1));
 new vm.Script(w);for(const m of doc.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
-const src=w.slice(w.indexOf('const floors='),w.indexOf('const rng=')),
+const src=w.slice(w.indexOf('const newAstralEntry='),w.indexOf('const rng=')),
 music=w.match(/window\.KingdomsMusicContext=\(\)=>[^;]+;/)[0];
 const W={depthOf:i=>i,coord:i=>({x:i%20,y:Math.floor(i/20)}),tile:()=> '~'};
 const c={W,state:{region:0,world:{pos:0}},window:{}};vm.createContext(c);
 vm.runInContext(src+music+'\n'+doc.slice(doc.indexOf('const EXP_AMBIENT_LIMIT='),doc.indexOf('const bossArt=')),c);
 const tracks=['exp-overworld','ironroot','exp-confluence','astral-marsh'];
-for(let region=0;region<4;region++){
- const last=region===3?2:3;
+for(const modern of [false,true])for(let region=0;region<4;region++){
+ c.state.shortRegionV=modern?1:undefined;c.state.astralShortV=modern?1:undefined;const last=region===3?(modern?1:2):(modern?2:3);
  for(let depth=0;depth<=last;depth++){
   c.state.region=region;c.state.world.pos=depth;
   const dungeon=vm.runInContext('dungeonAtDepth(state.world.pos)',c);

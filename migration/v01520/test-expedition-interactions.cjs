@@ -35,7 +35,7 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
  console.log('PASS movement: triangle 2-tile alternate ambush, moon diagonal only, path blocking, stationary guards, opening initiative');
  // Exercise actual renderer function with controlled frame timestamps to prove the corner is visited.
  const transforms=[],marker={style:{set transform(t){transforms.push(t);}}},button={style:{zIndex:'2'},querySelector:()=>marker};
- let cameraFollowed=0;const animCtx={followHero:async()=>{assert.equal(button.style.zIndex,'2');assert.equal(transforms.at(-1),'');cameraFollowed++;},matchMedia:()=>({matches:false}),pt:i=>{const {x,y}=coord(i);return [x*100,y*100]},place(){},render(){},grid:{clientWidth:700,clientHeight:700},W:{W:7,regionRows:()=>7},size:100,getState:()=>({world:{pos:diagonal,expanded:true}}),buttons:{[diagonal]:button},requestAnimationFrame:(()=>{let t=-85;return cb=>queueMicrotask(()=>cb(t+=85))})()};
+ let cameraFollowed=0;const animCtx={root:{ExpeditionWorldMode:{worldMotion:()=>true}},followHero:async()=>{assert.equal(button.style.zIndex,'2');assert.equal(transforms.at(-1),'');cameraFollowed++;},matchMedia:()=>({matches:false}),pt:i=>{const {x,y}=coord(i);return [x*100,y*100]},place(){},render(){},grid:{clientWidth:700,clientHeight:700},W:{W:7,regionRows:()=>7},size:100,getState:()=>({world:{pos:diagonal,expanded:true}}),buttons:{[diagonal]:button},requestAnimationFrame:(()=>{let t=-85;return cb=>queueMicrotask(()=>cb(t+=85))})()};
  vm.createContext(animCtx);vm.runInContext(part(html,'async function animateTurn(','\n function walk()'),animCtx);
  await animCtx.animateTurn(diagonal,diagonal,[moon]);const coords=transforms.filter(Boolean).map(x=>x.slice(10,-1).split(',').map(v=>Number.parseFloat(v)));
  const mid=coords[3];assert(Math.abs(mid[0]-(c.x-b.x)*100)<0.01);assert(Math.abs(mid[1]-((c.y-b.y)*100-9))<0.01);assert.equal(button.style.zIndex,'2');assert.equal(cameraFollowed,1);
@@ -46,7 +46,7 @@ function fixture(shape,from,to,{turn=0,blocked=[],guard=false,other=null,waiting
    const calls=[],finishes=[],own=[{id:1,h:15,max:20}],enemy=[{id:2,h:12,max:12,taunt:taunting},{id:3,h:11,max:11}];let round=-1;
    const session={step:edits=>{calls.push(edits);round++;return {round,done:false,frames:[{b:[own.map(x=>({...x})),enemy.map(x=>({...x}))]}]};},heal:()=>({h:20})};
    const Nbody=new N('body'),doc={body:Nbody,createElement:t=>new N(t)};
-   const ctx={host:{},battle:null,document:doc,C:{taunts:u=>!!u.taunt},f78BattleDraw:(arena,f)=>{arena.tiles=f.b.flat().map(u=>{const n=new N('button');n.dataset.unit=''+u.id;return n;});},window:{FormationsBattle108:{play:(frames,n,opts)=>finishes.push(opts.complete)}},setTimeout:()=>1,clearTimeout:()=>{},Promise};
+   const ctx={host:{},frame:null,matchMedia:()=>({matches:false}),battle:null,document:doc,C:{taunts:u=>!!u.taunt},f78BattleDraw:(arena,f)=>{arena.tiles=f.b.flat().map(u=>{const n=new N('button');n.dataset.unit=''+u.id;return n;});},window:{FormationsBattle108:{play:(frames,n,opts)=>finishes.push(opts.complete)}},setTimeout:()=>1,clearTimeout:()=>{},Promise};
    vm.createContext(ctx);vm.runInContext(part(shell,'const expeditionBattleUnitCSS=','\nwindow.FormationsKingdoms='),ctx);
    void ctx.playExpeditionRounds(session,'First strike',{bag:()=>({heal:1,silence:1}),canFlee:()=>true,spend:()=>true});
    const overlay=Nbody.children[0],arena=overlay.children[1],controls=overlay.children[2],tap=id=>arena.tiles.find(x=>x.dataset.unit===''+id).onclick();

@@ -3,7 +3,7 @@ const dir=process.argv[2]||'web';
 const source=fs.readFileSync(path.join(dir,'js/kingdoms-campaign-document.js'),'utf8');
 const s=JSON.parse(source.split('window.KingdomsCampaignDocument=')[1].trim().slice(0,-1));
 const block=s.slice(s.indexOf('let cameraEpoch=0'),s.indexOf(' function line(path)'));
-const centerBlock=s.slice(s.indexOf('function center(enableFollow=false)'),s.indexOf(' function render(){const w=getState().world;if(w.view'));
+const centerBlock=s.slice(s.indexOf('function center(enableFollow=false)'),s.indexOf(' function render(){return root.ExpeditionWorldMode'));
 assert(block.includes('mountExpeditionGestures'));
 function fixture({left=100,top=100,x=250,y=265,reduced=false,width=300,height=300,exp=true,actionable=false}={}){
  let interactions=0,waits=0,scale=52,position={x,y},frame=0,frames=[],events={},heldTimer=false,heroEvents={};

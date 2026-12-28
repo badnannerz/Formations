@@ -14,9 +14,9 @@ for(const t of ['r','a'])for(let r=0;r<3;r++)assert.equal(art(r,0,t,12,'same-roa
 const pos=210,seen=new Set(all.filter(i=>{const a=W.coord(i),p=W.coord(pos);return Math.abs(a.x-p.x)+Math.abs(a.y-p.y)<=6;}));
 let max=0,calls=0;const start=performance.now();
 for(let rep=0;rep<600;rep++)for(let region=0;region<3;region++)for(const depth of [0,1]){
- const a=select(seen,pos,region,depth);max=Math.max(max,a.size);assert(a.size<=16&&a.size>0);for(const i of a){assert(seen.has(i)&&i!==pos&&kind(region,depth,W.tile(i),i));assert(art(region,depth,W.tile(i),i,'base').includes('exp-ambient'));}calls++;
+ const a=select(seen,pos,region,depth);max=Math.max(max,a.size);assert(a.size<=6&&a.size>0);for(const i of a){assert(seen.has(i)&&i!==pos&&kind(region,depth,W.tile(i),i));assert(art(region,depth,W.tile(i),i,'base').includes('exp-ambient'));}calls++;
 }
-const ms=performance.now()-start;assert.equal(max,16);assert.deepEqual([...select(seen,pos,0,0)],[...select(seen,pos,0,0)]);
+const ms=performance.now()-start;assert.equal(max,6);assert.deepEqual([...select(seen,pos,0,0)],[...select(seen,pos,0,0)]);
 assert(doc.includes("if(ambient)b.classList.toggle('exp-ambient-live',ambient.has(i));"));assert(doc.includes('@media(prefers-reduced-motion:reduce){body.exp-world .exp-ambient-live .exp-ambient{animation:none!important}}'));
 assert(doc.includes('body.exp-world:has(dialog[open]) .exp-ambient-live .exp-ambient{animation-play-state:paused}'));
-assert(!/requestAnimationFrame|setInterval|setTimeout/.test(block));console.log('PASS deterministic region art, preserved roads, fog and 16-group cap, reduced motion and dialog pause. '+calls+' selection+art iterations: '+(ms/calls).toFixed(3)+' ms/iteration (JS only; not FPS).');
+assert(!/requestAnimationFrame|setInterval|setTimeout/.test(block));console.log('PASS deterministic region art, preserved roads, fog and 6-group cap, reduced motion and dialog pause. '+calls+' selection+art iterations: '+(ms/calls).toFixed(3)+' ms/iteration (JS only; not FPS).');
