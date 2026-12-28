@@ -25,8 +25,10 @@
   const svg=document.createElementNS(ns,'svg');svg.setAttribute('class','f13-attack-layer');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('width',String(width));svg.setAttribute('height',String(height));svg.setAttribute('overflow','hidden');svg.setAttribute('aria-hidden','true');svg.dataset.style=p.style;svg.dataset.detail=dense?'compact':'full';svg.dataset.role=p.off?'offense':'defense';svg.dataset.color=String(e.co);svg.dataset.strike=String(e.strikeIndex??0);svg.dataset.count=String(e.strikeCount??1);svg.style.setProperty('--f13-ms',ms+'ms');svg.style.setProperty('--f13-color',color);
   function node(tag,attrs,parent=svg){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n}
   const poly=(n,r,inner=r)=>Array.from({length:n},(_,i)=>{const q=i*2*Math.PI/n-Math.PI/2,rr=i%2?inner:r;return Math.cos(q)*rr+','+Math.sin(q)*rr}).join(' ');
-  function glyph(g,k,scale){
+  function glyph(g,k,scale,kind){
    const q=node('g',{transform:'scale('+scale+')',class:'f20-glyph'},g);
+   const cosmetic=kind==='direct'&&!el.closest('#exp-arena-overlay')?window.FormationsMasteryProjectile?.(e.co):null;
+   if(cosmetic){const {family,key,variant}=cosmetic;svg.dataset.masteryProjectile=key;q.setAttribute('class','f20-glyph mastery-projectile');const paths={Red:['M-8 1Q-13 -3 -5 -2L-2 -7Q6 -8 8 0Q6 8 -2 6Z','M-11 4 -5 -4 2 -7 8 -2 6 5 -1 7Z','M-7 -5Q9 -10 8 3Q3 11 -8 4Q-3 0 -7 -5Z','M-10 5 -3 -2 -8 -6 0 -3 7 -8 6 1 10 4 0 4Z','M-14 1 -5 -2 -1 -6 7 -3 9 2 4 7 -3 5Z'],Blue:['M5 -8Q12 2 5 7Q-2 10 -6 4Q-9 0 5 -8Z','M-10 5Q-4 -9 5 -6Q11 -3 4 1Q0 0 -1 5Z','M-8 0 1 -8 9 0 1 8Z','M-7 0A7 7 0 1 0 7 0A7 7 0 1 0 -7 0Z','M-9 0Q-5 -11 7 -7Q12 4 1 7Q-7 9 -5 1Q-3 -3 2 -1Z'],Yellow:['M-8 -7H2L-1 -1H9L-3 8 0 2H-10Z','M-12 -2 8 -5 8 5 -12 2Z','M-8 0 0 -8 2 -2 8 0 2 2 0 8 -2 2Z','M0 -9 3 -3 9 -3 5 2 6 8 0 5 -6 8 -5 2 -9 -3 -3 -3Z','M-10 4 -5 -5 0 2 5 -5 10 2 4 -1 0 7 -5 0Z']};const shade={Red:'#f98453',Blue:'#76dafa',Yellow:'#ffe275'}[family];node('path',{d:paths[family][variant]||paths[family][0],fill:shade,stroke:color,'stroke-width':1.4,'stroke-linejoin':'round'},q);node('circle',{r:2,cx:3,cy:-1,fill:'#fff4dd',opacity:.85},q);return;}
    node('circle',{r:8.4,fill:color,opacity:.13},q);
    const fill={fill:color,stroke:'#fff2d5','stroke-width':.7,'stroke-linejoin':'round'};
    const path=(d,attrs={})=>node('path',{d,...fill,...attrs},q);
@@ -50,7 +52,7 @@
    const curve=k===2?-.17:k===6?.14:0,px=-ddy/l,py=ddx/l;
    const route='M'+from.x+' '+from.y+' Q'+((from.x+to.x)/2+px*l*curve)+' '+((from.y+to.y)/2+py*l*curve)+' '+to.x+' '+to.y;
    const moving=node('g',{},g);
-   glyph(moving,k,scale);
+   glyph(moving,k,scale,kind);
    node('animateMotion',{path:route,dur:duration+'ms',begin:start+'ms',fill:'freeze',rotate:k===9||k===10?'0':'auto'},g);
    if(k===9||k===10||k===6)node('animateTransform',{attributeName:'transform',type:'rotate',from:'0',to:'360',begin:start+'ms',dur:duration+'ms',fill:'freeze'},moving);
    g.setAttribute('opacity','0');node('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;.15;.82;1',begin:start+'ms',dur:duration+'ms',fill:'freeze'},g);

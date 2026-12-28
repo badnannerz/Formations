@@ -795,3 +795,6 @@ Ranked Arena-only credits integrated in the existing idempotent career record; +
 
 ### v0.15.153 – Budgeted Alpha encounters
 Ten distinct Alpha creatures now select by actual local ordinary cap (up to 125%, rarity and one/floor unchanged), from Dusk Bat 4.5 to Void Behemoth 1153.3 canonical 3s points; Grand may add bounded matching-grade escorts to newer types. Old parked Alpha rosters retain identity and health. Native seeded and mobile arrival, scout, combat/loot tests passed.
+
+### v0.15.154 – Arena Mastery expansion
+62 measurable quests; ranked wins earn one exact-shape ticket per three wins, one Arcane ticket per two active recipe wins. New shape-specific ticket borders, Arcane effects, credit shop rarities, commander accessories, hats, wallpapers, backdrops and family projectile treatments are local presentation only. Existing unlocks retained. Native and mobile scoped earning/spending, reload, render and motion tests. No combat mechanics or music changed.
