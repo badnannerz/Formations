@@ -803,3 +803,6 @@ Move the title parchment icon next to Arena (from Settings) and reduce the actua
 
 ### v0.15.163 – Expedition hop and ambush sound refinement
 New original nonmusical 130ms sine hop (rounded attack/release, 420→270 Hz) uses existing effects bus and gesture unlock; no change to other movement/game audio, music or volume preferences. Enemy-first/ambush entry is silent but actual battle attacks and player-first battle opening cue are retained. Actual mobile hop oscillator start, suspended-context gesture resume, muted movement, chained and movement ambush and real combat with animations off passed. Original audio assets untouched.
+
+### v0.15.164 – Arena quest scroll adjacency
+The 22px quest scroll sits immediately to the right of the Arena label (measured 6px gap at 320/390/1280), separate nonoverlapping 44px tap target, unchanged full-row menu placement and anchored overlay. Direct Arena tap and simulated controller overlay/back tests passed. No gameplay/audio changes.
