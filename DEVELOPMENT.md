@@ -770,3 +770,6 @@ Added user-provided 132.024s stereo MP3, stream-copied without cover art/metadat
 
 ### v0.15.152 – Arena Mastery and Cosmetic Shop
 Ranked Arena-only credits integrated in the existing idempotent career record; +1 win, +5 completed match, +5 champion, seven mission milestones. Lifetime credits determine Seedling/Vanguard/Master/Architect; spending only changes cosmetics. Cosmetic catalog includes independently purchasable interior wallpapers for 10 shapes, hats, mustache, rainbow halo, finishes, backgrounds and victory borders. Motion is CSS-only and respects motion preference. Existing career XP is retained; no combat or audio changes.
+
+### v0.15.153 – Budgeted Alpha encounters
+Ten distinct Alpha creatures now select by actual local ordinary cap (up to 125%, rarity and one/floor unchanged), from Dusk Bat 4.5 to Void Behemoth 1153.3 canonical 3s points; Grand may add bounded matching-grade escorts to newer types. Old parked Alpha rosters retain identity and health. Native seeded and mobile arrival, scout, combat/loot tests passed.
