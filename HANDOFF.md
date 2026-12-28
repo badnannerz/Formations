@@ -786,3 +786,6 @@ The Expedition-only exp-confluence regional context selects existing gilded-cita
 
 ### v0.15.150 – Astral two-floor finale
 New arrivals in Astral Marsh have one surface and one final dungeon; existing Astral runs stay three-floor. Normal 3s budget arrival→late: 400–550→650–850 surface; 800–1000→950–1150 final. Grand ×5/3. Boss roster unchanged. Final floor guaranteed merchant, explicit floor count and scoped dev jump. No audio assets changed.
+
+### v0.15.151 – Blade and Step (Remix)
+Added user-provided 132.024s stereo MP3, stream-copied without cover art/metadata. Decoded PCM SHA256 fde0ab61df0268b6208fc227d5ee274a38129895cf50f2898756781657129288 matches source. Optional Arena and Multiplayer Arena setting only; menu and default Confluence unchanged. Full offline cache includes the new file.
