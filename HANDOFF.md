@@ -837,3 +837,6 @@ The standalone Multiplayer text entry is now the geometric crossed-sword icon ad
 
 ### v0.15.167 – Geometric crossed swords
 Redraw the Friends multiplayer icon as two swords, each with triangular blade, crescent guard and rectangular handle, six contrasting colors. Blade intersection leaves hilts separately visible at 22px; actual 390px screen inspected. Exact 6px gap and 44px tap target retained at 320/390/1280; existing mobile/controller routes pass. No change to gameplay or audio.
+
+### v0.15.168 – Approved Friends sword image
+Use the user-approved transparent swords PNG, cropped only to alpha bounds and resized proportionately to 88×79 (6.9 KB) for the 22px display. Exact existing 6px label gap and 44px touch target, mobile screenshot inspected; touch/controller and synthetic lobby host/join/spectate/start passed. Added asset to complete offline release manifest; no gameplay or audio changes.
