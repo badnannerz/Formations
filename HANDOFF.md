@@ -822,3 +822,6 @@ Title parchment icon opens a compact anchored modal above the unchanged home men
 
 ### v0.15.162 – Arena quest icon placement
 Move the title parchment icon next to Arena (from Settings) and reduce the actual icon art to 22px while retaining a 44px touch target. Existing overlay, actual Arena navigation and controller Back remain; native browser tests at 320/390/1280 and gamepad pass. No additional sound reset or gameplay changes.
+
+### v0.15.163 – Expedition hop and ambush sound refinement
+New original nonmusical 130ms sine hop (rounded attack/release, 420→270 Hz) uses existing effects bus and gesture unlock; no change to other movement/game audio, music or volume preferences. Enemy-first/ambush entry is silent but actual battle attacks and player-first battle opening cue are retained. Actual mobile hop oscillator start, suspended-context gesture resume, muted movement, chained and movement ambush and real combat with animations off passed. Original audio assets untouched.

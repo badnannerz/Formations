@@ -15,18 +15,20 @@
   ready:['reward/formation',1.4,.32,1.25,[48,55,67]],round:['reward/formation',.95,.4,1.15,[55,67]],
   loss:['recruit/def-10',.76,.42,1.15,[55,48,43]],click:['reward/select-add',1.8,.10,.8,[72]],
   reject:['reward/select-trim',.76,.12,.85,[48]],select:['reward/select-merge',1.6,.13,.8,[64]],
-  auto:['reward/select-add',1.2,.22,1,[60,67]],rematch:['reward/add',1.2,.38,1.1,[60,67,72]]
+  hop:[null,1,.12,.1,[]],auto:['reward/select-add',1.2,.22,1,[60,67]],rematch:['reward/add',1.2,.38,1.1,[60,67,72]]
  };
  const cache=new Map(),buffers=new Map(),voices=new Set(),recent=new Map(),events=new WeakMap(),pending=new WeakMap(),rounds=new WeakMap();
  const counters={}, stats={sample:0,fallback:0};let lastTier=null;
  const enabled=()=>av.sfx&&av.effectsMix>0&&av.volume>0&&!document.hidden;
  const running=()=>enabled()&&ac?.state==='running'&&sfxBus;
  function load(file){if(!ac)return Promise.resolve(null);if(!cache.has(file))cache.set(file,fetch('sfx/'+file+'.wav').then(r=>{if(!r.ok)throw Error('cue');return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{buffers.set(file,b);return b}).catch(()=>{cache.delete(file);return null}));return cache.get(file);}
- function warm(){if(!enabled()||!ac)return;for(const file of new Set(Object.values(specs).map(x=>x[0])))load(file);}
+ function warm(){if(!enabled()||!ac)return;for(const file of new Set(Object.values(specs).map(x=>x[0]).filter(Boolean)))load(file);}
  function output(name,pitch=1){
   if(!running()||!Object.hasOwn(specs,name))return false;
   const [file,rate,length,gain,notes]=specs[name],t=ac.currentTime,b= buffers.get(file);
   counters[name]=(counters[name]||0)+1;
+  // Original nonmusical Expedition hop: one short soft sine pop with a rounded envelope.
+  if(name==='hop'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(420*pitch,t);o.frequency.exponentialRampToValueAtTime(270*pitch,t+.105);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+.125);o.connect(g);g.connect(sfxBus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+.13);return true;}
   if(!b){stats.fallback++;load(file);for(let i=0;i<notes.length;i++)tone(notes[i]+Math.round(12*Math.log2(pitch)),t+.006+i*.055,Math.min(.23,length+.065),name==='click'?.22:.48,'triangle',sfxBus);return true;}
   stats.sample++;
   while(voices.size>=4){const q=voices.values().next().value;voices.delete(q);try{q.g.gain.setTargetAtTime(0,t,.012);q.s.stop(t+.05)}catch{}}
