@@ -32,6 +32,7 @@ async function enter(page,btn){await page.getByRole('button',{name:'Alternate Mo
   const chosen=builds.find(b=>simulate(b,seed).win);if(!chosen)throw Error('Even strong native fixture cannot defeat boss '+event.name+' '+JSON.stringify(results));
   const active=C.arcaneMatchKeys(event.enemy);
   if(region===3&&(!active.includes('imperialcrown')||event.enemy[event.commander].shape!==10))throw Error('Final boss does not activate its Star recipe '+JSON.stringify({active,event}));
+  if(region===2)s.astralBossV=0; // Legacy Imperial Crown finale contract; modern finale has its own v015146 fixture.
   s.world.pos=p;s.world.explored=W.visible(p,true);s.used=Object.keys(ev).map(Number).filter(i=>i!==boss);s.spawned={};s.spawnClock={};s.spawnCount={};s.patrols={};s.surroundIds=[];s.fledUntil={};s.wild={};s.enemyTurn=0;s.pending=null;s.battlePending=null;s.status='active';s.army=chosen.army;s.baseParty=JSON.parse(JSON.stringify(chosen.army));s.arcaneScrolls=[...new Set([...s.arcaneScrolls,...chosen.learned])];s.gear=chosen.gear;s.items=Object.values(chosen.gear);s.armed=null;s.recovery=null;
   parent.FormationsSave.setItem(key,JSON.stringify(s));
   return {boss,p,chosen:chosen.name,results,active,bossName:event.name};

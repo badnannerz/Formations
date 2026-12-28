@@ -767,3 +767,7 @@ The guaranteed surface Grove primary recolor remains. Other primary station roll
 
 ### v0.15.145 — Correct fusion shop tier pricing
 Ironroot, Confluence and Astral regular Circle/Moon/Triangle elements now cost 15/20/25 gold; Greater cost 30/45/60 as before. Grove 10/14 and no Triangle, legacy 13/21/30 and 25/38/50 unchanged. Stable purchase keys, stock caps and resale values remain; no purchase/sale/adjacent conversion arbitrage. Native all-region merchant prices/sales and real mobile Grove, Ironroot and Confluence exact purchase tests passed.
+
+
+### v0.15.146 — Astral Marsh finale
+Ordinary Astral encounter budget ramps over surface 300–450 to 550–700, second floor 500–700 to 800–1000, final floor 750–950 to 950–1150, scaled by team size. Normal progression can include nine and ten corners. Authored final normal-fusion Weaver: Gold White Octagon, Platinum Blue Ninja Star and Platinum Orange Star, canonical 1144.76; Grand adds 6/7–10 ladder at 1936.41. Prior visited-floor enemy and boss editions unchanged; Unfused challenge stays on separate existing budget and boss. 1,800 native generated formations and actual mobile Astral floor3/saved roster checks passed. No support combat adjustment in this release.
