@@ -819,3 +819,6 @@ First qualifying recovery step restores 50% of max HP (cap full) to allied and r
 
 ### v0.15.161 – Home quest overlay and one-time audio-level reset
 Title parchment icon opens a compact anchored modal above the unchanged home menu, with normal outside-tap/Escape/gamepad Back dismissal; Legend remains in Arena/Collection only. Existing audio settings use guarded finite level parsing, support legacy strings, reject missing/invalid inputs. One-time migration in existing audio preference record sets effects mix to 100% on first upgrade; explicit Effects Off, music level and master volume remain intact. Subsequent user changes persist. Mobile 320/390 and Deck 1280, geometry comparison, gamepad, real mixer and old/new preference reload tests passed. No game rules or original audio assets changed.
+
+### v0.15.162 – Arena quest icon placement
+Move the title parchment icon next to Arena (from Settings) and reduce the actual icon art to 22px while retaining a 44px touch target. Existing overlay, actual Arena navigation and controller Back remain; native browser tests at 320/390/1280 and gamepad pass. No additional sound reset or gameplay changes.
