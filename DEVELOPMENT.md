@@ -812,3 +812,6 @@ Move single Home Analysis Tools entry to Training Grounds, retaining the three o
 
 ### v0.15.166 – Friends sword icon and hidden Journey developer preview
 The standalone Multiplayer text entry is now the geometric crossed-sword icon adjacent to Friends (22px, 6px gap, separate 44px tap target). Actual modern lobby and friend pages, Back and controller, synthetic four-context host/join/spectate/start remain. Journey developer preview disabled behind reversible source flag and hidden both in world list and map; old saved preview preference untouched but no bypass of sealed worlds. Mobile actual world entry and Back pass. No game-rule or sound changes.
+
+### v0.15.167 – Geometric crossed swords
+Redraw the Friends multiplayer icon as two swords, each with triangular blade, crescent guard and rectangular handle, six contrasting colors. Blade intersection leaves hilts separately visible at 22px; actual 390px screen inspected. Exact 6px gap and 44px tap target retained at 320/390/1280; existing mobile/controller routes pass. No change to gameplay or audio.
