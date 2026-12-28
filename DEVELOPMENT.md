@@ -761,3 +761,6 @@ Expedition-only native stack adapter: White and Normal Astral/Spectral unchanged
 
 ### v0.15.149 — Confluence regional music
 The Expedition-only exp-confluence regional context selects existing gilded-citadel-hq.mp3, including floor 2 outdoor presentation; final dungeon remains its separate dungeon theme. Ordinary Arena Confluence track, Kingdoms castle mapping, merchant/pool interlude resume, other regions, and all audio bytes unchanged. Actual Ironroot→Confluence transition, reload and music toggle path verified using blocked media requests/mocked play-pause (no new audio retrieval or reconstruction). Both existing source audio files remain exact service-worker hashes.
+
+### v0.15.150 – Astral two-floor finale
+New arrivals in Astral Marsh have one surface and one final dungeon; existing Astral runs stay three-floor. Normal 3s budget arrival→late: 400–550→650–850 surface; 800–1000→950–1150 final. Grand ×5/3. Boss roster unchanged. Final floor guaranteed merchant, explicit floor count and scoped dev jump. No audio assets changed.
