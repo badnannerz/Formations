@@ -35,6 +35,24 @@ html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]
 html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]>small{position:absolute!important;bottom:1px!important;left:2px!important;font-size:7px!important;line-height:8px!important}
 html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge,.f130-defense-badge){top:2px!important;bottom:auto!important;font-size:7px!important;line-height:9px!important;max-width:40%!important;padding:0!important}
 html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]>:is(.f1032-fortify-badge,.f130-defense-badge){top:12px!important;bottom:auto!important}
+
+/* Stable art on recruitment cards: compact badge rails never consume artwork space. */
+html body #panel .f91board.f1389-compact .p219-army>.f86party:not(.p219-bench) .f86tile.f86tile[data-zone="party"]{padding:2px 2px 24px!important;justify-content:center!important;gap:0!important}
+html body #panel .f91board.f1389-compact .p219-army>.f86party:not(.p219-bench) .f86tile.f86tile[data-zone="party"]>svg{width:min(78%,52px)!important;height:auto!important;aspect-ratio:1!important;max-height:52px!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important}
+html body #panel .f91board.f1389-compact .p219-army>.f86party .f86tile.f86tile[data-zone="party"]>b{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.1!important}
+html body #panel .f91board.f1389-compact .p219-bench .f86tile.f86tile[data-zone="party"]{padding:1px 2px!important;gap:0!important}
+html body #panel .f91board.f1389-compact .p219-bench .f86tile.f86tile[data-zone="party"]>svg{width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px!important}
+html body #panel .f91board.f1389-compact .p219-bench .f86tile.f86tile[data-zone="party"]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge,.f130-defense-badge){width:12px!important;height:11px!important;max-width:12px!important;line-height:9px!important;font-size:0!important;padding:0!important;text-align:center!important;box-sizing:border-box!important;overflow:hidden!important}
+html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge)>span{font-size:9px!important}
+html body #panel .f91board.f1389-compact .p219-bench .f86tile[data-zone="party"]>.f130-defense-badge:before{content:"☾";font-size:9px!important}
+@media(max-width:420px){
+html body #panel .f91board.f1389-compact .p219-army>.f86party:not(.p219-bench) .f86tile.f86tile[data-zone="party"]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge,.f130-defense-badge){width:13px!important;height:11px!important;max-width:13px!important;line-height:9px!important;font-size:0!important;padding:0!important;text-align:center!important;box-sizing:border-box!important;overflow:hidden!important}
+html body #panel .f91board.f1389-compact .p219-army>.f86party:not(.p219-bench) .f86tile[data-zone="party"]>:is(.f1029-thorn-badge,.f1030-vamp-badge,.f1032-fortify-badge)>span{font-size:9px!important}
+html body #panel .f91board.f1389-compact .p219-army>.f86party:not(.p219-bench) .f86tile[data-zone="party"]>.f130-defense-badge:before{content:"☾";font-size:9px!important}
+}
+@media(max-height:640px) and (orientation:portrait),(max-height:440px) and (orientation:landscape){
+html body #panel .f91board.f1389-compact .p219-bench .f86tile.f86tile[data-zone="party"]>svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px!important}
+}
 html body :is(button,select,input,summary,[tabindex]):focus-visible{outline:3px solid #ffe5a0!important;outline-offset:2px!important;z-index:2}
 html body .r315-menu :is(.r315-controls,.r315-actions) button{white-space:normal;overflow-wrap:anywhere}
 `;document.head.append(style);

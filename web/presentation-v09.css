@@ -358,20 +358,20 @@ html body #panel .f91modes button:focus-visible{outline:2px solid #f4df9f!import
 html body #panel .f91modes button[aria-pressed=true]{outline:1px solid #ead18e!important;outline-offset:-2px}
 /* Reserve a real 2px gap between stacked badges, including border and glyph metrics. */
 @media(max-width:480px),(max-height:440px){
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:19px!important}
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge),html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge){padding-bottom:34px!important}
- html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:49px!important}
- html body #panel .f86 .f86tile:not(:has(>.f1029-thorn-badge))>.f1030-vamp-badge{bottom:3px}
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge,html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:18px}
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:33px}
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important;min-height:0!important;flex-shrink:1!important}
- html body #panel .f86 .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
- html body #panel .f86 .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.1!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge){padding-bottom:19px!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge),html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge){padding-bottom:34px!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge){padding-bottom:49px!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:not(:has(>.f1029-thorn-badge))>.f1030-vamp-badge{bottom:3px}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge)>.f1030-vamp-badge,html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:18px}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>.f1032-fortify-badge{bottom:33px}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important;min-height:0!important;flex-shrink:1!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
+ html body #panel .f86:not(.f1389-compact) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.1!important}
 }
 @media(max-width:480px),(max-height:440px){
- html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important}
- html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
- html body #panel .f91board .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important}
+ html body #panel .f91board:not(.f1389-compact) .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg,html body #panel .f91board:not(.f1389-compact) .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge,>.f1030-vamp-badge)>svg{max-height:40px!important}
+ html body #panel .f91board:not(.f1389-compact) .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1032-fortify-badge):has(>.f1029-thorn-badge):has(>.f1030-vamp-badge)>svg{max-height:29px!important}
+ html body #panel .f91board:not(.f1389-compact) .p219-army>.f86party:not(.p219-bench) .f86tile:has(>.f1029-thorn-badge,>.f1030-vamp-badge,>.f1032-fortify-badge)>b{font-size:clamp(9px,2.5vw,11px)!important}
 }
 
 /* v0.13: original Journey SVG breathing and drift, behind the same readable veil. */
