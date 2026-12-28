@@ -23,7 +23,7 @@ const intro=[
 'Gilded Citadel! Everything is shiny! Spend wisely and make those evolutions count.',
 'Shattered Expanse! Seven shapes, floating islands and absolutely no safety rails. Onward!',
 'The Eternal Root! Look how far we’ve come, buddy. One last adventure beneath that magnificent tree!'];
-const winLines=['Look at us! Certified geometric troublemakers!','That was a beautiful bonk-fest!','Victory tastes like sunshine and tiny victory biscuits.','We just put the fun in fundamental geometry!'];
+const winLines=['Look at us! Certified geometric troublemakers!','That was a beautiful bonk-fest!','Victory tastes like sunshine and tiny victory biscuits.','We just put the fun in fundamental geometry!','Bonkerization complete, buddy!'];
 const lossLines=['Oof! Even the sun has cloudy days. We can rebuild!','A little dent in the plan, not in our friendship.','Well, that was a spectacular lesson in what NOT to do.'];
 const drawLines=['A tie! Two armies, one awkward group hug.','Nobody wins the bonk contest today. Let’s try a new angle!'];
 const line=(out,round)=>{const a=out==='win'?winLines:out==='loss'?lossLines:drawLines;return a[(round||1)%a.length]};

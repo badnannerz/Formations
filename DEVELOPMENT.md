@@ -782,3 +782,6 @@ Three daily/weekly rotating objectives each, UTC midnight/Monday resets, local m
 
 ### v0.15.156 – Recruiting quests and lighter battle cosmetics
 Recruiting header Quests disclosure shows all six rotating progress bars, resets and credit rewards; modal closes on Back/B/Escape or battle transition and remains compact at 320px. Static painted wallpapers and commander halo during ranked battle, no looping SVG pattern paint or decorative drop-shadow; all purchased cosmetics and projectile shapes preserved, recruit animation remains. Actual 5s native replay unchanged, ten animated pattern groups become zero; noisy throttled Chromium frame timing is not a physical-device FPS claim. Home Multiplayer button now invokes current room routing dynamically, restoring modern Grove/Friends/spectate menu and tested local room handshakes. No game mechanics or audio changes.
+
+### v0.15.157 – Sunny voice
+Warm, cheeky, concise Sunny voice across actual current-team coach, next move/pivot, Build Paths, recruitment details, contextual initial tips, mode advice and sampled post-match report. “Set phasers to bonkerize!” and occasional bonk quips, without changing recommendations, native facts, match outcomes, gold or underlying game rules. Actual mobile 3s/5s coach and Build Paths/inspection snapshots passed.
