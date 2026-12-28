@@ -767,3 +767,6 @@ New arrivals in Astral Marsh have one surface and one final dungeon; existing As
 
 ### v0.15.151 – Blade and Step (Remix)
 Added user-provided 132.024s stereo MP3, stream-copied without cover art/metadata. Decoded PCM SHA256 fde0ab61df0268b6208fc227d5ee274a38129895cf50f2898756781657129288 matches source. Optional Arena and Multiplayer Arena setting only; menu and default Confluence unchanged. Full offline cache includes the new file.
+
+### v0.15.152 – Arena Mastery and Cosmetic Shop
+Ranked Arena-only credits integrated in the existing idempotent career record; +1 win, +5 completed match, +5 champion, seven mission milestones. Lifetime credits determine Seedling/Vanguard/Master/Architect; spending only changes cosmetics. Cosmetic catalog includes independently purchasable interior wallpapers for 10 shapes, hats, mustache, rainbow halo, finishes, backgrounds and victory borders. Motion is CSS-only and respects motion preference. Existing career XP is retained; no combat or audio changes.
