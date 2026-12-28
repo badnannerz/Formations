@@ -757,3 +757,7 @@ Independent device-persisted World animations / Battle animations toggles in Exp
 
 ### v0.15.148 — Expedition support calibration
 Expedition-only native stack adapter: White and Normal Astral/Spectral unchanged. Native Aura strength percentages (Normal/Gold/Platinum): Black 60/50/45, Brown 40/32/25, Umbral 95/55/35, Astral 100/60/48, Spectral 100/60/45. Brown pulse 25/15/10; Umbral 50/25/15; Spectral 100/60/30. Cap support-sourced retaliation using expedition unit power for Black/Umbral and Platinum Astral, preserve innate guard identities with narrower factors, and modest targeted personal attack scales. No HP, budget points, roster, Arena, gear inventory, or save schema changes. 972 equal-budget native comparisons reproduced approved counts, Arena restored byte-exact and ordinary non-support battle identical to .147; actual mobile support battle and viable 36-point Grove boss fixture pass.
+
+
+### v0.15.149 — Confluence regional music
+The Expedition-only exp-confluence regional context selects existing gilded-citadel-hq.mp3, including floor 2 outdoor presentation; final dungeon remains its separate dungeon theme. Ordinary Arena Confluence track, Kingdoms castle mapping, merchant/pool interlude resume, other regions, and all audio bytes unchanged. Actual Ironroot→Confluence transition, reload and music toggle path verified using blocked media requests/mocked play-pause (no new audio retrieval or reconstruction). Both existing source audio files remain exact service-worker hashes.
