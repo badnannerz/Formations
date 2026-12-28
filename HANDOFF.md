@@ -831,3 +831,6 @@ The 22px quest scroll sits immediately to the right of the Arena label (measured
 
 ### v0.15.165 – Analysis Tools in Training Grounds
 Move single Home Analysis Tools entry to Training Grounds, retaining the three original tools and their existing launch handlers. Submenu Back/Escape returns to Training Grounds, tool close returns to Analysis Tools. Actual touch on 320/390/1280 and controller-only all three tool routes passed. Existing game logic, data and analyzer entry points untouched.
+
+### v0.15.166 – Friends sword icon and hidden Journey developer preview
+The standalone Multiplayer text entry is now the geometric crossed-sword icon adjacent to Friends (22px, 6px gap, separate 44px tap target). Actual modern lobby and friend pages, Back and controller, synthetic four-context host/join/spectate/start remain. Journey developer preview disabled behind reversible source flag and hidden both in world list and map; old saved preview preference untouched but no bypass of sealed worlds. Mobile actual world entry and Back pass. No game-rule or sound changes.
