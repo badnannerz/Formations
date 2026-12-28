@@ -771,3 +771,7 @@ Ironroot, Confluence and Astral regular Circle/Moon/Triangle elements now cost 1
 
 ### v0.15.146 — Astral Marsh finale
 Ordinary Astral encounter budget ramps over surface 300–450 to 550–700, second floor 500–700 to 800–1000, final floor 750–950 to 950–1150, scaled by team size. Normal progression can include nine and ten corners. Authored final normal-fusion Weaver: Gold White Octagon, Platinum Blue Ninja Star and Platinum Orange Star, canonical 1144.76; Grand adds 6/7–10 ladder at 1936.41. Prior visited-floor enemy and boss editions unchanged; Unfused challenge stays on separate existing budget and boss. 1,800 native generated formations and actual mobile Astral floor3/saved roster checks passed. No support combat adjustment in this release.
+
+
+### v0.15.147 — Expedition performance
+Independent device-persisted World animations / Battle animations toggles in Expedition Animations menu. World off and reduced motion skip world hops/camera tweens; battle off and reduced motion directly display authoritative end-of-round frame; same tactical simulation and world-turn path. Default world ambience capped at six (previously 16), offscreen/hidden/battle/dialog pause. Render-scoped live patrol index replaces per-tile entire enemy scans. Expedition battle floating number elements omitted and shapes render fully filled; HP bars/status remain. Fixed-seed 432 explored tile actual browser refresh median 23.1→15.3ms, p90 28.8→18.4ms (JS/DOM only, not phone FPS). Actual mobile normal/dev toggles and combat verified. Arena paths unchanged.

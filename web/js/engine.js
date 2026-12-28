@@ -2957,6 +2957,7 @@ function p188Potential(b){let score=0;const buckets=new Map();for(const u of b){
 // Combat health is shown inside each shape, independent of armor or population.
 let f188HealthId=0;
 function f188HealthShape(u,shape,fill){
+ if(u.expeditionParty){const stroke=u.lv===3?'#c7f6ff':u.lv===2?'#ffe17a':'#ffffff55';return `${f113Taunt(u)?`<g fill="none" stroke="#9ca3af" stroke-width="${u.lv>1?6:4}" stroke-linejoin="round">${shape}</g>`:''}<g fill="${fill}">${shape}</g><g fill="none" stroke="${stroke}" stroke-width="${u.lv>1?3:1}" stroke-linejoin="round">${shape}</g>`;}
  const pct=Math.max(0,Math.min(1,u.h/u.max)),bounds=[[4,44],[2,43],[5,43],[3,45],[2,45],[2,46],[2,45.42]][u.sh]||[2,46],y=bounds[1]-(bounds[1]-bounds[0])*pct,id='f188hp'+(++f188HealthId),stroke=u.lv===3?'#c7f6ff':u.lv===2?'#ffe17a':'#ffffff55';
  return `<defs><clipPath id="${id}"><rect x="0" y="${y}" width="48" height="${48-y}"/></clipPath></defs>${f113Taunt(u)?`<g fill="none" stroke="#9ca3af" stroke-width="${u.lv>1?6:4}" stroke-linejoin="round">${shape}</g>`:''}<g fill="#171c28">${shape}</g><g fill="${fill}" clip-path="url(#${id})">${shape}</g><g fill="none" stroke="${stroke}" stroke-width="${u.lv>1?3:1}" stroke-linejoin="round">${shape}</g>`;
 }
