@@ -2,8 +2,7 @@
    Existing theme, music choices, progression and board sizes are preserved. */
 (()=>{
  'use strict';
- const clamp=x=>Math.max(0,Math.min(100,Number(x)||0));
- function setMix(k,v){if(!['musicMix','effectsMix'].includes(k))return;av[k]=clamp(v);persistAV();}
+ function setMix(k,v){const level=validAVLevel(v);if(!['musicMix','effectsMix'].includes(k)||level===null||av[k]===level)return;av[k]=level;persistAV();}
  const previews=[
  ['Offensive Circle','recruit',1,false],['Defensive Moon','recruit',2,true],
  ['Offensive Star','recruit',10,false],['Defensive Star','recruit',10,true],
