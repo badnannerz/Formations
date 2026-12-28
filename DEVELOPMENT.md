@@ -788,3 +788,6 @@ Warm, cheeky, concise Sunny voice across actual current-team coach, next move/pi
 
 ### v0.15.158 – Grove Friends and Home quest scroll
 Friends uses native Grove artwork and matching greens/gold, clear friend code, requests/presence cards and privacy section. Home and Multiplayer Back return to originating entry; actual two-account service, spectate handoff, opt-out and saved identity pass. Home quest parchment-scroll disclosure collapses/expands inline with daily/weekly progress, remaining credits and Play Arena shortcut. 320/390/1280 and synthetic gamepad verified. No game-rule, worker-service or audio changes.
+
+### v0.15.159 – Sunny priority alerts
+Amber seesaw/pulse only for actual affordable visible Arcane completion, legal full-active fusion gaining at least 15% estimate, free freestyle-to-pattern rearrangement gaining at least 2% and 3 power, or final affordable recruit completing a pattern and gaining at least 18%. Native formation/power checks on an idle cache per changed recruit state, no battle simulations or automatic actions. Exact acknowledged action persisted per match; motion-off/reduced-motion static. Actual 3s/5s native test passed, no board/game rule changes.
