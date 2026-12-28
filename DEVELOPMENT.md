@@ -825,3 +825,7 @@ Circle’s 12/24/36% opening damage now applies only to first actual strike and 
 ### v0.15.170 — Persistent crowns and stable recruitment artwork
 - Real full same-shape Resonance members retain their crowns in roster and battle, including surviving members after cohesion falls. Commander/Arcane crowns remain scoped to their actual formation and ownership. No combat power changes.
 - Arena compact recruit/bench art no longer shrinks as support badges accumulate; bench normal art 28px, grade outlines retained. Narrow screens use icon rails with full values in inspection. Native recorded Arena battles and Expedition combat tested, plus 320/390px 3s/5s layout.
+
+### v0.15.171 — Innate taunts and explicit shields
+- White and Spectral no longer receive color-granted innate taunt. Native Square and Black-family (Black, Umbral, Astral) still taunt. Gray Shield manually toggles any taunt at 1g; no change to White guard/healing, formation stats, targeting priority among multiple active taunts, or Kingdoms frontline rules.
+- Active innate shields use the outline glyph; purchased active Gray Shield remains distinct, disabled uses the off glyph. Verified actual video lineup targets, native 3s/5s and actual mobile Arena/Expedition combat UI.

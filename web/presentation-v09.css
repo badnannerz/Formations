@@ -413,3 +413,6 @@ html body #panel.f78-full .f86battle .f78arena{position:relative;isolation:isola
 .f844-projectiles>.f13-attack-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0);pointer-events:none}
 html body #panel .f86battle .f78arena>:is(.b1027-counter-fx,.f130-guardian-path,.p241-fx,.p292-strike,.p291-burst){overflow:hidden!important;max-inline-size:100%;max-block-size:100%;pointer-events:none}
 html body #panel .f86battle .f78combatlog{min-inline-size:0!important;max-inline-size:100%!important;contain:inline-size;white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important}
+
+/* Innate targeting shield is an outline, distinct from purchased Gray Shield and temporary opening armor. */
+.f156equip.f113-taunt-innate{color:#e7ecf0;filter:none;font-size:14px;line-height:1;pointer-events:none}.f156equip.f113-taunt-manual,.f156equip.f113-taunt-off{pointer-events:none}
