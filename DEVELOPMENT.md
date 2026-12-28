@@ -776,3 +776,6 @@ Ten distinct Alpha creatures now select by actual local ordinary cap (up to 125%
 
 ### v0.15.154 – Arena Mastery expansion
 62 measurable quests; ranked wins earn one exact-shape ticket per three wins, one Arcane ticket per two active recipe wins. New shape-specific ticket borders, Arcane effects, credit shop rarities, commander accessories, hats, wallpapers, backdrops and family projectile treatments are local presentation only. Existing unlocks retained. Native and mobile scoped earning/spending, reload, render and motion tests. No combat mechanics or music changed.
+
+### v0.15.155 – Daily and weekly Arena mastery
+Three daily/weekly rotating objectives each, UTC midnight/Monday resets, local monotonic high-water and idempotent career recording; earn credit only from ranked Arena. Daily awards 2/3/4 credits, weekly 8/10/12. Actual real resolved loss/draw +0.25 credit with exact quarter precision, existing +1 battle win; actual completed Arena +3 plus placement: 1st +2 (+4 in 8-player), 2nd +1, 3rd +0.5, 4th +0.25. Tie on same elimination round shares rank. Existing wallet/tickets/permanent achievements preserved. No gameplay, audio or online protocol changes.
