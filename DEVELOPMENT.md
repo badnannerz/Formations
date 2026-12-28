@@ -806,3 +806,6 @@ New original nonmusical 130ms sine hop (rounded attack/release, 420→270 Hz) us
 
 ### v0.15.164 – Arena quest scroll adjacency
 The 22px quest scroll sits immediately to the right of the Arena label (measured 6px gap at 320/390/1280), separate nonoverlapping 44px tap target, unchanged full-row menu placement and anchored overlay. Direct Arena tap and simulated controller overlay/back tests passed. No gameplay/audio changes.
+
+### v0.15.165 – Analysis Tools in Training Grounds
+Move single Home Analysis Tools entry to Training Grounds, retaining the three original tools and their existing launch handlers. Submenu Back/Escape returns to Training Grounds, tool close returns to Analysis Tools. Actual touch on 320/390/1280 and controller-only all three tool routes passed. Existing game logic, data and analyzer entry points untouched.

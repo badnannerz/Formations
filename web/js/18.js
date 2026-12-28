@@ -34,10 +34,10 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.15.164');
+  const version=make('small','r315-ver','v0.15.165');
   const pages={};
   function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
-  function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show('home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
+  function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?'play':'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
   page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('analysis','Analysis Tools');page('settings','Settings');page('alternate','Alternate Modes');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
@@ -61,7 +61,6 @@
   const play=button('Arena',()=>show('arena'));play.id='a08-play';home.append(play);
   if(refs.resume){linkNode(refs.resume,'Continue Arena',home).classList.add('a08-resume');if(refs.saveInfo)pages.arena.root.insertBefore(refs.saveInfo,pages.arena.controls);}
   const multi=button(friendOpen52()?'Multiplayer · connected':'Multiplayer',()=>friendMenu52());multi.id='standalone-room';home.append(multi);
-  home.append(button('Analysis Tools',()=>show('analysis')));
   const analysis=pages.analysis.actions;
   analysis.append(button('Formation Matchup Analyzer',()=>f171Open('formation-analyzer'),'r315-link a08-primary'));
   if(refs.lab)linkNode(refs.lab,'Formation Lab',analysis);else analysis.append(button('Formation Lab',()=>f171Open('lab')));
@@ -79,6 +78,7 @@
     begin();
    },'r315-link a08-primary');quick.id='a08-quick';if(p290Read(P290_PRACTICE_SAVE))pages.play.actions.append(button('Continue Practice Arena',()=>p290Continue(P290_PRACTICE_SAVE)));pages.play.actions.append(quick,make('small','a08-note','Guided 3s · Easy opponents · Simple colors and shapes'));
   }
+  pages.play.actions.append(button('Analysis Tools',()=>show('analysis')));
   const advanced=button('Advanced Training',()=>window.FormationsTutorial?.advancedStart());advanced.id='a08-advanced';pages.play.actions.append(advanced,make('small','a08-note','Six optional lessons · colors, Platinum, Architects, stances and Arcane'));
   const ctl=pages.arena.controls, shape=document.querySelector('#f183shapes')?.closest('label')||ctl.querySelector('label:has(#f183shapes)');
   const advancedSettings=make('details','a105-settings');advancedSettings.innerHTML='<summary>Match settings</summary>';const advancedBody=make('div','a105-settings-body');advancedSettings.append(advancedBody);
@@ -107,7 +107,7 @@
   const themeSelect=theme.querySelector('select');themeSelect.value=arenaTheme;themeSelect.onchange=()=>setArenaTheme(themeSelect.value);pages.settings.controls.append(theme);
   window.FormationsMasteryHome?.(home,()=>show('arena'));setup.replaceChildren(home,...Object.values(pages).map(p=>p.root));
   body.append(brand,setup);menu.replaceChildren(art,corner,body,version);
-  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show('home');}});
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show(menu.dataset.page==='analysis'?'play':'home');}});
   show('home',false);
   try{if(!FormationsSave.getItem('formations:welcome:v1')&&learned<5&&!refs.resume){const welcome=make('div','onboard38-welcome');welcome.append(make('small','','NEW TO FORMATIONS?'),make('p','','Build your first army in five short interactive lessons. No Arena save or rewards are affected.'));const acknowledge=()=>{try{FormationsSave.setItem('formations:welcome:v1','1');welcome.remove();}catch{}};welcome.append(button(learned?'Continue learning · '+learned+'/5':'Start learning',()=>{acknowledge();window.FormationsTutorial?.nextStart();},'r315-link a08-primary'),button('Skip for now',acknowledge,'onboard38-skip'));home.prepend(welcome);play.addEventListener('click',acknowledge);}}catch{}
 
