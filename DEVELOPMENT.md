@@ -864,3 +864,6 @@ Arena only (including Final Echo): Sundering Barrage protected-target initial pe
 
 ### v0.15.182 Guided Lab usability
 Commander-fixed generation for actual crown positions, fixed formation selection, 22 individual color choices across families, bounded combinations, scoped mobile horizontal/vertical scrolling. No live combat or profile rules changed.
+
+### v0.15.183 Guided Lab team selection and individual colors
+Tap preview/result teams to include/exclude from next run; historical results and CSV preserved. Fixed slot colors, commander-only inheritance, editable support presets, actual support/hybrid count. Arcane recipes retain required colors. No battle/profile rules changed.
