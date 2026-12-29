@@ -1,3 +1,7 @@
+## v0.15.203 — Arena credits at one tenth
+
+All future credit rewards (rounds, placement, permanent and daily/weekly quests) divided by ten. Exact 1/40-credit increments; one-time migration divides saved credit balances and lifetime earned by ten; rank thresholds 2/6/12 preserve rank progress, purchases, mastery tickets and XP intact; prices unchanged. Same synthetic 12-win match now earns 20.9 rather than 209, no duplicate.
+
 ## v0.15.202 — Architect Mirror
 
 Opt-in Mirror on Architects Arena and Wild with Architects enabled; every human and CPU gets one released Architect, selected once by host seed. Wild can choose an exact shared Architect. Mode card indicates MIRROR, normal setup default off, compatible with all-flipped, host/guest/spectator capability gate, saves retain chosen id. No gameplay or Expedition balance changes.
