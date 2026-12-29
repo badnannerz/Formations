@@ -1,3 +1,7 @@
+## v0.15.200 — Lens Expose
+
+Alternate Moon replaces nearby armor penetration with fixed enemy wing vulnerability +15/22/30% (N/G/P), strongest living source only. Direct, splash and chain damage; no taunt bypass or retaliation, no effect on center. Other flipped identities and ordinary Arena/Expedition rules retained.
+
 ## v0.15.199 — All-flipped Arena trial
 Opt-in match setup (default original), host-owned rule, all CPU/human recruits and shop stock alternate by default; Parity Architect can individually toggle actual stance. Save/resume, Lab and Guided/Matchup Analysis support exact stance; Expedition generic parity preserved. Ten alternate identities: Ring opening guard 20/30/40%; Lens adjacent pen15/22/30%; Inverted Triangle opening HP shield4/6/8% plus nearby3/4.5/6%; Diamond damage35/55/75% × current HP; Shield followup direct mitigation12/18/24%; Blood Debt wounds20/30/40%; Heptagon nearest-allies chain heal15/22/30% of actual HP damage; Four-point Star retaliation15/22/30% actual direct HP loss; Crown weakest-team-member collateral guard18/27/36%; Decagon strongest living team offense25/35/45% × missing HP. Formation geometry and stance-aware native/borrowed effects retained, preexisting base parity classification reversed; no extra generic ±20% multiplier. 360 mixed original/flip comparison and two 720-bout internal panels; tuned alternating commander rates ~58,29,71,41,65,25,70,29,60,52%; exploratory, role-dependent. Exact native grades, live mobile opt-in/save/Parity, analysis and controller checks passed.
 
