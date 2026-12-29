@@ -28,7 +28,7 @@ function p290Tactical(g,side){const p=g.p[side],n=g.settings.shapes,level=f124Le
  const base=score(p.board);let best=null;const tryBoard=(trial,m,cost)=>{const after=f120Preview(trial);if(after.length<n)return;const v=score(after),gain=v.value-base.value-cost*Math.max(4,base.raw*.009),delta=v.raw-base.raw;if(delta<Math.max(4,base.raw*(pressure?.025:.012))||gain<Math.max(3,base.raw*.009))return;const rank=gain/Math.sqrt(Math.max(1,cost));if(!best||rank>best.rank)best={m,rank,gain,delta,cost};};
  let uid=Math.max(g.uid,...p.board.map(u=>u.id),...p.shop.map(u=>u.id))+100;
  for(let i=0;i<p.board.length;i++){const a=p.board[i];if(a.lv>1||i<n){for(let j=0;j<p.shop.length;j++)for(const scope of ['shape','color','shape+color']){const r=window.p218Test?.mergeOffer(p,i,j,scope);if(!r)continue;const b=p.board.slice();b[i]={...r.u,id:++uid};tryBoard(b,{act:'shoparmymerge',i,j,scope},r.cost);}}
- if(a.lv>1)for(const [k,pair] of f87Split(p,'party',i).entries()){const b=p.board.slice();b.splice(i,1,...pair.map(u=>({...u,id:++uid})));tryBoard(b,{act:'colorsplit',z:'party',i,k,unit:a.id},a.lv);}
+ if(a.lv>1)for(const [k,pair] of f87Split(p,'party',i).entries()){const b=p.board.slice();b.splice(i,1,...pair.map(u=>({...u,id:++uid})));tryBoard(b,{act:'colorsplit',z:'party',i,k,scope:pair.scope,keep:pair.keep,cost:pair.cost,unit:a.id},pair.cost);}
  }
  return best;}
 const p290BeforePlan=f123CPUPlan;f123CPUPlan=function*(g,side){const p=g.p[side];if(!p||p.ready||p.hp<=0)return;const level=f124Level(g,side);if(level>=1&&g.round>=3){for(let i=0;i<(level===2?2:1);i++){yield;const best=p290Tactical(g,side);if(!best||!f77Action(g,side,best.m))break;yield;}}yield* p290BeforePlan(g,side);};

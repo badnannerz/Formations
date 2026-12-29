@@ -4,7 +4,7 @@
 const pure=document.documentElement.dataset.ruleset==='pure';
 const SCOPES=['shape','color','shape+color'];
 const label=u=>f87Name(u);
-const keyUnit=u=>[u.sh,u.co,u.lv,p251TauntState(u),!!u.flip245,u.n,u.saleCredit??''].join(',');
+const keyUnit=u=>[u.sh,u.co,u.lv,p251TauntState(u),!!u.flip245,u.n,u.saleCredit??'',+!!u.splitSpent57].join(',');
 const power=(b,n)=>{const a=f183Active(b,n);return f99ArmyPower(a,f77Combos(a,false,true)).total;};
 const normal=f171Unit(3,0,1,1), unitPower=Math.max(1,power([normal],1));
 const copy=p=>({...p,board:p.board.slice(),shop:p.shop.slice()});
