@@ -881,3 +881,6 @@ Analysis Tools also restored as a direct main menu entry while preserving Traini
 
 ### v0.15.187 Focused Ninja Star
 Native first strike transfers direct damage to a concentrated weakest-other target. Main 80% only when other enemy alive; raw 95/105/115% first ricochet before defenses and existing formation boost component, Platinum second 40%. Shared Arena/Expedition and Final Echo native, borrowed/Arcane entries unchanged. See migration/v015187/README.md for calibrated native 648-bout panels.
+
+### v0.15.188 Guided Lab reference team
+Optional fixed manually edited reference roster, 3/5 synchronized slots with exact colors/grades/shapes and native pattern/commander/Arcane preview. Only active challengers vs reference mirrored; no challenger-challenger matches. Scoped tuning repeats existing pairs only, results and CSV identify reference. Independent reference investment warning, no profile or gameplay changes.
