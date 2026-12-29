@@ -76,7 +76,7 @@ const pocketRules=[
  ['Alternating · 1–2–1','The middle recruit strengthens its own shape ability for each living follower.'],
  ['Ascending ladder · 1–2–3','The highest-corner recruit shares its shape ability with the others.'],
  ['Descending ladder · 3–2–1','The lowest-corner recruit borrows the others’ shape abilities.'],
- ['Pyramid · 2–4–6–4–2 (5s)','The middle recruit shares its shape ability with all others.'],
+ ['Pyramid · 2–4–6–4–2 (5s)','High middle shares outward; low middle receives each other shape’s ability.'],
  ['Arcane','One exact color-and-shape anchor plus two companion shapes; its special ability replaces the geometry bonus.'],
  ['Freestyle','No full pattern. Color and native shape abilities still work.']
 ];
@@ -102,7 +102,7 @@ function pocketFormation(board,n,settings={}){
  if(k==='A')return result('alt','Alternating',point(m)+' in the middle amplifies its '+nativeAbility(b[m])+' by '+share+' per living follower.');
  if(k==='U')return result('up','Ascending ladder',point(last)+' shares '+share+' of its '+nativeAbility(b[last])+' with each follower.');
  if(k==='D')return result('down','Descending ladder',point(last)+' borrows '+share+' of '+b.slice(0,last).map(u=>p245Name(u)+' '+nativeAbility(u)).join(' and ')+'.');
- if(n===5&&f148Shape(b.map(p241Corner))==='peak')return result('peak','Pyramid',point(m)+' shares '+share+' of its '+nativeAbility(b[m])+' with all followers.');
+ if(n===5&&f148Shape(b.map(p241Corner))==='peak')return p241Corner(b[m])<p241Corner(b[0])?result('peak','Inverted Pyramid',point(m)+' borrows '+share+' of each other recruit’s native ability.'):result('peak','Pyramid',point(m)+' shares '+share+' of its '+nativeAbility(b[m])+' with all followers.');
  return result('free','Freestyle','No full shape pattern. Use a consistent corner step, matching shapes or alternating shapes.');
 }
 function pocketPlan(v){
@@ -150,13 +150,13 @@ function pocketRoles(v,form){
   if(info?.donors.length)details.push('Receives '+info.share+'% of '+info.donors.map(x=>x.name+' '+pocketShape[x.shape]).join(' + '));
   if(info?.kind==='uniform'&&info.amp)details.push('Own ability amplified '+info.amp+'% by living matching allies');
   if(info?.kind==='alternating'&&info.commander)details.push('Own ability amplified '+info.amp+'% by followers');
-  if(info?.links.length&&['up','down','pyramid'].includes(info.kind))details.push('Shares '+info.share+'% with '+names(info.links));
+  if(info?.links.length&&['up','down','pyramid','pyramidin'].includes(info.kind))details.push('Shares '+info.share+'% with '+names(info.links));
   if(info?.kind==='alternating'&&info.links.length)details.push('Amplifies '+names(info.links));
   if(!speed){const damage=p241Aura(b,u,3,[.08,.16,.24],.40),guard=p241Aura(b,u,2,[.08,.14,.20],.50);if(damage>0)details.push('From nearby allies: +'+pct(damage)+'% damage');if(guard>0)details.push('From nearby allies: −'+pct(guard)+'% damage taken');}
   const arc=form.kind==='arcane'&&form.arc,anchor=arc&&arc.ix[0]===i;if(arc&&arc.ix.slice(1).includes(i))details.push('Keeps '+shortName(b[arc.ix[0]])+'’s Arcane active');
   return '<div class="sun89-unit"><b><i style="background:'+escText(F77_HEX[u.co])+'"></i>'+escText(shortName(u))+(info?.commander||anchor?' · Commander':'')+'</b><span>'+escText(role)+' · '+escText(colorRole[u.co]||'Color ability')+'</span>'+(details.length?'<small>'+escText(details.join(' · '))+'</small>':'')+'</div>';
  }).join('');
- const strategy={up:'Keep the highest-corner commander alive to preserve shared abilities.',down:'Protect your last recruit so it can use its teammates’ borrowed abilities.',alt:'Protect the center recruit and keep its followers alive.',same:'Keep matching shapes alive; all become stronger together.',peak:'Protect the center commander to preserve sharing.',arcane:'Protect the anchor and its two companions.',hidden:'Keep your special formation’s recruits alive.',speed:'Combine timing, color roles and the visible Speed pattern.',partial:'Fill the remaining slots to unlock a formation.',free:'Use natural color and shape roles together, or build a clear pattern.'};
+ const strategy={up:'Keep the highest-corner commander alive to preserve shared abilities.',down:'Protect your last recruit so it can use its teammates’ borrowed abilities.',alt:'Protect the center recruit and keep its followers alive.',same:'Keep matching shapes alive; all become stronger together.',peak:'A high center shares outward; an inverted low center receives each other shape’s native ability.',arcane:'Protect the anchor and its two companions.',hidden:'Keep your special formation’s recruits alive.',speed:'Combine timing, color roles and the visible Speed pattern.',partial:'Fill the remaining slots to unlock a formation.',free:'Use natural color and shape roles together, or build a clear pattern.'};
  return '<div class="sun89-current">'+rows+'</div><p class="sun89-strategy"><b>Game plan:</b> '+escText(strategy[form.kind]|| (form.kind.startsWith('local')?'Keep the local ladder together; its other recruit uses native abilities.':'Use your shape and color roles together.'))+'</p>';
 }
 // One cheap, local priority pass per meaningful recruit state, never a combat simulation.

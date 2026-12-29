@@ -1,7 +1,7 @@
 /* GO 8: formation presentation. Combat snapshots are authoritative; previews use copies. */
 (()=>{
 'use strict';
-const names={uniform:'Resonance',alternating:'Amplification',up:'Dispersal',down:'Convergence',pyramid:'Pyramid Dispersal',arcane:'Arcane'};
+const names={uniform:'Resonance',alternating:'Amplification',pyramidin:'Inverted Pyramid Convergence',up:'Dispersal',down:'Convergence',pyramid:'Pyramid Dispersal',arcane:'Arcane'};
 const ns='http://www.w3.org/2000/svg';
 const pct=n=>`${n}%`;
 function preview(board,limit){
@@ -14,8 +14,8 @@ function description(u,team){const x=u?.hfVisual8;if(!x)return '';if(x.kind==='a
  if(x.kind==='uniform')parts.push(`Native ${own} ability +${pct(x.amp)} from living matching allies.`);
  if(x.kind==='alternating')parts.push(x.commander?`Native ${own} ability +${pct(x.amp)} from living followers.`:x.links.length?`Provides +${pct(x.size===5?18:30)} native ability strength to the ${cmd?p245Name(cmd):''} commander.`:'Commander defeated; no active contribution.');
  if(x.donors.length)parts.push('Borrowing '+x.donors.map(d=>`${pct(x.share)} of ${d.name} (tier ${d.lv})`).join(', ')+'.');
- if(['up','down','pyramid'].includes(x.kind)&&x.links.length)parts.push(`Shares ${pct(x.share)} of native ${own} with ${x.links.length} living ${x.links.length===1?'ally':'allies'}.`);
- if(['up','down','pyramid'].includes(x.kind)&&!x.donors.length&&!x.links.length)parts.push('No active sharing links.');
+ if(['up','down','pyramid','pyramidin'].includes(x.kind)&&x.links.length)parts.push(`Shares ${pct(x.share)} of native ${own} with ${x.links.length} living ${x.links.length===1?'ally':'allies'}.`);
+ if(['up','down','pyramid','pyramidin'].includes(x.kind)&&!x.donors.length&&!x.links.length)parts.push('No active sharing links.');
  if(x.donors.length)parts.push('Borrowed abilities use the donor’s evolution; opening HP remains after donor death.');
  return parts.join(' ');
 }

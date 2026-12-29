@@ -1,3 +1,6 @@
+## v0.15.177 — Inverted pyramid convergence
+Standard five-piece inverted pyramids now lend 18% of each living outer member’s native ability inward to the center (72% total), including additive same-shape donors; upright remains outward and alternating is unchanged for both high and low center. Amplitude raises each link to 24%. Arena/Sunny/Legend/Expedition previews and battle snapshots describe actual donor direction; no changes to combat stats, existing partial ladders or Arcane priority.
+
 ## v0.15.80 — Enemy retreat recovery
 Unresolved foe retains exact surviving slot HP (absolute cap plus fraction) and fallen slots after Flee, even on reload/re-engagement. First safe spent world turn heals half missing toward original or Black Hole field-adjusted maximum (revives fallen halfway), second restores baseline. No menus/reload/combat-round healing or rewards; stationary guards and bosses remain. Native and actual mobile Flee/reload/scout/walk/wait tests verified. No global balance changes.
 

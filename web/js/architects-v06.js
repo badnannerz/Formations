@@ -219,7 +219,7 @@ function modifiers(p,n,round){
  if(chosen?.id==='dispersion'&&p.tier>=chosen.tier){const target=a?.id==='dispersion'&&a.round===round&&[6,7,8].includes(a.color)&&f1035Allowed(p,a.color)?b.find(u=>u.id===a.target):null;for(const u of b)if([6,7,8].includes(u.co)||u===target)set(u,'hp',.10);if(target)set(target,'recolor',a.color);return out;}
  if(!a||a.round!==round)return out;
  switch(a.id){
- case 'amplitude':{const k=specialistKind(b,n);if(k==='A')set(b[(n-1)/2],'amplification',1/3);if(k==='P')b.forEach((u,i)=>{if(i!==(n-1)/2)set(u,'ladderBoost',1/3);});break;}
+ case 'amplitude':{const k=specialistKind(b,n),mid=(n-1)/2;if(k==='A')set(b[mid],'amplification',1/3);if(k==='P'){if(p241Corner(b[mid])<p241Corner(b[0]))set(b[mid],'ladderBoost',1/3);else b.forEach((u,i)=>{if(i!==mid)set(u,'ladderBoost',1/3);});}break;}
  case 'parity':break;
  case 'reflection':b.forEach(u=>set(u,'revive',.5));break;
  case 'dispersion':break;
