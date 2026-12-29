@@ -1,3 +1,6 @@
+## v0.15.178 — Hidden Arcane recipe shop
+Arena Mastery & Shop offers 25 hidden recipe discoveries: 6 secret family branches at 3 Arcane tickets, 19 independent secrets at 5. Unlearned identities remain anonymous and naturally assembling is free; ticket purchase permanently reveals the recipe in the Book and Arena browser but grants no formation, recruit, combat effect, or fake assembly/win stats. Currency and purchased knowledge share one persisted career write, duplicate/stale/insufficient/locked/failed writes refused. Existing natural discoveries, profile, tickets, credits and cosmetics retained; Expedition recipe knowledge remains independent.
+
 ## v0.15.177 — Inverted pyramid convergence
 Standard five-piece inverted pyramids now lend 18% of each living outer member’s native ability inward to the center (72% total), including additive same-shape donors; upright remains outward and alternating is unchanged for both high and low center. Amplitude raises each link to 24%. Arena/Sunny/Legend/Expedition previews and battle snapshots describe actual donor direction; no changes to combat stats, existing partial ladders or Arcane priority.
 

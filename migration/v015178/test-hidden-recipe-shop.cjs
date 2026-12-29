@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),{ctx}=require('../v01534/native-harness.cjs');
+const r=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
+const rows=P261_ARC.filter(d=>!d[7]&&HF94_KEYS.has(d[0])),index=rows.findIndex(d=>HF94_BRANCHES.some(b=>b[2]===d[0])),d=rows[index],key=d[0],C=FormationsCareer41,initial=C.snapshot().mastery;
+const board=p273Board(d,2),opp=[f171Unit(1,1,1,2),f171Unit(2,1,1,2),f171Unit(3,1,1,2)];
+const fight=()=>JSON.stringify(f172Fight(board,opp,8954).frames);
+const before=fight(),locked=!hf94Visible(key),refused=!C.buyHiddenRecipe(index);
+const g=f89New(FormationsArena110.settings({arena:2,shapes:3,hp:100,arenaMode110:'wild'},'wild'),1,123);g.settings.arcane110=true;g.settings.architects06=false;f77={mode:'cpu',side:0,g,selected:-1};const make=(shape,color,lv,id)=>({...f171Unit(shape,color,1,lv),id});
+for(let i=1;i<=6;i++){g.p[0].board=[make(1,0,1,501),make(3,0,1,502),make(4,0,1,503)];g.p[1].board=[make(1,1,1,601)];g.p[1].hp=100;g.pairs=[{a:0,b:1,ghost:false}];f89ResolveCore(g,true);const v=f77View(g,0);if(v.result.winner!==0)throw Error('Expected native victory');C.arena(v,0,'cpu');if(i!==6)f89Round(g);}
+const earned=C.snapshot().mastery,paid=C.buyHiddenRecipe(index),after=C.snapshot().mastery,noDuplicate=!C.buyHiddenRecipe(index),unchanged=before===fight(),visible=hf94Visible(key),noRecord=!p274Collection.recipes[key]&&!p287State.records['arc:'+key];
+const other=rows.find(x=>x[0]!==key&&!hf94Visible(x[0])),otherIndex=rows.indexOf(other),g2=f89New(FormationsArena110.settings({arena:2,shapes:3,hp:100,arenaMode110:"wild"},"wild"),1,851);g2.settings.arcane110=true;g2.p[0].board=p273Board(other,1);p274Collect(f77View(g2,0),0);const natural=hf94Visible(other[0])&&!!p274Collection.recipes[other[0]]&&!C.recipeUnlocked(other[0])&&!C.buyHiddenRecipe(otherIndex)&&C.snapshot().mastery.arcaneTickets===0;return {locked,refused,earned,paid,after,noDuplicate,unchanged,visible,noRecord,natural,index,initial,recipe:after.recipeUnlocks[key]};
+})())`,ctx));
+assert(r.locked&&r.refused&&r.paid&&r.noDuplicate&&r.visible&&r.unchanged&&r.noRecord&&r.natural&&r.recipe);assert.equal(r.earned.arcaneTickets,3);assert.equal(r.after.arcaneTickets,0);assert.equal(r.after.credits,r.earned.credits);assert.deepEqual(r.after.shapeTickets,r.earned.shapeTickets);console.log('PASS six actual Arcane wins earn 3 tickets; one exact branch purchase; no fake records, no duplicate charge, no combat frame changes.');
