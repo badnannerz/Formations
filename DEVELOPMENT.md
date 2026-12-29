@@ -867,3 +867,6 @@ Commander-fixed generation for actual crown positions, fixed formation selection
 
 ### v0.15.183 Guided Lab team selection and individual colors
 Tap preview/result teams to include/exclude from next run; historical results and CSV preserved. Fixed slot colors, commander-only inheritance, editable support presets, actual support/hybrid count. Arcane recipes retain required colors. No battle/profile rules changed.
+
+### v0.15.184 Guided Lab scoped tuning
+Whole team, actual commander/Arcane anchor, or chosen physical slot. Same-shape no unique commander; skipped with explicit notice or use slot. Live 1% drag and exact number input, 44px thumb. Scoped base stats/support/native magnitude and donor/recipient link bonuses; no live rule changes.
