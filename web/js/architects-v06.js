@@ -91,6 +91,8 @@ function portrait(a){const [bg,c]=a.palette;return '<svg viewBox="0 0 96 96" ari
 function shuffle(g,items){const ids=items.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(f77Rand(g)*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids;}
 function draft(g){
  const online=g.humans>1,restricted=g.settings.arenaMode110==='architects',solo=standardSolo(g),developer=solo&&devPref(),released=online||(solo&&!developer)||(g.settings.journey&&g.journeyVersion>=4);g.settings.architectDev1382=developer;const draftRoster=released?multiplayerRoster:restricted?activeRoster.filter(a=>!['eclipse','arc'].includes(a.id)).concat([byId.radius,byId.symmetry]):activeRoster;const pools=families.map(family=>shuffle(g,draftRoster.filter(a=>a.family===family).map(a=>a.id)));
+ // Mirror selects one released architect once from the host seed; all actual seats share it.
+ if(g.settings.mirror202===true&&!g.settings.journey&&!g.settings.campaign&&!g.settings.modeTraining114&&!g.settings.beginner08&&['architects','wild'].includes(g.settings.arenaMode110)){const ids=multiplayerRoster.map(a=>a.id),id=g.settings.arenaMode110==='wild'&&ids.includes(g.settings.mirrorPick202)?g.settings.mirrorPick202:ids[Math.floor(f77Rand(g)*ids.length)];g.settings.mirrorChosen202=id;g.settings.architectRoster06=ids.length;g.p.forEach((p,i)=>{p.architect06={offers:[id],chosen:id,used:0,recipes:[],spent:0};if(i>=g.humans&&styleProfiles[id])p.cpuStyle06=styleProfiles[id][1];});return;}
  // The six possible category pairs plus a randomly selected complementary pair
  // of pairs give eight seats, four offers per category and no duplicate offers.
  const order=shuffle(g,[0,1,2,3]);

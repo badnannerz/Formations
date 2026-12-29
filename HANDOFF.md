@@ -1,3 +1,7 @@
+## v0.15.202 — Architect Mirror
+
+Opt-in Mirror on Architects Arena and Wild with Architects enabled; every human and CPU gets one released Architect, selected once by host seed. Wild can choose an exact shared Architect. Mode card indicates MIRROR, normal setup default off, compatible with all-flipped, host/guest/spectator capability gate, saves retain chosen id. No gameplay or Expedition balance changes.
+
 ## v0.15.201 — Sideways Lens and Expedition alternates
 
 Shared horizontal Lens art, all flipped Expedition recruits now use the same alternate native ability identities as Arena rather than the old generic 20% attack/HP swap. Saved flipped booleans are retained; existing resource/save schema and recipe corner eligibility remain. Expose markers update on death in replay. No Arena-only revival or Expedition power-budget adjustment.

@@ -1,8 +1,8 @@
 from pathlib import Path
 import re,struct,zlib
 p=Path('android/app/build.gradle');s=p.read_text()
-s,n=re.subn(r'\bversionCode\s*=?\s*\d+', 'versionCode 215',s);assert n==1
-s,n=re.subn(r'\bversionName\s*=?\s*["\x27][^"\x27]+["\x27]', 'versionName "0.15.201"',s);assert n==1
+s,n=re.subn(r'\bversionCode\s*=?\s*\d+', 'versionCode 216',s);assert n==1
+s,n=re.subn(r'\bversionName\s*=?\s*["\x27][^"\x27]+["\x27]', 'versionName "0.15.202"',s);assert n==1
 p.write_text(s)
 p=Path('android/app/src/main/AndroidManifest.xml');s=p.read_text()
 for attr in ['icon','roundIcon']:
