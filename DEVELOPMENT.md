@@ -1,3 +1,7 @@
+## v0.15.205 — Alternate tooltips and active wallpaper
+
+All current flipped quick summaries, Sunny coach, tooltips, Parity card/ability text and Expedition Army/scout use actual grade-specific alternate ability, with all-grade details retained. Fixed incorrect Expedition namespace for scout. Legacy Journey remains legacy. All nine shop wallpapers drift only on deployed visible shapes or selected preview; bench, grid and battle are static, reduced-motion and hidden/offscreen pauses. No combat changes.
+
 ## v0.15.204 — Arena credits at half original rate
 
 Supersedes temporary one-tenth denomination. Future rewards half of original; old unconverted balances/lifetime halved once, .203 converted profiles reconstructed from archived original and post-update earnings with actual purchase expenses unchanged. Rank thresholds 10/30/60 preserve proportional progress. New profiles no conversion, saved migration version2 protects reload. Invalid archive leaves current balance unchanged with warning. Purchases, tickets, XP, claims intact.

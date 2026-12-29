@@ -80,9 +80,9 @@ const pocketRules=[
  ['Arcane','One exact color-and-shape anchor plus two companion shapes; its special ability replaces the geometry bonus.'],
  ['Freestyle','No full pattern. Color and native shape abilities still work.']
 ];
-const pocketShape=['','first-strike damage','nearby damage protection','damage aura','taunt and health','extra hits','life steal','chain lightning','damage sharing','ricochet','finishing damage'];
+const pocketShape=['','first-strike damage','nearby damage protection','damage aura','taunt and health','extra hits','life steal','chain lightning','damage sharing','ricochet','Last Light team guard'];
 const shortName=u=>F77_CO[u.co]+' '+p245Name(u);
-const nativeAbility=u=>pocketShape[p241Corner(u)]||'shape ability';
+const nativeAbility=u=>f199Alt(u)?p245Desc(u).split(':')[0].toLowerCase():pocketShape[p241Corner(u)]||'shape ability';
 const pocketActive=(b,n)=>f183Active(b,n);
 function pocketFormation(board,n,settings={}){
  const b=pocketActive(board,n).map(u=>settings.arcane110===false?{...u,arcaneDisabled110:true}:u),seq=b.map(p241Corner).join('–'),c=f77Combos(b,false,true),arc=c.groups.find(g=>g.arcane),point=(i)=>shortName(b[i]);
@@ -138,7 +138,7 @@ function pocketPlan(v){
  return {own,next,why,pivot,preview:best?.form.seq};
 }
 const colorRole=['Focused direct hits','Direct hits + splash','Repeated hits + small splash','Rapid multi-hit','Heavy blast + splash','Piercing barrage','Healing and collateral protection','Retaliation and follow-up resistance','Nearby protection and support','Retaliation + protection','Random primary in battle','Healing + protection','Healing + retaliation','Fast hits + small splash','Repeated splash waves','Concentrated burst','Wide splash','Heavy repeated strikes','Fast piercing barrage','Personal lifesteal and splash guard','Rapid strikes and retaliation','Splash + personal protection'];
-const nativeText=['','Extra damage on the first hit, attacks early','Reduces nearby allies’ incoming damage','Boosts own and nearby allies’ damage','Taunts and increases nearby HP','Extra strikes, grants extra nearby hits','Lifesteal for self and nearby allies','Strikes chain to more enemies','Reduces own damage and absorbs nearby ally damage','First strike redirects into a burst on the weakest other enemy','Finishes enemies below half HP'];
+const nativeText=['','Extra damage on the first hit, attacks early','Reduces nearby allies’ incoming damage','Boosts own and nearby allies’ damage','Taunts and increases nearby HP','Extra strikes, grants extra nearby hits','Lifesteal for self and nearby allies','Strikes chain to more enemies','Reduces own damage and absorbs nearby ally damage','First strike redirects into a burst on the weakest other enemy','Team defense increases as its own HP falls'];
 const flipText=['','Personal mitigation','Bonus damage','Personal and adjacent shields','Bonus damage and penetration','Personal mitigation, follow-up protection','Personal lifesteal and damage','Personal mitigation and resistance','Damage, penetration and mitigation bypass','General and splash mitigation','Retaliation and follow-up protection for team'];
 function pocketRoles(v,form){
  const n=f183Limit(v.settings.shapes),b=pocketActive(v.me.board,n).map(u=>({...u,h:u.h>0?u.h:1,arcaneDisabled110:v.settings.arcane110===false||u.arcaneDisabled110}));
@@ -146,8 +146,8 @@ function pocketRoles(v,form){
  const c=f77Combos(b,false,true),opening=hfLadderOpening(b,n,hfGo4Opening(b,n,c));hfAssignFormation(b,n,opening);
  const byId=id=>b.find(u=>u.id===id),names=ids=>ids.map(byId).filter(Boolean).map(shortName).join(', '),speed=form.kind==='speed',pct=x=>Math.round(x*1000)/10;
  const rows=b.map((u,i)=>{
-  const info=speed?null:hfVisualInfo(u),corner=p241Corner(u),role=speed?F77_ABILITY[u.sh]:(p245Flip(u)?flipText[corner]:nativeText[corner])||'Native shape ability',details=[];
-  if(info?.donors.length)details.push('Receives '+info.share+'% of '+info.donors.map(x=>x.name+' '+pocketShape[x.shape]).join(' + '));
+  const info=speed?null:hfVisualInfo(u),corner=p241Corner(u),role=speed?F77_ABILITY[u.sh]:f199Alt(u)?f205AltDetail(u):(p245Flip(u)?flipText[corner]:nativeText[corner])||'Native shape ability',details=[];
+  if(info?.donors.length)details.push('Receives '+info.share+'% of '+info.donors.map(x=>x.name+' '+(byId(x.id)?nativeAbility(byId(x.id)):pocketShape[x.shape])).join(' + '));
   if(info?.kind==='uniform'&&info.amp)details.push('Own ability amplified '+info.amp+'% by living matching allies');
   if(info?.kind==='alternating'&&info.commander)details.push('Own ability amplified '+info.amp+'% by followers');
   if(info?.links.length&&['up','down','pyramid','pyramidin'].includes(info.kind))details.push('Shares '+info.share+'% with '+names(info.links));
