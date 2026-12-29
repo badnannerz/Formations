@@ -1,3 +1,6 @@
+## v0.15.196 — Pentagon penetrates Moonlight
+Native Pentagon penetration ignores that proportion of Moon aura on direct and associated splash/chain attacks (Normal 10%, Gold 15%, Platinum 20%; existing inherited/amplified rate, cap 50%). Two adjacent Platinum Moons grant 40% normal protection, 32% against unamplified Platinum Pentagon. Other armor pen, retaliation, shields, Octagon and Moon aura rates unchanged. 36 exact actual native mirrored 3/5 grade/color fixtures; Arena mobile and Expedition 3/5; no-Moon/non-Pentagon hashes unchanged. Matched 1,200 battle study: Pentagon counter panel 58/144→62/144, vs Square commander 36→40/72. Ninja Star not a reliable general counter (32/144).
+
 ## v0.15.195 — Matchup Analyzer controls
 Battles per candidate is a live touch/controller slider: 20–100 in 10-battle increments. Selected count is used by actual search. Formation Lab and after-match coaching now explicitly label direct Matchup Analyzer roster transfers; hidden Counter Lab remains preserved. No combat changes.
 
