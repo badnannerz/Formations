@@ -837,3 +837,6 @@ Circle’s 12/24/36% opening damage now applies only to first actual strike and 
 
 ## v0.15.173 — White revive balance
 Pure White revival now 25% HP Gold, 50% Platinum, once per battle; Normal none. Independent Rainbow/Spectral/Astral rates unchanged; any borrowing inherits the actual donor rate. Expeditions still disables native revival. Updated native and mobile badge checks; replays of 24 equal-investment counters reproduced the approved Gold adjustment.
+
+## v0.15.174 — Arena support signatures
+Pure Black Last Stand: surviving crossing below 35% HP arms a single +50% Gold/+100% Platinum eligible retaliation. Pure Brown Rally: adjacent surviving ally crossing below 35% HP gains +25% Gold/+40% Platinum on its next direct strike, once per donor. Pure Black counter aura 50/77/113%, Brown fortification 40/49/58% in Arena only. No Normal/hybrid/adventure change; pure White revival disabled outside Arena. Ready, armed and spent markers, short colored activation outlines, and native combat labels. Focused matched comparison showed ordinary counter panels largely unchanged and Brown Rally fired in 43/96 fights; no systemic power inflation.
