@@ -884,3 +884,6 @@ Native first strike transfers direct damage to a concentrated weakest-other targ
 
 ### v0.15.188 Guided Lab reference team
 Optional fixed manually edited reference roster, 3/5 synchronized slots with exact colors/grades/shapes and native pattern/commander/Arcane preview. Only active challengers vs reference mirrored; no challenger-challenger matches. Scoped tuning repeats existing pairs only, results and CSV identify reference. Independent reference investment warning, no profile or gameplay changes.
+
+### v0.15.189 Reference import and manual fusion arrangements
+Actual Formation Lab A/B, Matchup Analyzer reference/challenger, Arena round history and Counter Lab history import exact deployed shapes/colors/grades/order and recorded taunt overrides. Unsupported flipped Arena stance explicitly normalized with notice, no original data mutation; Back restores actual origin DOM. Generated slot grade and commander-only defaults, exact fusion investments, paired Arcane grade consistency. Legacy Veil browser fixture now accepts actual automatic immediate victory (requires +1 battle win/gold/turn and no hero move or Veil charge use), not just transient pending. No gameplay changes.
