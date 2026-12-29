@@ -861,3 +861,6 @@ Evolved pure White replaces HP revival with one Arena-only Final Echo from a fal
 
 ## v0.15.176 — Targeted greater Arcane tuning
 Arena only (including Final Echo): Sundering Barrage protected-target initial penetration .30→.20 × recipe rate and consecutive same-target ramp .12→.08 × rate (four increments max, global 85% cap unchanged). Inferno/Rupture charged main bonus .20→.16 × recipe rate × charges, bonus damage .12→.09; lesser Fury Engine and Sundering Blade, other Arcane, support stats, Adventure retain prior values. Native traces, real mobile Arcane browser, 768 matched prior/candidate +256 refined battles, Final Echo regression, offline and Android preflight. Sundering 102→100/128; Inferno 77/128 and Rupture 88/128 unchanged win counts in sampled panel despite lower coefficients. Playtest before further adjustments.
+
+### v0.15.182 Guided Lab usability
+Commander-fixed generation for actual crown positions, fixed formation selection, 22 individual color choices across families, bounded combinations, scoped mobile horizontal/vertical scrolling. No live combat or profile rules changed.
