@@ -1,3 +1,7 @@
+## v0.15.201 — Sideways Lens and Expedition alternates
+
+Shared horizontal Lens art, all flipped Expedition recruits now use the same alternate native ability identities as Arena rather than the old generic 20% attack/HP swap. Saved flipped booleans are retained; existing resource/save schema and recipe corner eligibility remain. Expose markers update on death in replay. No Arena-only revival or Expedition power-budget adjustment.
+
 ## v0.15.200 — Lens Expose
 
 Alternate Moon replaces nearby armor penetration with fixed enemy wing vulnerability +15/22/30% (N/G/P), strongest living source only. Direct, splash and chain damage; no taunt bypass or retaliation, no effect on center. Other flipped identities and ordinary Arena/Expedition rules retained.
