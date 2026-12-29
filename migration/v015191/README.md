@@ -1,0 +1,3 @@
+## v0.15.191 — Circle intrinsic attack budget
+Native Circle attack rate ×0.90 at every grade, same early initiative tick 8 and existing first-hit +10/20/30%; color hit count, HP and other shapes unchanged. Shared Arena/Expedition rule. Equal Circle reference for Final Echo scales by 10% across ghost shapes; non-Echo non-Circle ordinary frame hashes unchanged. Selected from a 264-bout-per-trial matched native panel: baseline 178/264 (67.4%), removing opening bonus 162/264 (61.4%), chosen -10% attack 150/264 (56.8%). Orange Circle 48→38/66. Native 270 shape/color/grade fixture and 3/5 Arena/Expedition first hit, Echo and ordinary frame regression passed. Grove boss remained beatable 6/6 with tested modest gear and healing kit.
+
