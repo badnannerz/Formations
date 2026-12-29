@@ -35,9 +35,9 @@
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
   const version=make('small','r315-ver','v0.15.186');
-  const pages={};
-  function show(key,focus=true){menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
-  function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?'play':'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
+  const pages={};let analysisOrigin='home';
+  function show(key,focus=true){if(key==='analysis'&&menu.dataset.page!=='analysis')analysisOrigin=menu.dataset.page==='play'?'play':'home';menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
+  function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?analysisOrigin:'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
   page('play','Training Grounds');page('arena','Arena');page('library','Collection');page('analysis','Analysis Tools');page('settings','Settings');page('alternate','Alternate Modes');
   const refs={};
   function linkNode(node,label,parent){node.classList.add('r315-link');node.removeAttribute('style');node.textContent=label;node.setAttribute('aria-label',label);parent.append(node);return node;}
@@ -65,7 +65,7 @@
   analysis.append(button('Formation Matchup Analyzer',()=>f171Open('formation-analyzer'),'r315-link a08-primary'));
   if(refs.lab)linkNode(refs.lab,'Formation Lab',analysis);else analysis.append(button('Formation Lab',()=>f171Open('lab')));
   analysis.append(button('Counter Lab',()=>window.FormationsCounterLab?.open()),button('Guided Round Robin',()=>window.FormationsRoundRobin181?.open()));
-  home.append(button('Training Grounds',()=>show('play')),button('Collection',()=>show('library')),button('Alternate Modes',()=>show('alternate')),button('Settings',()=>show('settings')));
+  home.append(button('Training Grounds',()=>show('play')),button('Analysis Tools',()=>show('analysis')),button('Collection',()=>show('library')),button('Alternate Modes',()=>show('alternate')),button('Settings',()=>show('settings')));
   const alt=pages.alternate;alt.root.insertBefore(make('p','a08-intro','Separate game experiences with their own rules and saves. Journey is the main Formations campaign.'),alt.controls);
   alt.actions.append(button('Expeditions',()=>window.FormationsKingdoms.openExpedition()),make('small','a08-note','Tactical roguelike · Explore, craft and survive with three recruits.'),button('Kingdoms',()=>window.FormationsKingdoms.open()),make('small','a08-note','Turn-based conquest · Build an army, explore and claim territory.'));
   const intro=make('p','a08-intro','Learn the rules and practice at your own pace.');pages.play.root.insertBefore(intro,pages.play.controls);
@@ -107,7 +107,7 @@
   const themeSelect=theme.querySelector('select');themeSelect.value=arenaTheme;themeSelect.onchange=()=>setArenaTheme(themeSelect.value);pages.settings.controls.append(theme);
   window.FormationsMasteryHome?.(home,()=>show('arena'));setup.replaceChildren(home,...Object.values(pages).map(p=>p.root));
   body.append(brand,setup);menu.replaceChildren(art,corner,body,version);
-  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show(menu.dataset.page==='analysis'?'play':'home');}});
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.page!=='home'){e.preventDefault();e.stopPropagation();show(menu.dataset.page==='analysis'?analysisOrigin:'home');}});
   show('home',false);
   try{if(!FormationsSave.getItem('formations:welcome:v1')&&learned<5&&!refs.resume){const welcome=make('div','onboard38-welcome');welcome.append(make('small','','NEW TO FORMATIONS?'),make('p','','Build your first army in five short interactive lessons. No Arena save or rewards are affected.'));const acknowledge=()=>{try{FormationsSave.setItem('formations:welcome:v1','1');welcome.remove();}catch{}};welcome.append(button(learned?'Continue learning · '+learned+'/5':'Start learning',()=>{acknowledge();window.FormationsTutorial?.nextStart();},'r315-link a08-primary'),button('Skip for now',acknowledge,'onboard38-skip'));home.prepend(welcome);play.addEventListener('click',acknowledge);}}catch{}
 

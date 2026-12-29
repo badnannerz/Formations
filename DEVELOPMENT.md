@@ -876,3 +876,5 @@ Multi-select exact commander and alternating partner shape pools; 3s pairs outsi
 
 ### v0.15.186 Guided Lab fixed shape cohorts
 Comma-delimited fixed commander and partner/filler choices accept corner counts or shape names, exact deduplicated valid cohorts with 30-team limit and validation. Native board initializer now uses actual per-slot colors rather than the tested global color; older mixed-slot lab results should be rerun. No actual Arena/Expedition combat changes.
+
+Analysis Tools also restored as a direct main menu entry while preserving Training Grounds. Back returns to actual source from either route.
