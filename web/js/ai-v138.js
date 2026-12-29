@@ -43,7 +43,7 @@ function synergy(b,p,enemy=[],power=0,combo=f77Combos(b,false,true),counts=f117C
   if(c===6)v+=offense*p241Tier(u,[.10,.15,.20])*.35;
   const ex=p241Extra(u,b,t.hits),hits=t.hits+ex.count;
   if(c===7){const chain=q=>{const k=Math.min(q+1,4,n-1);return k>0?k*f131ChainRate(k):0;};for(let q=t.hits;q<hits;q++)v+=a*t.hit*(q<t.hits+ex.own?ex.ownRate:ex.ally)*chain(q)*.65;}
-  if(c===9)v+=a*t.hit*Math.min(n-1,u.lv===3?4:2)*p241Tier(u,[.25,.35,.45])*.22; // individual opening hit, not total action damage
+  if(c===9)v+=a*t.hit*Math.min(n-1,u.lv===3?2:1)*p241Tier(u,F180_RICOCHET)*.22; // individual opening hit, not total action damage
   if(c===5)v+=offense*p241Tier(u,P255_RATE)*.18;
   if(c===4&&chance>avg)v+=Math.max(0,h-mass/b.length*.45)*.10;
  }

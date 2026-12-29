@@ -11,5 +11,6 @@ const r=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
 const near=(a,b)=>assert(Math.abs(a-b)<1e-9,JSON.stringify({a,b}));
 r.oldAlt.forEach((x,i)=>{near(x.scale,i<2?1.6:1.72);assert(x.k.every(k=>k==='alternating'))});
 assert(r.battle[0].every(x=>x.kind==='pyramidin')&&r.battle[0][2].donors.length===4);assert(r.battle[1].every(x=>x.kind==='pyramid'));assert(r.v.every(x=>x.kind==='pyramidin'));assert(r.v[2].commander);assert.equal(r.v[2].donors.length,4);assert(r.v.filter((_,i)=>i!==2).every(x=>x.links[0]===102&&x.donors.length===0));near(r.before[0],.126);near(r.before[1],.36);near(r.after[0],.072);near(r.after[1],.18);assert.equal(r.dead[2].donors.length,2);assert(r.before[2]>r.after[2]);
-assert(r.up.every(x=>x.kind==='pyramid'));assert.equal(r.up[2].links.length,4);assert(r.exp.every(x=>x.kind==='pyramidin'));near(r.expTriangle,.126);assert.equal(r.collateral.filter(x=>Math.abs(x[1]-.09)<1e-9).length,2);near(r.collateral.at(-1)[1],.144);
+assert(r.up.every(x=>x.kind==='pyramid'));assert.equal(r.up[2].links.length,4);assert(r.exp.every(x=>x.kind==='pyramidin'));near(r.expTriangle,.126);// .180: two native Ninja donors now focus one weakest living target at 35% × 36% total sharing. Bolt chain is unchanged.
+assert.equal(r.collateral.filter(x=>Math.abs(x[1]-.126)<1e-9).length,1);near(r.collateral.at(-1)[1],.144);
 console.log(JSON.stringify(r));console.log('PASS unchanged high/low alternating 3s/5s, outward upright pyramid, additive mixed-grade inward links and death decay, Expedition parity, chain/ricochet.');
