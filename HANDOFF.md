@@ -1,3 +1,6 @@
+## v0.15.195 — Matchup Analyzer controls
+Battles per candidate is a live touch/controller slider: 20–100 in 10-battle increments. Selected count is used by actual search. Formation Lab and after-match coaching now explicitly label direct Matchup Analyzer roster transfers; hidden Counter Lab remains preserved. No combat changes.
+
 ## v0.15.194 — Connected analysis tools and signed fusion distance
 Counter Lab hidden from visible menus; existing saved data retained. Guided Round Robin, Matchup Analyzer, Formation Lab and recorded match rosters can be copied into one another without changing the source. Find counters opens a separate editable reference with equal-investment search and strongest counters first; identical ordered effective rosters excluded before simulation. Unsupported flips explicitly normalized; Arcane state and ordered grades/taunts preserved. Result fusion filter has independent signed min/max and exact signed value, negative means challenger lower investment. No combat balance changes.
 
