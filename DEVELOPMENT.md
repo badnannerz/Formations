@@ -834,3 +834,6 @@ Circle’s 12/24/36% opening damage now applies only to first actual strike and 
 - Native splash, chain, ricochet, ladder and Arcane peripheral spillover already used Sanctuary guard; explicitly unify damage-kind coverage and surface the label in collateral combat log, no double reduction or numerical balance change. Compared 20 Arena + 4 Expedition native runs against v0.15.171, identical damage and HP recorded.
 - Arena active living unit with a valid unused native/shared revival has a compact green cross and exact HP percentage in aria/title; actual recorded battle frame clears it on use, both sides, none on reserve/shop or in Expeditions. Mobile 320/390px 3s/5s and native regression pass.
 - Repair older discovery-notice test harness for world sound and spike phase bindings; all original assertions retained.
+
+## v0.15.173 — White revive balance
+Pure White revival now 25% HP Gold, 50% Platinum, once per battle; Normal none. Independent Rainbow/Spectral/Astral rates unchanged; any borrowing inherits the actual donor rate. Expeditions still disables native revival. Updated native and mobile badge checks; replays of 24 equal-investment counters reproduced the approved Gold adjustment.
