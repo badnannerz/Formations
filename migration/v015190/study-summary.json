@@ -1,0 +1,310 @@
+[
+  {
+    "name": "baseline",
+    "rr": [
+      {
+        "label": "Cyan 5 G / Cyan 4 G / Cyan 3 P",
+        "w": 14,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Chartreuse 2 G / Chartreuse 6 P / Chartreuse 2 G",
+        "w": 13,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Indigo 5 P / Indigo 3 G / Indigo 1 G",
+        "w": 18,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Orange 1 G / Orange 1 P / Orange 1 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Umbral 2 G / Orange 4 P / Orange 2 G",
+        "w": 22,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Black 2 G / Orange 4 P / Orange 2 G",
+        "w": 23,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Brown 2 G / Orange 5 P / Orange 2 G",
+        "w": 19,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 1 G / Orange 3 G / Orange 5 P",
+        "w": 16,
+        "d": 2,
+        "n": 26
+      },
+      {
+        "label": "Casal 10 G / Umbral 8 P / Vermillion 10 G",
+        "w": 26,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Spectral 5 G / Olive 6 P / Green 5 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Olive 3 G / Pink 4 P / Cyan 5 G",
+        "w": 16,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 2 G / Red 5 P / Brown 2 G",
+        "w": 12,
+        "d": 0,
+        "n": 28
+      }
+    ]
+  },
+  {
+    "name": "moon-only",
+    "rr": [
+      {
+        "label": "Cyan 5 G / Cyan 4 G / Cyan 3 P",
+        "w": 14,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Chartreuse 2 G / Chartreuse 6 P / Chartreuse 2 G",
+        "w": 14,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Indigo 5 P / Indigo 3 G / Indigo 1 G",
+        "w": 18,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Orange 1 G / Orange 1 P / Orange 1 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Umbral 2 G / Orange 4 P / Orange 2 G",
+        "w": 22,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Black 2 G / Orange 4 P / Orange 2 G",
+        "w": 21,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Brown 2 G / Orange 5 P / Orange 2 G",
+        "w": 20,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 1 G / Orange 3 G / Orange 5 P",
+        "w": 18,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Casal 10 G / Umbral 8 P / Vermillion 10 G",
+        "w": 26,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Spectral 5 G / Olive 6 P / Green 5 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Olive 3 G / Pink 4 P / Cyan 5 G",
+        "w": 16,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 2 G / Red 5 P / Brown 2 G",
+        "w": 10,
+        "d": 0,
+        "n": 28
+      }
+    ]
+  },
+  {
+    "name": "moon+10/20/30",
+    "rr": [
+      {
+        "label": "Cyan 5 G / Cyan 4 G / Cyan 3 P",
+        "w": 14,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Chartreuse 2 G / Chartreuse 6 P / Chartreuse 2 G",
+        "w": 14,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Indigo 5 P / Indigo 3 G / Indigo 1 G",
+        "w": 18,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Orange 1 G / Orange 1 P / Orange 1 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Umbral 2 G / Orange 4 P / Orange 2 G",
+        "w": 22,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Black 2 G / Orange 4 P / Orange 2 G",
+        "w": 23,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Brown 2 G / Orange 5 P / Orange 2 G",
+        "w": 20,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 1 G / Orange 3 G / Orange 5 P",
+        "w": 18,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Casal 10 G / Umbral 8 P / Vermillion 10 G",
+        "w": 26,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Spectral 5 G / Olive 6 P / Green 5 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Olive 3 G / Pink 4 P / Cyan 5 G",
+        "w": 16,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 2 G / Red 5 P / Brown 2 G",
+        "w": 10,
+        "d": 0,
+        "n": 28
+      }
+    ]
+  },
+  {
+    "name": "moon+9/18/27",
+    "rr": [
+      {
+        "label": "Cyan 5 G / Cyan 4 G / Cyan 3 P",
+        "w": 14,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Chartreuse 2 G / Chartreuse 6 P / Chartreuse 2 G",
+        "w": 14,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Indigo 5 P / Indigo 3 G / Indigo 1 G",
+        "w": 18,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Orange 1 G / Orange 1 P / Orange 1 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Umbral 2 G / Orange 4 P / Orange 2 G",
+        "w": 22,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Black 2 G / Orange 4 P / Orange 2 G",
+        "w": 23,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "Brown 2 G / Orange 5 P / Orange 2 G",
+        "w": 20,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 1 G / Orange 3 G / Orange 5 P",
+        "w": 18,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Casal 10 G / Umbral 8 P / Vermillion 10 G",
+        "w": 26,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Spectral 5 G / Olive 6 P / Green 5 G",
+        "w": 20,
+        "d": 0,
+        "n": 26
+      },
+      {
+        "label": "Olive 3 G / Pink 4 P / Cyan 5 G",
+        "w": 16,
+        "d": 0,
+        "n": 28
+      },
+      {
+        "label": "White 2 G / Red 5 P / Brown 2 G",
+        "w": 10,
+        "d": 0,
+        "n": 28
+      }
+    ]
+  }
+]
