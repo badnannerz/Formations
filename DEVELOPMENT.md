@@ -870,3 +870,6 @@ Tap preview/result teams to include/exclude from next run; historical results an
 
 ### v0.15.184 Guided Lab scoped tuning
 Whole team, actual commander/Arcane anchor, or chosen physical slot. Same-shape no unique commander; skipped with explicit notice or use slot. Live 1% drag and exact number input, 44px thumb. Scoped base stats/support/native magnitude and donor/recipient link bonuses; no live rule changes.
+
+### v0.15.185 Guided Lab commander / partner selection
+Multi-select exact commander and alternating partner shape pools; 3s pairs outside, 5s partner slots 2/4. Outer comparison excludes same-shape unless opted in, exact panels capped at 30 with explicit message, no hidden sampling; target partner groups supported. Shape button opens controls. No live gameplay changes.
