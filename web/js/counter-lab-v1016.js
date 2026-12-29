@@ -3,7 +3,7 @@
 'use strict';
 const KEY='formations:counter-history:v1',MAX=36,clone=x=>JSON.parse(JSON.stringify(x));
 const bands=[[0,1,3],[2,4,5],[6,7,8],[9,11,12],[10],[13,14,15,16,17,18],[19,20,21]];
-const band=c=>bands.findIndex(b=>b.includes(c)),corn=u=>F83_CORNERS[u.sh],clean=u=>({id:u.id,sh:u.sh,co:u.co,lv:u.lv,n:u.n||1,a:u.a,h:u.h,flip245:!!u.flip245,tauntShield:u.tauntShield,reserve107:!!u.reserve107,saleCredit:u.saleCredit});
+const band=c=>bands.findIndex(b=>b.includes(c)),corn=u=>F83_CORNERS[u.sh],clean=u=>({id:u.id,sh:u.sh,co:u.co,lv:u.lv,n:u.n||1,a:u.a,h:u.h,flip245:!!u.flip245,alt199:!!u.alt199,tauntShield:u.tauntShield,reserve107:!!u.reserve107,saleCredit:u.saleCredit});
 const unitName=u=>`${F77_CO[u.co]} ${p245Name(u)}${u.lv>1?' · '+F171_TIERS[u.lv]:''}`;
 const unitKey=u=>[u.sh,u.co,u.lv,+!!u.flip245,u.tauntShield??0].join('/'),key=b=>b.map(unitKey).join('|');
 const copyBoard=b=>b.map(u=>({...u,reserve107:false}));

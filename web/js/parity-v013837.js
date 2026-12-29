@@ -1,9 +1,11 @@
 /* Parity: stance is a stat trade-off with legacy silhouette artwork only. */
 (()=>{
-function migrate(g){if(!g?.p)return g;g.settings.flipEnabled=false;for(const p of g.p){p.flip245=false;for(const u of [...(p.board||[]),...(p.shop||[]),...(p.prev||[]),p.held].filter(Boolean)){u.flip245=false;if(p.architect06?.chosen!=='parity')delete u.parityDefense37;}}return g;}
+function stanceMatch(g){return !!g?.settings?.allFlipped199&&!g.settings.journey&&!g.settings.campaign&&!g.settings.beginner08;}
+function mark(g,p){const eligible=!g.settings?.journey&&!g.settings?.campaign&&!g.settings?.beginner08;for(const u of [...(p.board||[]),...(p.shop||[]),p.held].filter(Boolean)){u.flip245=false;if(eligible&&(stanceMatch(g)||typeof u.alt199Override==='boolean')){u.alt199=typeof u.alt199Override==='boolean'?u.alt199Override:stanceMatch(g);delete u.parityDefense37;}else{delete u.alt199;delete u.alt199Override;if(p.architect06?.chosen!=='parity')delete u.parityDefense37;}}}
+function migrate(g){if(!g?.p)return g;g.settings.flipEnabled=false;if(stanceMatch(g))g.settings.allFlipped199=true;else delete g.settings.allFlipped199;for(const p of g.p){p.flip245=false;mark(g,p);}return g;}
 const oldNew=f89New;f89New=function(s,h,seed){return migrate(oldNew({...s,flipEnabled:false},h,seed));};
 const oldResume=p137RefreshSavedArmy;p137RefreshSavedArmy=function(g){return migrate(oldResume(g));};
-const oldAction=f77Action;f77Action=function(g,i,m){if(m.act==='flipteam')return false;return oldAction(g,i,m);};
+const oldAction=f77Action;f77Action=function(g,i,m){if(m.act==='flipteam')return false;const r=oldAction(g,i,m);if(r&&g.p[i])mark(g,g.p[i]);return r;};const oldShop=f77Shop;f77Shop=function(g,p,kept){const r=oldShop(g,p,kept);mark(g,p);return r;};
 const oldInspect=f86Inspect;f86Inspect=function(z,i){const out=oldInspect.apply(this,arguments),p=f86View()?.me,u=z==='party'?p?.board[i]:z==='rival'?f86View()?.other?.prev[i]:null;if(u?.parityDefense37){const d=document.querySelector('.f86dialog');if(d){const el=document.createElement('p');el.className='parity37-detail';const even=(p241Corner(u)%2)===0;el.textContent=(even?'Offensive stance · 120% ATK · 80% maximum HP. ':'Defensive stance · 80% ATK · 120% maximum HP. ')+'Flipped appearance only; native abilities unchanged.';d.querySelector('.f86inspecthead')?.after(el);}}return out;};
 const css=document.createElement('style');css.textContent='[data-flip250],[data-command="flipteam"],[data-p245-lab],#r348-flip,[data-p286-filter="stance"],[data-p273-filter="stance"]{display:none!important}.parity37-detail{color:#a4dcff;font-weight:600}';document.head.append(css);
 // Clean retired orientation filters and outdated guide cards from the active UI.

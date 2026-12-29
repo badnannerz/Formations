@@ -44,7 +44,7 @@ const experimentalEntries=[
  ['Dispersion',1,1,'Passive: White, Black and Brown recruits gain 10% max HP. Once per round for 1g, change one deployed recruit to an allowed support color for the next combat only. Original color returns afterward.','M10 48H31L48 15 68 81H28L48 15M51 48L85 22M51 48H85M51 48L85 74',3],
  ['Amplitude',0,1,'Passive: full alternating formations amplify the central commander by up to 80% instead of 60% in 3s, or 96% instead of 72% in 5s. Full 5s pyramids share 24% instead of 18% per living link.','M10 70H86M16 63V77M80 63V77M16 40L35 24 52 46 80 10M16 40V63M80 10V63',2],
  ['Reflection',2,1,'Once per round: the first recruit on your side to die in the next combat returns at exactly half maximum HP. No armor restored.','M48 9V87M39 22L14 48 39 74ZM57 22L82 48 57 74ZM21 17H39M33 11L39 17 33 23M75 79H57M63 73L57 79 63 85',3],
- ['Parity',0,1,'Duality — Free once per round: flip one deployed recruit between standard stance and a parity stance. Even-corner shapes gain an offensive stance (120% attack, 80% maximum HP); odd-corner shapes gain a defensive stance (80% attack, 120% maximum HP). Uses alternate shape artwork; keeps its original shape identity, color, evolution and all abilities. The stance persists until flipped back.','M12 25H36V49H12ZM62 16L80 26V46L62 56 44 46V26ZM26 63H70M26 75H70',3]
+ ['Parity',0,1,'Duality — Free once per round: switch one deployed recruit between its standard and alternate shape ability. Retains corner count, color and evolution. Stance persists until switched back.','M12 25H36V49H12ZM62 16L80 26V46L62 56 44 46V26ZM26 63H70M26 75H70',3]
 ];
 const roster=[...entries.map((e,i)=>[...e,i>>3]),...experimentalEntries].map(([name,cost,tier,desc,path,f])=>({id:name.toLowerCase(),name,cost,tier,desc,path,family:families[f],palette:palette[f]})),byId=Object.fromEntries(roster.map(a=>[a.id,a]));
 // Legacy noncompetitive draft retained for authored Journey and developer opponents.
@@ -161,7 +161,7 @@ function choices(p,n,round){
  case 'homothety':for(const x of own.filter(x=>normal(x.u)))for(const y of own)if(x.u.sh!==y.u.sh)add(ref(x)+' → '+p245Name(y.u),both(x,y));break;
  case 'arc':if(space>0&&arcOptions(p).length)add(state.tutorialRecipe?'Discover the guided anchor':'Discover a random anchor');break;
  case 'dispersion':for(const u of dep)for(const color of [6,7,8])if(color!==u.co)add(label(u)+' → '+F77_CO[color]+' (next battle)',{id:u.id,color});break;
- case 'parity':for(const u of dep)if(!u.speedMode){const stance=corners(u)%2===0?'Offensive stance':'Defensive stance';add(label(u)+' → '+(u.parityDefense37?'Standard stance':stance),{id:u.id});}break;
+ case 'parity':for(const u of dep)if(!u.speedMode){const stance=f199Alt(u)?'Standard stance':'Alternate stance';add(label(u)+' → '+stance,{id:u.id});}break;
  case 'reflection':if(dep.length)add('Resurrect first fallen recruit');break;
  case 'vector':case 'tangent':for(const u of dep)add(label(u),{id:u.id});break;
  default:if(dep.length>=1)add('Activate for next battle');
@@ -193,7 +193,7 @@ function execute(g,side,m){
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
  case 'homothety':p.board[i]=fresh(u,corners(other));break;
- case 'parity':u.parityDefense37=!u.parityDefense37;break;
+ case 'parity':if(!g.settings?.journey&&!g.settings?.campaign&&!g.settings?.beginner08){u.alt199Override=!f199Alt(u);u.alt199=u.alt199Override;delete u.parityDefense37;}else u.parityDefense37=!u.parityDefense37;break;
  case 'arc':{const pool=arcOptions(p),d=st.tutorialRecipe?pool[0]:pool[Math.floor(f77Rand(g)*pool.length)];const anchor=newUnit(g,p,d.corners,d.color);anchor.flip245=d.flipped;p.board.push(anchor);if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round,...(a.id==='dispersion'?{color:args.color}:{})};
  }
