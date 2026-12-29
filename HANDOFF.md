@@ -895,3 +895,6 @@ Whole team, actual commander/Arcane anchor, or chosen physical slot. Same-shape 
 
 ### v0.15.185 Guided Lab commander / partner selection
 Multi-select exact commander and alternating partner shape pools; 3s pairs outside, 5s partner slots 2/4. Outer comparison excludes same-shape unless opted in, exact panels capped at 30 with explicit message, no hidden sampling; target partner groups supported. Shape button opens controls. No live gameplay changes.
+
+### v0.15.186 Guided Lab fixed shape cohorts
+Comma-delimited fixed commander and partner/filler choices accept corner counts or shape names, exact deduplicated valid cohorts with 30-team limit and validation. Native board initializer now uses actual per-slot colors rather than the tested global color; older mixed-slot lab results should be rerun. No actual Arena/Expedition combat changes.
