@@ -829,3 +829,8 @@ Circle’s 12/24/36% opening damage now applies only to first actual strike and 
 ### v0.15.171 — Innate taunts and explicit shields
 - White and Spectral no longer receive color-granted innate taunt. Native Square and Black-family (Black, Umbral, Astral) still taunt. Gray Shield manually toggles any taunt at 1g; no change to White guard/healing, formation stats, targeting priority among multiple active taunts, or Kingdoms frontline rules.
 - Active innate shields use the outline glyph; purchased active Gray Shield remains distinct, disabled uses the off glyph. Verified actual video lineup targets, native 3s/5s and actual mobile Arena/Expedition combat UI.
+
+### v0.15.172 — Collateral Guard clarity and Revive Ready
+- Native splash, chain, ricochet, ladder and Arcane peripheral spillover already used Sanctuary guard; explicitly unify damage-kind coverage and surface the label in collateral combat log, no double reduction or numerical balance change. Compared 20 Arena + 4 Expedition native runs against v0.15.171, identical damage and HP recorded.
+- Arena active living unit with a valid unused native/shared revival has a compact green cross and exact HP percentage in aria/title; actual recorded battle frame clears it on use, both sides, none on reserve/shop or in Expeditions. Mobile 320/390px 3s/5s and native regression pass.
+- Repair older discovery-notice test harness for world sound and spike phase bindings; all original assertions retained.

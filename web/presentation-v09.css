@@ -416,3 +416,7 @@ html body #panel .f86battle .f78combatlog{min-inline-size:0!important;max-inline
 
 /* Innate targeting shield is an outline, distinct from purchased Gray Shield and temporary opening armor. */
 .f156equip.f113-taunt-innate{color:#e7ecf0;filter:none;font-size:14px;line-height:1;pointer-events:none}.f156equip.f113-taunt-manual,.f156equip.f113-taunt-off{pointer-events:none}
+
+/* A ready resurrection is a fixed-size corner marker, never a flex item. */
+.f86tile>.f172-revive-ready{position:absolute;top:2px;left:2px;display:grid;place-items:center;width:13px;height:13px;box-sizing:border-box;line-height:1;font-size:10px;font-weight:800;color:#fff9e8;background:#376f5b;border:1px solid #9cd4b5;border-radius:50%;z-index:3;pointer-events:none}
+.f86tile:has(>.f57-split-spent)>.f172-revive-ready{top:16px}
