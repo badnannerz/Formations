@@ -34,7 +34,7 @@
   const fs=button('Fullscreen',()=>{fullButton?.click()},'');fs.setAttribute('aria-label','Toggle fullscreen');corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.15.193');
+  const version=make('small','r315-ver','v0.15.194');
   const pages={};let analysisOrigin='home';
   function show(key,focus=true){if(key==='analysis'&&menu.dataset.page!=='analysis')analysisOrigin=menu.dataset.page==='play'?'play':'home';menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?analysisOrigin:'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
@@ -64,7 +64,7 @@
   const analysis=pages.analysis.actions;
   analysis.append(button('Formation Matchup Analyzer',()=>f171Open('formation-analyzer'),'r315-link a08-primary'));
   if(refs.lab)linkNode(refs.lab,'Formation Lab',analysis);else analysis.append(button('Formation Lab',()=>f171Open('lab')));
-  analysis.append(button('Counter Lab',()=>window.FormationsCounterLab?.open()),button('Guided Round Robin',()=>window.FormationsRoundRobin181?.open()));
+  analysis.append(button('Guided Round Robin',()=>window.FormationsRoundRobin181?.open()));
   home.append(button('Training Grounds',()=>show('play')),button('Analysis Tools',()=>show('analysis')),button('Collection',()=>show('library')),button('Alternate Modes',()=>show('alternate')),button('Settings',()=>show('settings')));
   const alt=pages.alternate;alt.root.insertBefore(make('p','a08-intro','Separate game experiences with their own rules and saves. Journey is the main Formations campaign.'),alt.controls);
   alt.actions.append(button('Expeditions',()=>window.FormationsKingdoms.openExpedition()),make('small','a08-note','Tactical roguelike · Explore, craft and survive with three recruits.'),button('Kingdoms',()=>window.FormationsKingdoms.open()),make('small','a08-note','Turn-based conquest · Build an army, explore and claim territory.'));
