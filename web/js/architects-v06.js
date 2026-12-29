@@ -287,7 +287,7 @@ const parityScale=u=>1+(mod(u).parity||0),nativeEven=(u,c)=>p241Corner(u)===c&&!
 const parityMoon=f130MoonRate,parityGuardian=f130GuardianRate,parityGuard=p241Guard,parityHealth=p241Health,parityVamp=p241Vamp,parityExecute=f131ExecuteRate;
 f130MoonRate=function(u){return parityMoon(u)*parityScale(u);};
 f130GuardianRate=function(u){return parityGuardian(u)*parityScale(u);};
-p241Guard=function(u){const base=parityGuard(u),bonus=mod(u).parity||0;if(!bonus)return base;const own=nativeEven(u,8)?hfGo3Tier(u,[.15,.20,.25]):nativeEven(u,4)?hfGo3Tier(u,[0,.05,.10]):0;return Math.min(.85,base+own*bonus);};
+p241Guard=function(u){const base=parityGuard(u),bonus=mod(u).parity||0;if(!bonus)return base;const own=nativeEven(u,8)?hfGo3Tier(u,[.15,.20,.25]):0;return Math.min(.85,base+own*bonus);};
 p241Health=function(u,team){const base=parityHealth(u,team);if(!battle?.parity)return base;const own=nativeEven(u,4)?hfGo3Tier(u,[.15,.22,.30])*(mod(u).parity||0):0;let raw=0,boost=0;for(const x of team||[]){if(x===u||!nativeEven(x,4)||x.h!==undefined&&x.h<=0)continue;const r=p214Weight(team,x,u)*hfGo3Tier(x,[.08,.12,.16]);raw+=r;boost+=r*(mod(x).parity||0);}return base+own+Math.min(.35,raw+boost)-Math.min(.35,raw);};
 p241Vamp=function(u,team){const base=parityVamp(u,team);if(!battle?.parity)return base;const own=nativeEven(u,6)?hfGo3Tier(u,[.10,.15,.20])*(mod(u).parity||0):0;const adjacent=(team||[]).filter(x=>nativeEven(x,6)&&x!==u&&(x.h===undefined||x.h>0)).reduce((n,x)=>n+hfShapeWeight(team,x,u)*hfGo3Tier(x,[.10,.15,.20])*(mod(x).parity||0),0);return Math.min(.60,base+own+adjacent);};
 f131ExecuteRate=function(u,v){return parityExecute(u,v)*parityScale(u);};

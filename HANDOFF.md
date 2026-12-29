@@ -1,3 +1,6 @@
+## v0.15.179 — Square Bulwark
+Remove evolved native Square personal reduction (Gold 5%, Platinum 10% → 0), including borrowed and Parity-amplified copies. Preserve innate taunt and existing HP bonuses (self 15/22/30%, nearby 8/12/16%). Shared native Arena/Expedition rule; Normal, Octagon and other shape identities unchanged. Matched 576 primary-color alternating bouts Gold 84.7→72.6%, Platinum 86.8→74.3%; ordinary representative panel Gold 46.3→44.4%, Platinum 45.4→37.0%. Tested stronger HP trim but rejected because ordinary panel fell too far.
+
 ## v0.15.178 — Hidden Arcane recipe shop
 Arena Mastery & Shop offers 25 hidden recipe discoveries: 6 secret family branches at 3 Arcane tickets, 19 independent secrets at 5. Unlearned identities remain anonymous and naturally assembling is free; ticket purchase permanently reveals the recipe in the Book and Arena browser but grants no formation, recruit, combat effect, or fake assembly/win stats. Currency and purchased knowledge share one persisted career write, duplicate/stale/insufficient/locked/failed writes refused. Existing natural discoveries, profile, tickets, credits and cosmetics retained; Expedition recipe knowledge remains independent.
 
