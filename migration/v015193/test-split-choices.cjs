@@ -5,7 +5,7 @@ let n=0;for(const mode of ['architects','tertiary','support','wild'])for(const l
  // Support preset excludes chromatic Orange; test a valid primary shape-only there.
  if(mode==='support'){p.shop[0]={...mk(4,0,lv,999),colorGroups1035:p.colorGroups1035};if(scope!=='shape')continue;}
  const opts=f87Split(p,'shop',0),q=opts.find(x=>x.scope===scope&&(lv===1||scope==='shape'||x.keep===1));A(q,'missing '+mode+' '+lv+' '+scope);
- const cost=lv*({'shape+color':1,shape:2,color:3}[scope]);A(q.cost===cost,'cost');A(q.every(x=>x.splitSpent57),'marker');A(q.every(x=>F83_CORNERS[x.sh]===(scope==='color'?4:2)),'shape');A(q.map(x=>x.lv).sort().join(',')==='1,'+lv,'grade');
+ const cost=lv*({'shape+color':1,shape:2,color:2}[scope]);A(q.cost===cost,'cost');p.gold=cost-1;A(!f87Split(p,'shop',0).some(x=>x.scope===scope),'insufficient gold for chosen scope');p.gold=50;A(q.every(x=>x.splitSpent57),'marker');A(q.every(x=>F83_CORNERS[x.sh]===(scope==='color'?4:2)),'shape');A(q.map(x=>x.lv).sort().join(',')==='1,'+lv,'grade');
  A(q.map(x=>x.co).sort().join(',')===(scope==='shape'?(mode==='support'?'0,0':'5,5'):'0,3'),'colors');
  A(q.reduce((a,x)=>a+f106Sell(x),0)-cost<=f106Sell(p.shop[0]),'sale arbitrage');
  const m={act:'colorsplit',z:'shop',i:0,k:-1,scope:q.scope,keep:q.keep,cost:q.cost,unit:999};
