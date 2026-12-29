@@ -3684,11 +3684,17 @@ f148ActionStart=function(u){hf92StartBefore(u);u.hf92StrikeCount=0;u.hf92Lunar=0
 };
 const hf92PenBefore=p242Pen;
 p242Pen=function(u,type=p242Native(u)){return Math.min(.85,hf92PenBefore(u,type)+(u.hf92Pen||0));};
+// Targeted Arena-only greater recipe balance. Lesser and non-Arena effects retain existing coefficients.
+function f176Arena(u){return u.signatureArena174===true||u.ghost175===true;}
+function f176SunderInitial(u,g){return f176Arena(u)&&g?.key==='sunderingbarrage'?.20:.30;}
+function f176SunderRamp(u){return f176Arena(u)?.08:.12;}
+function f176FuryFollow(u){return f176Arena(u)?.09:.12;}
+function f176FuryCharge(u,g){return f176Arena(u)&&['infernoengine','ruptureengine'].includes(g?.key)?.16:.20;}
 const hf92DamageBefore=f97Damage;
 f97Damage=function(u,v,raw,kind,q=0){let m=1;const labels=[];if(kind==='direct'){
  const fury=p261Own(u,'furyengine'),sunder=p261Own(u,'sunderingblade'),flurry=p261Own(u,'flurryengine');
- if(fury&&u.hf92Fury){m+=p261Rate(fury)*.20*u.hf92Fury;u.hf92Fury=0;labels.push('FURY ENGINE');}
- if(sunder&&((v.armor||0)>0||p242Resistance(v)>0)){u.hf92Pen=p261Rate(sunder)*.30;labels.push('SUNDERING BLADE');}
+ if(fury&&u.hf92Fury){m+=p261Rate(fury)*f176FuryCharge(u,fury)*u.hf92Fury;u.hf92Fury=0;labels.push('FURY ENGINE');}
+ if(sunder&&((v.armor||0)>0||p242Resistance(v)>0)){u.hf92Pen=p261Rate(sunder)*f176SunderInitial(u,sunder);labels.push('SUNDERING BLADE');}
  if(flurry&&q>0){m+=p261Rate(flurry)*.12*Math.min(q,4);labels.push('FLURRY ENGINE');}
  }try{const r=hf92DamageBefore(u,v,raw*m,kind,q);r.labels.push(...labels);return r;}finally{u.hf92Pen=0;}};
 const hf92StrikeBefore=p264Strike;
@@ -3706,9 +3712,9 @@ p264AfterHit=function(u,source,lost,kind,old,enemies,events){hf92AfterBefore(u,s
 
 // GO 9.3: Greater Arcane. One secondary anchor, same shape recipe, evolved family mechanics.
 const HF93_BRANCHES=[
- ['furyengine',5,'infernoengine','Inferno Engine','Charged direct strike releases a reduced-strength follow-up hit.'],
- ['furyengine',4,'ruptureengine','Rupture Engine','Charged direct strike splashes neighboring enemies.'],
- ['sunderingblade',5,'sunderingbarrage','Sundering Barrage','Penetration builds with consecutive hits against the same protected target.'],
+ ['furyengine',5,'infernoengine','Inferno Engine','Charged direct strike releases a reduced-strength follow-up hit (Arena: main charge +16% and follow-up 9% × recipe rate × charges; other modes 20%/12%).'],
+ ['furyengine',4,'ruptureengine','Rupture Engine','Charged direct strike splashes neighboring enemies (Arena: main charge +16% and follow-up 9% × recipe rate × charges; other modes 20%/12%).'],
+ ['sunderingblade',5,'sunderingbarrage','Sundering Barrage','Penetration builds with consecutive hits against the same protected target (Arena: +20% × recipe rate initially, then +8% × rate per repeat hit, max four increments; 85% combat cap).'],
  ['sunderingblade',4,'shatteringblade','Shattering Blade','The armor penetration bonus also applies to splash against protected targets.'],
  ['bloodwell',5,'emberwell','Emberwell','Direct HP damage also heals the lowest-health living companion for half the anchor’s bonus heal.'],
  ['bloodwell',4,'amethystwell','Amethyst Well','Unused bonus healing becomes personal armor, capped at 15% of max HP per battle.'],
@@ -3753,7 +3759,7 @@ const hf93DamageBefore=f97Damage;
 f97Damage=function(u,v,raw,kind,q=0){const g=hf93Own(u),k=g?.key,r=p261Rate(g);let m=1,add=0,pen=0,tag=false;
  if(!u.hf93Bonus&&kind==='direct'){
   if(['infernoengine','ruptureengine'].includes(k)&&u.hf92Fury){u.hf93FuryHit=u.hf92Fury;tag=true;}
-  if(k==='sunderingbarrage'){if(u.hf93PenTarget!==v.id){u.hf93PenTarget=v.id;u.hf93PenCount=0;}if(v.armor>0||p242Resistance(v)>0)pen=r*.12*Math.min(4,u.hf93PenCount);u.hf93PenCount++;tag=pen>0;}
+  if(k==='sunderingbarrage'){if(u.hf93PenTarget!==v.id){u.hf93PenTarget=v.id;u.hf93PenCount=0;}if(v.armor>0||p242Resistance(v)>0)pen=r*f176SunderRamp(u)*Math.min(4,u.hf93PenCount);u.hf93PenCount++;tag=pen>0;}
   if(k==='combustionengine'&&q===0&&u.hf93PulseAction){m+=r*.15*u.hf93PulseAction;tag=true;}
   if(k==='infernalflurry'&&q>0){pen=r*.12*Math.min(q,4);tag=true;}
   if(k==='blazingricochet')u.hf93Ricochet=Math.min(3,(u.hf93Ricochet||0)+1);
@@ -3771,8 +3777,8 @@ function hf93Extra(u,x,raw,kind,hit,extra,labels,g){if(!x||x.h<=0||!(raw>0)||u.h
 function hf93Splash(u,v,enemies,raw,hit,extra,labels,g){for(const x of enemies.filter(x=>x!==v&&x.h>0)){const w=p261EdgeSplash(v.f148Team||enemies,v,Math.abs(x.order-v.order)/100,1);if(w)hf93Extra(u,x,raw*w,'splash',hit,extra,labels,g);}}
 const hf93StrikeBefore=p264Strike;
 p264Strike=function(u,v,damage,enemies,hit,extra,support,labels){const g=hf93Own(u),k=g?.key,r=p261Rate(g),q=u.hf92StrikeCount||0,prior=extra.length;u.hf93Shuriken=k==='blazingshuriken';try{hf93StrikeBefore(u,v,damage,enemies,hit,extra,support,labels);}finally{u.hf93Shuriken=false;}if(!g||!(damage>0))return;
- if(k==='infernoengine'&&u.hf93FuryHit)hf93Extra(u,v.h>0?v:enemies.find(x=>x.h>0),damage*r*.12*u.hf93FuryHit,'direct',hit,extra,labels,g);
- if(k==='ruptureengine'&&u.hf93FuryHit)hf93Splash(u,v,enemies,damage*r*.12*u.hf93FuryHit,hit,extra,labels,g);
+ if(k==='infernoengine'&&u.hf93FuryHit)hf93Extra(u,v.h>0?v:enemies.find(x=>x.h>0),damage*r*f176FuryFollow(u)*u.hf93FuryHit,'direct',hit,extra,labels,g);
+ if(k==='ruptureengine'&&u.hf93FuryHit)hf93Splash(u,v,enemies,damage*r*f176FuryFollow(u)*u.hf93FuryHit,hit,extra,labels,g);
  u.hf93FuryHit=0;
  if(k==='imperialcrown'&&u.f148ActionID===1&&q===0)hf93Extra(u,v.h>0?v:enemies.find(x=>x.h>0),damage*r*.45,'direct',hit,extra,labels,g);
  if(k==='cataclysmcrown'&&u.f148ActionID===1)hf93Splash(u,v,enemies,damage*r*.3,hit,extra,labels,g);
