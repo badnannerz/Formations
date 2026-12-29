@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           root=Path('web')
           sw=(root/'sw.js').read_text()
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='a2b4b11fe1526d16a890e7166c8ee93832c1f8c6474aa5a562c915bfa6394856'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='06033195292f511fe1a4387fdaf233c06a495e93a7cc0ed95fd3d084693c1320'
           assert 'Formations v0.15.182</title>' in (root/'index.html').read_text()
           assert 'formations-offline-v0.15.182' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
