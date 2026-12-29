@@ -900,3 +900,6 @@ Multi-select exact commander and alternating partner shape pools; 3s pairs outsi
 Comma-delimited fixed commander and partner/filler choices accept corner counts or shape names, exact deduplicated valid cohorts with 30-team limit and validation. Native board initializer now uses actual per-slot colors rather than the tested global color; older mixed-slot lab results should be rerun. No actual Arena/Expedition combat changes.
 
 Analysis Tools also restored as a direct main menu entry while preserving Training Grounds. Back returns to actual source from either route.
+
+### v0.15.187 Focused Ninja Star
+Native first strike transfers direct damage to a concentrated weakest-other target. Main 80% only when other enemy alive; raw 95/105/115% first ricochet before defenses and existing formation boost component, Platinum second 40%. Shared Arena/Expedition and Final Echo native, borrowed/Arcane entries unchanged. See migration/v015187/README.md for calibrated native 648-bout panels.

@@ -1,0 +1,7 @@
+# Focused Ninja Star trial
+Offline paired native engine study from v0.15.186, same seeds 4081, 98207, 12013, mirrored each matchup. 3s use Moon partners, 5s Triangle partners; all-Red, all-Blue, all-Yellow; each Normal/Gold/Platinum; compare center Ninja Star to 2/3/4/5/6/8. Neutral architects and Arcane disabled. Each reported full panel is 648 bouts. This is a deliberately strong comparison panel, not a population-wide win estimate.
+- Old: 148/648 (22.8%); 3s 77/324 (23.8%), 5s 71/324 (21.9%).
+- Redirect 20% direct, add 20 points to first ricochet, old Platinum second: 150/648 (23.1%).
+- Same but Platinum secondary 25%: 130/648 (20.1%).
+- Chosen: native first direct ×0.8 if another target alive; weakest ricochet adds 60 raw percentage points to the existing base (95/105/115% before boosts), second Platinum rate 40% before boosts. 268/648 (41.4%); 3s 124/324 (38.3%), 5s 144/324 (44.4%). Red 127/216 (58.8%), Blue 112/216 (51.9%), Yellow 29/216 (13.4%). Normal 108/216 (50%), Gold 82/216 (38%), Platinum 78/216 (36.1%). Previous first-ricochet kills 191, chosen 521; direct kills 254→255.
+The flat boost affects only the actual Ninja's native attack or its Final Echo, not borrowed ladder/Architect/Arcane ricochet entries. It is not multiplied again by the old geometry amplification. HP, attack cadence, all other direct strike/taunt and guard handling remain unchanged. White collateral guard and Octagon protection still apply. With only the direct target, damage is unchanged. No protected recordings or audio asset edits.
