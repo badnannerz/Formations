@@ -10,11 +10,12 @@ const profiles=Object.freeze([
  {name:'Master',levels:[8,8,9],specialty:'Greater fusion elements'},
  {name:'Mythic',levels:[9,9,10],specialty:'Rare Rainbow and advanced materials'}
 ].map(x=>Object.freeze({...x,levels:Object.freeze(x.levels)})));
+const profiles270=Object.freeze(profiles.map((p,i)=>Object.freeze({...p,levels:Object.freeze(([null,[3,4,4],null,null,[8,9,9],[9,10,10]][i]||p.levels).slice())})));
 const rankIndex=r=>typeof r==='string'?ranks.indexOf(r):Number.isInteger(r)?r:-1;
 function mix(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b9))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0;}
-function profile(rank){const k=rankIndex(rank);if(!profiles[k])throw RangeError('Unknown bounty rank');return profiles[k];}
-function enemy(seed,rank,stage,choice,i,u){
- const p=profile(rank),K=window.FormationsBountyClasses222;
+function profile(rank,curve=false){const k=rankIndex(rank);if(!profiles[k])throw RangeError('Unknown bounty rank');return (curve?profiles270:profiles)[k];}
+function enemy(seed,rank,stage,choice,i,u,curve=false){
+ const p=profile(rank,curve),K=window.FormationsBountyClasses222;
  const base=p.levels[Math.max(0,Math.min(2,stage))],high=Math.max(...p.levels),level=Math.min(high,base+(choice===1&&stage<2?1:0));
  const id=(11+i+Math.imul(stage+1,101)+Math.imul(choice+1,1009))>>>0,growth222={};
  for(let lv=2;lv<=level;lv++){const g=K.growth(seed,id,lv,u.shape,'balanced',!!u.flipped229);for(const [k,v] of Object.entries(g))growth222[k]=(growth222[k]||0)+v;}
@@ -30,6 +31,6 @@ function rewards(seed,rank,stage,choice,o){
  if(o.element&&(k===2||k===4||k===5))out.element={...o.element,type:k===2?'regular':'greater'};
  return out;
 }
-function route(seed,rank,stage,options,flipped){return options.map((o,c)=>rewards(seed,rank,stage,c,{...o,team:o.team.map((u,i)=>enemy(seed,rank,stage,c,i,{...u,flipped229:flipped?!!flipped(seed,stage,c,i):!!u.flipped229}))}));}
-window.FormationsBountyRanks241=Object.freeze({ranks,profiles,profile,enemy,rewards,route});
+function route(seed,rank,stage,options,flipped,curve=false){return options.map((o,c)=>rewards(seed,rank,stage,c,{...o,team:o.team.map((u,i)=>enemy(seed,rank,stage,c,i,{...u,flipped229:flipped?!!flipped(seed,stage,c,i):!!u.flipped229},curve))}));}
+window.FormationsBountyRanks241=Object.freeze({ranks,profiles,profiles270,profile,enemy,rewards,route});
 })();
