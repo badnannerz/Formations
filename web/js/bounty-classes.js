@@ -32,9 +32,25 @@ const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],
 function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
 function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
 // A geometric line confers a bounded bonus, never additional combatants or actions.
+function soloFormation(){return {kind:'Solo',commander:null,members:[],rate:0,attack:0,defense:0,active:false};}
+// Loadout order, rather than movement, defines the formation in new maps.
+// The locked record stores its original member IDs and unmodified base rates.
+function loadoutFormation(units){
+ if(!Array.isArray(units)||units.length!==3||units.some(v=>!v||!Number.isInteger(v.id)||!Number.isInteger(v.shape)||v.shape<1||v.shape>10)||new Set(units.map(v=>v.id)).size!==3)return soloFormation();
+ const [a,b,c]=units.map(v=>v.shape),up=b-a===c-b&&a<b,down=b-a===c-b&&a>b,sameShape=a===b&&b===c,alt=a===c&&b!==a;
+ const kind=up?'Ascending ladder':down?'Descending ladder':sameShape?'Same shape':alt?'Alternating shapes':'Linked line',special=up||down||sameShape||alt,commander=up||down?units[2]:units[1],rate=special?.10:.06;
+ return {kind,commander:commander.id,members:units.map(v=>v.id),rate,attack:rate,defense:special?.06:.04,active:units.every(v=>v.hp===undefined||v.hp>0)};
+}
 function formation(m,u){
- const empty={kind:'Solo',commander:null,members:[],rate:0,attack:0,defense:0};
- if(!u||u.hp<=0)return empty;
+ const empty=soloFormation();if(!u)return empty;
+ if(Object.hasOwn(m,'lockedFormation227')){
+  const lock=m.lockedFormation227?.[u.side];if(!lock||!Array.isArray(lock.members)||!lock.members.includes(u.id)||lock.members.length!==3)return empty;
+  // A contributor genuinely fallen or absent invalidates the bonus for every
+  // original member, but retains formation identity for the interface.
+  const active=lock.members.every(id=>m.units.some(v=>v.id===id&&v.side===u.side&&v.hp>0));
+  const lead=u.id===lock.commander;return {...lock,active,rate:active?lock.rate:0,attack:active?lock.attack+(lead?.04:0):0,defense:active?lock.defense+(lead?.02:0):0};
+ }
+ if(u.hp<=0)return empty;
  const same=live(m).filter(v=>v.side===u.side),byTile=new Map(same.map(v=>[v.tile,v])),candidates=[];
  const dirs=[[1,0],[0,1],[1,1],[1,-1]],x=u.tile%N,y=Math.floor(u.tile/N);
  for(let order=0;order<dirs.length;order++){
@@ -47,7 +63,7 @@ function formation(m,u){
    const [a,b,c]=members.map(v=>v.shape),up=b-a===c-b&&a<b,down=b-a===c-b&&a>b,sameShape=a===b&&b===c,alt=a===c&&b!==a;
    const kind=up?'Ascending ladder':down?'Descending ladder':sameShape?'Same shape':alt?'Alternating shapes':'Linked line';
    const special=up||down||sameShape||alt,commander=up||down?members[2]:members[1],rate=special?.10:.06,lead=u.id===commander.id;
-   candidates.push({kind,commander:commander.id,members:members.map(v=>v.id),rate,attack:rate+(lead?.04:0),defense:(special?.06:.04)+(lead?.02:0),order,start});
+   candidates.push({kind,commander:commander.id,members:members.map(v=>v.id),rate,attack:rate+(lead?.04:0),defense:(special?.06:.04)+(lead?.02:0),active:true,order,start});
   }
  }
  candidates.sort((a,b)=>b.rate-a.rate||a.order-b.order||a.start-b.start);if(!candidates.length)return empty;
@@ -110,5 +126,5 @@ function forecast(m,attacker,target,helpers){
 function heal(m,healer,target,helpers){if(!healer||!target||healer.side!==target.side||healer.id===target.id||healer.hp<=0||target.hp<=0||target.hp>=1||healer.spent||distance(healer.tile,target.tile)>2||!sight(m,healer.tile,target.tile))return null;const s=strength(healer,6);if(!s)return null;const a=bounded(healer),b=bounded(target),healHP=Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s));b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);return pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');}
 function supportLabel(u){return strength(u,6)>0?'Heal / Guard':[2,4,6,8,10].includes(u.shape)?'Guard':'Inspire';}
 function support(m,actor,target,helpers){if(!actor||!target||actor.side!==target.side||actor.id===target.id||actor.hp<=0||target.hp<=0||actor.spent||distance(actor.tile,target.tile)>2||!sight(m,actor.tile,target.tile))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),defensive=[2,4,6,8,10].includes(a.shape),kind=defensive?'guard':'inspire',rate=Math.min(.30,(defensive?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0));if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;b.buff222={kind,rate};return pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate}],'Support');}
-window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,buffInfo,attackProfiles});
+window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,buffInfo,attackProfiles});
 })();

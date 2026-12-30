@@ -8,7 +8,7 @@ const focus=()=>page.evaluate(()=>{const fs=[document,...Array.from(document.que
 async function choose(match){for(let k=0;k<130;k++){const f=await focus();if(f&&match(f))return f;await press(5);}throw Error('could not focus target '+JSON.stringify(await focus())+' '+JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('#panel button')).filter(e=>e.getClientRects().length).map(e=>e.textContent.trim()))));}
 async function select(match){await choose(match);await press(0);await page.waitForTimeout(300);}
 
-await page.goto('http://127.0.0.1:'+server.address().port);
+await page.goto('http://127.0.0.1:'+server.address().port);await require('../v015227/legacy-fixture.cjs').seedCompany(page);
 await select(f=>f.text==='Alternate Modes');await select(f=>f.text==='Bounties · Prototype');await page.locator('#bounty215').waitFor();await select(f=>f.text.startsWith('Start Trail bounty'));await page.locator('[data-bou=route]').first().waitFor();
 await select(f=>f.text.includes('Rival hunting party'));const read=()=>page.evaluate(()=>JSON.parse(FormationsSave.getItem('formations:bounties:profile:v1')));assert.equal((await read()).run.choice,1);
 await select(f=>f.text.includes('Red Circle')&&f.text.includes('Normal')&&f.text.includes('1')&&!f.label);assert.equal((await read()).run.party.length,2);
