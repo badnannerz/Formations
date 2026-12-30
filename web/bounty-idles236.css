@@ -1,0 +1,134 @@
+/* Tactical Bounties: one small CSS-only idle per normal/flipped class.
+   Running only on calm, visible, unspent map units and the armory's single
+   recruit-detail portrait. No permanent filter, shadow, or will-change layer. */
+#bounty215[aria-busy="false"]:not(.bou-idles-off236) :is(
+  .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
+  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+) > .bou-pixel-sprite[data-motion] {
+  animation: var(--idle236,none) var(--idle-period236,4.4s) steps(3,end) var(--idle-delay236,.15s) infinite;
+  transform-origin:50% 72%;
+}
+/* Stable tile-position staggering, without JS or restarting on a timer. */
+#bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(3n+1) {--idle-delay236:.12s}
+#bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(3n+2) {--idle-delay236:.58s}
+#bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(3n) {--idle-delay236:1.04s}
+#bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(5n+2) {--idle-delay236:1.4s}
+#bounty215 .bou-pixel-sprite[data-motion="roll"] {--idle236:bouIdleRoll236;--idle-period236:3.5s}
+#bounty215 .bou-pixel-sprite[data-motion="hover"] {--idle236:bouIdleHover236;--idle-period236:4.6s}
+#bounty215 .bou-pixel-sprite[data-motion="lean"] {--idle236:bouIdleLean236;--idle-period236:4s}
+#bounty215 .bou-pixel-sprite[data-motion="stomp"] {--idle236:bouIdleStomp236;--idle-period236:4.8s}
+#bounty215 .bou-pixel-sprite[data-motion="march"] {--idle236:bouIdleMarch236;--idle-period236:4.1s}
+#bounty215 .bou-pixel-sprite[data-motion="bounce"] {--idle236:bouIdleBounce236;--idle-period236:3.9s}
+#bounty215 .bou-pixel-sprite[data-motion="zip"] {--idle236:bouIdleZip236;--idle-period236:4.3s}
+#bounty215 .bou-pixel-sprite[data-motion="bulwark"] {--idle236:bouIdleBulwark236;--idle-period236:5s}
+#bounty215 .bou-pixel-sprite[data-motion="dart"] {--idle236:bouIdleDart236;--idle-period236:3.7s}
+#bounty215 .bou-pixel-sprite[data-motion="glide"] {--idle236:bouIdleGlide236;--idle-period236:4.7s}
+#bounty215 .bou-pixel-sprite[data-motion="ringroll"] {--idle236:bouIdleRing236;--idle-period236:3.8s}
+#bounty215 .bou-pixel-sprite[data-motion="lensslide"] {--idle236:bouIdleLens236;--idle-period236:4.2s}
+#bounty215 .bou-pixel-sprite[data-motion="invert"] {--idle236:bouIdleInvert236;--idle-period236:4.4s}
+#bounty215 .bou-pixel-sprite[data-motion="diamondlean"] {--idle236:bouIdleDiamond236;--idle-period236:4.5s}
+#bounty215 .bou-pixel-sprite[data-motion="brace"] {--idle236:bouIdleBrace236;--idle-period236:4.9s}
+#bounty215 .bou-pixel-sprite[data-motion="prick"] {--idle236:bouIdlePrick236;--idle-period236:4.1s}
+#bounty215 .bou-pixel-sprite[data-motion="pulse"] {--idle236:bouIdlePulse236;--idle-period236:4.6s}
+#bounty215 .bou-pixel-sprite[data-motion="thornstomp"] {--idle236:bouIdleThorn236;--idle-period236:5.1s}
+#bounty215 .bou-pixel-sprite[data-motion="crownlift"] {--idle236:bouIdleCrown236;--idle-period236:4.8s}
+#bounty215 .bou-pixel-sprite[data-motion="decaglide"] {--idle236:bouIdleDeca236;--idle-period236:5.2s}
+/* Each voluntary gesture lasts ~.6–1.1s, then holds the exact base pose.
+   Max translation is 4px and max rotation 17deg; the grid cell clips overflow.
+   Animate only compositor-friendly transform; slow moments remain truly still. */
+@keyframes bouIdleRoll236 {
+  0%,2%,22%,100%{transform:none} 6%{transform:scale(1.12,.85)}
+  12%{transform:translate(2px,-4px) rotate(13deg)} 17%{transform:translate(-1px,-1px) rotate(-8deg)}
+}
+@keyframes bouIdleHover236 {
+  0%,2%,24%,100%{transform:none} 7%{transform:translateY(-3px) rotate(-6deg)}
+  13%{transform:translateY(-4px) rotate(5deg)} 20%{transform:translateY(-1px)}
+}
+@keyframes bouIdleLean236 {
+  0%,2%,20%,100%{transform:none} 7%{transform:translateX(1px) rotate(12deg)}
+  12%{transform:translate(-1px,-1px) rotate(-9deg)} 16%{transform:scale(.94,1.09)}
+}
+@keyframes bouIdleStomp236 {
+  0%,2%,18%,100%{transform:none;filter:none} 6%{transform:translateY(-2px) scale(.94,1.10);filter:brightness(1.22)}
+  11%{transform:translateY(1px) scale(1.12,.85);filter:brightness(1.12)} 15%{transform:scale(.98,1.03);filter:none}
+}
+@keyframes bouIdleMarch236 {
+  0%,2%,22%,100%{transform:none} 5%{transform:translate(-2px,-1px) rotate(-7deg)}
+  10%{transform:translate(2px,-2px) rotate(7deg)} 15%{transform:translate(-1px,-1px) rotate(-4deg)}
+}
+@keyframes bouIdleBounce236 {
+  0%,2%,25%,100%{transform:none} 5%{transform:scale(1.10,.89)}
+  10%{transform:translateY(-4px) scale(.92,1.08)} 15%{transform:translateY(-1px)}
+  18%{transform:scale(1.08,.91)} 21%{transform:translateY(-2px)}
+}
+@keyframes bouIdleZip236 {
+  0%,2%,19%,100%{transform:none} 5%{transform:translateX(-3px) rotate(-12deg)}
+  9%{transform:translate(3px,-1px) rotate(13deg)} 13%{transform:translateX(-2px) rotate(-6deg)}
+}
+@keyframes bouIdleBulwark236 {
+  0%,2%,20%,100%{transform:none} 7%{transform:scale(1.09,.92)}
+  13%{transform:translateY(-1px) scale(.95,1.07)} 17%{transform:translateY(1px) scale(1.04,.96)}
+}
+@keyframes bouIdleDart236 {
+  0%,2%,22%,100%{transform:none} 6%{transform:scale(.85,1.12) translateX(-1px)}
+  10%{transform:translate(4px,-3px) rotate(15deg)} 14%{transform:translate(-3px,-1px) rotate(-13deg)}
+  18%{transform:translateX(1px)}
+}
+@keyframes bouIdleGlide236 {
+  0%,2%,24%,100%{transform:none} 8%{transform:translate(-2px,-2px) rotate(-5deg)}
+  15%{transform:translate(2px,-4px) rotate(7deg)} 20%{transform:translateY(-1px)}
+}
+@keyframes bouIdleRing236 {
+  0%,2%,22%,100%{transform:none} 6%{transform:translateX(-2px) rotate(-14deg)}
+  12%{transform:translateX(2px) rotate(17deg)} 17%{transform:scale(.87,1.10)}
+}
+@keyframes bouIdleLens236 {
+  0%,2%,22%,100%{transform:none} 7%{transform:translateX(-3px) scale(1.08,.94)}
+  13%{transform:translateX(3px) scale(.94,1.08)} 17%{transform:translateX(1px)}
+}
+@keyframes bouIdleInvert236 {
+  0%,2%,21%,100%{transform:none} 6%{transform:translateY(-2px) rotate(-14deg)}
+  11%{transform:translateY(-3px) rotate(14deg)} 16%{transform:scale(1.10,.89)}
+}
+@keyframes bouIdleDiamond236 {
+  0%,2%,20%,100%{transform:none} 6%{transform:rotate(11deg) translateX(1px)}
+  12%{transform:rotate(-11deg) translateX(-2px)} 16%{transform:scale(1.08,1.08)}
+}
+@keyframes bouIdleBrace236 {
+  0%,2%,20%,100%{transform:none} 7%{transform:translateY(1px) scale(1.13,.84)}
+  12%{transform:translateX(1px) rotate(4deg) scale(1.03,.98)} 16%{transform:scale(.93,1.05)}
+}
+@keyframes bouIdlePrick236 {
+  0%,2%,22%,100%{transform:none} 6%{transform:scale(.91,1.13) rotate(-8deg)}
+  11%{transform:translateY(-2px) scale(1.09,.95) rotate(8deg)} 16%{transform:rotate(-5deg)}
+}
+@keyframes bouIdlePulse236 {
+  0%,2%,22%,100%{transform:none} 6%{transform:scale(1.13,1.13)}
+  10%{transform:scale(.91,.91)} 14%{transform:scale(1.07,1.07)}
+  18%{transform:scale(.98,.98)}
+}
+@keyframes bouIdleThorn236 {
+  0%,2%,20%,100%{transform:none} 6%{transform:translateY(-2px) rotate(-6deg) scale(.98,1.08)}
+  11%{transform:translateY(1px) scale(1.10,.88)} 16%{transform:rotate(7deg)}
+}
+@keyframes bouIdleCrown236 {
+  0%,2%,22%,100%{transform:none} 7%{transform:translateY(-4px) scale(.97,1.07)}
+  12%{transform:translateY(-2px) rotate(6deg)} 17%{transform:translateY(1px) scale(1.06,.93)}
+}
+@keyframes bouIdleDeca236 {
+  0%,2%,23%,100%{transform:none} 7%{transform:translate(2px,-3px) rotate(8deg)}
+  14%{transform:translate(-2px,-4px) rotate(-8deg) scale(1.05)}
+  19%{transform:translateY(-1px) scale(.96)}
+}
+/* Suppress IDLE only; never override movement/replay animation selectors.
+   Global quiet motion and persisted Idle Animations toggle behave alike. */
+body.quiet-motion #bounty215[aria-busy="false"] :is(
+  .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
+  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+) > .bou-pixel-sprite[data-motion] {animation:none}
+@media (prefers-reduced-motion:reduce) {
+  #bounty215[aria-busy="false"] :is(
+    .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
+    .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+  ) > .bou-pixel-sprite[data-motion] {animation:none!important}
+}
