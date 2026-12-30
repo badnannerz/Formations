@@ -4,12 +4,12 @@
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),N=7,fields=['hp','attack','defense','crit','ability','accuracy','evasion'];
 const row=(name,description,hp,attack,defense,crit,move,range,g,accuracy,evasion,ag,eg)=>Object.freeze({name,description,hp,attack,defense,crit,move,range,accuracy,evasion,growth:Object.freeze(Object.fromEntries(fields.map((k,i)=>[k,[...g,ag,eg][i]])))});
 const profiles=Object.freeze([null,
- row('Glass cannon','First Strike · first strike of the encounter gains 8/16/24% damage.',20,9,1,15,3,1,[.25,.75,.15,.65,.40],93,18,.48,.52),
- row('Warden','Moonlight · all other living allies take 8/14/20% less damage, not itself.',25,5,3,5,2,1,[.60,.25,.60,.20,.75],94,9,.50,.24),
- row('Vanguard','Empower · own damage +20/30/40%; inspires other living allies +8/16/24%.',24,8,2,10,3,1,[.50,.65,.35,.40,.60],92,11,.48,.32),
- row('Tank','Bulwark · effective HP +15/22/30%, other living allies +8/12/16%.',32,5,5,5,2,1,[.80,.30,.75,.15,.45],88,5,.31,.16),
- row('Duelist','Flurry · extra strikes, plus 10/15/20% defense penetration.',26,7,3,10,3,1,[.55,.55,.50,.35,.45],93,12,.52,.35),
- row('Healer','Blood Link · self and other living allies gain 10/15/20% lifesteal; active Heal retained.',24,5,2,5,2,1,[.55,.30,.30,.20,.85],96,8,.56,.28),
+ row('Glass cannon','First Strike · 8% baseline opening strike damage; fusion boosts ability potency.',20,9,1,15,3,1,[.25,.75,.15,.65,.40],93,18,.48,.52),
+ row('Warden','Moonlight · all other living allies take 8% baseline less damage, not itself.',25,5,3,5,2,1,[.60,.25,.60,.20,.75],94,9,.50,.24),
+ row('Vanguard','Empower · own damage +20% baseline; inspires other living allies +8% baseline.',24,8,2,10,3,1,[.50,.65,.35,.40,.60],92,11,.48,.32),
+ row('Tank','Bulwark · effective HP +15% baseline, other living allies +8% baseline.',32,5,5,5,2,1,[.80,.30,.75,.15,.45],88,5,.31,.16),
+ row('Duelist','Flurry · extra strikes, plus 10% baseline defense penetration.',26,7,3,10,3,1,[.55,.55,.50,.35,.45],93,12,.52,.35),
+ row('Healer','Blood Link · self and other living allies gain 10% baseline lifesteal; active Heal retained.',24,5,2,5,2,1,[.55,.30,.30,.20,.85],96,8,.56,.28),
  row('Mage','Chain Lightning · successive strikes chain to other living enemies.',21,8,1,10,2,2,[.30,.65,.20,.40,.70],91,10,.48,.32),
  row('Bulwark','Guardian · personal damage reduction and intercepts other living allies’ damage.',30,6,4,5,2,1,[.70,.40,.70,.20,.60],89,6,.35,.20),
  row('Rogue','Ricochet · first strike redirects some damage to the weakest other living enemy.',21,7,2,25,4,1,[.30,.55,.25,.80,.50],95,30,.52,.75),
@@ -26,7 +26,7 @@ function growth(seed,id,level,shape,focus222='balanced',flipped229=false){
  if(!Object.values(g).some(Boolean)){const k=fields.slice().sort((a,b)=>rates[b]-rates[a])[0];g[k]=amount(k);}
  return g;
 }
-function stats(u){const p=P(u),g=u.growth222||{},grade=clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3)-1,t=u.training||{};return {hp:p.hp+num(g.hp,40)+grade*3+num(t.hp,4),attack:p.attack+num(g.attack,18)+grade+Math.floor(num(t.damage,4)/2),defense:p.defense+num(g.defense,18)+grade,crit:clamp(p.crit+num(g.crit,60),0,60),ability:num(g.ability,18)+Math.floor(num(t.shape,4)/2),accuracy:clamp(p.accuracy+num(g.accuracy,40),65,98),evasion:clamp(p.evasion+num(g.evasion,40),5,40)};}
+function stats(u){const p=P(u),g=u.growth222||{},t=u.training||{};return {hp:p.hp+num(g.hp,40)+num(t.hp,4),attack:p.attack+num(g.attack,18)+Math.floor(num(t.damage,4)/2),defense:p.defense+num(g.defense,18),crit:clamp(p.crit+num(g.crit,60),0,60),ability:num(g.ability,18)+Math.floor(num(t.shape,4)/2),accuracy:clamp(p.accuracy+num(g.accuracy,40),65,98),evasion:clamp(p.evasion+num(g.evasion,40),5,40)};}
 function hitChance(a,b){return Math.round(clamp(stats(a).accuracy+6-stats(b).evasion,65,98));}
 function legacyStrength(u,shape){if(u.flipped229)return 0;let base=u.shape===shape?(u.mastery229===true&&u.wing221&&u.ability220===shape?1.35:1):0;if(u.wings235===undefined&&u.ability220===shape&&u.shape!==shape)base=Math.max(base,u.wing221?.45:.35);return base;}
 // Heritage wings are interpreted in the recruit’s actual stance. An explicit
@@ -85,7 +85,8 @@ function formationRaw(m,u){
 }
 const passiveNames=['','First Strike','Moonlight','Empower','Bulwark','Flurry','Blood Link','Chain Lightning','Guardian','Ricochet','Last Light'];
 const flippedNames=['','First Guard','Expose','Opening Ward','Healthy Fury','Barrage Guard','Bleed','Chain Mend','Thorns','Shelter','Last Fury'];
-const tier=(u,values)=>values[clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)];
+const gradePotency=u=>[1,1.15,1.30][clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)]||1;
+const tier=(u,values,graded=true)=>values[0]*(graded?gradePotency(u):1);
 const mastery=u=>u.mastery229===true&&u.wing221&&u.ability220===u.shape?1.35:1;
 function formation(m,u){
  const raw=formationRaw(m,u),kind=raw.kind==='Linked line'?'Freestyle':raw.kind,recognized=['Same shape','Alternating shapes','Ascending ladder','Descending ladder'].includes(kind),active=recognized&&raw.active,commanders=kind==='Same shape'?raw.members.slice():recognized&&raw.commander!==null?[raw.commander]:[];
@@ -97,14 +98,14 @@ function formation(m,u){
  return {...raw,kind,active,commanders,amp,abilities,detail,rate:active?(kind==='Same shape'?.15:.30):0,attack:0,defense:0,commander:recognized?raw.commander:null};
 }
 function formationDetails(units){const board=(Array.isArray(units)?units:[]).map((u,i)=>({...u,id:Number.isInteger(u.id)?u.id:i+1,side:0,hp:u.hp??u.kingdomHP??1})),m={units:board,lockedFormation227:{0:loadoutFormation(board)}};const first=board.length?formation(m,board[0]):{kind:'Solo',detail:'No shared passive ability bonus.',commanders:[],active:false};return {kind:first.kind,detail:first.detail,commanders:first.commanders,active:first.active,units:board.map(u=>{const f=formation(m,u);return {id:u.id,amp:f.amp,abilities:f.abilities};})};}
-function passiveSummary(u){if(u.flipped229){const pct=v=>Math.round(tier(u,v)*1000)/10+'%',c=u.shape;return ({1:'First Guard · first landed strike reduced '+pct([.20,.30,.40])+' once.',2:'Expose · fixed outer enemy slots take '+pct([.18,.27,.36])+' more damage from strongest living Lens.',3:'Opening Ward · one-use shield '+pct([.04,.06,.08])+' own max HP; '+pct([.03,.045,.06])+' for other living allies.',4:'Full Force · up to '+pct([.35,.55,.75])+' damage at full HP, scaled by current HP; tactical cap 65%.',5:'Deflect · later landed strikes in one attack reduced '+pct([.12,.18,.24])+'.',6:'Bleed · '+pct([.10,.15,.20])+' of direct HP damage over two victim actions; reduces healing 3%/stack, cap 18%.',7:'Chain Mend · '+pct([.15,.22,.30])+' incoming HP loss heals up to two injured allies anywhere.',8:'Thorns · if it survives, reflects '+pct([.18,.27,.36])+' of actual direct HP damage.',9:'Weakest Guard · strongest living Crown reduces weakest living ally’s collateral damage '+pct([.18,.27,.36])+'.',10:'Radiant Break · strongest living wounded source grants team up to '+pct([.25,.35,.45])+' damage based on its missing HP.'})[c]||P(u).description;}const pct=v=>Math.round(tier(u,v)*100)+'%',c=u.shape;return ({1:'First Strike · +'+pct([.08,.16,.24])+' damage on the first strike of each encounter.',2:'Moonlight · other living allies take '+pct([.08,.14,.20])+' less damage; not self.',3:'Empower · own damage +'+pct([.20,.30,.40])+'; other living allies +'+pct([.08,.16,.24])+'.',4:'Bulwark · effective HP +'+pct([.15,.22,.30])+'; other living allies +'+pct([.08,.12,.16])+'.',5:'Flurry · two extra strikes at '+pct([.17,.21,.25])+' power; teammates receive one reduced strike; '+pct([.10,.15,.20])+' defense penetration.',6:'Blood Link · self and other living allies gain '+pct([.10,.15,.20])+' lifesteal.',7:'Chain Lightning · successive landed strikes bounce to other living enemies.',8:'Guardian · '+pct([.15,.20,.25])+' personal damage reduction; intercepts that share of other living allies’ damage.',9:'Ricochet · trades first-hit damage for a concentrated splash on the weakest other living enemy.',10:'Last Light · strongest living Star shields team by up to '+pct([.25,.35,.45])+' as its own HP falls.'})[c]||P(u).description;}
+function passiveSummary(u){if(u.flipped229){const pct=v=>Math.round(tier(u,v)*1000)/10+'%',c=u.shape;return ({1:'First Guard · first landed strike reduced '+pct([.20,.30,.40])+' once.',2:'Expose · fixed outer enemy slots take '+pct([.18,.27,.36])+' more damage from strongest living Lens.',3:'Opening Ward · one-use shield '+pct([.04,.06,.08])+' own max HP; '+pct([.03,.045,.06])+' for other living allies.',4:'Full Force · up to '+pct([.35,.55,.75])+' damage at full HP, scaled by current HP; tactical cap 65%.',5:'Deflect · later landed strikes in one attack reduced '+pct([.12,.18,.24])+'.',6:'Bleed · '+pct([.10,.15,.20])+' of direct HP damage over two victim actions; reduces healing '+pct([.03])+'/stack, cap 18%.',7:'Chain Mend · '+pct([.15,.22,.30])+' incoming HP loss heals up to two injured allies anywhere.',8:'Thorns · if it survives, reflects '+pct([.18,.27,.36])+' of actual direct HP damage.',9:'Weakest Guard · strongest living Crown reduces weakest living ally’s collateral damage '+pct([.18,.27,.36])+'.',10:'Radiant Break · strongest living wounded source grants team up to '+pct([.25,.35,.45])+' damage based on its missing HP.'})[c]||P(u).description;}const pct=v=>Math.round(tier(u,v)*1000)/10+'%',c=u.shape;return ({1:'First Strike · +'+pct([.08,.16,.24])+' damage on the first strike of each encounter.',2:'Moonlight · other living allies take '+pct([.08,.14,.20])+' less damage; not self.',3:'Empower · own damage +'+pct([.20,.30,.40])+'; other living allies +'+pct([.08,.16,.24])+'.',4:'Bulwark · effective HP +'+pct([.15,.22,.30])+'; other living allies +'+pct([.08,.12,.16])+'.',5:'Flurry · two extra strikes at '+pct([.17,.21,.25])+' power; teammates receive one reduced strike; '+pct([.10,.15,.20])+' defense penetration.',6:'Blood Link · self and other living allies gain '+pct([.10,.15,.20])+' lifesteal.',7:'Chain Lightning · successive landed strikes bounce to other living enemies.',8:'Guardian · '+pct([.15,.20,.25])+' personal damage reduction; intercepts that share of other living allies’ damage.',9:'Ricochet · trades first-hit damage for a concentrated splash on the weakest other living enemy.',10:'Last Light · strongest living Star shields team by up to '+pct([.25,.35,.45])+' as its own HP falls.'})[c]||P(u).description;}
 // Native passive and donor contributions are distinct. Only the donor's own
 // geometric ability is shared; a donor's wing or its received abilities never
 // propagate recursively. Same-shape/alternating boost only the own ability.
-function passiveValue(m,u,shape,flipped,values){if(!u||u.hp<=0)return 0;const f=formation(m,u),intrinsic=flipped?(F()?.strength(u,shape)||0):strength(u,shape),own=intrinsic*tier(u,values)*(1+stats(u).ability*.035)*(u.shape===shape&&!!u.flipped229===!!flipped?1+f.amp:1);
- const borrowed=f.abilities.filter(x=>x.shape===shape&&x.flipped===!!flipped).reduce((n,x)=>{const v=m.units.find(w=>w.id===x.sourceId);return v&&v.hp>0?n+x.rate*mastery(v)*tier(v,values)*(1+stats(v).ability*.035):n;},0);return Math.max(own,borrowed);}
+function passiveValue(m,u,shape,flipped,values,graded=true){if(!u||u.hp<=0)return 0;const f=formation(m,u),intrinsic=flipped?(F()?.strength(u,shape)||0):strength(u,shape),own=intrinsic*tier(u,values,graded)*(1+stats(u).ability*.035)*(u.shape===shape&&!!u.flipped229===!!flipped?1+f.amp:1);
+ const borrowed=f.abilities.filter(x=>x.shape===shape&&x.flipped===!!flipped).reduce((n,x)=>{const v=m.units.find(w=>w.id===x.sourceId);return v&&v.hp>0?n+x.rate*mastery(v)*tier(v,values,graded)*(1+stats(v).ability*.035):n;},0);return Math.max(own,borrowed);}
 function passiveStrength(m,u,shape,flipped=false){return passiveValue(m,u,shape,flipped,[1,1,1]);}
-function alliedAura(m,u,shape,values){return live(m).filter(v=>v.side===u.side&&v.id!==u.id).reduce((n,v)=>n+passiveValue(m,v,shape,false,values),0);}
+function alliedAura(m,u,shape,values,graded=true){return live(m).filter(v=>v.side===u.side&&v.id!==u.id).reduce((n,v)=>n+passiveValue(m,v,shape,false,values,graded),0);}
 function starGuard(m,u){return Math.min(.65,Math.max(0,...live(m).filter(v=>v.side===u.side).map(v=>passiveValue(m,v,10,false,[.25,.35,.45])*(1-v.hp))));}
 function combatInfo(m,u){const f=formation(m,u),b=u?.buff222||{},passiveGuard=Math.min(.5,alliedAura(m,u,2,[.08,.14,.20])),guardBuff=Math.max(b.kind==='guard'?num(b.rate,.30):0,u.active233?.guard||0),empower=passiveValue(m,u,3,false,[.20,.30,.40]),inspireAura=Math.min(.40,alliedAura(m,u,3,[.08,.16,.24])),bulwark=passiveValue(m,u,4,false,[.15,.22,.30])+Math.min(.35,alliedAura(m,u,4,[.08,.12,.16])),guardian=Math.min(.65,passiveValue(m,u,8,false,[.15,.20,.25])),lastLight=starGuard(m,u);
  return {inspire:empower+inspireAura+Math.max(b.kind==='inspire'?num(b.rate,.35):0,u.active233?.inspire||0),guard:1-(1-passiveGuard)*(1-guardBuff),passiveGuard,guardBuff,bulwark,guardian,lastLight,defending:!!u.defending,formation:f,active233:u.active233||null};}
@@ -125,8 +126,8 @@ function punch(m,a,b,seq,counter,events,action={}){
  const direct=Math.max(1,Math.round(damageFor(b)*(action.scale||1))),directBudget=style.hits.map((part,i)=>i===style.hits.length-1?direct-style.hits.slice(0,i).reduce((n,q)=>n+Math.floor(direct*q),0):Math.floor(direct*part));
  // Arena Flurry: extra own strikes and a reduced team-wide Pentagons' effect.
  // A partial inherited extra hit carries proportional damage, not a free full hit.
- const flurry=passiveStrength(m,a,5),allyWeight=alliedAura(m,a,5,[1,1,1]),rawWeight=2*flurry+allyWeight,extraWeight=Math.min(3,rawWeight),extraPower=rawWeight>0?(2*passiveValue(m,a,5,false,[.17,.21,.25])+alliedAura(m,a,5,[.17,.21,.25]))/rawWeight:0;
- if(action.double){directBudget.push(Math.round(direct*.85));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
+ const flurry=passiveValue(m,a,5,false,[1,1,1],false),allyWeight=alliedAura(m,a,5,[1,1,1],false),rawWeight=2*flurry+allyWeight,extraWeight=Math.min(3,rawWeight),extraPower=rawWeight>0?(2*passiveValue(m,a,5,false,[.17,.21,.25])+alliedAura(m,a,5,[.17,.21,.25]))/rawWeight:0;
+ if(action.double){directBudget.push(Math.round(direct*.85*(action.doublePotency||1)));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
  const splash=style.splash?targets.filter(v=>distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[],splashBudget=splash.map(v=>[v,damageFor(v)*style.splash]);
  let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false,openingLanded=false;
  function emit(e){events.push({...e,counter,hitChance:100,weaponEdge:1});}
@@ -155,7 +156,7 @@ function punch(m,a,b,seq,counter,events,action={}){
   // Chain Lightning: each connected strike can bounce one additional step,
   // bounded by actual other living enemies and no repeat target per strike.
   const chain=passiveStrength(m,a,7);if(connected&&chain>0&&a.hp>0){const used=new Set([b.id]),route=[];for(let n=0;n<Math.min(i+1,2);n++){const next=live(m).filter(v=>v.side===b.side&&!used.has(v.id)).sort((x,y)=>x.id-y.id)[0];if(!next)break;used.add(next.id);route.push(next);}for(let j=0;j<route.length&&a.hp>0;j++)splashDamage+=hit(route[j],damageFor(route[j])*(route.length===1?.40:.25)*Math.min(2,chain),'chain',100+i*11+j,first?opening:0);}
-  if((first||action.double&&i===style.hits.length)&&connected&&ricochet?.hp>0&&a.hp>0){const rate=Math.min(.85,passiveValue(m,a,9,false,[.35,.45,.55])+(nativeNinja?.20:0));splashDamage+=hit(ricochet,damageFor(ricochet)*rate,'ricochet',200+i,first?opening:0);}
+  if((first||action.double&&i===style.hits.length)&&connected&&ricochet?.hp>0&&a.hp>0){const rate=Math.min(.85,passiveValue(m,a,9,false,[.35,.45,.55])+(nativeNinja?.20*gradePotency(a):0));splashDamage+=hit(ricochet,damageFor(ricochet)*rate,'ricochet',200+i,first?opening:0);}
  }
  // No primary connection means no color splash. Opening bonus follows only
  // collateral associated with the first connected opening strike.
@@ -180,10 +181,10 @@ function forecast(m,attacker,target,helpers,action={}){
 }
 function bleedBeforeAction(m,a){const before=a.hp,damage=F()?.tickBleed(a,stats)||0;return damage>0?[{kind:'bleed',actor:a.id,target:a.id,before,hp:a.hp,actorHP:a.hp,damage,critical:false,blocked:false,missed:false,counter:false,hitChance:100,weaponEdge:1}]:[];}
 function canSupport(m,a,b){return !!(a&&b&&a.side===b.side&&a.id!==b.id&&a.hp>0&&b.hp>0&&!a.spent&&distance(a.tile,b.tile)<=2&&sight(m,a.tile,b.tile));}
-function heal(m,healer,target,helpers){if(!canSupport(m,healer,target)||target.hp>=1||!legacyStrength(healer,6))return null;const a=bounded(healer),b=bounded(target),events=bleedBeforeAction(m,a),s=legacyStrength(a,6),healHP=a.hp>0?Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s))*(F()?.healScale(b)??1):0;b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);const p=pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');p.events=events;return p;}
+function heal(m,healer,target,helpers){if(!canSupport(m,healer,target)||target.hp>=1||!legacyStrength(healer,6))return null;const a=bounded(healer),b=bounded(target),events=bleedBeforeAction(m,a),s=legacyStrength(a,6),healHP=a.hp>0?Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s*gradePotency(a)))*(F()?.healScale(b)??1):0;b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);const p=pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');p.events=events;return p;}
 const defensive=u=>u.flipped229?[1,3,5,7,8,9].includes(u.shape):[2,4,6,8,10].includes(u.shape);
 function supportLabel(u){return legacyStrength(u,6)>0?'Heal / Guard':defensive(u)?'Guard':'Inspire';}
-function support(m,actor,target,helpers){if(!canSupport(m,actor,target))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),kind=defensive(a)?'guard':'inspire',master=a.mastery229===true&&a.wing221&&a.ability220===a.shape?1.35:1,rate=Math.min(.30,((defensive(a)?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0))*master);if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;const events=bleedBeforeAction(m,a);if(a.hp>0)b.buff222={kind,rate};const p=pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate:a.hp>0?rate:0}],'Support');p.events=events;return p;}
+function support(m,actor,target,helpers){if(!canSupport(m,actor,target))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),kind=defensive(a)?'guard':'inspire',master=a.mastery229===true&&a.wing221&&a.ability220===a.shape?1.35:1,rate=Math.min(.30,((defensive(a)?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0))*master*gradePotency(a));if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;const events=bleedBeforeAction(m,a);if(a.hp>0)b.buff222={kind,rate};const p=pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate:a.hp>0?rate:0}],'Support');p.events=events;return p;}
 function defend(m,u){if(!u||u.hp<=0||u.spent)return null;const a=bounded(u),events=bleedBeforeAction(m,a);return {attacker:u.id,target:u.id,seq:m.seq,a:[u.id],b:[],result:[[resultRow(a,u.hp)],[]],events,notes:[],frames:[]};}
 
 const activeDefs={normal:[
@@ -209,24 +210,43 @@ const activeDefs={normal:[
  ['Royal shelter','ally',3,1,'Guard the chosen ally.'],
  ['Last fury','ally',2,2,'Grant damage proportional to missing HP.']
 ]};
-function activeDescription(u){const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[];for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5);out.push(label+" · "+cost+" MP"+(reach?" · range "+reach:"")+" · "+description);}return out.join("  /  ");}
+function activeEffectDescription(u,id,description){const pot=gradePotency(u),pct=n=>(Math.round(n*1000)/10)+'%',rate=Math.min(.45,(.22+stats(u).ability*.01)*pot);const values={
+ 'f1-0':'Grant +1 move and '+pct(rate)+' guard against the next incoming attack.',
+ 'n2-1':'Guard allies within two tiles of chosen ground by '+pct(rate)+'.',
+ 'f3-0':'Guard allies within two tiles of chosen ground by '+pct(rate)+'.',
+ 'f5-0':'Guard allies within two tiles by '+pct(rate)+'.',
+ 'n3-0':'Inspire allies within two tiles for '+pct(rate)+' damage.',
+ 'f2-1':'Inspire allies around chosen ground for '+pct(rate)+' damage.',
+ 'n5-0':'Additional '+pct(.85*pot)+' strike; once per bounty.',
+ 'n9-0':'Additional '+pct(.85*pot)+' strike, including a second weakest-target ricochet if eligible.',
+ 'n6-0':'Restore '+pct(.30*pot)+' max HP (healing reduction still applies).',
+ 'f7-0':'Heal up to two nearby wounded allies for '+pct(.22*pot)+' max HP each.',
+ 'n8-0':'Guard one ally against its next incoming attack by '+pct(Math.min(.45,rate+.10*pot))+'.',
+ 'f9-0':'Guard one ally by '+pct(Math.min(.45,rate+.10*pot))+'.',
+ 'f8-0':'Guard self against the next incoming action by '+pct(Math.min(.55,.35*pot))+'.',
+ 'f4-0':'Stronger strike: up to '+pct(.35*pot)+' bonus scaled by current HP.',
+ 'f6-0':'Attack with '+pct(.20*pot)+' extra strike budget and native bleed.',
+ 'n10-0':'Grant damage and guard '+pct(.12*pot)+'–45% based on missing HP.',
+ 'f10-0':'Grant damage proportional to missing HP (up to 55%, before cap potency '+pct(pot)+').'
+ };return values[id]||(['n2-0','f2-0','n7-0','n7-1','n7-2'].includes(id)&&pot>1?description+' +'+pct(pot-1)+' active strike budget.':description);}
+function activeDescription(u){const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[];for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5);out.push(label+" · "+cost+" MP"+(reach?" · range "+reach:"")+" · "+activeEffectDescription(u,(u.flipped229?'f':'n')+u.shape+'-'+i/5,description));}return out.join("  /  ");}
 function mana(u){const maxMP=3+clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3);return {mp:Number.isInteger(u.active233?.mp)?clamp(u.active233.mp,0,maxMP):maxMP,maxMP};}
 function activeState(u){return u.active233||(u.active233={...mana(u),pentUsed:false});}
 function activeOptions(m,u){if(!u||u.hp<=0)return [];const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[],mp=mana(u);
  for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5),id=(u.flipped229?'f':'n')+u.shape+'-'+i/5,ready=!u.spent&&mp.mp>=cost&&!(id==='n5-0'&&u.active233?.pentUsed);
  let targets=ready?(targetType==='self'?[u.tile]:targetType==='ground'?Array.from({length:N*N},(_,t)=>t).filter(t=>distance(u.tile,t)<=reach&&!m.walls?.includes(t)&&sight(m,u.tile,t)&&live(m).some(v=>v.side===u.side&&distance(v.tile,t)<=2&&(id!=='f7-0'||v.hp<1))):live(m).filter(v=>(targetType==='ally'?v.side===u.side:v.side!==u.side)&&distance(u.tile,v.tile)<=reach&&sight(m,u.tile,v.tile)&&(id!=='n6-0'||v.hp<1)&&(id!=='n1-0'&&id!=='f1-0'||v.id!==u.id)).map(v=>v.tile)):[];
- if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description,cost,...mp,targets,targetType,ready});}return out;}
+ if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description:activeEffectDescription(u,id,description),cost,...mp,targets,targetType,ready});}return out;}
 function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===id&&v.targets.includes(tile));if(!opt)return null;
  const target=live(m).find(v=>v.tile===tile),sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===u.id),b=sim.units.find(v=>v.id===target?.id),state=activeState(a);state.mp-=opt.cost;
  if(id==='n5-0')state.pentUsed=true;
  if(opt.targetType==='enemy'){
   if(id.startsWith('n7-'))state.spellColor=['Red','Yellow','Blue'][Number(id.at(-1))];
-  const p=forecast(sim,a,b,null,{range:id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?3:1,double:id==='n5-0'||id==='n9-0',scale:id==='f4-0'?1+.35*a.hp:id==='f6-0'?1.2:1});
+  const p=forecast(sim,a,b,null,{range:id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?3:1,double:id==='n5-0'||id==='n9-0',doublePotency:gradePotency(a),scale:id==='f4-0'?1+.35*a.hp*gradePotency(a):id==='f6-0'?1+.20*gradePotency(a):id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?gradePotency(a):1});
   if(p){p.activeId=id;p.activeLabel=opt.label;}return p;
  }
- const events=bleedBeforeAction(sim,a),affected=new Set([a.id]),notes=[],rate=Math.min(.45,.22+stats(a).ability*.01);
+ const events=bleedBeforeAction(sim,a),affected=new Set([a.id]),notes=[],pot=gradePotency(a),rate=Math.min(.45,(.22+stats(a).ability*.01)*pot);
  const add=(v,key,value)=>{const x=activeState(v);if(key==='boostMove')x[key]=Math.max(x[key]||0,value);else x[key]=Math.max(x[key]||0,value);affected.add(v.id);notes.push({buff:key,rate:value,actor:a.id,target:v.id});};
- const healOne=(v,pct)=>{const before=v.hp,h=Math.min(1-v.hp,pct*(F()?.healScale(v)??1));v.hp+=h;affected.add(v.id);notes.push({heal:Math.round(h*stats(v).hp),actor:a.id,target:v.id});if(h>0)events.push({kind:'heal',actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage:0,heal:Math.round(h*stats(v).hp),missed:false,hitChance:100});};
+ const healOne=(v,pct)=>{const before=v.hp,h=Math.min(1-v.hp,pct*pot*(F()?.healScale(v)??1));v.hp+=h;affected.add(v.id);notes.push({heal:Math.round(h*stats(v).hp),actor:a.id,target:v.id});if(h>0)events.push({kind:'heal',actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage:0,heal:Math.round(h*stats(v).hp),missed:false,hitChance:100});};
  const area=()=>live(sim).filter(v=>v.side===a.side&&distance(v.tile,tile)<=2&&sight(sim,tile,v.tile));
  if(a.hp>0){switch(id){
  case 'n1-0':add(b,'boostMove',2);break;case 'f1-0':add(b,'boostMove',1);add(b,'guard',rate);break;
@@ -234,15 +254,15 @@ function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===
  case 'n3-0':case 'f2-1':area().forEach(v=>add(v,'inspire',rate));break;
  case 'n4-0':state.taunt=true;notes.push({buff:'taunt',actor:a.id,target:a.id});break;
  case 'n6-0':healOne(b,.30);break;
- case 'n8-0':case 'f9-0':add(b,'guard',Math.min(.45,rate+.10));break;
+ case 'n8-0':case 'f9-0':add(b,'guard',Math.min(.45,rate+.10*pot));break;
  case 'f7-0':area().filter(v=>v.hp<1).sort((x,y)=>x.hp-y.hp||x.id-y.id).slice(0,2).forEach(v=>healOne(v,.22));break;
- case 'f8-0':add(a,'guard',.35);break;
- case 'n10-0':add(b,'inspire',Math.max(.12,(1-a.hp)*.45));add(b,'guard',Math.max(.12,(1-a.hp)*.45));break;
- case 'f10-0':add(b,'inspire',Math.max(.12,(1-a.hp)*.55));break;
+ case 'f8-0':add(a,'guard',Math.min(.55,.35*pot));break;
+ case 'n10-0':add(b,'inspire',Math.min(.45,Math.max(.12,(1-a.hp)*.45)*pot));add(b,'guard',Math.min(.45,Math.max(.12,(1-a.hp)*.45)*pot));break;
+ case 'f10-0':add(b,'inspire',Math.min(.55,Math.max(.12,(1-a.hp)*.55)*pot));break;
  }}
  const old=new Map(m.units.map(v=>[v.id,v]));return {attacker:a.id,target:b?.id||a.id,activeId:id,activeLabel:opt.label,seq:m.seq,a:[a.id],b:[],result:[sim.units.filter(v=>affected.has(v.id)).map(v=>resultRow(v,old.get(v.id).hp)),[]],events,notes,frames:[]};
 }
 function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
 
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings});
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency});
 })();

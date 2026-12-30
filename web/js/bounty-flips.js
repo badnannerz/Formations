@@ -17,13 +17,13 @@ const profiles=Object.freeze([null,
 ]);
 const live=m=>m.units.filter(v=>v.hp>0);
 function strength(u,shape){if(!u?.flipped229)return 0;let k=u.shape===shape?(u.mastery229===true&&u.wing221&&u.ability220===shape?1.35:1):0;if(u.wings235===undefined&&u.wing221&&u.ability220===shape&&u.shape!==shape)k=Math.max(k,.45);const equipped=window.FormationsBountyClasses222?.equippedWings?.(u)||[];if(Array.isArray(u.wings235)&&u.wings235.includes(shape)&&equipped.includes(shape))k=Math.max(k,.45);return k;}
-function numerical(m,u,shape,stats,values=[1,1,1]){return window.FormationsBountyClasses222?.passiveValue?window.FormationsBountyClasses222.passiveValue(m,u,shape,true,values):strength(u,shape)*(1+stats(u).ability*.035)*values[clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)];}
+function numerical(m,u,shape,stats,values=[1,1,1]){return window.FormationsBountyClasses222?.passiveValue?window.FormationsBountyClasses222.passiveValue(m,u,shape,true,values):strength(u,shape)*(1+stats(u).ability*.035)*values[0]*([1,1.15,1.30][clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)]||1);}
 function strongest(m,side,shape,stats,values,qualify=()=>true){return Math.max(0,...live(m).filter(u=>u.side===side&&qualify(u)).map(u=>numerical(m,u,shape,stats,values)));}
 function outer(m,u){const locked=m.lockedFormation227?.[u.side]?.members,ids=locked?.length?locked:m.units.filter(v=>v.side===u.side).map(v=>v.id);return ids.length>=2&&(ids[0]===u.id||ids.at(-1)===u.id);}
 function attackScale(m,a,b,stats){const diamond=Math.min(.65,numerical(m,a,4,stats,[.35,.55,.75])*clamp(a.hp,0,1)),decagon=Math.min(.55,Math.max(0,...live(m).filter(v=>v.side===a.side).map(v=>numerical(m,v,10,stats,[.25,.35,.45])*(1-v.hp)))),expose=outer(m,b)?Math.min(.50,strongest(m,a.side,2,stats,[.18,.27,.36])):0;return {diamond,decagon,expose,scale:(1+diamond)*(1+decagon)*(1+expose)};}
 function crownGuard(m,target,stats){const weakest=live(m).filter(v=>v.side===target.side).sort((a,b)=>a.hp*stats(a).hp-b.hp*stats(b).hp||a.id-b.id)[0];return weakest?.id===target.id?Math.min(.55,strongest(m,target.side,9,stats,[.18,.27,.36])):0;}
 function state(u){if(!u.flipState229)u.flipState229={};return u.flipState229;}
-function cloneState(u){const old=u?.flipState229;if(!old)return undefined;return {ringUsed:!!old.ringUsed,wardUsed:!!old.wardUsed,bleed:Array.isArray(old.bleed)?old.bleed.map(w=>({remaining:w.remaining,ticks:w.ticks})):[]};}
+function cloneState(u){const old=u?.flipState229;if(!old)return undefined;return {ringUsed:!!old.ringUsed,wardUsed:!!old.wardUsed,bleed:Array.isArray(old.bleed)?old.bleed.map(w=>({remaining:w.remaining,ticks:w.ticks,...(Number.isFinite(w.antiHeal)?{antiHeal:clamp(w.antiHeal,0,.18)}:{})})):[]};}
 // Call only for a landed incoming strike. First guards are consumed once;
 // mastery boosts numerical strength, never trigger multiplicity.
 function incoming(m,a,b,{kind='hit',landed=0,budget=0,stats,sight}){const v=b.flipState229||{};let ring=0,ward=0,wardHP=0,shield=0,crown=0;
@@ -34,8 +34,8 @@ function incoming(m,a,b,{kind='hit',landed=0,budget=0,stats,sight}){const v=b.fl
  return {ring,ward,wardHP,shield,crown,scale:(1-ring)*(1-ward)*(1-shield)*(1-crown)};
 }
 function bleedStacks(u){return Array.isArray(u?.flipState229?.bleed)?u.flipState229.bleed.filter(w=>w.remaining>0&&w.ticks>0):[];}
-function healScale(u){return 1-Math.min(.18,.03*bleedStacks(u).length);}
-function addBleed(m,a,b,hpLoss,stats){const n=numerical(m,a,6,stats,[.10,.15,.20]);if(!n||!hpLoss||b.hp<=0)return 0;const st=state(b),list=bleedStacks(b),cap=.20*stats(b).hp,room=Math.max(0,cap-list.reduce((n,w)=>n+w.remaining,0)),add=Math.min(room,hpLoss*Math.min(.30,n));if(add<=0)return 0;if(list.length<6)list.push({remaining:add,ticks:2});else{const w=list[list.length-1];w.remaining+=add;w.ticks=2;}st.bleed=list;return add;}
+function healScale(u){return 1-Math.min(.18,bleedStacks(u).reduce((n,w)=>n+(Number.isFinite(w.antiHeal)?clamp(w.antiHeal,0,.18):.03),0));}
+function addBleed(m,a,b,hpLoss,stats){const n=numerical(m,a,6,stats,[.10,.15,.20]);if(!n||!hpLoss||b.hp<=0)return 0;const st=state(b),list=bleedStacks(b),cap=.20*stats(b).hp,room=Math.max(0,cap-list.reduce((n,w)=>n+w.remaining,0)),add=Math.min(room,hpLoss*Math.min(.30,n));if(add<=0)return 0;const K=window.FormationsBountyClasses222,base=K?.passiveValue?.(m,a,6,true,[1],false)||strength(a,6)*(1+stats(a).ability*.035),graded=numerical(m,a,6,stats,[1]),antiHeal=Math.min(.18,.03*(base>0?graded/base:1));if(list.length<6)list.push({remaining:add,ticks:2,antiHeal});else{const w=list[list.length-1];w.remaining+=add;w.ticks=2;w.antiHeal=Math.max(Number.isFinite(w.antiHeal)?w.antiHeal:.03,antiHeal);}st.bleed=list;return add;}
 // Advance each wound one tick per actual victim action; no free damage on preview,
 // no recursive effects, HP damage can defeat a recruit before they act.
 function tickBleed(u,stats){const list=bleedStacks(u);if(!list.length||u.hp<=0)return 0;const before=u.hp,D=stats(u);let amount=0;for(const w of list){const pay=w.remaining/w.ticks;amount+=pay;w.remaining-=pay;w.ticks--;}u.hp=clamp(before-amount/D.hp,0,1);state(u).bleed=list.filter(w=>w.remaining>1e-8&&w.ticks>0);return (before-u.hp)*D.hp;}

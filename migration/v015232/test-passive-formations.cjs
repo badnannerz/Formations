@@ -5,7 +5,7 @@ const asc=lineup([1,2,3]),am=m(42,[...asc,target],true);assert.equal(K.formation
 const desc=lineup([5,3,1]),dm=m(42,[...desc,target],true);assert.equal(K.formation(dm,desc[2]).abilities.length,2);close(K.passiveStrength(dm,desc[2],5),.30);close(K.passiveStrength(dm,desc[2],3),.30);assert.equal(K.formation(dm,desc[0]).abilities.length,0);
 const uniform=lineup([1,1,1]),um=m(42,[...uniform,target],true);for(const u of uniform){close(K.formation(um,u).amp,.30);close(K.passiveStrength(um,u,1),1.30);assert.equal(K.formation(um,u).commanders.join(),'1,2,3');}const alt=lineup([2,4,2]),at=m(42,[...alt,target],true);close(K.formation(at,alt[1]).amp,.60);close(K.passiveStrength(at,alt[1],4),1.6);close(K.passiveStrength(at,alt[0],2),1);assert(!K.formation(at,alt[0]).abilities.length);
 const free=lineup([1,4,6]),fm=m(42,[...free,target],true);assert.equal(K.formation(fm,free[0]).kind,'Freestyle');assert(!K.formation(fm,free[0]).active);assert.equal(K.formation(fm,free[0]).rate,0);
-const mix=lineup([2,4,6],{2:{flipped229:true,grade:2,mastery229:true,wing221:true,ability220:6}}),mm=m(42,[...mix,target],true);close(K.passiveStrength(mm,mix[0],6,true),.405);assert.equal(K.passiveStrength(mm,mix[0],6,false),0);assert.equal(K.supportLabel(mix[0]),'Guard');assert.equal(K.formation(mm,mix[0]).abilities[0].name,'Bleed');const donorWing=lineup([2,4,6],{2:{wing221:true,ability220:7}}),wm=m(42,[...donorWing,target],true);assert.equal(K.passiveStrength(wm,donorWing[0],7,false),0);close(K.passiveStrength(wm,donorWing[2],7,false),.45);
+const mix=lineup([2,4,6],{2:{flipped229:true,grade:2,mastery229:true,wing221:true,ability220:6}}),mm=m(42,[...mix,target],true);close(K.passiveStrength(mm,mix[0],6,true),.405*1.15);assert.equal(K.passiveStrength(mm,mix[0],6,false),0);assert.equal(K.supportLabel(mix[0]),'Guard');assert.equal(K.formation(mm,mix[0]).abilities[0].name,'Bleed');const donorWing=lineup([2,4,6],{2:{wing221:true,ability220:7}}),wm=m(42,[...donorWing,target],true);assert.equal(K.passiveStrength(wm,donorWing[0],7,false),0);close(K.passiveStrength(wm,donorWing[2],7,false),.45);
 for(let shape=1;shape<=10;shape++){const u=unit(1,0,shape,24,'Black',{fusionGrade:2,grade:undefined});assert(K.passiveSummary(u).length>10);assert.equal(typeof K.passiveStrength(m(42,[u,target]),u,shape),'number');}
 function landed(a,b,extra=[],predicate=()=>true){for(let s=0;s<100;s++){const z=m(s,[a,b,...extra]),p=K.forecast(z,a,b);if(p.events[0]?.kind==='hit'&&!p.events[0].missed&&predicate(p))return {p,z,s};}throw Error('no deterministic fixture');}
 // First Strike only boosts opening strike: ordinary and mastered, next actions unchanged.
@@ -18,17 +18,17 @@ const oct=unit(12,1,8,26),gp=landed(triangle,target,[oct],p=>p.events.some(e=>e.
 const ninja=unit(1,0,9,24),weak=unit(12,1,3,26,'Black',{hp:.3}),strong=unit(13,1,4,18),np=landed(ninja,target,[weak,strong],p=>p.events.some(e=>e.effect==='ricochet'&&!e.missed)).p;assert.equal(np.events.find(e=>e.effect==='ricochet').target,weak.id);
 const star=unit(12,1,10,45,'Black',{hp:.5}),star2=unit(13,1,10,40,'Black',{hp:.8}),sm=m(42,[triangle,target,star,star2]);close(K.buffInfo(sm,target).lastLight,.125);star.hp=0;close(K.buffInfo(sm,target).lastLight,.05);
 let bleedPacket;for(let seed=0;seed<100;seed++){const z=m(seed,[...mix,target],true),p=K.forecast(z,mix[0],target);if(p.result[1][0].flipState229?.bleed?.length){bleedPacket=p;break;}}assert(bleedPacket);assert(bleedPacket.events.some(e=>e.kind==='bleed'));
-// Alternate evolution tiers use the same current Arena coefficients, with bounded tactical caps.
+// Tactical grade potency scales the Normal baseline by 1/1.15/1.30; caps unchanged.
 for(let grade=1;grade<=3;grade++){
- const g=grade-1,af=(shape,id=1,side=0,tile=24)=>unit(id,side,shape,tile,'Black',{grade,flipped229:true}),ctx={stats:K.stats,sight:K.sight,budget:20},att=unit(11,1,3,25),ring=af(1);close(F.incoming(m(42,[ring,att]),att,ring,ctx).ring,[.20,.30,.40][g]);
- const lens=af(2),edge=unit(11,1,3,25),center=unit(12,1,3,26),end=unit(13,1,3,27);close(F.attackScale(m(42,[lens,edge,center,end]),lens,edge,K.stats).expose,[.18,.27,.36][g]);close(F.attackScale(m(42,[lens,edge,center,end]),lens,center,K.stats).expose,0);
- const ward=af(3);close(F.incoming(m(42,[ward,att]),att,ward,ctx).wardHP,K.stats(ward).hp*[.04,.06,.08][g]);const diamond=af(4);close(F.attackScale(m(42,[diamond,att]),diamond,att,K.stats).diamond,Math.min(.65,[.35,.55,.75][g]));diamond.hp=.5;close(F.attackScale(m(42,[diamond,att]),diamond,att,K.stats).diamond,[.35,.55,.75][g]*.5);
- const shield=af(5);close(F.incoming(m(42,[shield,att]),att,shield,{...ctx,landed:1}).shield,[.12,.18,.24][g]);
- const bleed=af(6),victim=unit(11,1,4,25);F.afterHit(m(42,[bleed,victim]),bleed,victim,5,'hit',ctx);close(F.bleedStacks(victim)[0].remaining,5*[.10,.15,.20][g]);
- const mend=af(7),near=unit(2,0,4,23,'Black',{hp:.10}),far=unit(3,0,4,22,'Black',{hp:.10});F.afterHit(m(42,[mend,att,near,far]),att,mend,10,'hit',ctx);close((near.hp-.10)*K.stats(near).hp,10*[.15,.22,.30][g]*2/3);close((far.hp-.10)*K.stats(far).hp,10*[.15,.22,.30][g]/3);
- const thorn=af(8),striker=unit(11,1,4,25);F.afterHit(m(42,[thorn,striker]),striker,thorn,10,'hit',ctx);close((1-striker.hp)*K.stats(striker).hp,10*[.18,.27,.36][g]);
- const crown=af(9),weak=unit(2,0,4,23,'Black',{hp:.10});close(F.incoming(m(42,[crown,weak,att]),att,weak,{...ctx,kind:'splash'}).crown,[.18,.27,.36][g]);
- const dec=af(10);dec.hp=.5;close(F.attackScale(m(42,[dec,att]),dec,att,K.stats).decagon,[.25,.35,.45][g]*.5);
+ const g=[1,1.15,1.30][grade-1],af=(shape,id=1,side=0,tile=24)=>unit(id,side,shape,tile,'Black',{grade,flipped229:true}),ctx={stats:K.stats,sight:K.sight,budget:20},att=unit(11,1,3,25),ring=af(1);close(F.incoming(m(42,[ring,att]),att,ring,ctx).ring,(.20*g));
+ const lens=af(2),edge=unit(11,1,3,25),center=unit(12,1,3,26),end=unit(13,1,3,27);close(F.attackScale(m(42,[lens,edge,center,end]),lens,edge,K.stats).expose,(.18*g));close(F.attackScale(m(42,[lens,edge,center,end]),lens,center,K.stats).expose,0);
+ const ward=af(3);close(F.incoming(m(42,[ward,att]),att,ward,ctx).wardHP,K.stats(ward).hp*(.04*g));const diamond=af(4);close(F.attackScale(m(42,[diamond,att]),diamond,att,K.stats).diamond,Math.min(.65,(.35*g)));diamond.hp=.5;close(F.attackScale(m(42,[diamond,att]),diamond,att,K.stats).diamond,(.35*g)*.5);
+ const shield=af(5);close(F.incoming(m(42,[shield,att]),att,shield,{...ctx,landed:1}).shield,(.12*g));
+ const bleed=af(6),victim=unit(11,1,4,25);F.afterHit(m(42,[bleed,victim]),bleed,victim,5,'hit',ctx);close(F.bleedStacks(victim)[0].remaining,5*(.10*g));
+ const mend=af(7),near=unit(2,0,4,23,'Black',{hp:.10}),far=unit(3,0,4,22,'Black',{hp:.10});F.afterHit(m(42,[mend,att,near,far]),att,mend,10,'hit',ctx);close((near.hp-.10)*K.stats(near).hp,10*(.15*g)*2/3);close((far.hp-.10)*K.stats(far).hp,10*(.15*g)/3);
+ const thorn=af(8),striker=unit(11,1,4,25);F.afterHit(m(42,[thorn,striker]),striker,thorn,10,'hit',ctx);close((1-striker.hp)*K.stats(striker).hp,10*(.18*g));
+ const crown=af(9),weak=unit(2,0,4,23,'Black',{hp:.10});close(F.incoming(m(42,[crown,weak,att]),att,weak,{...ctx,kind:'splash'}).crown,(.18*g));
+ const dec=af(10);dec.hp=.5;close(F.attackScale(m(42,[dec,att]),dec,att,K.stats).decagon,(.25*g)*.5);
  for(let shape=1;shape<=10;shape++)assert(/%|damage/.test(K.passiveSummary(af(shape))));
 }
 
