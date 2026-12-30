@@ -151,7 +151,7 @@ function punch(m,a,b,seq,counter,events,action={}){
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
   const drain=Math.min(.6,(w.drain||0)+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
-  const damage=Math.round(loss*D.hp);events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
+  const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
   if(kind==='hit'){actualHits++;critical||=crit;if(dodge)missed++;else landed++;}else if(!dodge&&v.buff222?.kind==='guard')delete v.buff222;
@@ -199,7 +199,7 @@ const activeDefs={normal:[
  ['Lunar shot','enemy',3,1,'Ranged strike up to three tiles.','Moon ward','ground',3,2,'Guard allies within two tiles of chosen ground.'],
  ['Rally cry','self',0,2,'Inspire allies within two tiles.'],
  ['Challenge','self',0,2,'Enemies that can reach this tank must target it next enemy phase.'],
- ['Double strike','enemy',1,2,'Additional 85% strike; once per bounty.'],
+ ['Double strike','enemy',1,2,'Additional 85% strike; costs 2 MP each use.'],
  ['Mend','ally',3,1,'Restore 30% HP (healing reduction still applies).'],
  ['Red spell','enemy',3,2,'Attack with Red through the next enemy phase.','Yellow spell','enemy',3,2,'Attack with Yellow through the next enemy phase.','Blue spell','enemy',3,2,'Attack with Blue through the next enemy phase.'],
  ['Fortify','ally',2,1,'Guard one ally against its next incoming attack.'],
@@ -273,7 +273,7 @@ function activeEffectDescription(u,id,description){const pot=gradePotency(u),pct
  'f5-0':'Guard allies within two tiles by '+pct(rate)+'.',
  'n3-0':'Inspire allies within two tiles for '+pct(rate)+' damage.',
  'f2-1':'Inspire allies around chosen ground for '+pct(rate)+' damage.',
- 'n5-0':'Additional '+pct(.85*pot)+' strike; once per bounty.',
+ 'n5-0':'Additional '+pct(.85*pot)+' strike; costs 2 MP each use.',
  'n9-0':'Additional '+pct(.85*pot)+' strike, including a second weakest-target ricochet if eligible.',
  'n6-0':'Restore '+pct(.30*pot)+' max HP (healing reduction still applies).',
  'f7-0':'Heal up to two nearby wounded allies for '+pct(.22*pot)+' max HP each.',
@@ -289,13 +289,12 @@ function activeDescription(u){return abilityDefinitions(u).map(({label,reach,cos
 function mana(u){const maxMP=3+clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3);return {mp:Number.isInteger(u.active233?.mp)?clamp(u.active233.mp,0,maxMP):maxMP,maxMP};}
 function activeState(u){return u.active233||(u.active233={...mana(u),pentUsed:false});}
 function activeOptions(m,u){if(!u||u.hp<=0)return [];const out=[],mp=mana(u);
- for(const def of abilityDefinitions(u)){const {id,label,targetType,reach,cost,description}=def,ready=!u.spent&&mp.mp>=cost&&!(id==='n5-0'&&u.active233?.pentUsed);
+ for(const def of abilityDefinitions(u)){const {id,label,targetType,reach,cost,description}=def,ready=!u.spent&&mp.mp>=cost;
  const injuredOnly=id==='f7-0'||id==='n6-adv';
  let targets=ready?(targetType==='self'?[u.tile]:targetType==='ground'?Array.from({length:N*N},(_,t)=>t).filter(t=>distance(u.tile,t)<=reach&&!m.walls?.includes(t)&&sight(m,u.tile,t)&&live(m).some(v=>v.side===u.side&&distance(v.tile,t)<=2&&(!injuredOnly||v.hp<1))):live(m).filter(v=>(targetType==='ally'?v.side===u.side:v.side!==u.side)&&distance(u.tile,v.tile)<=reach&&sight(m,u.tile,v.tile)&&(id!=='n6-0'||v.hp<1)&&(id!=='n1-0'&&id!=='f1-0'||v.id!==u.id)).map(v=>v.tile)):[];
  if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description,cost,reach,...mp,targets,targetType,ready,...(def.learned?{advanced:true}:{} )});}return out;}
 function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===id&&v.targets.includes(tile));if(!opt)return null;
  const target=live(m).find(v=>v.tile===tile),sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===u.id),b=sim.units.find(v=>v.id===target?.id),state=activeState(a);state.mp-=opt.cost;
- if(id==='n5-0')state.pentUsed=true;
  if(opt.targetType==='enemy'){
   if(['n7-0','n7-1','n7-2'].includes(id))state.spellColor=['Red','Yellow','Blue'][Number(id.at(-1))];
   const adv=id.endsWith('-adv'),ap=alternatePotency(a),bonus={'n5-adv':.35,'n9-adv':.18,'n10-adv':.50*(1-a.hp),'f2-adv':.40,'f4-adv':.25*a.hp,'f6-adv':.10,'f8-adv':.15,'f10-adv':.55*(1-a.hp)}[id]||0;
