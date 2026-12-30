@@ -16,7 +16,7 @@ const profiles=Object.freeze([null,
  row('Decagon','Last Fury · strongest wounded living Decagon increases team offense.',26,8,2,12,4,1,92,18,[.55,.59,.37,.49,.70,.48,.53])
 ]);
 const live=m=>m.units.filter(v=>v.hp>0),dist=(a,b)=>Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.floor(b/N));
-function strength(u,shape){if(!u?.flipped229)return 0;let k=u.shape===shape?(u.mastery229===true&&u.wing221&&u.ability220===shape?1.35:1):0;if(u.wing221&&u.ability220===shape&&u.shape!==shape)k=Math.max(k,.45);return k;}
+function strength(u,shape){if(!u?.flipped229)return 0;let k=u.shape===shape?(u.mastery229===true&&u.wing221&&u.ability220===shape?1.35:1):0;if(u.wings235===undefined&&u.wing221&&u.ability220===shape&&u.shape!==shape)k=Math.max(k,.45);const equipped=window.FormationsBountyClasses222?.equippedWings?.(u)||[];if(Array.isArray(u.wings235)&&u.wings235.includes(shape)&&equipped.includes(shape))k=Math.max(k,.45);return k;}
 function numerical(m,u,shape,stats,values=[1,1,1]){return window.FormationsBountyClasses222?.passiveValue?window.FormationsBountyClasses222.passiveValue(m,u,shape,true,values):strength(u,shape)*(1+stats(u).ability*.035)*values[clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)];}
 function strongest(m,side,shape,stats,values,qualify=()=>true){return Math.max(0,...live(m).filter(u=>u.side===side&&qualify(u)).map(u=>numerical(m,u,shape,stats,values)));}
 function outer(m,u){const locked=m.lockedFormation227?.[u.side]?.members,ids=locked?.length?locked:m.units.filter(v=>v.side===u.side).map(v=>v.id);return ids.length>=2&&(ids[0]===u.id||ids.at(-1)===u.id);}
