@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),dir=process.argv[2]||__dirname,ctx={window:{}};vm.createContext(ctx);
+for(const f of ['bounty-weapons.js','bounty-weapon-variants.js','bounty-breeding.js'])vm.runInContext(fs.readFileSync(path.join(dir,f),'utf8'),ctx);
+const {FormationsBountyWeapons255:W,FormationsBountyWeaponVariants257:V,FormationsBountyBreeding235:B}=ctx.window;
+const r=(id,shape,color,weapon255,variant,quality,flipped229=false,grade=1)=>({id,shape,color,weapon255,...(variant?{weapon257:{variant,quality}}:{}),flipped229,grade,xp:54,trained:9,training:{hp:0,damage:0,shape:0},growth222:{hp:9,attack:8}});
+const fresh=()=>({run:null,ticketCampaign227:true,roster:[r(1,3,'Red','blade','swift',100,false,3),r(2,4,'Blue','hammer','iron',57,false,2),r(3,5,'Yellow','blade','militia',0),r(4,2,'Blue','staff','oak',0)],armory255:{},armory257:{'blade|swift|Red|100':2,'hammer|iron|Blue|57':1,'staff|oak|Unbound|0':1},weapons221:{Blue:3},essences255:{},elements:{regular:{},greater:{}}});
+const tally=p=>{const counts={...p.armory257};const add=(k,n)=>counts[k]=(counts[k]||0)+n;for(const [c,n] of Object.entries(p.weapons221))add('legacy:'+c,n);for(const u of p.roster)add(u.weapon255==='legacy'?'legacy:'+u.color:V.key(u.weapon255,u.weapon257.variant,u.color,u.weapon257.quality),1);return counts;};
+const unchanged=(p,fn)=>{const old=JSON.stringify(p);assert.equal(fn(),null);assert.equal(JSON.stringify(p),old);};
+let p=fresh(),old=JSON.stringify(p),before=tally(p);assert(V.valid(p));let plan=B.preview(p,1,2,1,1);assert(plan);assert.equal(JSON.stringify(p),old);
+assert.equal(plan.child.weapon255,'blade');assert.equal(plan.child.weapon257.variant,'swift');assert.equal(plan.child.weapon257.quality,100);assert.equal(plan.returned.armory257['hammer|iron|Blue|57'],1);assert.equal(plan.weaponChoice.returnedWeapon257.quality,57);assert.equal(plan.weaponChoice.returnedKey,'hammer|iron|Blue|57');assert.equal(JSON.stringify(B.breed(p,1,2,1,1)),JSON.stringify(plan));assert.deepEqual(tally(p),before);assert(V.valid(p));assert.equal(p.armory257['hammer|iron|Blue|57'],2);assert.equal(p.weapons221.Blue,3);assert.equal(p.elements.regular[3],2);assert.equal(p.elements.greater[3],3);
+p=JSON.parse(JSON.stringify(p));assert(V.valid(p));unchanged(p,()=>B.breed(p,1,2,1,1));
+p=fresh();unchanged(p,()=>B.breed(p,1,2,1,2));unchanged(p,()=>B.breed(p,1,2,1,1,{mode:'shape',newShape:2}));
+p=fresh();p.roster[0]=r(1,4,'Red','hammer','crusher',85,true,3);p.roster[1]=r(2,5,'Blue','lance','long',33,false,2);before=tally(p);plan=B.breed(p,1,2,1,1,{mode:'shape',newShape:3});assert(plan);assert.equal(plan.child.weapon257.variant,'crusher');assert.equal(plan.child.weapon257.quality,85);assert.deepEqual(tally(p),before);assert(V.valid(p));
+p=fresh();p.roster[0]=r(1,3,'Black','legacy');before=tally(p);plan=B.breed(p,1,2,1,1);assert(plan.weaponChoice.heirloom);assert(!plan.child.weapon257);assert.deepEqual(tally(p),before);assert(V.valid(p));
+p=fresh();p.roster[0]=r(1,3,'Red','legacy');p.roster[1]=r(2,4,'Blue','legacy');plan=B.breed(p,1,2,2,1);assert(plan.weaponChoice.reclassified);assert.equal(plan.child.weapon255,'hammer');assert.equal(plan.child.weapon257.variant,V.base('hammer'));assert.equal(plan.child.weapon257.quality,0);assert.equal(p.weapons221.Blue,4);assert(V.valid(p));
+p=fresh();p.armory257['hammer|iron|Blue|57']=1000000;unchanged(p,()=>B.breed(p,1,2,1,1));
+p=fresh();p.roster[1].weapon257.quality=101;unchanged(p,()=>B.breed(p,1,2,1,1));
+p=fresh();p.roster[1].weapon257={variant:'iron',quality:0};unchanged(p,()=>B.breed(p,1,2,1,1));
+p=fresh();delete p.roster[0].weapon257;unchanged(p,()=>B.breed(p,1,2,1,1));
+// Same kind/color but distinct rolls remain distinguishable and preserve totals.
+p=fresh();p.roster[1]=r(2,3,'Red','blade','swift',17);before=tally(p);plan=B.breed(p,1,2,1,2);assert.equal(plan.child.weapon257.quality,17);assert.equal(p.armory257['blade|swift|Red|100'],3);assert.deepEqual(tally(p),before);assert(V.valid(p));
+console.log('PASS exact rolled breeding quality/variant and physical inventory conservation, same color distinct quality, shape/stance compatible, rejected incompatible/cap/malformed, legacy heirloom/reclass base0, no reroll, save reload, exact fusion refund');

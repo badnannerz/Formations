@@ -1,0 +1,30 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict'),web=process.argv[2]||'web',ctx={window:{}};vm.createContext(ctx);
+for(const f of ['bounty-flips.js','bounty-weapons.js','bounty-weapon-variants.js','bounty-classes.js','bounty-tactics.js'])vm.runInContext(fs.readFileSync(path.join(web,'js',f),'utf8'),ctx);
+const {FormationsBountyClasses222:K,FormationsBountyTactics219:T,FormationsBountyWeaponVariants257:V}=ctx.window;
+const unit=(id,shape,color,kind,variant,q=100,flip=false)=>({rosterId:id,shape,color,kingdomHP:1,fusionGrade:1,weapon255:kind,weapon257:{variant,quality:q},...(flip?{flipped229:true}:{})});
+const make=(u)=>{const m=T.make(2,0,0,[u,unit(2,1,'Red','blade','militia',0)],[{shape:1,color:'Red',fusionGrade:1},{shape:1,color:'Blue',fusionGrade:1},{shape:1,color:'Yellow',fusionGrade:1}],true);m.walls=[];delete m.cache222;m.units.forEach((x,i)=>x.tile=[21,42,22,23,24][i]);return m;};
+const mod=(m)=>m.units[0],raw=(u)=>({...u,weapon257:{variant:V.base(u.weapon255),quality:0}}),near=(a,b)=>Math.abs(a%7-b%7)+Math.abs(Math.floor(a/7)-Math.floor(b/7));
+const geometry=[['blade','long',3,'Red',2,true],['hammer','throwing',4,'Red',2,false],['daggers','throwing',1,'Red',2,false],['focus','farseeing',2,'Blue',4,false]];
+for(const [kind,variant,shape,color,range,straight] of geometry){const m=make(unit(1,shape,color,kind,variant)),a=mod(m);assert(T.valid(m));assert.equal(K.range(a),range);if(kind==='blade'){assert(!T.attackTiles254(m,a).includes(21+range));m.units[2].tile=35;}assert(T.attackTiles254(m,a).includes(21+range));assert.equal(K.canBasicAim255(m,a,29),!straight);m.walls=[22];assert(!K.canBasicAim255(m,a,23));m.walls=[];m.units[1].tile=22;m.units[2].tile=35;assert.equal(K.canBasicAim255(m,a,23),!straight);}
+let m=make(unit(1,3,'Blue','lance','long')),a=mod(m),p;
+assert.equal(K.range(a),1);assert.equal(K.lanceReach255(a),3);assert(T.targets(m,a).some(u=>u.tile===22));assert(!T.targets(m,a).some(u=>u.tile===24));assert(!T.forecast(m,a,m.units[4]));
+// Three tiles in a line: nearest downstream enemy only, and no extra counter.
+for(let seed=1;seed<100;seed++){m.seed=seed;p=T.forecast(m,a,m.units[2]);if(p.events.some(e=>e.effect==='lance'&&e.damage>0))break;}let pierce=p.events.filter(e=>e.actor===a.id&&e.effect==='lance');assert.equal(pierce.length,1);assert.equal(pierce[0].target,12);assert(pierce[0].damage>0);assert(!p.events.some(e=>e.actor===12&&e.counter));
+m.units[3].tile=35;p=T.forecast(m,a,m.units[2]);assert(p.events.some(e=>e.effect==='lance'&&e.target===13),'Long Pike crosses empty middle tile behind adjacent enemy');
+m.walls=[23];p=T.forecast(m,a,m.units[2]);assert(!p.events.some(e=>e.effect==='lance'));m.walls=[];m.units[1].tile=23;p=T.forecast(m,a,m.units[2]);assert(!p.events.some(e=>e.effect==='lance'));m.units[1].tile=42;
+assert(T.attack(m,a.id,11));assert(a.spent);assert(T.valid(m));
+for(const [kind,variant,shape,color,field,delta] of [['blade','swift',1,'Red','accuracy',8],['blade','broad',1,'Red','attack',.09],['hammer','guard',4,'Red','defense',1],['daggers','shadow',1,'Red','evasion',8],['focus','arcane',2,'Blue','attack',.09],['staff','grove',2,'White','attack',.06]]){m=make(unit(1,shape,color,kind,variant));a=mod(m);const current=K.stats(a)[field],base=K.stats(raw(a))[field];assert(Math.abs(current-(field==='attack'?base*(1+delta):field==='accuracy'?Math.min(98,base+delta):field==='evasion'?Math.min(40,base+delta):base+delta))<1e-8,kind+' actual '+field);}
+m=make(unit(1,2,'White','staff','healer'));a=mod(m);m.units[1].tile=28;m.units[1].hp=.4;const heal=T.active(m,a.id,'w255-heal',28);assert(heal);assert(Math.abs(m.units[1].hp-.66)<1e-9);assert.equal(a.active233.mp,3);
+m=make(unit(1,3,'Red','blade','vanguard'));a=mod(m);let own=K.passiveValue(m,a,3,false,[.2]);let n=JSON.parse(JSON.stringify(m));n.units[0]=raw(n.units[0]);assert(Math.abs(own/K.passiveValue(n,n.units[0],3,false,[.2])-1.12)<1e-8);assert.equal(K.passiveValue(m,a,2,false,[.2]),K.passiveValue(n,n.units[0],2,false,[.2]));const rally=T.activePreview(m,a.id,'n3-0',a.tile),normal=T.activePreview(n,n.units[0].id,'n3-0',n.units[0].tile);assert(rally.result[0][0].active233.inspire>normal.result[0][0].active233.inspire);a.weapon257.quality=101;assert(!T.valid(m));
+m=make(unit(1,1,'Red','blade','vanguard'));a=mod(m);assert.equal(K.passiveValue(m,a,1,false,[.1]),K.passiveValue(m,raw(a),1,false,[.1]));
+// Base identity and rolled metadata are preserved independently of grade and saves.
+for(const [kind,shape,color] of [['blade',1,'Red'],['hammer',4,'Red'],['lance',3,'Blue'],['daggers',1,'Red'],['focus',2,'Blue'],['staff',2,'White']]){m=make(unit(1,shape,color,kind,V.base(kind),0));a=mod(m);assert(T.valid(m));const base=T.forecast(m,a,m.units[2]);delete a.weapon257;assert.equal(JSON.stringify(T.forecast(m,a,m.units[2])),JSON.stringify(base));assert(T.valid(m));}
+console.log('PASS rolled odd range/LOS/ally block, Long Pike single nearest pierce, stats, White Crook +6pp heal, correct native class ability and wrong class unaffected, bounds, base identity.');
+
+let variants=0,forecasts=0;const W=ctx.window.FormationsBountyWeapons255;
+for(const kind of W.kinds)for(const def of V.variantsFor(kind)){
+ const possibilities=[];for(let shape=1;shape<=10;shape++)for(const flip of [false,true])if(W.kindsFor({shape,flipped229:flip}).includes(kind))possibilities.push({shape,flip});
+ const choice=def.stance?possibilities.find(x=>def.stance.includes(x.shape+':'+(x.flip?'f':'n'))):possibilities[0];assert(choice);const color=def.id==='healer'?'White':W.colorsFor(kind)[0];
+ for(const q of def.id===V.base(kind)?[0]:[1,100]){const u=unit(1,choice.shape,color,kind,def.id,q,choice.flip),m=make(u),a=mod(m);assert(T.valid(m));assert.deepEqual(JSON.parse(JSON.stringify(a.weapon257)),u.weapon257);assert(V.validUnit(a));for(let seed=1;seed<=3;seed++){m.seed=seed;const p=T.forecast(m,a,m.units[2]);assert(p);assert(p.events.every(e=>Number.isFinite(e.hp)&&e.hp>=0&&e.hp<=1&&Number.isFinite(e.damage)));forecasts++;}variants++;}
+}
+console.log('PASS all 36 variants, min/max rolled quality, actual native combat/valid propagation:',variants,forecasts);

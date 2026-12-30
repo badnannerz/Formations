@@ -44,7 +44,7 @@ function draw(p,tier){
  const flipped229=pick(p.drawSeed227,p.drawNonce227,tier,2,4)===0;const recruit={id,shape,color,grade:1,rarity227:tier,flipped229,training:{hp:0,damage:0,shape:0},trained:0,xp:0,growth222:{}};
  // Caller commits the clone containing the increment, spend and recruit at
  // once; UI reveals this exact object only after that commit succeeds.
- if(p.armory255&&!window.FormationsBountyWeapons255?.assignRecruit(recruit,tier,p.drawSeed227,p.drawNonce227))return null;p.roster.push(recruit);p.tickets227[tier]--;p.drawNonce227++;return recruit;
+ if(p.armory255&&!(p.armory257?window.FormationsBountyWeaponVariants257:window.FormationsBountyWeapons255)?.assignRecruit(recruit,tier,p.drawSeed227,p.drawNonce227))return null;p.roster.push(recruit);p.tickets227[tier]--;p.drawNonce227++;return recruit;
 }
 function awardRank(p,rank){
  const i=RANKS.indexOf(rank),n=p?.rankWon?.[rank];

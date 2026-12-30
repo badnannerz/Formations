@@ -28,16 +28,20 @@ function shapeChoices(a,b){
 // within the exact same native class/stance; otherwise resolve a compatible
 // kind once, preserving the actual color and number of weapons.
 function weaponPlan(p,childGeometry,weaponParent,spareParent){
- const W=window.FormationsBountyWeapons255;
- if(!has(p,'armory255'))return {ok:true,color:weaponParent.color};
- if(!W||!W.valid(p))return {ok:false,reason:'Invalid armory.'};
+ const W=window.FormationsBountyWeapons255,V=window.FormationsBountyWeaponVariants257,rolled=has(p,'armory257');
+ if(!has(p,'armory255')&&!rolled)return {ok:true,color:weaponParent.color};
+ if(!W||(rolled?(!V||!V.valid(p)):!W.valid(p)))return {ok:false,reason:'Invalid armory.'};
  const color=weaponParent.color,legacy=weaponParent.weapon255==='legacy';
  const sameIdentity=childGeometry.shape===weaponParent.shape&&!!childGeometry.flipped229===!!weaponParent.flipped229;
  let kind=weaponParent.weapon255;
  if(legacy&&!sameIdentity)kind=W.kindsFor(childGeometry).find(k=>W.compatible(childGeometry,k,color));
  if(kind!=='legacy'&&!W.compatible(childGeometry,kind,color))return {ok:false,reason:'Selected weapon is incompatible with the new class. Choose the other parent or equip a compatible weapon first.'};
- const returnedKind=spareParent.weapon255,returnedKey=returnedKind==='legacy'?spareParent.color:W.key(returnedKind,spareParent.color);
- return {ok:true,kind,color,returnedKind,returnedKey,reclassified:legacy&&kind!=='legacy',heirloom:kind==='legacy'};
+ const returnedKind=spareParent.weapon255;
+ const weapon257=rolled&&kind!=='legacy'?(legacy?{variant:V.base(kind),quality:0}:clone(weaponParent.weapon257)):undefined;
+ const returnedWeapon257=rolled&&returnedKind!=='legacy'?clone(spareParent.weapon257):undefined;
+ const returnedKey=returnedKind==='legacy'?spareParent.color:rolled?V.key(returnedKind,returnedWeapon257.variant,spareParent.color,returnedWeapon257.quality):W.key(returnedKind,spareParent.color);
+ if(rolled&&!V.validUnit({...childGeometry,color,weapon255:kind,...(weapon257?{weapon257}:{})}))return {ok:false,reason:'Invalid inherited weapon.'};
+ return {ok:true,kind,color,returnedKind,returnedKey,reclassified:legacy&&kind!=='legacy',heirloom:kind==='legacy',...(rolled?{...(weapon257?{weapon257}:{}),...(returnedWeapon257?{returnedWeapon257}:{})}:{})};
 }
 function preview(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=parentAId,options){
  if(parentAId===parentBId||![parentAId,parentBId].includes(classParentId)||![parentAId,parentBId].includes(weaponParentId))return null;
@@ -58,20 +62,22 @@ function preview(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=pa
  const priority=mode==='wing'?[other.shape,...wingKnown235]:[...equipped(geometry),...equipped(other),...wingKnown235];
  const wings235=[...new Set(priority)].filter(k=>wingKnown235.includes(k)).slice(0,2);
  const child={id,shape:newShape,color:weapon.color,grade:1,...(geometry.rarity227?{rarity227:geometry.rarity227}:{}),flipped229:!!geometry.flipped229,training:{hp:0,damage:0,shape:0},trained:0,xp:0,growth222:{...inherited235},generation235,inherited235,wingKnown235,wings235};
- const typed=has(p,'armory255'),weaponChoice=weaponPlan(p,child,weapon,spare);
+ const rolled=has(p,'armory257'),typed=has(p,'armory255')||rolled,weaponChoice=weaponPlan(p,child,weapon,spare);
  if(!weaponChoice.ok)return null;
  const returned={weapons:{},regular:{},greater:{}};
  if(typed){
   child.weapon255=weaponChoice.kind;
   returned.armory255={};
-  const bag=weaponChoice.returnedKind==='legacy'?returned.weapons:returned.armory255;
+  if(rolled){returned.armory257={};if(weaponChoice.weapon257)child.weapon257=clone(weaponChoice.weapon257);}
+  const bag=weaponChoice.returnedKind==='legacy'?returned.weapons:rolled?returned.armory257:returned.armory255;
   bag[weaponChoice.returnedKey]=1;
  }else returned.weapons[spare.color]=1;
  // Fusion grades reset; return the materials already invested in each
  // consumed parent at native Armory costs. No bonus material is created.
  for(const r of [a,b]){if(r.grade>=2)returned.regular[r.shape]=(returned.regular[r.shape]||0)+2;if(r.grade===3)returned.greater[r.shape]=(returned.greater[r.shape]||0)+3;}
  const bags=[[p.weapons221,returned.weapons],[p.elements.regular,returned.regular],[p.elements.greater,returned.greater]];
- if(typed)bags.push([p.armory255,returned.armory255]);
+ if(typed&&!rolled)bags.push([p.armory255,returned.armory255]);
+ if(rolled)bags.push([p.armory257,returned.armory257]);
  if(bags.some(([bag,add])=>Object.entries(add).some(([k,v])=>!int(bag[k]??0,0,maxBag)||(bag[k]??0)+v>maxBag)))return null;
  return {parents:[a.id,b.id],classParentId,weaponParentId,child,returned,rosterAfter:p.roster.length-1,mode,...(typed?{weaponChoice}:{})};
 }
@@ -80,7 +86,8 @@ function breed(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=pare
  // Mutate only after every validation and capacity check succeeded; caller uses
  // its normal cloned profile transaction/commit, exactly like ticket draws.
  const apply=(bag,add)=>{for(const [k,v] of Object.entries(add))bag[k]=(bag[k]||0)+v;};
- if(plan.returned.armory255)apply(p.armory255,plan.returned.armory255);
+ if(plan.returned.armory257)apply(p.armory257,plan.returned.armory257);
+ else if(plan.returned.armory255)apply(p.armory255,plan.returned.armory255);
  apply(p.weapons221,plan.returned.weapons);apply(p.elements.regular,plan.returned.regular);apply(p.elements.greater,plan.returned.greater);
  p.roster=p.roster.filter(r=>!plan.parents.includes(r.id));p.roster.push(clone(plan.child));p.breeding235=true;return plan;
 }
