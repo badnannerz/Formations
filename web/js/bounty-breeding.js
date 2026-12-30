@@ -24,6 +24,21 @@ function shapeChoices(a,b){
  if(!a||!b||a.id===b.id||!int(a.id,0,maxId)||!int(b.id,0,maxId)||!int(a.shape,1,10)||!int(b.shape,1,10))return [];
  return [a,b].flatMap(r=>neighbors(r.shape).filter(shape=>shape!==a.shape&&shape!==b.shape).map(shape=>({shape,classParentId:r.id,flipped229:!!r.flipped229}))).sort((x,y)=>x.shape-y.shape||x.classParentId-y.classParentId);
 }
+// Legacy weapon records have no physical kind. Stay a legacy heirloom only
+// within the exact same native class/stance; otherwise resolve a compatible
+// kind once, preserving the actual color and number of weapons.
+function weaponPlan(p,childGeometry,weaponParent,spareParent){
+ const W=window.FormationsBountyWeapons255;
+ if(!has(p,'armory255'))return {ok:true,color:weaponParent.color};
+ if(!W||!W.valid(p))return {ok:false,reason:'Invalid armory.'};
+ const color=weaponParent.color,legacy=weaponParent.weapon255==='legacy';
+ const sameIdentity=childGeometry.shape===weaponParent.shape&&!!childGeometry.flipped229===!!weaponParent.flipped229;
+ let kind=weaponParent.weapon255;
+ if(legacy&&!sameIdentity)kind=W.kindsFor(childGeometry).find(k=>W.compatible(childGeometry,k,color));
+ if(kind!=='legacy'&&!W.compatible(childGeometry,kind,color))return {ok:false,reason:'Selected weapon is incompatible with the new class. Choose the other parent or equip a compatible weapon first.'};
+ const returnedKind=spareParent.weapon255,returnedKey=returnedKind==='legacy'?spareParent.color:W.key(returnedKind,spareParent.color);
+ return {ok:true,kind,color,returnedKind,returnedKey,reclassified:legacy&&kind!=='legacy',heirloom:kind==='legacy'};
+}
 function preview(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=parentAId,options){
  if(parentAId===parentBId||![parentAId,parentBId].includes(classParentId)||![parentAId,parentBId].includes(weaponParentId))return null;
  if(!int(parentAId,0,maxId)||!int(parentBId,0,maxId))return null;
@@ -43,21 +58,31 @@ function preview(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=pa
  const priority=mode==='wing'?[other.shape,...wingKnown235]:[...equipped(geometry),...equipped(other),...wingKnown235];
  const wings235=[...new Set(priority)].filter(k=>wingKnown235.includes(k)).slice(0,2);
  const child={id,shape:newShape,color:weapon.color,grade:1,...(geometry.rarity227?{rarity227:geometry.rarity227}:{}),flipped229:!!geometry.flipped229,training:{hp:0,damage:0,shape:0},trained:0,xp:0,growth222:{...inherited235},generation235,inherited235,wingKnown235,wings235};
- const returned={weapons:{[spare.color]:1},regular:{},greater:{}};
+ const typed=has(p,'armory255'),weaponChoice=weaponPlan(p,child,weapon,spare);
+ if(!weaponChoice.ok)return null;
+ const returned={weapons:{},regular:{},greater:{}};
+ if(typed){
+  child.weapon255=weaponChoice.kind;
+  returned.armory255={};
+  const bag=weaponChoice.returnedKind==='legacy'?returned.weapons:returned.armory255;
+  bag[weaponChoice.returnedKey]=1;
+ }else returned.weapons[spare.color]=1;
  // Fusion grades reset; return the materials already invested in each
  // consumed parent at native Armory costs. No bonus material is created.
  for(const r of [a,b]){if(r.grade>=2)returned.regular[r.shape]=(returned.regular[r.shape]||0)+2;if(r.grade===3)returned.greater[r.shape]=(returned.greater[r.shape]||0)+3;}
  const bags=[[p.weapons221,returned.weapons],[p.elements.regular,returned.regular],[p.elements.greater,returned.greater]];
+ if(typed)bags.push([p.armory255,returned.armory255]);
  if(bags.some(([bag,add])=>Object.entries(add).some(([k,v])=>!int(bag[k]??0,0,maxBag)||(bag[k]??0)+v>maxBag)))return null;
- return {parents:[a.id,b.id],classParentId,weaponParentId,child,returned,rosterAfter:p.roster.length-1,mode};
+ return {parents:[a.id,b.id],classParentId,weaponParentId,child,returned,rosterAfter:p.roster.length-1,mode,...(typed?{weaponChoice}:{})};
 }
 function breed(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=parentAId,options){
  const plan=preview(p,parentAId,parentBId,classParentId,weaponParentId,options);if(!plan)return null;
  // Mutate only after every validation and capacity check succeeded; caller uses
  // its normal cloned profile transaction/commit, exactly like ticket draws.
  const apply=(bag,add)=>{for(const [k,v] of Object.entries(add))bag[k]=(bag[k]||0)+v;};
+ if(plan.returned.armory255)apply(p.armory255,plan.returned.armory255);
  apply(p.weapons221,plan.returned.weapons);apply(p.elements.regular,plan.returned.regular);apply(p.elements.greater,plan.returned.greater);
  p.roster=p.roster.filter(r=>!plan.parents.includes(r.id));p.roster.push(clone(plan.child));p.breeding235=true;return plan;
 }
-window.FormationsBountyBreeding235=Object.freeze({caps,maxGeneration,validRecruit,eligibleParents,shapeChoices,preview,breed});
+window.FormationsBountyBreeding235=Object.freeze({caps,maxGeneration,validRecruit,eligibleParents,shapeChoices,weaponPlan,preview,breed});
 })();
