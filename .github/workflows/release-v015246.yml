@@ -173,7 +173,7 @@ jobs:
           node migration/v015244/test-alpha-keepers.cjs web
           node migration/v015244/test-journey-exploration-maps.cjs web
           node migration/v015244/test-auto-turn.cjs web
-          node migration/v015233/test-class-actives.cjs web
+          node migration/v015246/test-class-actives-current.cjs web
           node migration/v015235/test-breeding.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
           node migration/v015236/test-shape-merge.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
           node migration/v015237/test-market.cjs web/js/bounty-market.js web/js/expeditions-world.js

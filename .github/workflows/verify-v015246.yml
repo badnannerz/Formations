@@ -74,7 +74,7 @@ jobs:
           node migration/v015244/test-alpha-keepers.cjs web
           node migration/v015244/test-journey-exploration-maps.cjs web
           node migration/v015244/test-auto-turn.cjs web
-          node migration/v015233/test-class-actives.cjs web
+          node migration/v015246/test-class-actives-current.cjs web
           node migration/v015235/test-breeding.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
           node migration/v015236/test-shape-merge.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
           node migration/v015237/test-market.cjs web/js/bounty-market.js web/js/expeditions-world.js
@@ -130,7 +130,7 @@ jobs:
           node migration/v01557/test-triangle-stock-browser.cjs web
           node migration/v015145/test-confluence-prices-mobile.cjs web
           node migration/v015113/test-party-fusion-mobile.cjs web
-          node migration/v015141/test-army-workbench-mobile.cjs web
+          node migration/v015246/test-army-workbench-current-mobile.cjs web
           node migration/v015141/test-fusion-use-now-mobile.cjs web
           node migration/v015142/test-fusion-bench-mobile.cjs web
           node migration/v015113/test-party-fusion-controller.cjs web
