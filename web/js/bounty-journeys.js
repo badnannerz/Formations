@@ -1,0 +1,68 @@
+/* Bounties Journeys: deterministic route progression and pending spoils.
+   Separate from ordinary contracts. No direct save, DOM, account or game mutation. */
+(()=>{
+'use strict';
+const ranks=['trail','scout','veteran','elite','master','mythic'],names=['Trail','Scout','Veteran','Elite','Master','Mythic'],routeNames=['Thornwood Crossing','Briar Ruins','Ironroot Passage','Stormward Marsh','Eclipse Citadel'],primary=['Red','Blue','Yellow'],secondary=['Orange','Green','Purple'];
+const MAX=1000000,int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max,obj=x=>x&&typeof x==='object'&&!Array.isArray(x),copy=x=>JSON.parse(JSON.stringify(x));
+const blank=()=>({seals:0,shards:0,fragments:{},elements:{regular:{},greater:{}},weapons:{}});
+function mix(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b9))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0;}
+function routeInfo(i){if(!int(i,0,4))return null;return {id:i,name:routeNames[i],from:i,to:i+1,fromRank:ranks[i],toRank:ranks[i+1],fromName:names[i],toName:names[i+1],areas:4,caveOpportunities:2};}
+function start(route,seed){return routeInfo(route)&&int(seed,0,0xffffffff)?{version:1,route,seed,main:0,phase:'main',cleared:false,caves:['pending','pending'],pending:blank(),banked:false,events:[]}:null;}
+// Templates match the established six rank families, not the current party.
+// Each local encounter gets independent fixed seed and native stage/choice.
+function template(seed,rank,stage,choice){
+ const n=mix(seed,stage),c=primary[n%3],d=primary[(n+1)%3],e=primary[(n+2)%3],s=secondary[(n>>>8)%3];
+ const t=[
+  [[[1,c],[1,c]],[[1,d],[1,e],[1,d]],[[1,c],[1,d]],[[1,s],[1,e],[1,e]],[[1,c],[2,d]]],
+  [[[1,c],[2,c],[3,c]],[[2,d],[1,s],[2,d]],[[2,d],[2,d],[3,e]],[[2,s],[3,s],[2,c]],[[2,s],[3,c],[4,e]]],
+  [[[2,c],[3,c],[4,s]],[[2,s],[4,s],[2,s]],[[3,c],[4,s],[5,d]],[[2,s],[3,d,2],[4,s]],[[3,c],[4,c,2],[5,s]]],
+  [[[3,c],[4,s,2],[5,c]],[[4,s],[5,s,2],[4,s]],[[5,c,2],[6,d,2],[7,e]],[[3,s,2],[5,c,2],[6,c,2]],[[4,s,2],[5,c,2],[6,d,2]]],
+  [[[5,c,2],[6,d,2],[7,c,2]],[[5,s,2],[6,c,2],[5,s,2]],[[6,c,2],[7,d,2],[8,c]],[[6,s,2],[7,c,2],[6,c,2]],[[6,s,2],[7,c,2],[8,d,2]]],
+  [[[6,c,3],[7,s,2],[8,c,2]],[[7,s,2],[8,s,2],[7,s,2]],[[7,c,3],[8,d,2],[9,c,2]],[[8,s,2],[9,c,2],[8,s,2]],[[8,d,2],[9,c,3],[10,e,2]]]
+ ][rank];
+ return t[stage===2?4:stage*2+choice].map(([shape,color,grade=1])=>({shape,color,count:1,fusionGrade:grade,kingdomHP:1}));
+}
+function encounter(j,area,scene){
+ const info=routeInfo(j.route),T=window.FormationsBountyTactics219,R=window.FormationsBountyRanks241,F=window.FormationsExpeditionFragments;
+ if(!info||!T||!R||!int(area,0,3)||!['main','cave'].includes(scene)||scene==='cave'&&area>1)return null;
+ const cave=scene==='cave',rank=cave?(area===0?info.from:info.to):area<=1?info.from:info.to,stage=cave?(area===0?1:0):[0,2,0,1][area],choice=0,boss=!cave&&area===3;
+ const seed=mix(j.seed,24031+j.route*3001+area*503+(cave?911:0)),raw=template(seed,rank,boss?2:stage,cave?1:choice),lead=raw.at(-1);
+ const team=raw.map((u,i)=>R.enemy(seed,rank,stage,choice,i,{...u,flipped229:T.enemyFlipped(seed,stage,choice,i),mastery240:T.enemyMastery(seed,stage,choice,i,u.fusionGrade)}));
+ const frags=F?.parts?.(lead.color)?.filter(c=>F.colors.includes(c))||primary,fragment=frags[mix(seed,301)%frags.length]||primary[seed%3];
+ const title=cave?(area===0?'Hidden hollow':'Guarded cavern'):['Border patrol','Old stronghold','Deep passage',['The Briar Captain','The Ironbound','The Storm Herald','The Astral Warden','The Eclipse Crown'][j.route]][area];
+ const weaponPool=rank===0?primary:rank<3?[...primary,...secondary]:[...primary,...secondary,'White','Black','Brown',...(rank>=4?['Spectral','Astral','Umbral']:[])],weapon=cave&&mix(seed,883)%100<(rank>=2?12:6)?weaponPool[mix(seed,884)%weaponPool.length]:null;
+ const o={id:scene+'-'+area,area,scene,seed,stage,choice,rank,difficulty:ranks[rank],title,tag:cave?'Optional cave · guarded spoils':boss?'Journey boss':'Journey area',team,reward:boss?5+rank*2:cave?4+rank:2+rank,shards:boss?2+rank:cave?2:1,fragment,fragmentCount:boss||cave?3:1,element:boss||cave||mix(seed,782)%4===0?{type:lead.fusionGrade>1?'greater':'regular',shape:lead.shape}:null,boss,cave,weapon};
+ return R.rewards(seed,rank,stage,choice,o);
+}
+function current(j){if(!obj(j)||!routeInfo(j.route))return null;if(j.phase==='main'&&j.main<4)return encounter(j,j.main,'main');if(j.phase==='cave'&&int(j.main,0,1))return encounter(j,j.main,'cave');return null;}
+function add(b,k,n){b[k]=(b[k]||0)+n;}
+function spoils(p,o){p.seals+=o.reward;p.shards+=o.shards;if(o.fragment&&o.fragmentCount)add(p.fragments,o.fragment,o.fragmentCount);if(o.element)add(p.elements[o.element.type],o.element.shape,1);if(o.weapon)add(p.weapons,o.weapon,1);}
+// Battle reward is staged once, but traversal is independent. A cleared
+// main field stays current until the actual exit or optional cave entry.
+function rawBattle(j,won){const o=current(j);if(!o||j.cleared||typeof won!=='boolean')return false;j.events.push({kind:'battle',id:o.id,won});if(!won){j.phase='lost';j.pending=blank();return true;}spoils(j.pending,o);j.cleared=true;return true;}
+function rawEnter(j){if(j.phase!=='main'||!j.cleared||!int(j.main,0,1)||j.caves[j.main]!=='pending')return false;j.caves[j.main]='entered';j.phase='cave';j.cleared=false;j.events.push({kind:'enter'});return true;}
+function rawLeave(j){if(j.phase!=='cave'||!j.cleared||!int(j.main,0,1)||j.caves[j.main]!=='entered')return false;j.caves[j.main]='cleared';j.phase='main';j.cleared=true;j.events.push({kind:'leave'});return true;}
+function rawAdvance(j){if(j.phase!=='main'||!j.cleared||!int(j.main,0,3))return false;if(j.main<=1&&j.caves[j.main]==='pending')j.caves[j.main]='skipped';j.events.push({kind:'advance'});j.main++;j.phase=j.main===4?'done':'main';j.cleared=j.phase==='done';return true;}
+function valid(j){
+ if(!obj(j)||j.version!==1||!routeInfo(j.route)||!int(j.seed,0,0xffffffff)||!Array.isArray(j.events)||j.events.length>14||typeof j.banked!=='boolean'||typeof j.cleared!=='boolean')return false;
+ const expected=start(j.route,j.seed);try{for(const e of j.events){if(!obj(e))return false;
+  if(e.kind==='battle'){if(Object.keys(e).length!==3||!current(expected)||current(expected).id!==e.id||!rawBattle(expected,e.won))return false;}
+  else if(e.kind==='enter'){if(Object.keys(e).length!==1||!rawEnter(expected))return false;}
+  else if(e.kind==='leave'){if(Object.keys(e).length!==1||!rawLeave(expected))return false;}
+  else if(e.kind==='advance'){if(Object.keys(e).length!==1||!rawAdvance(expected))return false;}else return false;
+ }}catch{return false;}
+ if(j.banked&&expected.phase!=='done')return false;
+ return j.main===expected.main&&j.phase===expected.phase&&j.cleared===expected.cleared&&JSON.stringify(j.caves)===JSON.stringify(expected.caves)&&JSON.stringify(j.pending)===JSON.stringify(expected.pending);
+}
+function completeBattle(j,won){return valid(j)&&!j.banked&&rawBattle(j,won);}
+function enterCave(j){return valid(j)&&!j.banked&&rawEnter(j);}
+function leaveCave(j){return valid(j)&&!j.banked&&rawLeave(j);}
+function advanceMain(j){return valid(j)&&!j.banked&&rawAdvance(j);}
+function bank(p,j){
+ if(!obj(p)||!valid(j)||j.phase!=='done'||j.banked||!int(p.seals,0,MAX)||!int(p.shards,0,MAX)||!obj(p.fragments)||!obj(p.elements)||!obj(p.elements.regular)||!obj(p.elements.greater)||!obj(p.weapons221))return false;
+ const b=j.pending,bags=[[p.fragments,b.fragments],[p.elements.regular,b.elements.regular],[p.elements.greater,b.elements.greater],[p.weapons221,b.weapons]];
+ if(p.seals+b.seals>MAX||p.shards+b.shards>MAX||bags.some(([x,y])=>Object.entries(y).some(([k,n])=>!int(x[k]??0,0,MAX)||(x[k]??0)+n>MAX)))return false;
+ p.seals+=b.seals;p.shards+=b.shards;for(const [x,y] of bags)for(const [k,n] of Object.entries(y))add(x,k,n);j.banked=true;return copy(b);
+}
+window.FormationsBountyJourneys243=Object.freeze({routeInfo,start,current,encounter,valid,completeBattle,enterCave,leaveCave,advanceMain,bank,routes:Object.freeze(routeNames.map((_,i)=>Object.freeze(routeInfo(i))))});
+})();
