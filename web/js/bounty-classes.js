@@ -63,8 +63,26 @@ const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Oran
 const bounded=(u)=>({...u,...(u.active233?{active233:{...u.active233}}:{}),hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed,...(u.wingState275?{wingState275:W275()?.state(u)||JSON.parse(JSON.stringify(u.wingState275))}:{}),...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green'],Black:['White'],White:['Brown'],Brown:['Black'],Pink:['Olive'],Olive:['Casal'],Casal:['Pink']});
 const weaponRate271=c=>['Black','White','Brown','Pink','Olive','Casal'].includes(c)?.10:.15;
-function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1+weaponRate271(a):weaponWins[b]?.includes(a)?1-weaponRate271(b):1;}
-function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
+const tertiaryParts280=Object.freeze({Amber:['Yellow','Orange'],Chartreuse:['Yellow','Green'],Vermillion:['Red','Orange'],Magenta:['Red','Purple'],Cyan:['Blue','Green'],Indigo:['Blue','Purple']});
+const chromatic280=['Red','Yellow','Blue','Orange','Green','Purple',...Object.keys(tertiaryParts280)];
+const edgeLegacy280=(a,b)=>weaponWins[a]?.includes(b)?1+weaponRate271(a):weaponWins[b]?.includes(a)?1-weaponRate271(b):1;
+// Tertiaries are two-thirds dominant primary and one-third recipe secondary.
+// Integer ninths of a percentage point keep mirrored rounding sign-symmetric.
+function tertiaryRate280(a,b){
+ if(!chromatic280.includes(a)||!chromatic280.includes(b)||!tertiaryParts280[a]&&!tertiaryParts280[b])return 0;
+ const parts=c=>tertiaryParts280[c]?[[tertiaryParts280[c][0],2],[tertiaryParts280[c][1],1]]:[[c,3]];
+ let n=0;for(const [x,w] of parts(a))for(const [y,v] of parts(b))n+=w*v*(weaponWins[x]?.includes(y)?15:weaponWins[y]?.includes(x)?-15:0);
+ return n===0?0:Math.sign(n)*Math.max(5,Math.min(15,5*Math.round(Math.abs(n)/45)));
+}
+function weaponEdge(a,b,newEdges=true){
+ if(newEdges&&chromatic280.includes(a)&&chromatic280.includes(b)&&(tertiaryParts280[a]||tertiaryParts280[b]))return 1+tertiaryRate280(a,b)/100;
+ return edgeLegacy280(a,b);
+}
+function weaponMatchup(c,newEdges=true){
+ const strong=(weaponWins[c]||[]).slice(),weak=Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c));
+ if(newEdges&&chromatic280.includes(c))for(const other of chromatic280){if(!tertiaryParts280[c]&&!tertiaryParts280[other])continue;const rate=tertiaryRate280(c,other);if(rate>0)strong.push(other);else if(rate<0)weak.push(other);}
+ return {strong,weak};
+}
 // A geometric line confers a bounded bonus, never additional combatants or actions.
 function soloFormation(){return {kind:'Solo',commander:null,members:[],rate:0,attack:0,defense:0,active:false};}
 // Loadout order, rather than movement, defines the formation in new maps.
@@ -136,7 +154,7 @@ function alliedAura(m,u,shape,values,graded=true){return live(m).filter(v=>v.sid
 function starGuard(m,u){return Math.min(.65,Math.max(0,...live(m).filter(v=>v.side===u.side).map(v=>passiveValue(m,v,10,false,[.25,.35,.45])*(1-v.hp))));}
 function combatInfo(m,u){const f=formation(m,u),b=u?.buff222||{},passiveGuard=Math.min(.5,alliedAura(m,u,2,[.08,.14,.20])),guardBuff=Math.max(b.kind==='guard'?num(b.rate,.30):0,u.active233?.guard||0,W275()?.guard(m,u)||0),empower=passiveValue(m,u,3,false,[.20,.30,.40]),inspireAura=Math.min(.40,alliedAura(m,u,3,[.08,.16,.24])),bulwark=passiveValue(m,u,4,false,[.15,.22,.30])+Math.min(.35,alliedAura(m,u,4,[.08,.12,.16])),guardian=Math.min(.65,passiveValue(m,u,8,false,[.15,.20,.25])),lastLight=starGuard(m,u);
  return {inspire:empower+inspireAura+Math.max(b.kind==='inspire'?num(b.rate,.35):0,u.active233?.inspire||0,W275()?.inspire(m,u)||0),guard:1-(1-passiveGuard)*(1-guardBuff),passiveGuard,guardBuff,bulwark,guardian,lastLight,defending:!!u.defending,formation:f,active233:u.active233||null};}
-function buffInfo(m,u){return {...combatInfo(m,u),weapon:weaponMatchup(u.color),...(F()?{flips229:F().buffInfo(m,u,stats)}:{})};}
+function buffInfo(m,u){return {...combatInfo(m,u),weapon:weaponMatchup(u.color,m.weaponEdges280===true),...(F()?{flips229:F().buffInfo(m,u,stats)}:{})};}
 // Each color has its own bounded attack profile. The original per-action damage
 // budget is retained: Yellow splits the post-mitigation total; Blue trades a
 // little direct damage for adjacent splash. Secondaries borrow modest aspects.
@@ -186,7 +204,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  const opening=followup||a.firstUsed?0:passiveValue(m,a,1,false,[.08,.16,.24]),pen=Math.min(.5,passiveValue(m,a,5,false,[.10,.15,.20])+(basic255?(v257.pen||0)+style.extraPen:0)),pierce=(w.pierce||0)+style.extraPierce+(basic255?(v257.basePierce??(kind255==='hammer'?1*(v257.pierceScale??1):0)):0),critChance=clamp(S.crit+(w.crit||0)+(basic255?(v257.baseCrit!==undefined?v257.baseCrit*100:kind255==='daggers'?8:0):0),0,65);
  const menagerie=Math.min(.15,style.menagerie*new Set(live(m).filter(v=>v.side===a.side&&v.id!==a.id&&v.color!==a.color).map(v=>v.color)).size);
  function damageFor(v,firstPierce=0){const D=stats(v),info=combatInfo(m,v),moon=info.passiveGuard*(1-pen),guard=1-(1-moon)*(1-info.guardBuff);
-  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst*(1+menagerie)-Math.max(0,D.defense*(1-pen)-pierce-firstPierce));
+  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color,m.weaponEdges280===true)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst*(1+menagerie)-Math.max(0,D.defense*(1-pen)-pierce-firstPierce));
   raw*=(1+(wings?.diamondPower?.(m,a)||0))*(1+(wings?.expose?.(m,v)||0));raw*=1-guard;raw*=1-info.guardian;raw*=1-info.lastLight*(1-pen);raw/=1+info.bulwark;if(v.defending)raw*=.65;else raw*=1-(wings?.ringGuard?.(m,v)||0);raw*=1-(wings?.squareGuard(m,v,a)||0);if(typed255&&['Orange','Green','Purple'].includes(color))raw*=1.05;return raw*counterScale;
  }
  const targets=live(m).filter(v=>v.side===b.side&&v.id!==b.id&&v.id!==lance255?.id),ricochetTargets=targets.slice().sort((x,y)=>x.hp*stats(x).hp-y.hp*stats(y).hp||x.id-y.id),ninja=passiveStrength(m,a,9),nativeNinja=!a.flipped229&&a.shape===9,ricochet=!followup&&ricochetTargets.length&&ninja>0?ricochetTargets[0]:null;
@@ -224,7 +242,7 @@ function punch(m,a,b,seq,counter,events,action={}){
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
   const drain=Math.min(.6,(paladin268?0:w.drain||0)+style.extraDrain+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
-  const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?followup?'wingPent':undefined:kind,...(starEvaded.has(v.id)&&kind==='hit'?{wingEvade275:true}:{}),actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{}),...(wingShield?{wingShield276:wingShield}:{}),...(wingWard?{wingWard276:wingWard}:{}),...(crownProtected.has(v.id)&&kind==='hit'?{wingCrown276:true}:{})});
+  const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?followup?'wingPent':undefined:kind,...(starEvaded.has(v.id)&&kind==='hit'?{wingEvade275:true}:{}),actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color,m.weaponEdges280===true),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{}),...(wingShield?{wingShield276:wingShield}:{}),...(wingWard?{wingWard276:wingWard}:{}),...(crownProtected.has(v.id)&&kind==='hit'?{wingCrown276:true}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
   if(loss>0&&kind==='hit'&&style.wound&&v.hp>0)F()?.applyWeaponWound269(v,style.wound);
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
@@ -252,7 +270,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  if(landed&&a.hp>0&&lance255?.hp>0)splashDamage+=hit(lance255,damageFor(lance255)*(.55*(v257.pierceScale??1)),'lance',409,0);
  if(!counter&&!followup&&total>0&&a.hp>0&&wings?.ready(m,a,7)){const chain=wings.chainTargets(m,a,b);if(chain.length&&wings.consume(m,a,7)){wingChanged.add(a.id);for(let i=0;i<chain.length&&a.hp>0;i++)splashDamage+=hit(chain[i],damageFor(chain[i])*.35*scale255,'wingChain',520+i,0);}}
  a.firstUsed=true;if(a.active233)delete a.active233.inspire;if(b.active233&&landed)delete b.active233.guard;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
- return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:Math.round(clamp(hitChance(a,b)+(action.accuracy||0)+accuracy255,65,98)),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color),...(counter&&a.defending?{braceCounter265:true}:{})};
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:Math.round(clamp(hitChance(a,b)+(action.accuracy||0)+accuracy255,65,98)),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color,m.weaponEdges280===true),...(counter&&a.defending?{braceCounter265:true}:{})};
 }
 const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null,...(u.active233?{active233:{...u.active233}}:{}),...(u.wingState275?{wingState275:W275()?.state(u)||JSON.parse(JSON.stringify(u.wingState275))}:{}),...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
