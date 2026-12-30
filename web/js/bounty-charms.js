@@ -26,7 +26,7 @@ function preview(p,actorId,targetId){const r=p?.run,m=r?.map219,t=T(),k=K();if(!
  if(!a||a.side!==0||a.hp<=0||a.spent||!b||b.side!==1||b.hp<=0||b.hp>.5||k.distance(a.tile,b.tile)>2||!k.sight(m,a.tile,b.tile)||m.charmAttempts273?.some(x=>x.target===targetId)||pending.some(x=>x.source===source(m,targetId))||p.roster.length+pending.length>=(G()?.maxRoster||MAX)||maxId+pending.length>=1000)return null;
  const recruit=candidate(m,b);if(!validCandidate(recruit))return null;const actorLevel=level(a),targetLevel=level(b);return {ok:true,chance:chanceFor(b.hp,actorLevel,targetLevel),actor:actorId,target:targetId,candidate:recruit};
 }
-function attempt(p,actorId,targetId){const plan=preview(p,actorId,targetId);if(!plan)return null;const r=p.run,m=r.map219,t=T(),a=t.find(m,actorId),b=t.find(m,targetId),seq=m.seq,hp=b.hp,packet=t.wait(m,actorId,false);if(!packet||packet===true)return null;a.defending=false;m.seq++;
+function attempt(p,actorId,targetId){const plan=preview(p,actorId,targetId);if(!plan)return null;const r=p.run,m=r.map219,t=T(),a=t.find(m,actorId),b=t.find(m,targetId),seq=m.seq,hp=b.hp,packet=t.wait(m,actorId,false,false);if(!packet||packet===true)return null;a.defending=false;m.seq++;
  if(a.hp<=0){m.log='Recruit fell before using the charm.';return {success:false,used:false,chance:plan.chance,roll:null,packet,candidate:null};}
  const draw=roll(m,seq,actorId,targetId),success=draw<plan.chance/100;
  p.charms273.count--;r.recruits273??={pending:[],joined:[],banked:false,forfeited:false};m.charmAttempts273??=[];m.charmAttempts273.push({actor:actorId,target:targetId,seq,hp,chance:plan.chance,roll:draw,success});
