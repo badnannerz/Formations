@@ -183,7 +183,7 @@ function execute(g,side,m){
   oldShop(g,p);const count=a.id==='origin'?2:1,sh=a.id==='origin'?1:a.id==='apex'?Math.min(10,maxShape(p)+1):args.shape;
   for(let k=0;k<Math.min(count,p.shop.length);k++){const old=p.shop[k];p.shop[k]=newUnit(g,p,sh,old.co===10?primary[Math.floor(f77Rand(g)*3)]:old.co);}break;}
  case 'spectrum':st.spectrum=args.color;f77Shop(g,p);break;
- case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);copy.splitSpent57=true;p.board.push(copy);break;}
+ case 'fractal':{const copy=newUnit(g,p,corners(u),u.co);copy.splitSpent57=true;if(typeof u.alt199==='boolean'||typeof u.alt199Override==='boolean'){copy.alt199=f199Alt(u);copy.alt199Override=f199Alt(u);}p.board.push(copy);break;}
  case 'lattice':oldShop(g,p,p.shop.filter(x=>args.ids.includes(x.id)));break;
  case 'horizon':st.discount=g.round;break;
  case 'intersection':{const picks=p.shop.filter(x=>args.ids.includes(x.id));p.shop=p.shop.filter(x=>!args.ids.includes(x.id));p.board.push(...picks);break;}
@@ -192,7 +192,7 @@ function execute(g,side,m){
  case 'contraction':p.shop=p.shop.map(x=>corners(x)>1?fresh(x,corners(x)-1):x);break;
  case 'phi':{const prev=f86Base(u.n,1,u.co),base=f86Base(u.n,2,u.co);list[i]={...u,lv:2,a:base.a+Math.max(0,u.a-prev.a),h:base.h+Math.max(0,u.h-prev.h)};st.phiUsed=true;break;}
  case 'dilation':p.shop=p.shop.map(x=>corners(x)<10?fresh(x,corners(x)+1):x);break;
- case 'section':{const c=corners(u)/2,keep=fresh(u,c),piece=newUnit(g,p,c,u.co);const credit=Math.max(2,f106Sell(u));keep.saleCredit=credit-1;piece.saleCredit=1;keep.splitSpent57=piece.splitSpent57=true;p.board.splice(i,1,keep,piece);break;}
+ case 'section':{const c=corners(u)/2,keep=fresh(u,c),piece=newUnit(g,p,c,u.co);const credit=Math.max(2,f106Sell(u));keep.saleCredit=credit-1;piece.saleCredit=1;keep.splitSpent57=piece.splitSpent57=true;if(typeof u.alt199==='boolean'||typeof u.alt199Override==='boolean'){piece.alt199=f199Alt(u);piece.alt199Override=f199Alt(u);}p.board.splice(i,1,keep,piece);break;}
  case 'radius':list[i]=fresh(u,corners(u)+2);break;
  case 'axis':p.board[i]=fresh(u,corners(other));p.board[j]=fresh(other,corners(u));break;
  case 'chord':p.board[i]=fresh(u,corners(u),other.co);p.board[j]=fresh(other,corners(other),u.co);break;
@@ -201,6 +201,7 @@ function execute(g,side,m){
  case 'arc':{const pool=arcOptions(p),d=st.tutorialRecipe?pool[0]:pool[Math.floor(f77Rand(g)*pool.length)];const anchor=newUnit(g,p,d.corners,d.color);anchor.flip245=d.flipped;p.board.push(anchor);if(!st.recipes.includes(d.key))st.recipes.push(d.key);st.lastRecipe=d.key;break;}
  default:st.effect={id:a.id,target:args.id??null,round:g.round,...(a.id==='dispersion'?{color:args.color}:{})};
  }
+ window.FormationsParity37?.mark(g,p);
  if(p.auto||side>=g.humans)f119AutoFuse(g,p);
  return true;
 }

@@ -1,8 +1,10 @@
 /* Parity: Arena alternate abilities; legacy Journey retains stat-only stance. */
 (()=>{
 function stanceMatch(g){return !!g?.settings?.allFlipped199&&!g.settings.journey&&!g.settings.campaign&&!g.settings.beginner08;}
-function mark(g,p){const eligible=!g.settings?.journey&&!g.settings?.campaign&&!g.settings?.beginner08;for(const u of [...(p.board||[]),...(p.shop||[]),p.held].filter(Boolean)){u.flip245=false;if(eligible&&(stanceMatch(g)||typeof u.alt199Override==='boolean')){u.alt199=typeof u.alt199Override==='boolean'?u.alt199Override:stanceMatch(g);delete u.parityDefense37;}else{delete u.alt199;delete u.alt199Override;if(p.architect06?.chosen!=='parity')delete u.parityDefense37;}}}
-function migrate(g){if(!g?.p)return g;g.settings.flipEnabled=false;if(stanceMatch(g))g.settings.allFlipped199=true;else delete g.settings.allFlipped199;for(const p of g.p){p.flip245=false;mark(g,p);}return g;}
+function randomMatch(g){return !!g?.settings?.randomFlipped212&&!g.settings?.allFlipped199&&!g.settings.journey&&!g.settings.campaign&&!g.settings.beginner08&&!g.settings.modeTraining114;}
+function randomStance(g,u){let h=(g.seed>>>0)^Math.imul((u.id||0)+1,0x85ebca6b);h=Math.imul(h^(h>>>16),0xc2b2ae35);return !!((h^(h>>>13))&1);}
+function mark(g,p){const eligible=!g.settings?.journey&&!g.settings?.campaign&&!g.settings?.beginner08;p.randomFlipped212=randomMatch(g);for(const u of [...(p.board||[]),...(p.shop||[]),p.held].filter(Boolean)){u.flip245=false;if(eligible&&randomMatch(g)&&typeof u.alt199Override!=='boolean')u.alt199Override=typeof u.alt199==='boolean'?u.alt199:randomStance(g,u);if(eligible&&(stanceMatch(g)||typeof u.alt199Override==='boolean')){u.alt199=typeof u.alt199Override==='boolean'?u.alt199Override:stanceMatch(g);delete u.parityDefense37;}else{delete u.alt199;delete u.alt199Override;if(p.architect06?.chosen!=='parity')delete u.parityDefense37;}}}
+function migrate(g){if(!g?.p)return g;g.settings.flipEnabled=false;if(stanceMatch(g))g.settings.allFlipped199=true;else delete g.settings.allFlipped199;if(randomMatch(g))g.settings.randomFlipped212=true;else delete g.settings.randomFlipped212;for(const p of g.p){p.flip245=false;mark(g,p);}return g;}
 const oldNew=f89New;f89New=function(s,h,seed){return migrate(oldNew({...s,flipEnabled:false},h,seed));};
 const oldResume=p137RefreshSavedArmy;p137RefreshSavedArmy=function(g){return migrate(oldResume(g));};
 const oldAction=f77Action;f77Action=function(g,i,m){if(m.act==='flipteam')return false;const r=oldAction(g,i,m);if(r&&g.p[i])mark(g,g.p[i]);return r;};const oldShop=f77Shop;f77Shop=function(g,p,kept){const r=oldShop(g,p,kept);mark(g,p);return r;};
@@ -11,5 +13,5 @@ const css=document.createElement('style');css.textContent='[data-flip250],[data-
 // Clean retired orientation filters and outdated guide cards from the active UI.
 const shapes205=f171Shapes;f171Shapes=()=>f171Card('Alternate shapes · current abilities',f205AltGuide())+shapes205();
 const oldShow=f171Show;f171Show=function(page,push){const result=oldShow.apply(this,arguments);const root=document.querySelector('#fg171');if(root){for(const e of root.querySelectorAll('select'))if(e.id==='r348-flip'||e.dataset.p286Filter==='stance'||e.dataset.p273Filter==='stance'){e.value=e.id==='r348-flip'?'0':'all';e.closest('label')?.setAttribute('hidden','');}for(const card of root.querySelectorAll('.fg-card')){const title=card.querySelector('h2,h3')?.textContent||'';if(/flip calibration|experimental evolution and flip|phase 11C calibration/i.test(title))card.hidden=true;}}return result;};
-window.FormationsParity37={migrate,retired:P837_RETIRED_ARC.slice()};
+window.FormationsParity37={migrate,mark,retired:P837_RETIRED_ARC.slice()};
 })();
