@@ -1,24 +1,33 @@
 /* Tactical Bounties class balance. Entirely separate from Arena and Expedition combat. */
 (()=>{
 'use strict';
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),N=7,fields=['hp','attack','defense','crit','ability'];
-const row=(name,description,hp,attack,defense,crit,move,range,g)=>Object.freeze({name,description,hp,attack,defense,crit,move,range,growth:Object.freeze(Object.fromEntries(fields.map((k,i)=>[k,g[i]])))});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),N=7,fields=['hp','attack','defense','crit','ability','accuracy','evasion'];
+const row=(name,description,hp,attack,defense,crit,move,range,g,accuracy,evasion,ag,eg)=>Object.freeze({name,description,hp,attack,defense,crit,move,range,accuracy,evasion,growth:Object.freeze(Object.fromEntries(fields.map((k,i)=>[k,[...g,ag,eg][i]])))});
 const profiles=Object.freeze([null,
- row('Glass cannon','Fast burst, fragile defense; stronger opening strike.',20,9,1,15,3,1,[.25,.75,.15,.65,.40]),
- row('Warden','Protects allies within two tiles with a defensive aura.',25,5,3,5,2,1,[.60,.25,.60,.20,.75]),
- row('Vanguard','Inspires nearby allies to attack harder.',24,8,2,10,3,1,[.50,.65,.35,.40,.60]),
- row('Tank','Heavy HP and defense; powerful guard support.',32,5,5,5,2,1,[.80,.30,.75,.15,.45]),
- row('Duelist','Steady all-rounder with a stronger counterattack.',26,7,3,10,3,1,[.55,.55,.50,.35,.45]),
- row('Healer','Restores an injured ally up to two tiles away.',24,5,2,5,2,1,[.55,.30,.30,.20,.85]),
- row('Mage','Ranged lightning, partially ignores defense.',21,8,1,10,2,2,[.30,.65,.20,.40,.70]),
- row('Bulwark','Protects an adjacent ally and resists repeated damage.',30,6,4,5,2,1,[.70,.40,.70,.20,.60]),
- row('Rogue','Fast scout, high critical chance, evasive and swift.',21,7,2,25,4,1,[.30,.55,.25,.80,.50]),
- row('Pathfinder','Long movement and one blocked strike per map.',27,7,3,10,4,1,[.50,.45,.45,.35,.65])
+ row('Glass cannon','Fast burst, fragile defense; stronger opening strike.',20,9,1,15,3,1,[.25,.75,.15,.65,.40],93,18,.48,.52),
+ row('Warden','Protects allies within two tiles with a defensive aura.',25,5,3,5,2,1,[.60,.25,.60,.20,.75],94,9,.50,.24),
+ row('Vanguard','Inspires nearby allies to attack harder.',24,8,2,10,3,1,[.50,.65,.35,.40,.60],92,11,.48,.32),
+ row('Tank','Heavy HP and defense; powerful guard support.',32,5,5,5,2,1,[.80,.30,.75,.15,.45],88,5,.31,.16),
+ row('Duelist','Steady all-rounder with a stronger counterattack.',26,7,3,10,3,1,[.55,.55,.50,.35,.45],93,12,.52,.35),
+ row('Healer','Restores an injured ally up to two tiles away.',24,5,2,5,2,1,[.55,.30,.30,.20,.85],96,8,.56,.28),
+ row('Mage','Ranged lightning, partially ignores defense.',21,8,1,10,2,2,[.30,.65,.20,.40,.70],91,10,.48,.32),
+ row('Bulwark','Protects an adjacent ally and resists repeated damage.',30,6,4,5,2,1,[.70,.40,.70,.20,.60],89,6,.35,.20),
+ row('Rogue','Fast scout, high critical chance, evasive and swift.',21,7,2,25,4,1,[.30,.55,.25,.80,.50],95,30,.52,.75),
+ row('Pathfinder','Long movement and one blocked strike per map.',27,7,3,10,4,1,[.50,.45,.45,.35,.65],91,20,.44,.55)
 ]);
 const P=u=>profiles[u?.shape]||profiles[1],num=(x,max=99)=>clamp(Number.isFinite(x)?x:0,0,max);
 function hash(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b9))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;}
-function growth(seed,id,level,shape){const p=profiles[shape]||profiles[1],n=(Math.imul(Number(id)||0,131)+Math.imul(level,17)+shape*997)>>>0,g={};for(let i=0;i<fields.length;i++){const k=fields[i];g[k]=hash(seed,n+i)<p.growth[k]?(k==='hp'?2:k==='crit'?3:1):0;}if(!Object.values(g).some(Boolean)){const k=fields.slice().sort((a,b)=>p.growth[b]-p.growth[a])[0];g[k]=k==='hp'?2:k==='crit'?3:1;}return g;}
-function stats(u){const p=P(u),g=u.growth222||{},grade=clamp(Number(u.grade)||1,1,3)-1,t=u.training||{};return {hp:p.hp+num(g.hp,40)+grade*3+num(t.hp,4),attack:p.attack+num(g.attack,18)+grade+Math.floor(num(t.damage,4)/2),defense:p.defense+num(g.defense,18)+grade,crit:clamp(p.crit+num(g.crit,60),0,60),ability:num(g.ability,18)+Math.floor(num(t.shape,4)/2)};}
+function growth(seed,id,level,shape,focus222='balanced'){
+ const p=profiles[shape]||profiles[1],n=(Math.imul(Number(id)||0,131)+Math.imul(level,17)+shape*997)>>>0,g={},rates={...p.growth};
+ if(focus222==='accuracy'){rates.accuracy=clamp(rates.accuracy+.22,0,.95);rates.evasion=clamp(rates.evasion-.12,.05,.95);}
+ else if(focus222==='evasion'){rates.evasion=clamp(rates.evasion+.22,0,.95);rates.accuracy=clamp(rates.accuracy-.12,.05,.95);}
+ const amount=k=>k==='hp'||k==='accuracy'||k==='evasion'?2:k==='crit'?3:1;
+ for(let i=0;i<fields.length;i++){const k=fields[i];g[k]=hash(seed,n+i)<rates[k]?amount(k):0;}
+ if(!Object.values(g).some(Boolean)){const k=fields.slice().sort((a,b)=>rates[b]-rates[a])[0];g[k]=amount(k);}
+ return g;
+}
+function stats(u){const p=P(u),g=u.growth222||{},grade=clamp(Number(u.grade)||1,1,3)-1,t=u.training||{};return {hp:p.hp+num(g.hp,40)+grade*3+num(t.hp,4),attack:p.attack+num(g.attack,18)+grade+Math.floor(num(t.damage,4)/2),defense:p.defense+num(g.defense,18)+grade,crit:clamp(p.crit+num(g.crit,60),0,60),ability:num(g.ability,18)+Math.floor(num(t.shape,4)/2),accuracy:clamp(p.accuracy+num(g.accuracy,40),65,98),evasion:clamp(p.evasion+num(g.evasion,40),5,40)};}
+function hitChance(a,b){return Math.round(clamp(stats(a).accuracy+6-stats(b).evasion,65,98));}
 function strength(u,shape){let base=u.shape===shape?1:0;if(u.ability220===shape&&u.shape!==shape)base=Math.max(base,u.wing221?.45:.35);return base;}
 function move(u){return Math.min(4,P(u).move+(strength(u,9)+strength(u,10)>0&&P(u).move<4&&u.wing221?1:0));}
 function range(u){return P(u).range;}
@@ -83,10 +92,9 @@ function punch(m,a,b,seq,counter,events){
  const S=stats(a),w=weapon[a.color]||{},style=attackProfiles[a.color]||neutralProfile,s=1+S.ability*.035,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},f=formation(m,a),inspire=buffInfo(m,a).inspire;
  const first=!a.firstUsed?1+.22*strength(a,1)*s+.07*surrounding(m,a,1):1,ret=counter?1+.17*strength(a,5)*s:1;
  const pierce=(w.pierce||0)+1.6*strength(a,7)*s+.55*surrounding(m,a,7),critChance=clamp(S.crit+(w.crit||0)+4*surrounding(m,a,9),0,65);
- const crit=hash(m.seed,seq)<critChance/100;
  function damageFor(v){const D=stats(v),buffB=v.buff222||{},info=buffInfo(m,v);
   let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(a.color,v.color)*first*ret*(1+inspire+f.attack)*style.burst-Math.max(0,D.defense-pierce));
-  raw*=1-info.guard;raw*=1-info.formation.defense;raw*=1-Math.min(.25,.08*strength(v,8)*(1+D.ability*.035));if(v.defending)raw*=.65;if(crit)raw*=1.65;
+  raw*=1-info.guard;raw*=1-info.formation.defense;raw*=1-Math.min(.25,.08*strength(v,8)*(1+D.ability*.035));if(v.defending)raw*=.65;
   if(strength(v,9)&&hash(m.seed,seq+719+v.id)<.10*strength(v,9))raw*=.5;
   return raw;
  }
@@ -96,19 +104,28 @@ function punch(m,a,b,seq,counter,events){
  // that primary are eligible, never allies, and walls block splash.
  const splash=style.splash?live(m).filter(v=>v.side===b.side&&v.id!==b.id&&distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[];
  const splashBudget=splash.map(v=>[v,Math.max(1,Math.round(damageFor(v)*style.splash))]);
- let total=0,splashDamage=0,blocked=false,actualHits=0,drained=0;
- function hit(v,budget,kind,index){if(v.hp<=0)return 0;const D=stats(v),before=v.hp,guard=(budget>0&&!v.guardUsed&&strength(v,10)>0&&hash(m.seed,seq+701+index+v.id)<strength(v,10));
-  if(strength(v,10)&&!v.guardUsed&&budget>0)v.guardUsed=true;
-  const loss=guard?0:Math.min(v.hp,Math.max(0,budget)/D.hp);v.hp=clamp(v.hp-loss,0,1);
+ let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false;
+ function hit(v,budget,kind,index){
+  if(v.hp<=0)return 0;const D=stats(v),before=v.hp,chance=hitChance(a,v);
+  // Separate seeded streams for accuracy and crit for each physical strike.
+  // Multipliers avoid shared draws between attacks, counters and splash.
+  const key=Math.imul(seq,4099)+Math.imul(v.id,37)+index*131;
+  const dodge=hash(m.seed,key+20181)>=chance/100,crit=!dodge&&hash(m.seed,key+41771)<critChance/100;
+  const guard=(!dodge&&budget>0&&!v.guardUsed&&strength(v,10)>0&&hash(m.seed,seq+701+index+v.id)<strength(v,10));
+  if(!dodge&&strength(v,10)&&!v.guardUsed&&budget>0)v.guardUsed=true;
+  const loss=dodge||guard?0:Math.min(v.hp,Math.round(Math.max(0,budget)*(crit?1.65:1))/D.hp);v.hp=clamp(v.hp-loss,0,1);
   const drain=(w.drain||0)+.05*surrounding(m,a,6),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
-  const damage=Math.round(loss*D.hp);events.push({kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:guard,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(a.color,v.color)});
-  if(kind==='hit'){actualHits++;blocked||=guard;}return damage;
+  const damage=Math.round(loss*D.hp);events.push({kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:guard,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(a.color,v.color)});
+  if(kind==='hit'){actualHits++;blocked||=guard;critical||=crit;if(dodge)missed++;else landed++;}
+  else if(!dodge&&v.buff222?.kind==='guard')delete v.buff222;
+  return damage;
  }
  for(let i=0;i<directBudget.length;i++){if(b.hp<=0)break;total+=hit(b,directBudget[i],'hit',i);}
- for(let i=0;i<splashBudget.length;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',i+10);if(v.buff222?.kind==='guard')delete v.buff222;}
- a.firstUsed=true;if(buffA.kind==='inspire')delete a.buff222;if(b.buff222?.kind==='guard')delete b.buff222;
- return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,critical:crit,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(a.color,b.color)};
+ // No primary connection: no projectile splash, even if adjacent targets exist.
+ if(landed)for(let i=0;i<splashBudget.length;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',i+10);}
+ a.firstUsed=true;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:hitChance(a,b),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(a.color,b.color)};
 }
 const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null});
 const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
@@ -126,5 +143,5 @@ function forecast(m,attacker,target,helpers){
 function heal(m,healer,target,helpers){if(!healer||!target||healer.side!==target.side||healer.id===target.id||healer.hp<=0||target.hp<=0||target.hp>=1||healer.spent||distance(healer.tile,target.tile)>2||!sight(m,healer.tile,target.tile))return null;const s=strength(healer,6);if(!s)return null;const a=bounded(healer),b=bounded(target),healHP=Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s));b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);return pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');}
 function supportLabel(u){return strength(u,6)>0?'Heal / Guard':[2,4,6,8,10].includes(u.shape)?'Guard':'Inspire';}
 function support(m,actor,target,helpers){if(!actor||!target||actor.side!==target.side||actor.id===target.id||actor.hp<=0||target.hp<=0||actor.spent||distance(actor.tile,target.tile)>2||!sight(m,actor.tile,target.tile))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),defensive=[2,4,6,8,10].includes(a.shape),kind=defensive?'guard':'inspire',rate=Math.min(.30,(defensive?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0));if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;b.buff222={kind,rate};return pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate}],'Support');}
-window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,buffInfo,attackProfiles});
+window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,buffInfo,attackProfiles,hitChance});
 })();
