@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const caps=Object.freeze({hp:6,attack:3,defense:3,crit:6,ability:3,accuracy:4,evasion:4});
-const colors=new Set(['Red','Blue','Yellow','Orange','Green','Purple','White','Black','Brown','Chartreuse','Cyan','Magenta','Indigo','Vermillion','Amber','Spectral','Astral','Umbral','Rainbow']);
+const colors=new Set(['Red','Blue','Yellow','Orange','Green','Purple','White','Black','Brown','Chartreuse','Cyan','Magenta','Indigo','Vermillion','Amber','Spectral','Astral','Umbral','Rainbow','Pink','Olive','Casal']);
 const maxBag=1000000,maxId=1000,maxGeneration=999,keys=Object.keys(caps),has=(x,k)=>Object.hasOwn(x,k),int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max,object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const clone=x=>JSON.parse(JSON.stringify(x));
 function validRecruit(r){

@@ -59,7 +59,7 @@ function distance(a,b){return Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.fl
 function sight(m,a,b){const x=a%N,y=Math.floor(a/N),tx=b%N,ty=Math.floor(b/N),dx=Math.abs(tx-x),dy=Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1;let i=x,j=y,error=dx-dy;while(i!==tx||j!==ty){const e=2*error;if(e>-dy){error-=dy;i+=sx;}if(e<dx){error+=dx;j+=sy;}const v=j*N+i;if(v!==b&&m.walls?.includes(v))return false;}return true;}
 const live=m=>m.units.filter(u=>u.hp>0);
 
-const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Orange:{power:1.07,crit:4},Green:{crit:4,pierce:1},Purple:{power:1.05,pierce:1},White:{power:.95,drain:.13},Black:{pierce:2},Brown:{power:1.07,drain:.08},Chartreuse:{crit:6,pierce:1},Cyan:{crit:3,pierce:2},Magenta:{power:1.08,crit:3},Indigo:{power:1.03,pierce:2},Vermillion:{power:1.13},Amber:{power:1.09,crit:6},Spectral:{power:.99,drain:.18},Astral:{pierce:2,drain:.09},Umbral:{power:1.06,pierce:2},Rainbow:{power:1.05,crit:4,pierce:1}});
+const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Orange:{power:1.07,crit:4},Green:{crit:4,pierce:1},Purple:{power:1.05,pierce:1},White:{power:.95,drain:.13},Black:{pierce:2},Brown:{power:1.07,drain:.08},Chartreuse:{crit:6,pierce:1},Cyan:{crit:3,pierce:2},Magenta:{power:1.08,crit:3},Indigo:{power:1.03,pierce:2},Vermillion:{power:1.13},Amber:{power:1.09,crit:6},Spectral:{power:.99,drain:.18},Astral:{pierce:2,drain:.09},Umbral:{power:1.06,pierce:2},Rainbow:{power:1.05,crit:4,pierce:1},Pink:{power:1.08,drain:.18},Olive:{crit:4},Casal:{power:1.03}});
 const bounded=(u)=>({...u,...(u.active233?{active233:{...u.active233}}:{}),hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed,...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green']});
 function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
@@ -139,19 +139,52 @@ function buffInfo(m,u){return {...combatInfo(m,u),weapon:weaponMatchup(u.color),
 // Each color has its own bounded attack profile. The original per-action damage
 // budget is retained: Yellow splits the post-mitigation total; Blue trades a
 // little direct damage for adjacent splash. Secondaries borrow modest aspects.
-const attackProfiles=Object.freeze({Red:{burst:1.10,hits:[1],splash:0},Yellow:{burst:1,hits:[.5,.5],splash:0},Blue:{burst:.88,hits:[1],splash:.32},Orange:{burst:1.04,hits:[.68,.32],splash:0},Green:{burst:.93,hits:[.62,.38],splash:.17},Purple:{burst:1.02,hits:[1],splash:.20},Amber:{burst:1.02,hits:[.50,.30,.20],splash:0},Chartreuse:{burst:1.00,hits:[.46,.32,.22],splash:.14},Vermillion:{burst:1.06,hits:[.82,.18],splash:0},Magenta:{burst:1.06,hits:[1],splash:.15},Cyan:{burst:.92,hits:[.65,.35],splash:.30},Indigo:{burst:.94,hits:[1],splash:.30}});
+const attackProfiles=Object.freeze({Red:{burst:1.10,hits:[1],splash:0},Yellow:{burst:1,hits:[.5,.5],splash:0},Blue:{burst:.88,hits:[1],splash:.32},Orange:{burst:1.04,hits:[.68,.32],splash:0},Green:{burst:.93,hits:[.62,.38],splash:.17},Purple:{burst:1.02,hits:[1],splash:.20},Amber:{burst:1.02,hits:[.50,.30,.20],splash:0},Chartreuse:{burst:1.00,hits:[.46,.32,.22],splash:.14},Vermillion:{burst:1.06,hits:[.82,.18],splash:0},Magenta:{burst:1.06,hits:[1],splash:.15},Cyan:{burst:.92,hits:[.65,.35],splash:.30},Indigo:{burst:.94,hits:[1],splash:.30},Pink:{burst:1.08,hits:[1],splash:0},Olive:{burst:1,hits:[.40,.35,.25],splash:0},Casal:{burst:.92,hits:[1],splash:.30}});
 const neutralProfile=Object.freeze({burst:1,hits:[1],splash:0});
-// Public description of actual basic color action, before independent shape and
-// weapon bonuses. Daggers split a single-strike color only, never add a third.
-function colorAttackDescription(u){const color=typeof u==='string'?u:u.active233?.spellColor||u.color,style=attackProfiles[color]||neutralProfile,w=weapon[color]||{},parts=typeof u!=='string'&&weaponKind255(u)==='daggers'&&style.hits.length===1?[.5,.5]:style.hits,statsList=[w.power?Math.round((w.power-1)*100)+'% attack':null,w.crit?'+'+w.crit+' crit pts':null,w.pierce?'+'+w.pierce+' pierce':null,w.drain&&!(color==='White'&&typeof u!=='string'&&weaponKind255(u)==='hammer')?Math.round(w.drain*100)+'% lifesteal':null].filter(Boolean);return color+' · '+(parts.length===1?'1 strike':parts.length+' strikes ('+parts.map(x=>Math.round(x*100)).join('/')+'%)')+(style.splash?' · '+Math.round(style.splash*100)+'% adjacent splash':' · no color splash')+' · '+Math.round(style.burst*100)+'% base action budget'+(statsList.length?' · '+statsList.join(' · '):'')+(color==='White'&&typeof u!=='string'&&weaponKind255(u)==='hammer'?' · heal each living teammate 5% of actual direct HP damage (max 3% of their max HP per action)':'');}
+// Color delivery is a bounded specialization of the physical weapon's basic
+// strike, not a second color bonus. Secondary and tertiary colors inherit
+// proportional primary effects. Explicit skill delivery stays independent.
+const family269=Object.freeze({Red:[1,0,0],Yellow:[0,1,0],Blue:[0,0,1],Orange:[.5,.5,0],Green:[0,.5,.5],Purple:[.5,0,.5],Vermillion:[2/3,1/3,0],Amber:[1/3,2/3,0],Magenta:[2/3,0,1/3],Indigo:[1/3,0,2/3],Chartreuse:[0,2/3,1/3],Cyan:[0,1/3,2/3]});
+function delivery269(u,color,enabled=true){
+ const style=attackProfiles[color]||neutralProfile,kind=weaponKind255(u),[r,y,b]=family269[color]||[0,0,0];
+ let hits=style.hits,burst=style.burst,splash=style.splash,opener=0,firstPierce=0,woundedCrit=0,accuracy=0,extraPierce=0,extraPen=0,wound=0,extraDrain=0,guard=0,collateralGuard=0,counter=0,menagerie=0;
+ if(!enabled||kind==='legacy')return {hits,burst,splash,opener,firstPierce,woundedCrit,accuracy,extraPierce,extraPen,wound,extraDrain,guard,collateralGuard,counter,menagerie};
+ if(kind==='daggers'&&hits.length===1)hits=[.5,.5];
+ // Interpolate normalized splits when Yellow contributes. Do not add damage
+ // merely by adding a visual strike; existing shape Flurry remains separate.
+ if(y>0){
+  if(kind==='blade'&&hits.length===2){const n=Math.min(.85,hits[0]+.10*y);hits=[n,1-n];}
+  if(kind==='focus'||kind==='daggers'){
+   const desired=kind==='focus'?[.40,.35,.25]:[.38,.32,.30];
+   if(y===1)hits=desired;
+   else {const count=Math.max(hits.length,desired.length);hits=Array.from({length:count},(_,i)=>(hits[i]||0)*(1-y)+(desired[i]||0)*y);}
+  }
+  if(kind==='staff')accuracy=3*y;
+ }
+ if(kind==='blade')opener=.08*r;
+ if(kind==='hammer')firstPierce=r;
+ if(kind==='daggers')woundedCrit=8*r;
+ if(b>0){if(kind==='hammer'){splash+=.09*b;burst*=1-.04*b;}if(kind==='focus'){splash+=.12*b;burst*=1-.06*b;}if(kind==='staff'){splash+=.05*b;accuracy+=2*b;}}
+ const black=color==='Black'?1:['Astral','Umbral'].includes(color)?.5:0,brown=color==='Brown'?1:['Spectral','Umbral'].includes(color)?.5:0;
+ if(kind==='hammer'){firstPierce+=.75*black;guard=.06*brown;}
+ if(kind==='daggers')wound=.10*black;
+ if(kind==='focus')extraPen=.06*black;
+ if(kind==='lance')extraDrain=.05*brown;
+ if(color==='Pink'&&kind==='blade'){opener=.08;collateralGuard=.15;}
+ if(color==='Olive'&&kind==='daggers'){extraPierce=1;counter=.15;wound=.15;}
+ if(color==='Casal'&&kind==='hammer'){menagerie=.05;}
+ return {hits,burst,splash,opener,firstPierce,woundedCrit,accuracy,extraPierce,extraPen,wound,extraDrain,guard,collateralGuard,counter,menagerie};
+}
+function colorAttackDescription(u){const color=typeof u==='string'?u:u.active233?.spellColor||u.color,w=weapon[color]||{},style=delivery269(typeof u==='string'?{}:u,color),parts=style.hits,kind=typeof u==='string'?'legacy':weaponKind255(u),pct=n=>Math.round(n*1000)/10+'%',statsList=[w.power?pct(w.power-1)+' attack':null,w.crit?'+'+w.crit+' crit pts':null,w.pierce?'+'+w.pierce+' pierce':null,w.drain&&!(color==='White'&&kind==='hammer')?pct(w.drain)+' lifesteal':null,style.opener?'+'+pct(style.opener)+' first-strike damage':null,style.firstPierce?'+'+Math.round(style.firstPierce*100)/100+' first-strike pierce':null,style.woundedCrit?'+'+Math.round(style.woundedCrit*100)/100+' crit pts vs target below half HP':null,style.accuracy?'+'+Math.round(style.accuracy*100)/100+' hit pts':null,style.extraPierce?'+'+style.extraPierce+' pierce':null,style.extraPen?'+'+pct(style.extraPen)+' defense penetration':null,style.wound?pct(style.wound)+' target healing reduction for next 2 actions':null,style.extraDrain?'+'+pct(style.extraDrain)+' self lifesteal':null,style.guard?pct(style.guard)+' self direct damage reduction':null,style.collateralGuard?pct(style.collateralGuard)+' self collateral guard':null,style.counter?'+'+pct(style.counter)+' counter damage':null,style.menagerie?'+'+pct(style.menagerie)+' damage per distinct living other ally hue (max 15%)':null].filter(Boolean);return color+' · '+(parts.length===1?'1 strike':parts.length+' strikes ('+parts.map(x=>Math.round(x*100)).join('/')+'%)')+(style.splash?' · '+pct(style.splash)+' adjacent splash':' · no color splash')+' · '+pct(style.burst)+' base action budget'+(statsList.length?' · '+statsList.join(' · '):'')+(color==='White'&&kind==='hammer'?' · heal each living teammate 5% of actual direct HP damage (max 3% of their max HP per action)':'');}
 
 function punch(m,a,b,seq,counter,events,action={}){
- const color=a.active233?.spellColor||a.color,S=stats(a),w=weapon[color]||{},style=attackProfiles[color]||neutralProfile,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire,counterScale=counter&&a.defending?.70:1;
- const kind255=weaponKind255(a),typed255=kind255!=='legacy',basic255=!action.range,lance255=basic255?lancePartner255(m,a,b):null,accuracy255=basic255?(kind255==='blade'?4:kind255==='hammer'?-8:0):0;
- const v257=variant257(a),scale255=basic255?(v257.damageScale??({hammer:1.08,daggers:.94,focus:.93,staff:.75}[kind255]||1)):1,parts255=basic255&&kind255==='daggers'&&style.hits.length===1?[.5,.5]:style.hits;
- const opening=a.firstUsed?0:passiveValue(m,a,1,false,[.08,.16,.24]),pen=Math.min(.5,passiveValue(m,a,5,false,[.10,.15,.20])+(basic255?(v257.pen||0):0)),pierce=(w.pierce||0)+(basic255?(v257.basePierce??(kind255==='hammer'?1*(v257.pierceScale??1):0)):0),critChance=clamp(S.crit+(w.crit||0)+(basic255?(v257.baseCrit!==undefined?v257.baseCrit*100:kind255==='daggers'?8:0):0),0,65);
- function damageFor(v){const D=stats(v),info=combatInfo(m,v),moon=info.passiveGuard*(1-pen),guard=1-(1-moon)*(1-info.guardBuff);
-  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst-Math.max(0,D.defense*(1-pen)-pierce));
+ const color=a.active233?.spellColor||a.color,S=stats(a),w=weapon[color]||{},style=delivery269(a,color,!action.range),distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire,counterScale=(counter&&a.defending?.70:1)*(counter?1+style.counter:1);
+ const kind255=weaponKind255(a),typed255=kind255!=='legacy',basic255=!action.range,lance255=basic255?lancePartner255(m,a,b):null,accuracy255=basic255?(kind255==='blade'?4:kind255==='hammer'?-8:0)+style.accuracy:0;
+ const v257=variant257(a),scale255=basic255?(v257.damageScale??({hammer:1.08,daggers:.94,focus:.93,staff:.75}[kind255]||1)):1,parts255=style.hits;
+ const opening=a.firstUsed?0:passiveValue(m,a,1,false,[.08,.16,.24]),pen=Math.min(.5,passiveValue(m,a,5,false,[.10,.15,.20])+(basic255?(v257.pen||0)+style.extraPen:0)),pierce=(w.pierce||0)+style.extraPierce+(basic255?(v257.basePierce??(kind255==='hammer'?1*(v257.pierceScale??1):0)):0),critChance=clamp(S.crit+(w.crit||0)+(basic255?(v257.baseCrit!==undefined?v257.baseCrit*100:kind255==='daggers'?8:0):0),0,65);
+ const menagerie=Math.min(.15,style.menagerie*new Set(live(m).filter(v=>v.side===a.side&&v.id!==a.id&&v.color!==a.color).map(v=>v.color)).size);
+ function damageFor(v,firstPierce=0){const D=stats(v),info=combatInfo(m,v),moon=info.passiveGuard*(1-pen),guard=1-(1-moon)*(1-info.guardBuff);
+  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst*(1+menagerie)-Math.max(0,D.defense*(1-pen)-pierce-firstPierce));
   raw*=1-guard;raw*=1-info.guardian;raw*=1-info.lastLight*(1-pen);raw/=1+info.bulwark;if(v.defending)raw*=.65;if(typed255&&['Orange','Green','Purple'].includes(color))raw*=1.05;return raw*counterScale;
  }
  const targets=live(m).filter(v=>v.side===b.side&&v.id!==b.id&&v.id!==lance255?.id),ricochetTargets=targets.slice().sort((x,y)=>x.hp*stats(x).hp-y.hp*stats(y).hp||x.id-y.id),ninja=passiveStrength(m,a,9),nativeNinja=!a.flipped229&&a.shape===9,ricochet=ricochetTargets.length&&ninja>0?ricochetTargets[0]:null;
@@ -165,19 +198,21 @@ function punch(m,a,b,seq,counter,events,action={}){
  function emit(e){events.push({...e,counter,hitChance:100,weaponEdge:1});}
  function hit(v,budget,kind,index,bonus=0){
   if(v.hp<=0||a.hp<=0)return 0;const D=stats(v),before=v.hp,chance=kind==='hit'?Math.round(clamp(hitChance(a,v)+(action.accuracy||0)+accuracy255,65,98)):hitChance(a,v),key=Math.imul(seq,4099)+Math.imul(v.id,37)+index*131;
-  const dodge=hash(m.seed,key+20181)>=chance/100,crit=!dodge&&hash(m.seed,key+41771)<critChance/100;
+  const dodge=hash(m.seed,key+20181)>=chance/100,crit=!dodge&&hash(m.seed,key+41771)<clamp(critChance+(kind==='hit'&&v.hp<.5?style.woundedCrit:0),0,65)/100;
   const flipGuard=!dodge&&budget>0&&F()?F().incoming(m,a,v,{kind:kind==='hit'?'hit':'splash',landed,budget:budget*(1+bonus)*(crit?1.65:1),stats,sight}):null;
-  const hpBudget=dodge?0:Math.max(0,Math.round(Math.max(0,budget)*(1+bonus)*(crit?1.65:1)*(flipGuard?.scale??1)));
+  const victimStyle=delivery269(v,v.color),personalGuard=kind==='hit'?victimStyle.guard:victimStyle.collateralGuard;
+  const hpBudget=dodge?0:Math.max(0,Math.round(Math.max(0,budget)*(1+bonus)*(crit?1.65:1)*(flipGuard?.scale??1)*(1-personalGuard)));
   // Guardian interception transfers actual post-mitigation HP damage to living
   // other living guardians anywhere. It never triggers cascades or extra ally actions.
   const guardians=hpBudget>0?live(m).filter(g=>g.side===v.side&&g.id!==v.id).map(g=>({g,rate:passiveValue(m,g,8,false,[.15,.20,.25])})).filter(x=>x.rate>0):[];
   const sum=guardians.reduce((n,x)=>n+x.rate,0),totalTransfer=Math.min(.65,sum),intercepts=[];let transferred=0;
   for(const {g,rate} of guardians){const G=stats(g),prior=g.hp,pay=Math.min(prior*G.hp,Math.min(hpBudget,before*D.hp)*totalTransfer*rate/sum);if(pay>0){g.hp=clamp(prior-pay/G.hp,0,1);transferred+=pay;intercepts.push({kind:'guardian',actor:a.id,target:g.id,before:prior,hp:g.hp,actorHP:a.hp,damage:pay,critical:false,blocked:false,missed:false});}}
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
-  const drain=Math.min(.6,(paladin268?0:w.drain||0)+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
+  const drain=Math.min(.6,(paladin268?0:w.drain||0)+style.extraDrain+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
   const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
+  if(loss>0&&kind==='hit'&&style.wound&&v.hp>0)F()?.applyWeaponWound269(v,style.wound);
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
   if(paladin268&&kind==='hit'&&loss>0&&a.hp>0)for(const ally of live(m).filter(q=>q.side===a.side&&q.hp<1)){const H=stats(ally).hp,prior=ally.hp,paid=paladinPaid268.get(ally.id)||0,heal=Math.min((1-prior)*H,Math.max(0,.03*H-paid),damage*.05*(F()?.healScale(ally)??1));if(heal>1e-9){ally.hp=clamp(prior+heal/H,0,1);paladinPaid268.set(ally.id,paid+heal);emit({kind:'heal',effect:'paladin',actor:a.id,target:ally.id,before:prior,hp:ally.hp,actorHP:a.hp,damage:0,heal,missed:false});}}
 
@@ -186,7 +221,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  }
  for(let i=0;i<directBudget.length;i++){
   if(a.hp<=0||b.hp<=0)break;
-  const beforeLand=landed,first=i===0,budget=directBudget[i]*(first&&ricochet&&nativeNinja?.80:1);total+=hit(b,budget,'hit',i,first?opening:0);const connected=landed>beforeLand;if(first&&connected)openingLanded=true;
+  const beforeLand=landed,first=i===0,budget=directBudget[i]*(first&&ricochet&&nativeNinja?.80:1)*(first&&style.firstPierce?damageFor(b,style.firstPierce)/Math.max(.001,damageFor(b)):1);if(typed255&&budget<=0)continue;total+=hit(b,budget,'hit',i,first?opening+style.opener:0);const connected=landed>beforeLand;if(first&&connected)openingLanded=true;
   // Chain Lightning: each connected strike can bounce one additional step,
   // bounded by actual other living enemies and no repeat target per strike.
   const chain=passiveStrength(m,a,7);if(connected&&chain>0&&a.hp>0){const used=new Set([b.id]),route=[];for(let n=0;n<Math.min(i+1,2);n++){const next=live(m).filter(v=>v.side===b.side&&!used.has(v.id)&&v.id!==lance255?.id).sort((x,y)=>x.id-y.id)[0];if(!next)break;used.add(next.id);route.push(next);}for(let j=0;j<route.length&&a.hp>0;j++)splashDamage+=hit(route[j],damageFor(route[j])*(kind255==='daggers'?1:scale255)*(route.length===1?.40:.25)*Math.min(2,chain),'chain',100+i*11+j,first?opening:0);}
@@ -197,7 +232,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  if(landed&&a.hp>0)for(let i=0;i<splashBudget.length&&a.hp>0;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',300+i,openingLanded?opening:0);}
  if(landed&&a.hp>0&&lance255?.hp>0)splashDamage+=hit(lance255,damageFor(lance255)*(.55*(v257.pierceScale??1)),'lance',409,0);
  a.firstUsed=true;if(a.active233)delete a.active233.inspire;if(b.active233&&landed)delete b.active233.guard;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
- return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:Math.round(clamp(hitChance(a,b)+(action.accuracy||0)+accuracy255,65,98)),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color),...(counterScale<1?{braceCounter265:true}:{})};
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:Math.round(clamp(hitChance(a,b)+(action.accuracy||0)+accuracy255,65,98)),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color),...(counter&&a.defending?{braceCounter265:true}:{})};
 }
 const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null,...(u.active233?{active233:{...u.active233}}:{}),...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
@@ -360,5 +395,5 @@ function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===
 }
 function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
 
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,diagonalAim258,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,colorAttackDescription,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,diagonalAim258,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,delivery269,colorAttackDescription,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
 })();

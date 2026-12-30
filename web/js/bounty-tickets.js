@@ -4,7 +4,7 @@
 const MAX_ROSTER=32,MAX_COUNT=1000000,MAX_ID=1000,RANKS=['trail','scout','veteran','elite','master','mythic'];
 const names=['','Circle','Moon','Triangle','Square','Pentagon','Hexagon','Lightning Bolt','Octagon','Ninja Star','Star'];
 const primary=['Red','Blue','Yellow'],secondary=['Orange','Green','Purple'],supports=['White','Black','Brown'],
- tertiary=['Chartreuse','Cyan','Magenta','Indigo','Vermillion','Amber'],hybrid=['Spectral','Astral','Umbral','Rainbow'];
+ tertiary=['Chartreuse','Cyan','Magenta','Indigo','Vermillion','Amber'],hybrid=['Spectral','Astral','Umbral','Rainbow','Pink','Olive','Casal'];
 const pool=(shapes,colors)=>Object.freeze({shapes:Object.freeze(shapes),colors:Object.freeze(colors)});
 const pools=Object.freeze([null,pool([1,2,3],primary),pool([3,4,5],[...primary,...secondary]),
  pool([5,6,7],[...secondary,...supports]),pool([7,8,9],tertiary),pool([9,10],hybrid)]);
