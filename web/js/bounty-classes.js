@@ -85,7 +85,14 @@ function formationRaw(m,u){
 }
 const passiveNames=['','First Strike','Moonlight','Empower','Bulwark','Flurry','Blood Link','Chain Lightning','Guardian','Ricochet','Last Light'];
 const flippedNames=['','First Guard','Expose','Opening Ward','Healthy Fury','Barrage Guard','Bleed','Chain Mend','Thorns','Shelter','Last Fury'];
-const gradePotency=u=>[1,1.15,1.30][clamp((Number(u.grade)||Number(u.fusionGrade)||1)-1,0,2)]||1;
+const evolutionGrade=u=>clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3);
+function validMastery(u){if(u.mastery240===undefined)return true;const list=u.mastery240;if(!Array.isArray(list)||list.length!==evolutionGrade(u)-1)return false;let learned=false;for(const choice of list){if(choice==='original')continue;if(choice==='learn'&&!learned){learned=true;continue;}if(choice==='alternate'&&learned)continue;return false;}return true;}
+function masteryHistory(u){return u.mastery240===undefined?Array.from({length:evolutionGrade(u)-1},()=> 'original'):validMastery(u)?u.mastery240.slice():[];}
+function masteryChoices(u){return evolutionGrade(u)>=3||!validMastery(u)?[]:masteryHistory(u).includes('learn')?['original','alternate']:['original','learn'];}
+function masteryPlan(u,choice){return masteryChoices(u).includes(choice)?[...masteryHistory(u),choice]:null;}
+const hasAlternate=u=>masteryHistory(u).includes('learn');
+const gradePotency=u=>1+.15*masteryHistory(u).filter(k=>k==='original').length;
+const alternatePotency=u=>1+.15*masteryHistory(u).filter(k=>k==='alternate').length;
 const tier=(u,values,graded=true)=>values[0]*(graded?gradePotency(u):1);
 const mastery=u=>u.mastery229===true&&u.wing221&&u.ability220===u.shape?1.35:1;
 function formation(m,u){
@@ -127,12 +134,12 @@ function punch(m,a,b,seq,counter,events,action={}){
  // Arena Flurry: extra own strikes and a reduced team-wide Pentagons' effect.
  // A partial inherited extra hit carries proportional damage, not a free full hit.
  const flurry=passiveValue(m,a,5,false,[1,1,1],false),allyWeight=alliedAura(m,a,5,[1,1,1],false),rawWeight=2*flurry+allyWeight,extraWeight=Math.min(3,rawWeight),extraPower=rawWeight>0?(2*passiveValue(m,a,5,false,[.17,.21,.25])+alliedAura(m,a,5,[.17,.21,.25]))/rawWeight:0;
- if(action.double){directBudget.push(Math.round(direct*.85*(action.doublePotency||1)));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
+ if(action.double){directBudget.push(Math.round(direct*.85*(action.doublePotency||1)));}if(action.extraStrike){directBudget.push(Math.round(direct*action.extraStrike));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
  const splash=style.splash?targets.filter(v=>distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[],splashBudget=splash.map(v=>[v,damageFor(v)*style.splash]);
  let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false,openingLanded=false;
  function emit(e){events.push({...e,counter,hitChance:100,weaponEdge:1});}
  function hit(v,budget,kind,index,bonus=0){
-  if(v.hp<=0||a.hp<=0)return 0;const D=stats(v),before=v.hp,chance=hitChance(a,v),key=Math.imul(seq,4099)+Math.imul(v.id,37)+index*131;
+  if(v.hp<=0||a.hp<=0)return 0;const D=stats(v),before=v.hp,chance=kind==='hit'?Math.round(clamp(hitChance(a,v)+(action.accuracy||0),65,98)):hitChance(a,v),key=Math.imul(seq,4099)+Math.imul(v.id,37)+index*131;
   const dodge=hash(m.seed,key+20181)>=chance/100,crit=!dodge&&hash(m.seed,key+41771)<critChance/100;
   const flipGuard=!dodge&&budget>0&&F()?F().incoming(m,a,v,{kind:kind==='hit'?'hit':'splash',landed,budget:budget*(1+bonus)*(crit?1.65:1),stats,sight}):null;
   const hpBudget=dodge?0:Math.max(0,Math.round(Math.max(0,budget)*(1+bonus)*(crit?1.65:1)*(flipGuard?.scale??1)));
@@ -142,7 +149,7 @@ function punch(m,a,b,seq,counter,events,action={}){
   const sum=guardians.reduce((n,x)=>n+x.rate,0),totalTransfer=Math.min(.65,sum),intercepts=[];let transferred=0;
   for(const {g,rate} of guardians){const G=stats(g),prior=g.hp,pay=Math.min(prior*G.hp,Math.min(hpBudget,before*D.hp)*totalTransfer*rate/sum);if(pay>0){g.hp=clamp(prior-pay/G.hp,0,1);transferred+=pay;intercepts.push({kind:'guardian',actor:a.id,target:g.id,before:prior,hp:g.hp,actorHP:a.hp,damage:pay,critical:false,blocked:false,missed:false});}}
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
-  const drain=Math.min(.6,(w.drain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
+  const drain=Math.min(.6,(w.drain||0)+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
   const damage=Math.round(loss*D.hp);events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
@@ -162,7 +169,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  // collateral associated with the first connected opening strike.
  if(landed&&a.hp>0)for(let i=0;i<splashBudget.length&&a.hp>0;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',300+i,openingLanded?opening:0);}
  a.firstUsed=true;if(a.active233)delete a.active233.inspire;if(b.active233&&landed)delete b.active233.guard;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
- return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:hitChance(a,b),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color)};
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:Math.round(clamp(hitChance(a,b)+(action.accuracy||0),65,98)),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color)};
 }
 const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null,...(u.active233?{active233:{...u.active233}}:{}),...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
@@ -210,6 +217,55 @@ const activeDefs={normal:[
  ['Royal shelter','ally',3,1,'Guard the chosen ally.'],
  ['Last fury','ally',2,2,'Grant damage proportional to missing HP.']
 ]};
+// A single additional class action per stance. No new actions, free casts,
+// borrowed actives or new permanent combat states.
+const advancedDefs={normal:[null,
+ ['Focus','ally',2,2,'Focused damage inspiration.'],
+ ['Sanctuary','ground',3,3,'Heal and guard up to two allies in a radius of two.'],
+ ['Valor','ally',2,2,'Focused inspiration and guard.'],
+ ['Bastion','ally',2,2,'Guard the chosen ally and self.'],
+ ['Sunder','enemy',1,2,'Powerful melee strike; not limited to one use per bounty.'],
+ ['Group Mend','ground',3,3,'Heal up to two wounded allies within radius two.'],
+ ['Storm','enemy',3,3,'Ranged equipped-color attack with an additional strike.'],
+ ['Shield wall','ground',3,2,'Guard allies in radius two.'],
+ ['Pinpoint','enemy',2,2,'Precise ranged attack.'],
+ ['Starfall','enemy',2,2,'Ranged offensive strike that grows as own health falls.']
+ ],flipped:[null,
+ ['Aegis','ally',2,2,'Strong guard for an ally and lighter guard for self.'],
+ ['Flank break','enemy',2,2,'Stronger focused ranged strike.'],
+ ['Renew ward','ally',3,2,'Focused healing and ward.'],
+ ['Charge','enemy',2,2,'Ranged strike that grows with own current health.'],
+ ['Riposte','ally',2,2,'Focused guard and attack inspiration.'],
+ ['Drain cut','enemy',1,2,'Strike and drain part of the HP dealt.'],
+ ['Mend guard','ally',3,2,'Focused healing and ward.'],
+ ['Spine shot','enemy',2,2,'Ranged strike with thorns still active.'],
+ ['Royal banner','ground',3,2,'Guard allies in radius two.'],
+ ['Last cut','enemy',2,2,'Powerful ranged strike as own health falls.']
+ ]};
+const advancedId=u=>(u.flipped229?'f':'n')+u.shape+'-adv';
+function advancedDescription(u){const row=(u.flipped229?advancedDefs.flipped:advancedDefs.normal)[u.shape];if(!row)return null;const [label,targetType,reach,cost,base]=row,id=advancedId(u),pot=alternatePotency(u),pct=n=>(Math.round(n*pot*1000)/10)+'%';const numeric={
+ 'n1-adv':'Inspire an ally for +'+pct(.32)+' damage.',
+ 'n2-adv':'Heal '+pct(.12)+' max HP and grant '+pct(.18)+' guard to up to two allies in radius two.',
+ 'n3-adv':'Give one ally '+pct(.32)+' inspire and '+pct(.18)+' guard.',
+ 'n4-adv':'Guard one ally by '+pct(.35)+' and self by '+pct(.25)+'.',
+ 'n5-adv':'Melee strike with +'+pct(.35)+' direct attack budget.',
+ 'n6-adv':'Heal up to two wounded allies by '+pct(.24)+' max HP each, radius two.',
+ 'n7-adv':'Ranged equipped-color attack with an additional '+pct(.50)+' strike.',
+ 'n8-adv':'Guard allies within radius two by '+pct(.24)+'.',
+ 'n9-adv':'Ranged strike with +'+pct(.18)+' direct attack budget and +'+pct(.10)+' accuracy (98% cap).',
+ 'n10-adv':'Ranged strike with up to +'+pct(.50)+' direct attack budget as own HP falls.',
+ 'f1-adv':'Guard an ally by '+pct(.36)+' and self by '+pct(.18)+'.',
+ 'f2-adv':'Ranged strike with +'+pct(.40)+' direct attack budget.',
+ 'f3-adv':'Restore '+pct(.20)+' max HP and grant '+pct(.20)+' guard to one ally.',
+ 'f4-adv':'Ranged strike with up to +'+pct(.25)+' direct attack budget as own HP rises.',
+ 'f5-adv':'Grant one ally '+pct(.24)+' guard and '+pct(.22)+' inspire.',
+ 'f6-adv':'Strike with +'+pct(.10)+' direct attack budget and '+pct(.25)+' extra lifesteal (existing caps).',
+ 'f7-adv':'Restore '+pct(.32)+' max HP and grant '+pct(.18)+' guard to one ally.',
+ 'f8-adv':'Ranged strike with +'+pct(.15)+' direct attack budget.',
+ 'f9-adv':'Guard allies in radius two by '+pct(.24)+'.',
+ 'f10-adv':'Ranged strike with up to +'+pct(.55)+' direct attack budget as own HP falls.'
+ };return {id,label,targetType,reach,cost,description:numeric[id]||base,learned:hasAlternate(u),potency:pot};}
+function abilityDefinitions(u,includeLocked=false){const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[];for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5),id=(u.flipped229?'f':'n')+u.shape+'-'+i/5;out.push({id,label,targetType,reach,cost,description:activeEffectDescription(u,id,description)});}const a=advancedDescription(u);if(a&&(a.learned||includeLocked))out.push(a);return out;}
 function activeEffectDescription(u,id,description){const pot=gradePotency(u),pct=n=>(Math.round(n*1000)/10)+'%',rate=Math.min(.45,(.22+stats(u).ability*.01)*pot);const values={
  'f1-0':'Grant +1 move and '+pct(rate)+' guard against the next incoming attack.',
  'n2-1':'Guard allies within two tiles of chosen ground by '+pct(rate)+'.',
@@ -229,22 +285,25 @@ function activeEffectDescription(u,id,description){const pot=gradePotency(u),pct
  'n10-0':'Grant damage and guard '+pct(.12*pot)+'–45% based on missing HP.',
  'f10-0':'Grant damage proportional to missing HP (up to 55%, before cap potency '+pct(pot)+').'
  };return values[id]||(['n2-0','f2-0','n7-0','n7-1','n7-2'].includes(id)&&pot>1?description+' +'+pct(pot-1)+' active strike budget.':description);}
-function activeDescription(u){const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[];for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5);out.push(label+" · "+cost+" MP"+(reach?" · range "+reach:"")+" · "+activeEffectDescription(u,(u.flipped229?'f':'n')+u.shape+'-'+i/5,description));}return out.join("  /  ");}
+function activeDescription(u){return abilityDefinitions(u).map(({label,reach,cost,description})=>label+' · '+cost+' MP'+(reach?' · range '+reach:'')+' · '+description).join('  /  ');}
 function mana(u){const maxMP=3+clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3);return {mp:Number.isInteger(u.active233?.mp)?clamp(u.active233.mp,0,maxMP):maxMP,maxMP};}
 function activeState(u){return u.active233||(u.active233={...mana(u),pentUsed:false});}
-function activeOptions(m,u){if(!u||u.hp<=0)return [];const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[],mp=mana(u);
- for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5),id=(u.flipped229?'f':'n')+u.shape+'-'+i/5,ready=!u.spent&&mp.mp>=cost&&!(id==='n5-0'&&u.active233?.pentUsed);
- let targets=ready?(targetType==='self'?[u.tile]:targetType==='ground'?Array.from({length:N*N},(_,t)=>t).filter(t=>distance(u.tile,t)<=reach&&!m.walls?.includes(t)&&sight(m,u.tile,t)&&live(m).some(v=>v.side===u.side&&distance(v.tile,t)<=2&&(id!=='f7-0'||v.hp<1))):live(m).filter(v=>(targetType==='ally'?v.side===u.side:v.side!==u.side)&&distance(u.tile,v.tile)<=reach&&sight(m,u.tile,v.tile)&&(id!=='n6-0'||v.hp<1)&&(id!=='n1-0'&&id!=='f1-0'||v.id!==u.id)).map(v=>v.tile)):[];
- if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description:activeEffectDescription(u,id,description),cost,...mp,targets,targetType,ready});}return out;}
+function activeOptions(m,u){if(!u||u.hp<=0)return [];const out=[],mp=mana(u);
+ for(const def of abilityDefinitions(u)){const {id,label,targetType,reach,cost,description}=def,ready=!u.spent&&mp.mp>=cost&&!(id==='n5-0'&&u.active233?.pentUsed);
+ const injuredOnly=id==='f7-0'||id==='n6-adv';
+ let targets=ready?(targetType==='self'?[u.tile]:targetType==='ground'?Array.from({length:N*N},(_,t)=>t).filter(t=>distance(u.tile,t)<=reach&&!m.walls?.includes(t)&&sight(m,u.tile,t)&&live(m).some(v=>v.side===u.side&&distance(v.tile,t)<=2&&(!injuredOnly||v.hp<1))):live(m).filter(v=>(targetType==='ally'?v.side===u.side:v.side!==u.side)&&distance(u.tile,v.tile)<=reach&&sight(m,u.tile,v.tile)&&(id!=='n6-0'||v.hp<1)&&(id!=='n1-0'&&id!=='f1-0'||v.id!==u.id)).map(v=>v.tile)):[];
+ if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description,cost,reach,...mp,targets,targetType,ready,...(def.learned?{advanced:true}:{} )});}return out;}
 function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===id&&v.targets.includes(tile));if(!opt)return null;
  const target=live(m).find(v=>v.tile===tile),sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===u.id),b=sim.units.find(v=>v.id===target?.id),state=activeState(a);state.mp-=opt.cost;
  if(id==='n5-0')state.pentUsed=true;
  if(opt.targetType==='enemy'){
-  if(id.startsWith('n7-'))state.spellColor=['Red','Yellow','Blue'][Number(id.at(-1))];
-  const p=forecast(sim,a,b,null,{range:id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?3:1,double:id==='n5-0'||id==='n9-0',doublePotency:gradePotency(a),scale:id==='f4-0'?1+.35*a.hp*gradePotency(a):id==='f6-0'?1+.20*gradePotency(a):id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?gradePotency(a):1});
+  if(['n7-0','n7-1','n7-2'].includes(id))state.spellColor=['Red','Yellow','Blue'][Number(id.at(-1))];
+  const adv=id.endsWith('-adv'),ap=alternatePotency(a),bonus={'n5-adv':.35,'n9-adv':.18,'n10-adv':.50*(1-a.hp),'f2-adv':.40,'f4-adv':.25*a.hp,'f6-adv':.10,'f8-adv':.15,'f10-adv':.55*(1-a.hp)}[id]||0;
+  const config=adv?{range:opt.reach,scale:1+bonus*ap,extraStrike:id==='n7-adv'?.50*ap:0,extraDrain:id==='f6-adv'?.25*ap:0,accuracy:id==='n9-adv'?10*ap:0}:{range:opt.reach,double:id==='n5-0'||id==='n9-0',doublePotency:gradePotency(a),scale:id==='f4-0'?1+.35*a.hp*gradePotency(a):id==='f6-0'?1+.20*gradePotency(a):id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?gradePotency(a):1};
+  const p=forecast(sim,a,b,null,config);
   if(p){p.activeId=id;p.activeLabel=opt.label;}return p;
  }
- const events=bleedBeforeAction(sim,a),affected=new Set([a.id]),notes=[],pot=gradePotency(a),rate=Math.min(.45,(.22+stats(a).ability*.01)*pot);
+ const events=bleedBeforeAction(sim,a),affected=new Set([a.id]),notes=[],pot=id.endsWith('-adv')?alternatePotency(a):gradePotency(a),rate=Math.min(.45,(.22+stats(a).ability*.01)*pot);
  const add=(v,key,value)=>{const x=activeState(v);if(key==='boostMove')x[key]=Math.max(x[key]||0,value);else x[key]=Math.max(x[key]||0,value);affected.add(v.id);notes.push({buff:key,rate:value,actor:a.id,target:v.id});};
  const healOne=(v,pct)=>{const before=v.hp,h=Math.min(1-v.hp,pct*pot*(F()?.healScale(v)??1));v.hp+=h;affected.add(v.id);notes.push({heal:Math.round(h*stats(v).hp),actor:a.id,target:v.id});if(h>0)events.push({kind:'heal',actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage:0,heal:Math.round(h*stats(v).hp),missed:false,hitChance:100});};
  const area=()=>live(sim).filter(v=>v.side===a.side&&distance(v.tile,tile)<=2&&sight(sim,tile,v.tile));
@@ -259,10 +318,20 @@ function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===
  case 'f8-0':add(a,'guard',Math.min(.55,.35*pot));break;
  case 'n10-0':add(b,'inspire',Math.min(.45,Math.max(.12,(1-a.hp)*.45)*pot));add(b,'guard',Math.min(.45,Math.max(.12,(1-a.hp)*.45)*pot));break;
  case 'f10-0':add(b,'inspire',Math.min(.55,Math.max(.12,(1-a.hp)*.55)*pot));break;
+ case 'n1-adv':add(b,'inspire',.32*pot);break;
+ case 'n2-adv':area().sort((x,y)=>x.hp-y.hp||x.id-y.id).slice(0,2).forEach(v=>{healOne(v,.12);add(v,'guard',.18*pot);});break;
+ case 'n3-adv':add(b,'inspire',.32*pot);add(b,'guard',.18*pot);break;
+ case 'n4-adv':add(b,'guard',.35*pot);add(a,'guard',.25*pot);break;
+ case 'n6-adv':area().filter(v=>v.hp<1).sort((x,y)=>x.hp-y.hp||x.id-y.id).slice(0,2).forEach(v=>healOne(v,.24));break;
+ case 'n8-adv':case 'f9-adv':area().forEach(v=>add(v,'guard',.24*pot));break;
+ case 'f1-adv':add(b,'guard',.36*pot);add(a,'guard',.18*pot);break;
+ case 'f3-adv':healOne(b,.20);add(b,'guard',.20*pot);break;
+ case 'f5-adv':add(b,'guard',.24*pot);add(b,'inspire',.22*pot);break;
+ case 'f7-adv':healOne(b,.32);add(b,'guard',.18*pot);break;
  }}
  const old=new Map(m.units.map(v=>[v.id,v]));return {attacker:a.id,target:b?.id||a.id,activeId:id,activeLabel:opt.label,seq:m.seq,a:[a.id],b:[],result:[sim.units.filter(v=>affected.has(v.id)).map(v=>resultRow(v,old.get(v.id).hp)),[]],events,notes,frames:[]};
 }
 function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
 
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency});
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
 })();
