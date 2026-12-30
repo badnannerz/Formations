@@ -60,7 +60,7 @@ function validV1(v,seed,sourceRank,area,scene){
 // single rocks: two actual chokepoints with offset breaches. All passable
 // terrain stays connected, and all markers remain reachable past enemy starts.
 const advanceExit=[0,1,5,6,7,13,14,20,21,27],advanceCaveExit=[0,1,5,6,7,13,14,20,21,27,28,34],advanceCache=[...sidePockets,7,13,35,41,0,6],advancePalette=[['tree','tree','rock'],['rock','wall','tree'],['rock','rock','wall'],['wall','rock','wall'],['water','water','rock'],['wall','wall','rock']];
-function distance(walls,avoid=[]){const w=new Set([...walls,...avoid]),d=new Map(player.filter(i=>!w.has(i)).map(i=>[i,0])),q=[...d.keys()];for(let k=0;k<q.length;k++)for(const v of near(q[k]))if(!w.has(v)&&!d.has(v)){d.set(v,d.get(q[k])+1);q.push(v);}return d;}
+function distance(walls,avoid=[],starts=player){const w=new Set([...walls,...avoid]),d=new Map(starts.filter(i=>!w.has(i)).map(i=>[i,0])),q=[...d.keys()];for(let k=0;k<q.length;k++)for(const v of near(q[k]))if(!w.has(v)&&!d.has(v)){d.set(v,d.get(q[k])+1);q.push(v);}return d;}
 function advancedLayout(walls){if(walls.length<8||walls.length>12||!M.connected(walls))return false;const d=distance(walls,enemy);return advanceExit.some(i=>(d.get(i)||0)>=7)&&cavePockets.filter(i=>d.has(i)).length>=2&&advanceCache.filter(i=>d.has(i)).length>=3;}
 function makeAdvanced(seed,sourceRank,area,scene){
  const old=makeV1(seed,sourceRank,area,scene),s=mix(seed,sourceRank*331+area*43+(scene==='cave'?1009:0)+244),cave=scene==='cave',tiles=old.tiles.slice();
@@ -100,8 +100,53 @@ function validAdvanced(v,seed,sourceRank,area,scene){
  if(seed!==undefined&&sourceRank!==undefined&&area!==undefined&&scene!==undefined){try{return JSON.stringify(v)===JSON.stringify(make(seed,sourceRank,area,scene,true));}catch{return false;}}
  return true;
 }
-function make(seed,sourceRank,area,scene='main',advanced=false){return advanced?makeAdvanced(seed,rankOf(sourceRank),area,scene):makeV1(seed,sourceRank,area,scene);}
-function valid(v,seed,sourceRank,area,scene){return v?.version===2?validAdvanced(v,seed,sourceRank,area,scene):validV1(v,seed,sourceRank,area,scene);}
+function make(seed,sourceRank,area,scene='main',advanced=false,branch=false){if(branch)return makeBranch(seed,rankOf(sourceRank),area,scene);return advanced?makeAdvanced(seed,rankOf(sourceRank),area,scene):makeV1(seed,sourceRank,area,scene);}
+function valid(v,seed,sourceRank,area,scene){return v?.version===3?validBranch(v,seed,sourceRank,area,scene):v?.version===2?validAdvanced(v,seed,sourceRank,area,scene):validV1(v,seed,sourceRank,area,scene);}
 
-window.FormationsBountyJourneyMaps243=Object.freeze({make,valid,reachable});
+// Branch eligibility is independent of scene generation, including on reload.
+function hasFork(seed,sourceRank,area){sourceRank=rankOf(sourceRank);if(!int(seed,0xffffffff)||!int(sourceRank,4)||!int(area,2))return false;const s=mix(seed,sourceRank*331+249),picked=[0,1,2].filter(a=>mix(s,a+360)%100<40).sort((a,b)=>mix(s,a+361)-mix(s,b+361)||a-b).slice(0,2);return picked.includes(area);}
+function forkCandidates(base){const d=distance(base.walls,enemy);return advanceExit.filter(i=>i!==base.exitTile&&i!==base.caveTile&&(d.get(i)||0)>=5&&Math.abs(i%7-base.exitTile%7)+Math.abs(Math.floor(i/7)-Math.floor(base.exitTile/7))>=3);}
+function makeBranch(seed,sourceRank,area,scene){
+ if(!int(seed,0xffffffff)||!int(sourceRank,4)||!int(area,3)||!['main','cave','side'].includes(scene)||scene==='cave'&&area>1||scene==='side'&&!hasFork(seed,sourceRank,area))throw Error('Invalid branched Journey inputs');
+ const s=mix(seed,sourceRank*331+area*43+249);
+ if(scene!=='side'){
+  // Find a deterministic winding map with a genuine second tunnel far enough
+  // from the first. Eligibility remains fixed even if a layout needs retry.
+  for(let n=0;n<32;n++){
+   const base=makeAdvanced(n?mix(seed,n+249):seed,sourceRank,area,scene),fork=scene==='main'&&hasFork(seed,sourceRank,area),candidates=fork?forkCandidates(base):[];
+   if(fork&&!candidates.length)continue;
+   const forkTile=fork?ordered(candidates,s,919)[0]:null,cacheTiles=base.cacheTiles.filter(i=>i!==forkTile);
+   return {...base,version:3,forkTile,cacheTiles};
+  }
+  throw Error('No reachable fork layout');
+ }
+ // Side tunnels are independent winding chambers. The chest is an actual
+ // cul-de-sac (one traversable neighbor), not a decorative impassable tile.
+ for(let n=0;n<32;n++){
+  const base=makeAdvanced(mix(s,n+810),sourceRank,area%2,'cave');
+  for(const chest of ordered([0,6],s,n+611))for(const blockedNeighbor of ordered(near(chest),s,n+612)){
+   const other=near(chest).find(i=>i!==blockedNeighbor),walls=[...new Set([...base.walls,blockedNeighbor])].filter(i=>i!==chest&&i!==other);
+   if(walls.length>12){const remove=ordered(walls.filter(i=>i!==blockedNeighbor),s,n+613)[0];walls.splice(walls.indexOf(remove),1);}
+   walls.sort((a,b)=>a-b);
+   if(!advancedLayout(walls)||protectedTiles.has(blockedNeighbor))continue;
+   const d=distance(walls),exitTile=ordered([42,48],s,n+614).find(i=>d.has(i)&&(distance(walls,[],[i]).get(chest)||0)>=8);if(exitTile===undefined||(d.get(chest)||0)<8)continue;
+   const tiles=base.tiles.map((t,i)=>walls.includes(i)?mix(s,i+815)%3===0?'wall':'rock':blocked.has(t)?'paving':t);
+   return {version:3,sourceRank,area,scene,rank:2,theme:'cave',tiles,walls,cacheTiles:[chest],exitTile,caveTile:null,hiddenExit:false,forkTile:null};
+  }
+ }
+ throw Error('No connected side treasure chamber');
+}
+function validBranch(v,seed,sourceRank,area,scene){
+ if(!v||v.version!==3||!int(v.sourceRank,4)||!int(v.area,3)||!['main','cave','side'].includes(v.scene))return false;
+ if(v.scene!=='side'){
+  const {forkTile,...base}=v;if(!validAdvanced({...base,version:2}))return false;
+  if(forkTile!==null&&(v.scene!=='main'||v.area>2||!forkCandidates(v).includes(forkTile)||v.cacheTiles.includes(forkTile)))return false;
+ }else{
+  if(v.area>2||v.rank!==2||v.theme!=='cave'||v.caveTile!==null||v.hiddenExit!==false||v.forkTile!==null||!Array.isArray(v.tiles)||v.tiles.length!==MAX||v.tiles.some(t=>!passable.has(t)&&!['rock','wall'].includes(t))||!Array.isArray(v.walls)||new Set(v.walls).size!==v.walls.length||v.walls.some(i=>!int(i,MAX-1)||protectedTiles.has(i))||!advancedLayout(v.walls)||v.tiles.some((t,i)=>blocked.has(t)!==v.walls.includes(i)))return false;
+  const d=distance(v.walls);if(![42,48].includes(v.exitTile)||!d.has(v.exitTile)||!Array.isArray(v.cacheTiles)||v.cacheTiles.length!==1||![0,6].includes(v.cacheTiles[0])||(d.get(v.cacheTiles[0])||0)<8||(distance(v.walls,[],[v.exitTile]).get(v.cacheTiles[0])||0)<8||near(v.cacheTiles[0]).filter(i=>!v.walls.includes(i)).length!==1)return false;
+ }
+ if(seed!==undefined&&sourceRank!==undefined&&area!==undefined&&scene!==undefined){try{return JSON.stringify(v)===JSON.stringify(make(seed,sourceRank,area,scene,true,true));}catch{return false;}}return true;
+}
+
+window.FormationsBountyJourneyMaps243=Object.freeze({make,valid,reachable,hasFork});
 })();
