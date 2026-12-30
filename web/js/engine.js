@@ -1743,10 +1743,10 @@ function f220AbilityCorner(u){return u?.bountyAbility220||p241Corner(u);}
 function f220NativeAbility(u){return u?.bountyAbility220?!p245Flip(u)&&u.bountyAbility220!==10:p245Native(u);}
 // GO 3: an opening uniform 3s roster retains its identity; only living original members contribute.
 // Identity check also prevents copied native-power proxies (Casal/architects) from inheriting resonance.
-const HF_GO3_PER_ALLY=.15;
+const HF_GO3_PER_ALLY=.10;
 function hfFullEligible(team,limit){return !P238_SPEED&&[3,5].includes(limit)&&team?.length===limit&&team.every(u=>!u.speedMode&&!p245Flip(u)&&!u.token);}
 function hfGo3Eligible(team,limit){return hfFullEligible(team,limit)&&team.every(u=>u.sh===team[0].sh);}
-function hfGo3Scale(u){const team=u?.f148Team;if(P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||u.h<=0||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO3_PER_ALLY*.6:HF_GO3_PER_ALLY)*Math.min(team.length===5?4:2,team.filter(x=>x!==u&&x.hfGo3Uniform&&x.h>0).length);}
+function hfGo3Scale(u){const team=u?.f148Team;if(P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||u.h<=0||!team?.includes(u))return 1;return 1+(team.length===5?HF_GO3_PER_ALLY*.5:HF_GO3_PER_ALLY)*Math.min(team.length===5?4:2,team.filter(x=>x!==u&&x.hfGo3Uniform&&x.h>0).length);}
 // GO 4: alternate A-B-A in a full, unflipped 3s battle. Keep original followers by identity.
 const HF_GO4_PER_FOLLOWER=.30;
 function hfGo4Eligible(team,limit){return hfFullEligible(team,limit)&&p195Type(team)==='A';}

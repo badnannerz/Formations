@@ -18,7 +18,7 @@ const entries=[
 ['Axis',2,1,'Exchange shapes of two normal owned recruits; retain their colors.','M48 10V86M13 29H35V66H13ZM72 24L87 66H57ZM21 14H74L66 8M74 14L66 20M74 82H21L29 76M21 82L29 88'],
 ['Chord',2,1,'Exchange colors of two normal owned recruits; retain their shapes.','M48 12A36 36 0 1 0 48 84A36 36 0 1 0 48 12M21 24L75 72M21 19A5 5 0 1 0 21 29A5 5 0 1 0 21 19M75 67A5 5 0 1 0 75 77A5 5 0 1 0 75 67'],
 ['Homothety',3,2,'Make a normal owned recruit match the shape of another owned recruit.','M48 10L86 48 48 86 10 48ZM48 29L67 48 48 67 29 48ZM10 48H29M67 48H86M48 10V29M48 67V86'],
-['Tessellation',0,1,'Passive: Fill every battle slot with the same shape (for example, all Squares). That army starts with 40% Resonance instead of 30% in 3s, or 48% instead of 36% in 5s and keeps at least 20% while any original recruit survives. Does not apply to Arcane formations.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
+['Tessellation',0,1,'Passive: Fill every battle slot with the same shape (for example, all Squares). That army starts with 40% Resonance in 3s or 48% in 5s, instead of 20% and keeps at least 20% while any original recruit survives. Does not apply to Arcane formations.','M13 20H83L48 80ZM13 20L30.5 50 48 20 65.5 50 83 20M30.5 50H65.5M30.5 50L48 80 65.5 50'],
 ['Symmetry',2,1,'A mirrored full formation takes 15% less damage during each recruit’s first incoming attack.','M48 9V87M14 70L30 24 41 70ZM82 70L66 24 55 70ZM14 70L30 58 41 70M82 70L66 58 55 70'],
 ['Centroid',3,2,'If the full formation is deployed, other recruits gain 8% attack and health from its center.','M48 11L84 77H12ZM48 11V55M12 77L48 55 84 77M48 48A7 7 0 1 0 48 62A7 7 0 1 0 48 48'],
 ['Perimeter',2,1,'Both outer recruits gain 15% attack and 10% first incoming attack protection.','M17 15H79V81H17ZM17 34V15H36M60 15H79V34M79 62V81H60M36 81H17V62M35 48H61'],
@@ -253,7 +253,7 @@ const arcRate07=p261Rate,ARC_RECIPE_STRENGTH=1.15;
 p261Rate=function(g){const r=arcRate07(g);return r&&g?.anchor&&!P238_SPEED&&!g.anchor.speedMode&&battle?.arcSides?.has(g.anchor.battleSide)?r*ARC_RECIPE_STRENGTH:r;};
 // Only native living formation links are enhanced. Do not create new donors.
 const baseResonance=hfGo3Scale,baseAmplification=hfGo4Scale,baseShareRate=hfShareRate;
-hfGo3Scale=function(u){const base=baseResonance(u);if(!mod(u).resonance||P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||!(u.h>0)||!u.f148Team?.includes(u))return base;return 1+Math.max(.20,(base-1)*4/3);};
+hfGo3Scale=function(u){const base=baseResonance(u);if(!mod(u).resonance||P238_SPEED||!u?.hfGo3Uniform||u.speedMode||p245Flip(u)||!(u.h>0)||!u.f148Team?.includes(u))return base;return 1+Math.max(.20,(u.f148Team.length===5?.12:.20)*Math.min(u.f148Team.length-1,u.f148Team.filter(x=>x!==u&&x.hfGo3Uniform&&x.h>0).length));};
 hfGo4Scale=function(u){const base=baseAmplification(u);return 1+(base-1)*(1+(mod(u).amplification||0));};
 hfShareRate=function(u){const base=baseShareRate(u);return u?.hfLadderDonors?.length?base*(1+(mod(u).ladderBoost||0)):base;};
 const share=u=>mod(u).share;

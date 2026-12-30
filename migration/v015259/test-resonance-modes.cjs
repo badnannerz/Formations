@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),{ctx}=require('../v01534/native-harness.cjs');
+const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
+ const make=(n,exp=false,flipped=false)=>Array.from({length:n},(_,i)=>({...f171Unit(3,i%2?1:0,1,1),id:100+i,arcaneDisabled110:true,h:100,max:100,order:i*100,...(exp?{expeditionParty:true,expeditionPartySize:n}:{}),...(flipped?{alt199:true}:{})}));
+ const check=(n,exp=false,flipped=false,tess=false)=>{const b=make(n,exp,flipped);const c=f77Combos(b,false,true);hfAssignFormation(b,n,hfLadderOpening(b,n,hfGo4Opening(b,n,c)));const run=()=>[hfGo3Scale(b[0]),...b.slice(1).map(u=>{u.h=0;return hfGo3Scale(b[0]);})];return tess?FormationsArchitectCombat.fight({settings:{architects06:true,shapes:n},round:1,p:[{tier:6,board:b,architect06:{chosen:'tessellation'}}]},run):run();};
+ return {arena3:check(3),arena5:check(5),flip3:check(3,false,true),flip5:check(5,false,true),exp3:check(3,true),exp5:check(5,true),expFlip3:check(3,true,true),expFlip5:check(5,true,true),tess3:check(3,false,false,true),tess5:check(5,false,false,true)};
+ })())`,ctx));
+for(const [k,v] of Object.entries(result)){const expected=k==='tess3'?[1.4,1.2,1.2]:k==='tess5'?[1.48,1.36,1.24,1.2,1.2]:k.endsWith('3')?[1.2,1.1,1]:[1.2,1.15,1.1,1.05,1];assert.equal(v.length,expected.length,k);v.forEach((x,i)=>assert(Math.abs(x-expected[i])<1e-8,JSON.stringify({k,v,expected})));}console.log('PASS Arena/All-Flipped/Expedition 3s/5s 20% and exact death scaling, unchanged Tessellation 40/48 and floor20',result);
