@@ -27,12 +27,12 @@ jobs:
           from pathlib import Path
           root=Path('web')
           sw=(root/'sw.js').read_text()
-          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='942c71009577c5edc5fe17ce9674bb4edbeca1b08b6f83f6337474290f58695b'
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='8769da58acb918c0e02815ad4b35ca4277d5a04a4992d8443f3c369cfbe199bd'
           assert 'Formations v0.15.238</title>' in (root/'index.html').read_text()
           assert 'formations-offline-v0.15.238' in sw
           hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
           actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
-          assert len(hashes)==178 and hashes==actual
+          assert len(hashes)==241 and hashes==actual
           out=Path('release-output')
           out.mkdir()
           target=out/'Formations-v0.15.238-Flipped-Arena.zip'
