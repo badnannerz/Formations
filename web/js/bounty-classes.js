@@ -31,23 +31,84 @@ const bounded=(u)=>({...u,hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed});
 const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green']});
 function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
 function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
-function punch(m,a,b,seq,counter,helpers){const S=stats(a),D=stats(b),w=weapon[a.color]||{},s=1+S.ability*.035,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},buffB=b.buff222||{};
- const inspire=Math.min(.25,.13*surrounding(m,a,3,2)+.07*surrounding(m,a,5)),guard=Math.min(.32,.12*surrounding(m,b,2,2)+.10*surrounding(m,b,8)+.05*surrounding(m,b,4));
+// A geometric line confers a bounded bonus, never additional combatants or actions.
+function formation(m,u){
+ const empty={kind:'Solo',commander:null,members:[],rate:0,attack:0,defense:0};
+ if(!u||u.hp<=0)return empty;
+ const same=live(m).filter(v=>v.side===u.side),byTile=new Map(same.map(v=>[v.tile,v])),candidates=[];
+ const dirs=[[1,0],[0,1],[1,1],[1,-1]],x=u.tile%N,y=Math.floor(u.tile/N);
+ for(let order=0;order<dirs.length;order++){
+  const [dx,dy]=dirs[order];for(let start=-2;start<=0;start++){
+   const members=[];for(let j=start;j<start+3;j++){
+    const xx=x+j*dx,yy=y+j*dy;if(xx<0||yy<0||xx>=N||yy>=N)break;
+    const v=byTile.get(yy*N+xx);if(!v)break;members.push(v);
+   }
+   if(members.length!==3)continue;
+   const [a,b,c]=members.map(v=>v.shape),up=b-a===c-b&&a<b,down=b-a===c-b&&a>b,sameShape=a===b&&b===c,alt=a===c&&b!==a;
+   const kind=up?'Ascending ladder':down?'Descending ladder':sameShape?'Same shape':alt?'Alternating shapes':'Linked line';
+   const special=up||down||sameShape||alt,commander=up||down?members[2]:members[1],rate=special?.10:.06,lead=u.id===commander.id;
+   candidates.push({kind,commander:commander.id,members:members.map(v=>v.id),rate,attack:rate+(lead?.04:0),defense:(special?.06:.04)+(lead?.02:0),order,start});
+  }
+ }
+ candidates.sort((a,b)=>b.rate-a.rate||a.order-b.order||a.start-b.start);if(!candidates.length)return empty;
+ const {order,start,...out}=candidates[0];return out;
+}
+function buffInfo(m,u){const f=formation(m,u),b=u?.buff222||{},passiveGuard=Math.min(.32,.12*surrounding(m,u,2,2)+.10*surrounding(m,u,8)+.05*surrounding(m,u,4)),guardBuff=b.kind==='guard'?num(b.rate,.30):0;return {
+ inspire:Math.min(.25,.13*surrounding(m,u,3,2)+.07*surrounding(m,u,5))+(b.kind==='inspire'?num(b.rate,.35):0),
+ guard:1-(1-passiveGuard)*(1-guardBuff),passiveGuard,guardBuff,
+ defending:!!u.defending,formation:f,weapon:weaponMatchup(u.color)
+ };}
+// Each color has its own bounded attack profile. The original per-action damage
+// budget is retained: Yellow splits the post-mitigation total; Blue trades a
+// little direct damage for adjacent splash. Secondaries borrow modest aspects.
+const attackProfiles=Object.freeze({Red:{burst:1.10,hits:[1],splash:0},Yellow:{burst:1,hits:[.5,.5],splash:0},Blue:{burst:.88,hits:[1],splash:.32},Orange:{burst:1.04,hits:[.68,.32],splash:0},Green:{burst:.93,hits:[.62,.38],splash:.17},Purple:{burst:1.02,hits:[1],splash:.20}});
+const neutralProfile=Object.freeze({burst:1,hits:[1],splash:0});
+function punch(m,a,b,seq,counter,events){
+ const S=stats(a),w=weapon[a.color]||{},style=attackProfiles[a.color]||neutralProfile,s=1+S.ability*.035,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},f=formation(m,a),inspire=buffInfo(m,a).inspire;
  const first=!a.firstUsed?1+.22*strength(a,1)*s+.07*surrounding(m,a,1):1,ret=counter?1+.17*strength(a,5)*s:1;
  const pierce=(w.pierce||0)+1.6*strength(a,7)*s+.55*surrounding(m,a,7),critChance=clamp(S.crit+(w.crit||0)+4*surrounding(m,a,9),0,65);
- const crit=hash(m.seed,seq)<critChance/100,evade=!b.guardUsed&&strength(b,10)>0&&hash(m.seed,seq+701)<strength(b,10);
- let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(a.color,b.color)*first*ret*(1+inspire+(buffA.kind==='inspire'?num(buffA.rate,.35):0))-Math.max(0,D.defense-pierce));
- raw*=1-guard;raw*=1-Math.min(.25,.08*strength(b,8)*(1+D.ability*.035));if(b.defending)raw*=.65;if(buffB.kind==='guard')raw*=1-num(buffB.rate,.30);if(crit)raw*=1.65;
- if(strength(b,9)&&hash(m.seed,seq+719)<.10*strength(b,9))raw*=.5;
- const loss=evade?0:Math.min(b.hp,Math.max(1,Math.round(raw))/D.hp);b.hp=clamp(b.hp-loss,0,1);if(strength(b,10)&&!b.guardUsed)b.guardUsed=true;
- a.firstUsed=true;if(buffA.kind==='inspire')delete a.buff222;if(buffB.kind==='guard')delete b.buff222;
- const drain=(w.drain||0)+.05*surrounding(m,a,6);if(drain&&loss>0)a.hp=clamp(a.hp+Math.min(.15,loss*D.hp*drain/S.hp),0,1);
- return {damage:Math.round(loss*D.hp),critical:crit,blocked:evade,counter,distance:distanceAB,weaponEdge:weaponEdge(a.color,b.color)};
+ const crit=hash(m.seed,seq)<critChance/100;
+ function damageFor(v){const D=stats(v),buffB=v.buff222||{},info=buffInfo(m,v);
+  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(a.color,v.color)*first*ret*(1+inspire+f.attack)*style.burst-Math.max(0,D.defense-pierce));
+  raw*=1-info.guard;raw*=1-info.formation.defense;raw*=1-Math.min(.25,.08*strength(v,8)*(1+D.ability*.035));if(v.defending)raw*=.65;if(crit)raw*=1.65;
+  if(strength(v,9)&&hash(m.seed,seq+719+v.id)<.10*strength(v,9))raw*=.5;
+  return raw;
+ }
+ const direct=Math.max(1,Math.round(damageFor(b))),directBudget=style.hits.map((part,i)=>i===style.hits.length-1?direct-style.hits.slice(0,i).reduce((n,q)=>n+Math.floor(direct*q),0):Math.floor(direct*part));
+ // Snapshot the targets before the direct hit so a defeated primary does not
+ // cancel the already launched splash. Only enemies orthogonally adjacent to
+ // that primary are eligible, never allies, and walls block splash.
+ const splash=style.splash?live(m).filter(v=>v.side===b.side&&v.id!==b.id&&distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[];
+ const splashBudget=splash.map(v=>[v,Math.max(1,Math.round(damageFor(v)*style.splash))]);
+ let total=0,splashDamage=0,blocked=false,actualHits=0,drained=0;
+ function hit(v,budget,kind,index){if(v.hp<=0)return 0;const D=stats(v),before=v.hp,guard=(budget>0&&!v.guardUsed&&strength(v,10)>0&&hash(m.seed,seq+701+index+v.id)<strength(v,10));
+  if(strength(v,10)&&!v.guardUsed&&budget>0)v.guardUsed=true;
+  const loss=guard?0:Math.min(v.hp,Math.max(0,budget)/D.hp);v.hp=clamp(v.hp-loss,0,1);
+  const drain=(w.drain||0)+.05*surrounding(m,a,6),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp):0;
+  if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
+  const damage=Math.round(loss*D.hp);events.push({kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:guard,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(a.color,v.color)});
+  if(kind==='hit'){actualHits++;blocked||=guard;}return damage;
+ }
+ for(let i=0;i<directBudget.length;i++){if(b.hp<=0)break;total+=hit(b,directBudget[i],'hit',i);}
+ for(let i=0;i<splashBudget.length;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',i+10);if(v.buff222?.kind==='guard')delete v.buff222;}
+ a.firstUsed=true;if(buffA.kind==='inspire')delete a.buff222;if(b.buff222?.kind==='guard')delete b.buff222;
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,critical:crit,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(a.color,b.color)};
 }
-const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[ {id:a.id,side:a.side,before:beforeA,hp:a.hp,armor:0,firstUsed:a.firstUsed,guardUsed:a.guardUsed,buff222:a.buff222||null} ],[ {id:b.id,side:b.side,before:beforeB,hp:b.hp,armor:0,firstUsed:b.firstUsed,guardUsed:b.guardUsed,buff222:b.buff222||null} ]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes});
-function forecast(m,attacker,target,helpers){if(!attacker||!target||attacker.side===target.side||attacker.hp<=0||target.hp<=0||attacker.spent||distance(attacker.tile,target.tile)>range(attacker)||!sight(m,attacker.tile,target.tile))return null;const a=bounded(attacker),b=bounded(target),n=(m.seq||0)*37+31,notes=[punch(m,a,b,n,false,helpers)];if(b.hp>0&&distance(a.tile,b.tile)<=range(b)&&sight(m,b.tile,a.tile))notes.push(punch(m,b,a,n+1,true,helpers));return pack(m,a,b,attacker.hp,target.hp,notes);}
+const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null});
+const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
+function forecast(m,attacker,target,helpers){
+ if(!attacker||!target||attacker.side===target.side||attacker.hp<=0||target.hp<=0||attacker.spent||distance(attacker.tile,target.tile)>range(attacker)||!sight(m,attacker.tile,target.tile))return null;
+ const sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===attacker.id),b=sim.units.find(v=>v.id===target.id),n=(m.seq||0)*37+31,events=[];
+ if(!a||!b)return null;
+ const forms=[formation(sim,a),formation(sim,b)],notes=[punch(sim,a,b,n,false,events)];
+ if(b.hp>0&&distance(a.tile,b.tile)<=range(b)&&sight(sim,b.tile,a.tile))notes.push(punch(sim,b,a,n+1,true,events));
+ const packet=pack(m,a,b,attacker.hp,target.hp,notes);packet.events=events;packet.formation=forms;
+ const old=new Map(m.units.map(v=>[v.id,v]));const affected=new Set(events.map(e=>e.target));
+ for(const v of sim.units){if(v.id===a.id||v.id===b.id||!affected.has(v.id))continue;packet.result[v.side===a.side?0:1].push(resultRow(v,old.get(v.id).hp));}
+ return packet;
+}
 function heal(m,healer,target,helpers){if(!healer||!target||healer.side!==target.side||healer.id===target.id||healer.hp<=0||target.hp<=0||target.hp>=1||healer.spent||distance(healer.tile,target.tile)>2||!sight(m,healer.tile,target.tile))return null;const s=strength(healer,6);if(!s)return null;const a=bounded(healer),b=bounded(target),healHP=Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s));b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);return pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');}
 function supportLabel(u){return strength(u,6)>0?'Heal / Guard':[2,4,6,8,10].includes(u.shape)?'Guard':'Inspire';}
 function support(m,actor,target,helpers){if(!actor||!target||actor.side!==target.side||actor.id===target.id||actor.hp<=0||target.hp<=0||actor.spent||distance(actor.tile,target.tile)>2||!sight(m,actor.tile,target.tile))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),defensive=[2,4,6,8,10].includes(a.shape),kind=defensive?'guard':'inspire',rate=Math.min(.30,(defensive?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0));if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;b.buff222={kind,rate};return pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate}],'Support');}
-window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight});
+window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,buffInfo,attackProfiles});
 })();
