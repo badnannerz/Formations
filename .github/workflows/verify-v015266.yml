@@ -24,13 +24,13 @@ jobs:
           node migration/v015207/test-arena-costs.cjs web
           node migration/v015169/test-platinum-merge.cjs web
           node migration/v015212/test-random-flipped.cjs web
-          node migration/v015213/test-bleed-native.cjs web
+          node migration/v015266/test-bleed-native.cjs web
           node migration/v015199/test-flipped-native.cjs web
           node migration/v015200/test-expose-native.cjs web
           node migration/v015201/test-expedition-alternates.cjs web
           node migration/v015202/test-mirror-native.cjs web
-          node migration/v015211/test-credit-receipt.cjs web
-          node migration/v015203/test-credit-rate.cjs web
+          node migration/v015266/test-credit-receipt.cjs web
+          node migration/v015266/test-credit-rate.cjs web
           node migration/v015198/test-last-light.cjs web
           node migration/v015197/test-menagerie.cjs web
           node migration/v015196/test-moon-penetration.cjs web
