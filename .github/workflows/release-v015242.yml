@@ -195,7 +195,7 @@ jobs:
           node migration/v01579/test-patrol-density.cjs web
           node migration/v01579/test-crown-crest.cjs web
           node migration/v01580/test-enemy-recovery.cjs web
-          node migration/v01581/test-victory-pause.cjs web
+          node migration/v015242/test-victory-pause-current.cjs web
           node migration/v01583/test-five-payoff.cjs web
           node migration/v01584/test-local-ladders.cjs web
           node migration/v01585/test-arena-defaults.cjs web

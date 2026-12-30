@@ -79,7 +79,7 @@ jobs:
           node migration/v015217/test-fragments.cjs web
           node migration/v015103/test-elemental-potions.cjs web
           node migration/v015104/test-arcane-knowledge.cjs web
-          node migration/v01581/test-victory-pause.cjs web
+          node migration/v015242/test-victory-pause-current.cjs web
           node migration/v01583/test-five-payoff.cjs web
           node migration/v01584/test-local-ladders.cjs web
           node migration/v01585/test-arena-defaults.cjs web
@@ -268,7 +268,7 @@ jobs:
           node migration/v015126/test-merchant-sell-controller.cjs web
           node migration/v015123/test-stance-links-stomp.cjs web
           node migration/v015104/test-arcane-knowledge-browser.cjs web
-          node migration/v01581/test-victory-pause-browser.cjs web
+          node migration/v015242/test-victory-pause-current-browser.cjs web
           node migration/v01582/test-sunny-browser.cjs web
           node migration/v01584/test-local-ladders-browser.cjs web
           node migration/v01585/test-arena-defaults-browser.cjs web
