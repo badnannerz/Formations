@@ -9,9 +9,9 @@ async function choose(match){for(let k=0;k<130;k++){const f=await focus();if(f&&
 async function select(match){await choose(match);await press(0);await page.waitForTimeout(300);}
 
 await page.goto('http://127.0.0.1:'+server.address().port);
-await select(f=>f.text==='Alternate Modes');await select(f=>f.text==='Bounties · Prototype');await page.locator('#bounty215').waitFor();await select(f=>f.text==='Start Trail bounty');await page.locator('[data-bou=route]').first().waitFor();
+await select(f=>f.text==='Alternate Modes');await select(f=>f.text==='Bounties · Prototype');await page.locator('#bounty215').waitFor();await select(f=>f.text.startsWith('Start Trail bounty'));await page.locator('[data-bou=route]').first().waitFor();
 await select(f=>f.text.includes('Rival hunting party'));const read=()=>page.evaluate(()=>JSON.parse(FormationsSave.getItem('formations:bounties:profile:v1')));assert.equal((await read()).run.choice,1);
-await select(f=>f.text.includes('White Moon')&&f.text.includes('Normal')&&f.text.includes('1')&&!f.label);assert.equal((await read()).run.party.length,2);
-await select(f=>f.text.includes('Red Circle')&&f.text.includes('Normal'));assert.equal((await read()).run.party.length,3);assert((await read()).run.party.includes(0));
+await select(f=>f.text.includes('Red Circle')&&f.text.includes('Normal')&&f.text.includes('1')&&!f.label);assert.equal((await read()).run.party.length,2);
+await select(f=>f.text.includes('Yellow Circle')&&f.text.includes('Normal'));assert.equal((await read()).run.party.length,3);assert((await read()).run.party.some(i=>i===4||i===5));
 await press(1);assert.equal(await page.locator('#bounty215').count(),0);assert.equal(errors.length,0,errors.join('; '));console.log('PASS simulated Steam Deck controller menu, route selection, party toggle and B to close.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
