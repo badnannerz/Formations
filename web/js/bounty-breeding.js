@@ -15,8 +15,10 @@ function validRecruit(r){
  if(!int(r.generation235,1,maxGeneration)||!object(r.inherited235)||!object(r.growth222))return false;
  return Object.keys(r.inherited235).every(k=>has(caps,k))&&keys.every(k=>int(r.inherited235[k]??0,0,caps[k])&&int(r.growth222[k]??0,r.inherited235[k]??0,100));
 }
-function eligible(r){return object(r)&&int(r.id,0,maxId)&&r.xp===54&&r.trained===9&&int(r.shape,1,10)&&int(r.grade,1,3)&&colors.has(r.color)&&(!has(r,'flipped229')||typeof r.flipped229==='boolean')&&(!has(r,'rarity227')||int(r.rarity227,1,5))&&object(r.growth222)&&Object.entries(r.growth222).every(([k,v])=>has(caps,k)&&int(v,0,100))&&validRecruit(r);}
-function eligibleParents(p){return object(p)&&p.run===null&&(p.ticketCampaign227===true||p.economy218===1)&&Array.isArray(p.roster)&&p.roster.length>=4?p.roster.filter(eligible):[];}
+function donor(r){return object(r)&&!r.advanced274&&int(r.id,0,maxId)&&(window.FormationsBountyShapeShards274?.validProgression(r)??(int(r.xp,0,54)&&int(r.trained,0,9)))&&int(r.shape,1,10)&&int(r.grade,1,3)&&colors.has(r.color)&&(!has(r,'flipped229')||typeof r.flipped229==='boolean')&&(!has(r,'rarity227')||int(r.rarity227,1,5))&&object(r.growth222)&&Object.entries(r.growth222).every(([k,v])=>has(caps,k)&&int(v,0,100))&&validRecruit(r);}
+function eligible(r){return donor(r)&&r.xp>=54&&r.trained>=9;}
+function eligibleDonors(p){return object(p)&&p.run===null&&(p.ticketCampaign227===true||p.economy218===1)&&Array.isArray(p.roster)&&p.roster.length>=4?p.roster.filter(donor):[];}
+function eligibleParents(p){return eligibleDonors(p).filter(eligible);}
 // Separate merge paths. A shape merge chooses a new neighboring corner and
 // its stance donor; unlike wing merge it grants no automatic parental class.
 const neighbors=shape=>[shape===1?10:shape-1,shape===10?1:shape+1];
@@ -46,8 +48,8 @@ function weaponPlan(p,childGeometry,weaponParent,spareParent){
 function preview(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=parentAId,options){
  if(parentAId===parentBId||![parentAId,parentBId].includes(classParentId)||![parentAId,parentBId].includes(weaponParentId))return null;
  if(!int(parentAId,0,maxId)||!int(parentBId,0,maxId))return null;
- const parents=eligibleParents(p),a=parents.find(r=>r.id===parentAId),b=parents.find(r=>r.id===parentBId);
- if(!a||!b||!p.roster.every(r=>int(r.id,0,maxId))||new Set(p.roster.map(r=>r.id)).size!==p.roster.length||!object(p.weapons221)||!object(p.elements)||!object(p.elements.regular)||!object(p.elements.greater))return null;
+ const parents=eligibleParents(p),a=parents.find(r=>r.id===parentAId),b=eligibleDonors(p).find(r=>r.id===parentBId);
+ if(!a||!b||!eligible( classParentId===a.id?a:b)||!p.roster.every(r=>int(r.id,0,maxId))||new Set(p.roster.map(r=>r.id)).size!==p.roster.length||!object(p.weapons221)||!object(p.elements)||!object(p.elements.regular)||!object(p.elements.greater))return null;
  const id=Math.max(-1,...p.roster.map(r=>r.id))+1;if(id>maxId)return null;
  const geometry=classParentId===a.id?a:b,weapon=weaponParentId===a.id?a:b,spare=weapon.id===a.id?b:a;
  const mode=options===undefined?'wing':options?.mode;if(!['wing','shape'].includes(mode)||options&&Object.keys(options).some(k=>!['mode','newShape'].includes(k))||mode==='wing'&&options?.newShape!==undefined)return null;
@@ -91,5 +93,5 @@ function breed(p,parentAId,parentBId,classParentId=parentAId,weaponParentId=pare
  apply(p.weapons221,plan.returned.weapons);apply(p.elements.regular,plan.returned.regular);apply(p.elements.greater,plan.returned.greater);
  p.roster=p.roster.filter(r=>!plan.parents.includes(r.id));p.roster.push(clone(plan.child));p.breeding235=true;return plan;
 }
-window.FormationsBountyBreeding235=Object.freeze({caps,maxGeneration,validRecruit,eligibleParents,shapeChoices,weaponPlan,preview,breed});
+window.FormationsBountyBreeding235=Object.freeze({caps,maxGeneration,validRecruit,eligibleParents,eligibleDonors,shapeChoices,weaponPlan,preview,breed});
 })();
