@@ -41,7 +41,7 @@ function draw(p,tier){
  const id=p.roster.reduce((m,r)=>Math.max(m,r.id),-1)+1;if(id>MAX_ID)return null;
  const {shapes,colors}=pools[tier],shape=shapes[pick(p.drawSeed227,p.drawNonce227,tier,0,shapes.length)],
  color=colors[pick(p.drawSeed227,p.drawNonce227,tier,1,colors.length)];
- const recruit={id,shape,color,grade:1,rarity227:tier,training:{hp:0,damage:0,shape:0},trained:0,xp:0,growth222:{}};
+ const flipped229=pick(p.drawSeed227,p.drawNonce227,tier,2,4)===0;const recruit={id,shape,color,grade:1,rarity227:tier,flipped229,training:{hp:0,damage:0,shape:0},trained:0,xp:0,growth222:{}};
  // Caller commits the clone containing the increment, spend and recruit at
  // once; UI reveals this exact object only after that commit succeeds.
  p.roster.push(recruit);p.tickets227[tier]--;p.drawNonce227++;return recruit;
