@@ -93,6 +93,26 @@ function loadoutFormation(units){
  const kind=up?'Ascending ladder':down?'Descending ladder':sameShape?'Same shape':alt?'Alternating shapes':'Linked line',special=up||down||sameShape||alt,commander=up||down?units[2]:units[1],rate=special?.10:.06;
  return {kind,commander:commander.id,members:units.map(v=>v.id),rate,attack:rate,defense:special?.06:.04,active:units.every(v=>v.hp===undefined||v.hp>0)};
 }
+// Use the same native matcher as deployment; keep already-valid order,
+ // then prefer the smallest permutation that makes a recognized trio.
+function arrangeLoadout281(units){
+ const present=units.slice();if(present.length!==3)return present;
+ const recognized=a=>{const f=loadoutFormation(a);return f.active&&f.kind!=='Linked line'&&f.members.length===3;};
+ for(const order of [[0,1,2],[1,0,2],[0,2,1],[2,0,1],[1,2,0],[2,1,0]]){const sorted=order.map(i=>present[i]);if(recognized(sorted))return sorted;}
+ return present;
+}
+// Input is already ranked by real recruit power. Prefer the same initial trio,
+ // otherwise find the highest combined power among legal alternatives.
+function defaultLoadout281(ranked){
+ const first=arrangeLoadout281(ranked.slice(0,3)),valid=a=>a.length===3&&loadoutFormation(a).active&&loadoutFormation(a).kind!=='Linked line';
+ if(valid(first))return first;
+ let best=null,bestPower=-Infinity;
+ for(let a=0;a<ranked.length-2;a++)for(let b=a+1;b<ranked.length-1;b++)for(let c=b+1;c<ranked.length;c++){
+  const trio=arrangeLoadout281([ranked[a],ranked[b],ranked[c]]),score=trio.reduce((sum,u)=>sum+(Number(u.power281)||0),0);
+  if(score>bestPower&&valid(trio)){best=trio;bestPower=score;}
+ }
+ return best||first;
+}
 function formationRaw(m,u){
  const empty=soloFormation();if(!u)return empty;
  if(Object.hasOwn(m,'lockedFormation227')){
@@ -439,5 +459,5 @@ function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===
 }
 function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
 
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,diagonalAim258,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,delivery269,colorAttackDescription,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,diagonalAim258,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,arrangeLoadout281,defaultLoadout281,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,delivery269,colorAttackDescription,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
 })();
