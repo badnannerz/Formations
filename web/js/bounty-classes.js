@@ -28,7 +28,9 @@ const live=m=>m.units.filter(u=>u.hp>0);
 const surrounding=(m,u,shape,reach=1)=>Math.max(0,...live(m).filter(v=>v.side===u.side&&v.id!==u.id&&distance(v.tile,u.tile)<=reach&&sight(m,v.tile,u.tile)).map(v=>strength(v,shape)*(1+stats(v).ability*.035)));
 const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Orange:{power:1.07,crit:4},Green:{crit:4,pierce:1},Purple:{power:1.05,pierce:1},White:{power:.95,drain:.13},Black:{pierce:2},Brown:{power:1.07,drain:.08},Chartreuse:{crit:6,pierce:1},Cyan:{crit:3,pierce:2},Magenta:{power:1.08,crit:3},Indigo:{power:1.03,pierce:2},Vermillion:{power:1.13},Amber:{power:1.09,crit:6},Spectral:{power:.99,drain:.18},Astral:{pierce:2,drain:.09},Umbral:{power:1.06,pierce:2},Rainbow:{power:1.05,crit:4,pierce:1}});
 const bounded=(u)=>({...u,hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed});
-function weaponEdge(a,b){const wins={Red:'Yellow',Yellow:'Blue',Blue:'Red'};return wins[a]===b?1.15:wins[b]===a?.85:1;}
+const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green']});
+function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
+function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
 function punch(m,a,b,seq,counter,helpers){const S=stats(a),D=stats(b),w=weapon[a.color]||{},s=1+S.ability*.035,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},buffB=b.buff222||{};
  const inspire=Math.min(.25,.13*surrounding(m,a,3,2)+.07*surrounding(m,a,5)),guard=Math.min(.32,.12*surrounding(m,b,2,2)+.10*surrounding(m,b,8)+.05*surrounding(m,b,4));
  const first=!a.firstUsed?1+.22*strength(a,1)*s+.07*surrounding(m,a,1):1,ret=counter?1+.17*strength(a,5)*s:1;
@@ -47,5 +49,5 @@ function forecast(m,attacker,target,helpers){if(!attacker||!target||attacker.sid
 function heal(m,healer,target,helpers){if(!healer||!target||healer.side!==target.side||healer.id===target.id||healer.hp<=0||target.hp<=0||target.hp>=1||healer.spent||distance(healer.tile,target.tile)>2||!sight(m,healer.tile,target.tile))return null;const s=strength(healer,6);if(!s)return null;const a=bounded(healer),b=bounded(target),healHP=Math.min(stats(b).hp*(1-b.hp),Math.round((6+stats(a).ability)*s));b.hp=clamp(b.hp+healHP/stats(b).hp,0,1);return pack(m,a,b,healer.hp,target.hp,[{heal:Math.round(healHP)}],'Heal');}
 function supportLabel(u){return strength(u,6)>0?'Heal / Guard':[2,4,6,8,10].includes(u.shape)?'Guard':'Inspire';}
 function support(m,actor,target,helpers){if(!actor||!target||actor.side!==target.side||actor.id===target.id||actor.hp<=0||target.hp<=0||actor.spent||distance(actor.tile,target.tile)>2||!sight(m,actor.tile,target.tile))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),defensive=[2,4,6,8,10].includes(a.shape),kind=defensive?'guard':'inspire',rate=Math.min(.30,(defensive?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0));if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;b.buff222={kind,rate};return pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate}],'Support');}
-window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,distance,sight});
+window.FormationsBountyClasses222=Object.freeze({profiles,stats,growth,move,range,forecast,heal,support,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight});
 })();
