@@ -29,14 +29,14 @@ function growth(seed,id,level,shape,focus222='balanced',flipped229=false){
 function stats(u){const p=P(u),g=u.growth222||{},grade=clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3)-1,t=u.training||{};return {hp:p.hp+num(g.hp,40)+grade*3+num(t.hp,4),attack:p.attack+num(g.attack,18)+grade+Math.floor(num(t.damage,4)/2),defense:p.defense+num(g.defense,18)+grade,crit:clamp(p.crit+num(g.crit,60),0,60),ability:num(g.ability,18)+Math.floor(num(t.shape,4)/2),accuracy:clamp(p.accuracy+num(g.accuracy,40),65,98),evasion:clamp(p.evasion+num(g.evasion,40),5,40)};}
 function hitChance(a,b){return Math.round(clamp(stats(a).accuracy+6-stats(b).evasion,65,98));}
 function strength(u,shape){if(u.flipped229)return 0;let base=u.shape===shape?(u.mastery229===true&&u.wing221&&u.ability220===shape?1.35:1):0;if(u.ability220===shape&&u.shape!==shape)base=Math.max(base,u.wing221?.45:.35);return base;}
-function move(u){return Math.min(4,P(u).move+(strength(u,9)+strength(u,10)+(F()?.strength(u,9)||0)+(F()?.strength(u,10)||0)>0&&P(u).move<4&&u.wing221?1:0));}
-function range(u){return P(u).range;}
+function move(u){return Math.min(6,P(u).move+(strength(u,9)+strength(u,10)+(F()?.strength(u,9)||0)+(F()?.strength(u,10)||0)>0&&P(u).move<4&&u.wing221?1:0)+(u.active233?.boostMove||0));}
+function range(u){return !u.flipped229&&u.shape===2?2:P(u).range;}
 function distance(a,b){return Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.floor(b/N));}
 function sight(m,a,b){const x=a%N,y=Math.floor(a/N),tx=b%N,ty=Math.floor(b/N),dx=Math.abs(tx-x),dy=Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1;let i=x,j=y,error=dx-dy;while(i!==tx||j!==ty){const e=2*error;if(e>-dy){error-=dy;i+=sx;}if(e<dx){error+=dx;j+=sy;}const v=j*N+i;if(v!==b&&m.walls?.includes(v))return false;}return true;}
 const live=m=>m.units.filter(u=>u.hp>0);
 const surrounding=(m,u,shape,reach=1)=>Math.max(0,...live(m).filter(v=>v.side===u.side&&v.id!==u.id&&distance(v.tile,u.tile)<=reach&&sight(m,v.tile,u.tile)).map(v=>strength(v,shape)*(1+stats(v).ability*.035)));
 const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Orange:{power:1.07,crit:4},Green:{crit:4,pierce:1},Purple:{power:1.05,pierce:1},White:{power:.95,drain:.13},Black:{pierce:2},Brown:{power:1.07,drain:.08},Chartreuse:{crit:6,pierce:1},Cyan:{crit:3,pierce:2},Magenta:{power:1.08,crit:3},Indigo:{power:1.03,pierce:2},Vermillion:{power:1.13},Amber:{power:1.09,crit:6},Spectral:{power:.99,drain:.18},Astral:{pierce:2,drain:.09},Umbral:{power:1.06,pierce:2},Rainbow:{power:1.05,crit:4,pierce:1}});
-const bounded=(u)=>({...u,hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed,...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
+const bounded=(u)=>({...u,...(u.active233?{active233:{...u.active233}}:{}),hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed,...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green']});
 function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
 function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
@@ -101,27 +101,27 @@ function passiveValue(m,u,shape,flipped,values){if(!u||u.hp<=0)return 0;const f=
 function passiveStrength(m,u,shape,flipped=false){return passiveValue(m,u,shape,flipped,[1,1,1]);}
 function nearby(m,u,shape,values,reach=1){return live(m).filter(v=>v.side===u.side&&v.id!==u.id&&distance(v.tile,u.tile)<=reach&&sight(m,v.tile,u.tile)).reduce((n,v)=>n+passiveValue(m,v,shape,false,values)*(distance(v.tile,u.tile)===1?1:.5),0);}
 function starGuard(m,u){return Math.min(.65,Math.max(0,...live(m).filter(v=>v.side===u.side).map(v=>passiveValue(m,v,10,false,[.25,.35,.45])*(1-v.hp))));}
-function combatInfo(m,u){const f=formation(m,u),b=u?.buff222||{},passiveGuard=Math.min(.5,nearby(m,u,2,[.08,.14,.20],2)),guardBuff=b.kind==='guard'?num(b.rate,.30):0,empower=passiveValue(m,u,3,false,[.20,.30,.40]),inspireAura=Math.min(.40,nearby(m,u,3,[.08,.16,.24],2)),bulwark=passiveValue(m,u,4,false,[.15,.22,.30])+Math.min(.35,nearby(m,u,4,[.08,.12,.16])),guardian=Math.min(.65,passiveValue(m,u,8,false,[.15,.20,.25])),lastLight=starGuard(m,u);
- return {inspire:empower+inspireAura+(b.kind==='inspire'?num(b.rate,.35):0),guard:1-(1-passiveGuard)*(1-guardBuff),passiveGuard,guardBuff,bulwark,guardian,lastLight,defending:!!u.defending,formation:f};}
+function combatInfo(m,u){const f=formation(m,u),b=u?.buff222||{},passiveGuard=Math.min(.5,nearby(m,u,2,[.08,.14,.20],2)),guardBuff=Math.max(b.kind==='guard'?num(b.rate,.30):0,u.active233?.guard||0),empower=passiveValue(m,u,3,false,[.20,.30,.40]),inspireAura=Math.min(.40,nearby(m,u,3,[.08,.16,.24],2)),bulwark=passiveValue(m,u,4,false,[.15,.22,.30])+Math.min(.35,nearby(m,u,4,[.08,.12,.16])),guardian=Math.min(.65,passiveValue(m,u,8,false,[.15,.20,.25])),lastLight=starGuard(m,u);
+ return {inspire:empower+inspireAura+Math.max(b.kind==='inspire'?num(b.rate,.35):0,u.active233?.inspire||0),guard:1-(1-passiveGuard)*(1-guardBuff),passiveGuard,guardBuff,bulwark,guardian,lastLight,defending:!!u.defending,formation:f,active233:u.active233||null};}
 function buffInfo(m,u){return {...combatInfo(m,u),weapon:weaponMatchup(u.color),...(F()?{flips229:F().buffInfo(m,u,stats)}:{})};}
 // Each color has its own bounded attack profile. The original per-action damage
 // budget is retained: Yellow splits the post-mitigation total; Blue trades a
 // little direct damage for adjacent splash. Secondaries borrow modest aspects.
 const attackProfiles=Object.freeze({Red:{burst:1.10,hits:[1],splash:0},Yellow:{burst:1,hits:[.5,.5],splash:0},Blue:{burst:.88,hits:[1],splash:.32},Orange:{burst:1.04,hits:[.68,.32],splash:0},Green:{burst:.93,hits:[.62,.38],splash:.17},Purple:{burst:1.02,hits:[1],splash:.20}});
 const neutralProfile=Object.freeze({burst:1,hits:[1],splash:0});
-function punch(m,a,b,seq,counter,events){
- const S=stats(a),w=weapon[a.color]||{},style=attackProfiles[a.color]||neutralProfile,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire;
+function punch(m,a,b,seq,counter,events,action={}){
+ const color=a.active233?.spellColor||a.color,S=stats(a),w=weapon[color]||{},style=attackProfiles[color]||neutralProfile,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire;
  const opening=a.firstUsed?0:passiveValue(m,a,1,false,[.08,.16,.24]),pen=Math.min(.5,passiveValue(m,a,5,false,[.10,.15,.20])),pierce=w.pierce||0,critChance=clamp(S.crit+(w.crit||0),0,65);
  function damageFor(v){const D=stats(v),info=combatInfo(m,v),moon=info.passiveGuard*(1-pen),guard=1-(1-moon)*(1-info.guardBuff);
-  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(a.color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst-Math.max(0,D.defense*(1-pen)-pierce));
+  let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst-Math.max(0,D.defense*(1-pen)-pierce));
   raw*=1-guard;raw*=1-info.guardian;raw*=1-info.lastLight*(1-pen);raw/=1+info.bulwark;if(v.defending)raw*=.65;return raw;
  }
  const targets=live(m).filter(v=>v.side===b.side&&v.id!==b.id),ricochetTargets=targets.filter(v=>distance(b.tile,v.tile)<=3&&sight(m,b.tile,v.tile)).sort((x,y)=>x.hp*stats(x).hp-y.hp*stats(y).hp||distance(x.tile,b.tile)-distance(y.tile,b.tile)||x.id-y.id),ninja=passiveStrength(m,a,9),nativeNinja=!a.flipped229&&a.shape===9,ricochet=ricochetTargets.length&&ninja>0?ricochetTargets[0]:null;
- const direct=Math.max(1,Math.round(damageFor(b))),directBudget=style.hits.map((part,i)=>i===style.hits.length-1?direct-style.hits.slice(0,i).reduce((n,q)=>n+Math.floor(direct*q),0):Math.floor(direct*part));
+ const direct=Math.max(1,Math.round(damageFor(b)*(action.scale||1))),directBudget=style.hits.map((part,i)=>i===style.hits.length-1?direct-style.hits.slice(0,i).reduce((n,q)=>n+Math.floor(direct*q),0):Math.floor(direct*part));
  // Arena Flurry: extra own strikes and a reduced nearby Pentagons' effect.
  // A partial inherited extra hit carries proportional damage, not a free full hit.
  const flurry=passiveStrength(m,a,5),allyWeight=nearby(m,a,5,[1,1,1]),rawWeight=2*flurry+allyWeight,extraWeight=Math.min(3,rawWeight),extraPower=rawWeight>0?(2*passiveValue(m,a,5,false,[.17,.21,.25])+nearby(m,a,5,[.17,.21,.25]))/rawWeight:0;
- if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
+ if(action.double){directBudget.push(Math.round(direct*.85));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
  const splash=style.splash?targets.filter(v=>distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[],splashBudget=splash.map(v=>[v,damageFor(v)*style.splash]);
  let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false,openingLanded=false;
  function emit(e){events.push({...e,counter,hitChance:100,weaponEdge:1});}
@@ -138,7 +138,7 @@ function punch(m,a,b,seq,counter,events){
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
   const drain=Math.min(.6,(w.drain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+nearby(m,a,6,[.10,.15,.20],2)),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
-  const damage=Math.round(loss*D.hp);events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(a.color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
+  const damage=Math.round(loss*D.hp);events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
   if(kind==='hit'){actualHits++;critical||=crit;if(dodge)missed++;else landed++;}else if(!dodge&&v.buff222?.kind==='guard')delete v.buff222;
@@ -150,23 +150,23 @@ function punch(m,a,b,seq,counter,events){
   // Chain Lightning: each connected strike can bounce one additional step,
   // bounded by actual nearby living enemies and no repeat target per strike.
   const chain=passiveStrength(m,a,7);if(connected&&chain>0&&a.hp>0){const used=new Set([b.id]),route=[];let last=b;for(let n=0;n<Math.min(i+1,2);n++){const next=live(m).filter(v=>v.side===b.side&&!used.has(v.id)&&distance(v.tile,last.tile)<=2&&sight(m,v.tile,last.tile)).sort((x,y)=>distance(x.tile,last.tile)-distance(y.tile,last.tile)||x.id-y.id)[0];if(!next)break;used.add(next.id);route.push(next);last=next;}for(let j=0;j<route.length&&a.hp>0;j++)splashDamage+=hit(route[j],damageFor(route[j])*(route.length===1?.40:.25)*Math.min(2,chain),'chain',100+i*11+j,first?opening:0);}
-  if(first&&connected&&ricochet?.hp>0&&a.hp>0){const rate=Math.min(.85,passiveValue(m,a,9,false,[.35,.45,.55])+(nativeNinja?.20:0));splashDamage+=hit(ricochet,damageFor(ricochet)*rate,'ricochet',200,opening);}
+  if((first||action.double&&i===style.hits.length)&&connected&&ricochet?.hp>0&&a.hp>0){const rate=Math.min(.85,passiveValue(m,a,9,false,[.35,.45,.55])+(nativeNinja?.20:0));splashDamage+=hit(ricochet,damageFor(ricochet)*rate,'ricochet',200+i,first?opening:0);}
  }
  // No primary connection means no color splash. Opening bonus follows only
  // collateral associated with the first connected opening strike.
  if(landed&&a.hp>0)for(let i=0;i<splashBudget.length&&a.hp>0;i++){const [v,budget]=splashBudget[i];splashDamage+=hit(v,budget,'splash',300+i,openingLanded?opening:0);}
- a.firstUsed=true;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
- return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:hitChance(a,b),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(a.color,b.color)};
+ a.firstUsed=true;if(a.active233)delete a.active233.inspire;if(b.active233&&landed)delete b.active233.guard;if(buffA.kind==='inspire')delete a.buff222;if(landed&&b.buff222?.kind==='guard')delete b.buff222;
+ return {actor:a.id,target:b.id,damage:total,splashDamage,hits:actualHits,missed,allMissed:actualHits>0&&landed===0,hitChance:hitChance(a,b),critical,blocked,counter,distance:distanceAB,weaponEdge:weaponEdge(color,b.color)};
 }
-const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null,...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
+const resultRow=(u,before)=>({id:u.id,side:u.side,before,hp:u.hp,armor:0,firstUsed:u.firstUsed,guardUsed:u.guardUsed,buff222:u.buff222||null,...(u.active233?{active233:{...u.active233}}:{}),...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
 const pack=(m,a,b,beforeA,beforeB,notes,kind='Solo')=>({attacker:a.id,target:b.id,seq:m.seq,a:[a.id],b:[b.id],result:[[resultRow(a,beforeA)],[resultRow(b,beforeB)]],frames:[],formation:[{kind,commander:null},{kind,commander:null}],notes,events:[]});
-function forecast(m,attacker,target,helpers){
- if(!attacker||!target||attacker.side===target.side||attacker.hp<=0||target.hp<=0||attacker.spent||distance(attacker.tile,target.tile)>range(attacker)||!sight(m,attacker.tile,target.tile))return null;
+function forecast(m,attacker,target,helpers,action={}){
+ if(!attacker||!target||attacker.side===target.side||attacker.hp<=0||target.hp<=0||attacker.spent||distance(attacker.tile,target.tile)>(action.range||range(attacker))||!sight(m,attacker.tile,target.tile))return null;
  const sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===attacker.id),b=sim.units.find(v=>v.id===target.id),n=(m.seq||0)*37+31,events=[];
  if(!a||!b)return null;
  const forms=[formation(sim,a),formation(sim,b)],notes=[];
  function bleed(v,counter){const before=v.hp,damage=F()?.tickBleed(v,stats)||0;if(damage>0)events.push({kind:'bleed',actor:v.id,target:v.id,before,hp:v.hp,actorHP:v.hp,damage,critical:false,blocked:false,missed:false,hitChance:100,counter,weaponEdge:1});}
- bleed(a,false);if(a.hp>0)notes.push(punch(sim,a,b,n,false,events));
+ bleed(a,false);if(a.hp>0)notes.push(punch(sim,a,b,n,false,events,action));
  if(a.hp>0&&b.hp>0&&distance(a.tile,b.tile)<=range(b)&&sight(sim,b.tile,a.tile)){bleed(b,true);if(b.hp>0)notes.push(punch(sim,b,a,n+1,true,events));}
  const packet=pack(m,a,b,attacker.hp,target.hp,notes);packet.events=events;packet.formation=forms;
  const old=new Map(m.units.map(v=>[v.id,v]));const affected=new Set(events.map(e=>e.target));
@@ -180,5 +180,64 @@ const defensive=u=>u.flipped229?[1,3,5,7,8,9].includes(u.shape):[2,4,6,8,10].inc
 function supportLabel(u){return strength(u,6)>0?'Heal / Guard':defensive(u)?'Guard':'Inspire';}
 function support(m,actor,target,helpers){if(!canSupport(m,actor,target))return null;const h=heal(m,actor,target,helpers);if(h)return h;const a=bounded(actor),b=bounded(target),kind=defensive(a)?'guard':'inspire',master=a.mastery229===true&&a.wing221&&a.ability220===a.shape?1.35:1,rate=Math.min(.30,((defensive(a)?.17:.15)+stats(a).ability*.012+([2,3,4,8].includes(a.shape)?.05:0))*master);if(b.buff222?.kind===kind&&b.buff222.rate>=rate)return null;const events=bleedBeforeAction(m,a);if(a.hp>0)b.buff222={kind,rate};const p=pack(m,a,b,actor.hp,target.hp,[{buff:kind,rate:a.hp>0?rate:0}],'Support');p.events=events;return p;}
 function defend(m,u){if(!u||u.hp<=0||u.spent)return null;const a=bounded(u),events=bleedBeforeAction(m,a);return {attacker:u.id,target:u.id,seq:m.seq,a:[u.id],b:[],result:[[resultRow(a,u.hp)],[]],events,notes:[],frames:[]};}
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance});
+
+const activeDefs={normal:[
+ null,['Sprint','ally',2,1,'Grant an ally +2 movement on its next move.'],
+ ['Lunar shot','enemy',3,1,'Ranged strike up to three tiles.','Moon ward','ground',3,2,'Guard allies within two tiles of chosen ground.'],
+ ['Rally cry','self',0,2,'Inspire allies within two tiles.'],
+ ['Challenge','self',0,2,'Enemies that can reach this tank must target it next enemy phase.'],
+ ['Double strike','enemy',1,2,'Additional 85% strike; once per bounty.'],
+ ['Mend','ally',3,1,'Restore 30% HP (healing reduction still applies).'],
+ ['Red spell','enemy',3,2,'Attack with Red through the next enemy phase.','Yellow spell','enemy',3,2,'Attack with Yellow through the next enemy phase.','Blue spell','enemy',3,2,'Attack with Blue through the next enemy phase.'],
+ ['Fortify','ally',2,1,'Guard one ally against its next incoming attack.'],
+ ['Twin blades','enemy',1,2,'Extra strike, including a second weakest-target ricochet if eligible.'],
+ ['Last stand','ally',2,2,'Grant damage and guard proportional to this Star’s missing HP.']
+],flipped:[
+ null,['Guard rush','ally',2,1,'Grant +1 move and guard against next attack.'],
+ ['Expose shot','enemy',3,1,'Ranged attack.','Flank flare','ground',3,2,'Allies in area gain damage against their next target.'],
+ ['Ward circle','ground',3,2,'Guard allies within two tiles of chosen ground.'],
+ ['Full force','enemy',1,2,'A stronger strike at high HP.'],
+ ['Shield wall','self',0,2,'Guard allies within two tiles.'],
+ ['Deep wound','enemy',1,1,'Attack with an extra 20% strike budget and native bleed.'],
+ ['Chain aid','ground',3,2,'Heal up to two nearby wounded allies.'],
+ ['Thorn stance','self',0,1,'Guard self against the next incoming action.'],
+ ['Royal shelter','ally',3,1,'Guard the chosen ally.'],
+ ['Last fury','ally',2,2,'Grant damage proportional to missing HP.']
+]};
+function activeDescription(u){const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[];for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5);out.push(label+" · "+cost+" MP"+(reach?" · range "+reach:"")+" · "+description);}return out.join("  /  ");}
+function mana(u){const maxMP=3+clamp(Number(u.grade)||Number(u.fusionGrade)||1,1,3);return {mp:Number.isInteger(u.active233?.mp)?clamp(u.active233.mp,0,maxMP):maxMP,maxMP};}
+function activeState(u){return u.active233||(u.active233={...mana(u),pentUsed:false});}
+function activeOptions(m,u){if(!u||u.hp<=0)return [];const row=(u.flipped229?activeDefs.flipped:activeDefs.normal)[u.shape]||[],out=[],mp=mana(u);
+ for(let i=0;i<row.length;i+=5){const [label,targetType,reach,cost,description]=row.slice(i,i+5),id=(u.flipped229?'f':'n')+u.shape+'-'+i/5,ready=!u.spent&&mp.mp>=cost&&!(id==='n5-0'&&u.active233?.pentUsed);
+ let targets=ready?(targetType==='self'?[u.tile]:targetType==='ground'?Array.from({length:N*N},(_,t)=>t).filter(t=>distance(u.tile,t)<=reach&&!m.walls?.includes(t)&&sight(m,u.tile,t)&&live(m).some(v=>v.side===u.side&&distance(v.tile,t)<=2&&(id!=='f7-0'||v.hp<1))):live(m).filter(v=>(targetType==='ally'?v.side===u.side:v.side!==u.side)&&distance(u.tile,v.tile)<=reach&&sight(m,u.tile,v.tile)&&(id!=='n6-0'||v.hp<1)&&(id!=='n1-0'&&id!=='f1-0'||v.id!==u.id)).map(v=>v.tile)):[];
+ if(targetType==='enemy'){const taunt=targets.filter(t=>live(m).some(v=>v.tile===t&&v.active233?.taunt));if(taunt.length)targets=taunt;}out.push({id,label,description,cost,...mp,targets,targetType,ready});}return out;}
+function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===id&&v.targets.includes(tile));if(!opt)return null;
+ const target=live(m).find(v=>v.tile===tile),sim={...m,units:m.units.map(bounded)},a=sim.units.find(v=>v.id===u.id),b=sim.units.find(v=>v.id===target?.id),state=activeState(a);state.mp-=opt.cost;
+ if(id==='n5-0')state.pentUsed=true;
+ if(opt.targetType==='enemy'){
+  if(id.startsWith('n7-'))state.spellColor=['Red','Yellow','Blue'][Number(id.at(-1))];
+  const p=forecast(sim,a,b,null,{range:id==='n2-0'||id==='f2-0'||id.startsWith('n7-')?3:1,double:id==='n5-0'||id==='n9-0',scale:id==='f4-0'?1+.35*a.hp:id==='f6-0'?1.2:1});
+  if(p){p.activeId=id;p.activeLabel=opt.label;}return p;
+ }
+ const events=bleedBeforeAction(sim,a),affected=new Set([a.id]),notes=[],rate=Math.min(.45,.22+stats(a).ability*.01);
+ const add=(v,key,value)=>{const x=activeState(v);if(key==='boostMove')x[key]=Math.max(x[key]||0,value);else x[key]=Math.max(x[key]||0,value);affected.add(v.id);notes.push({buff:key,rate:value,actor:a.id,target:v.id});};
+ const healOne=(v,pct)=>{const before=v.hp,h=Math.min(1-v.hp,pct*(F()?.healScale(v)??1));v.hp+=h;affected.add(v.id);notes.push({heal:Math.round(h*stats(v).hp),actor:a.id,target:v.id});if(h>0)events.push({kind:'heal',actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage:0,heal:Math.round(h*stats(v).hp),missed:false,hitChance:100});};
+ const area=()=>live(sim).filter(v=>v.side===a.side&&distance(v.tile,tile)<=2&&sight(sim,tile,v.tile));
+ if(a.hp>0){switch(id){
+ case 'n1-0':add(b,'boostMove',2);break;case 'f1-0':add(b,'boostMove',1);add(b,'guard',rate);break;
+ case 'n2-1':case 'f3-0':case 'f5-0':area().forEach(v=>add(v,'guard',rate));break;
+ case 'n3-0':case 'f2-1':area().forEach(v=>add(v,'inspire',rate));break;
+ case 'n4-0':state.taunt=true;notes.push({buff:'taunt',actor:a.id,target:a.id});break;
+ case 'n6-0':healOne(b,.30);break;
+ case 'n8-0':case 'f9-0':add(b,'guard',Math.min(.45,rate+.10));break;
+ case 'f7-0':area().filter(v=>v.hp<1).sort((x,y)=>x.hp-y.hp||x.id-y.id).slice(0,2).forEach(v=>healOne(v,.22));break;
+ case 'f8-0':add(a,'guard',.35);break;
+ case 'n10-0':add(b,'inspire',Math.max(.12,(1-a.hp)*.45));add(b,'guard',Math.max(.12,(1-a.hp)*.45));break;
+ case 'f10-0':add(b,'inspire',Math.max(.12,(1-a.hp)*.55));break;
+ }}
+ const old=new Map(m.units.map(v=>[v.id,v]));return {attacker:a.id,target:b?.id||a.id,activeId:id,activeLabel:opt.label,seq:m.seq,a:[a.id],b:[],result:[sim.units.filter(v=>affected.has(v.id)).map(v=>resultRow(v,old.get(v.id).hp)),[]],events,notes,frames:[]};
+}
+function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
+
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive});
 })();
