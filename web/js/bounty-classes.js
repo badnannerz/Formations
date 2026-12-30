@@ -61,8 +61,9 @@ const live=m=>m.units.filter(u=>u.hp>0);
 
 const weapon=Object.freeze({Red:{power:1.1},Yellow:{crit:8},Blue:{pierce:1},Orange:{power:1.07,crit:4},Green:{crit:4,pierce:1},Purple:{power:1.05,pierce:1},White:{power:.95,drain:.13},Black:{pierce:2},Brown:{power:1.07,drain:.08},Chartreuse:{crit:6,pierce:1},Cyan:{crit:3,pierce:2},Magenta:{power:1.08,crit:3},Indigo:{power:1.03,pierce:2},Vermillion:{power:1.13},Amber:{power:1.09,crit:6},Spectral:{power:.99,drain:.18},Astral:{pierce:2,drain:.09},Umbral:{power:1.06,pierce:2},Rainbow:{power:1.05,crit:4,pierce:1},Pink:{power:1.08,drain:.18},Olive:{crit:4},Casal:{power:1.03}});
 const bounded=(u)=>({...u,...(u.active233?{active233:{...u.active233}}:{}),hp:clamp(u.hp,0,1),guardUsed:!!u.guardUsed,...(u.flipState229?{flipState229:F()?.cloneState(u)||JSON.parse(JSON.stringify(u.flipState229))}:{})});
-const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green']});
-function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1.15:weaponWins[b]?.includes(a)?.85:1;}
+const weaponWins=Object.freeze({Red:['Yellow','Green'],Yellow:['Blue','Purple'],Blue:['Red','Orange'],Orange:['Yellow','Purple'],Green:['Blue','Orange'],Purple:['Red','Green'],Black:['White'],White:['Brown'],Brown:['Black'],Pink:['Olive'],Olive:['Casal'],Casal:['Pink']});
+const weaponRate271=c=>['Black','White','Brown','Pink','Olive','Casal'].includes(c)?.10:.15;
+function weaponEdge(a,b){return weaponWins[a]?.includes(b)?1+weaponRate271(a):weaponWins[b]?.includes(a)?1-weaponRate271(b):1;}
 function weaponMatchup(c){return {strong:weaponWins[c]||[],weak:Object.keys(weaponWins).filter(k=>weaponWins[k].includes(c))};}
 // A geometric line confers a bounded bonus, never additional combatants or actions.
 function soloFormation(){return {kind:'Solo',commander:null,members:[],rate:0,attack:0,defense:0,active:false};}
