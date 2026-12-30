@@ -8,7 +8,7 @@ const blank=()=>({seals:0,shards:0,fragments:{},elements:{regular:{},greater:{}}
 function mix(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b9))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0;}
 function routeInfo(i){if(!int(i,0,4))return null;return {id:i,name:routeNames[i],from:i,to:i+1,fromRank:ranks[i],toRank:ranks[i+1],fromName:names[i],toName:names[i+1],areas:4,caveOpportunities:2};}
 function forkAvailable(j,area=j?.main){return !!(j?.branch249===true&&int(area,0,2)&&window.FormationsBountyJourneyMaps243?.hasFork?.(j.seed,j.route,area));}
-function start(route,seed,advanced=false,branch=false){return routeInfo(route)&&int(seed,0,0xffffffff)&&typeof advanced==='boolean'&&typeof branch==='boolean'&&(!branch||advanced&&typeof window.FormationsBountyJourneyMaps243?.hasFork==='function')?{version:1,route,seed,main:0,phase:'main',cleared:false,caves:['pending','pending'],pending:blank(),banked:false,events:[],...(advanced?{alpha244:true}:{}),...(branch?{branch249:true,sides249:[0,1,2].map(area=>forkAvailable({route,seed,branch249:true},area)?'pending':'unavailable')}:{})}:null;}
+function start(route,seed,advanced=false,branch=false,open=false){return routeInfo(route)&&int(seed,0,0xffffffff)&&typeof advanced==='boolean'&&typeof branch==='boolean'&&typeof open==='boolean'&&(!open||branch)&&(!branch||advanced&&typeof window.FormationsBountyJourneyMaps243?.hasFork==='function')?{version:1,route,seed,main:0,phase:'main',cleared:false,caves:['pending','pending'],pending:blank(),banked:false,events:[],...(advanced?{alpha244:true}:{}),...(open?{open264:true}:{}),...(branch?{branch249:true,sides249:[0,1,2].map(area=>forkAvailable({route,seed,branch249:true},area)?'pending':'unavailable')}:{})}:null;}
 // Templates match the established six rank families, not the current party.
 // Each local encounter gets independent fixed seed and native stage/choice.
 function template(seed,rank,stage,choice){
@@ -103,8 +103,8 @@ function rawLeaveSide(j){
 }
 function rawAdvance(j){if(j.phase!=='main'||!j.cleared||!int(j.main,0,3))return false;if(j.main<=1&&j.caves[j.main]==='pending')j.caves[j.main]='skipped';if(j.branch249&&['pending','visited'].includes(j.sides249[j.main]))j.sides249[j.main]='skipped';j.events.push({kind:'advance'});j.main++;j.phase=j.main===4?'done':'main';j.cleared=j.phase==='done';return true;}
 function valid(j){
- if(!obj(j)||j.version!==1||!routeInfo(j.route)||!int(j.seed,0,0xffffffff)||!Array.isArray(j.events)||j.events.length>(j.branch249===true?22:14)||typeof j.banked!=='boolean'||typeof j.cleared!=='boolean'||Object.hasOwn(j,'alpha244')&&j.alpha244!==true||Object.hasOwn(j,'branch249')&&(j.branch249!==true||j.alpha244!==true)||Object.hasOwn(j,'sides249')!==(j.branch249===true))return false;
- const expected=start(j.route,j.seed,j.alpha244===true,j.branch249===true);if(!expected)return false;try{for(const e of j.events){if(!obj(e))return false;
+ if(!obj(j)||j.version!==1||!routeInfo(j.route)||!int(j.seed,0,0xffffffff)||!Array.isArray(j.events)||j.events.length>(j.branch249===true?22:14)||typeof j.banked!=='boolean'||typeof j.cleared!=='boolean'||Object.hasOwn(j,'alpha244')&&j.alpha244!==true||Object.hasOwn(j,'branch249')&&(j.branch249!==true||j.alpha244!==true)||Object.hasOwn(j,'sides249')!==(j.branch249===true)||Object.hasOwn(j,'open264')&&(j.open264!==true||j.branch249!==true))return false;
+ const expected=start(j.route,j.seed,j.alpha244===true,j.branch249===true,j.open264===true);if(!expected)return false;try{for(const e of j.events){if(!obj(e))return false;
   if(e.kind==='battle'){if(Object.keys(e).length!==3||!current(expected)||current(expected).id!==e.id||!rawBattle(expected,e.won))return false;}
   else if(e.kind==='enter'){if(Object.keys(e).length!==1||!rawEnter(expected))return false;}
   else if(e.kind==='leave'){if(Object.keys(e).length!==1||!rawLeave(expected))return false;}

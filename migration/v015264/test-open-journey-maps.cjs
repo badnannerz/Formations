@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),web=process.argv[2]||'web',ctx={window:{}};vm.createContext(ctx);for(const f of ['bounty-maps.js','bounty-journey-maps.js','bounty-journeys.js'])vm.runInContext(fs.readFileSync(path.join(web,'js',f),'utf8'),ctx);const {FormationsBountyMaps241:M,FormationsBountyJourneyMaps243:JM,FormationsBountyJourneys243:J}=ctx.window;
+const near=i=>[i%7?i-1:-1,i%7<6?i+1:-1,i>=7?i-7:-1,i<42?i+7:-1].filter(x=>x>=0),squares=w=>{let n=0;for(let i=0;i<42;i++)if(i%7<6&&[i,i+1,i+7,i+8].every(x=>!w.includes(x)))n++;return n;},arts=w=>Array.from({length:49},(_,i)=>i).filter(i=>!w.includes(i)&&!M.connected([...w,i])),out={main:{n:0,gates:0,tiles:0,squares:0,minTiles:49,minSquares:36},cave:{n:0,gates:0,tiles:0,squares:0,minTiles:49,minSquares:36},side:{n:0,gates:0,tiles:0,squares:0,minTiles:49,minSquares:36}};
+for(let seed=0;seed<Number(process.env.JOURNEY_SEEDS||80);seed++)for(let rank=0;rank<5;rank++){
+ const j=J.start(rank,seed,true,true,true);assert(J.valid(j));assert(j.open264);let mainGate=0,caveGate=0;
+ for(let area=0;area<4;area++)for(const scene of ['main',...(area<2?['cave']:[]),...(area<3&&JM.hasFork(seed,rank,area)?['side']:[])]){
+  const v=JM.make(seed,rank,area,scene,true,true,true);assert(JM.valid(v,seed,rank,area,scene),JSON.stringify({seed,rank,area,scene,v}));assert.equal(v.version,4);const w=v.walls,open=49-w.length,a=arts(w),b=squares(w),q=out[scene];assert(open>=41&&b>=18);q.n++;q.tiles+=open;q.squares+=b;q.minTiles=Math.min(q.minTiles,open);q.minSquares=Math.min(q.minSquares,b);
+  assert(JM.reachable(w,scene==='side'?[]:[2,3,4]).has(v.exitTile));for(const k of [...v.cacheTiles,v.caveTile,v.forkTile].filter(Number.isInteger))assert(JM.reachable(w,scene==='side'?[]:[2,3,4]).has(k));
+  if(v.gate264!==null){q.gates++;if(scene==='main')mainGate++;else if(scene==='cave')caveGate++;assert(a.includes(v.gate264));assert(a.every(i=>[v.gate264-7,v.gate264,v.gate264+7].includes(i)));}
+  else if(scene==='side'){assert.equal(near(v.cacheTiles[0]).filter(x=>!w.includes(x)).length,1);assert(a.every(x=>near(v.cacheTiles[0]).includes(x)));}
+  else{assert.equal(a.length,0);for(let y=0;y<7;y++)assert(Array.from({length:7},(_,x)=>7*y+x).filter(i=>!w.includes(i)).length>=4);}
+ }
+ assert(mainGate<=1);assert(caveGate<=1);if(seed<5){const old=J.start(rank,seed,true,true);assert(!old.open264&&J.valid(old));const v=JM.make(seed,rank,0,'main',true,true);assert.equal(v.version,3);assert(JM.valid(v,seed,rank,0,'main'));}
+}
+for(const [scene,q] of Object.entries(out)){q.floorPercent=Math.round(q.tiles/q.n/49*1000)/10;q.averageSquares=Math.round(q.squares/q.n*10)/10;q.gatePercent=Math.round(q.gates/q.n*1000)/10;assert(q.gatePercent<=25);if(scene!=='side')assert(q.gatePercent>=15);delete q.tiles;delete q.squares;}
+console.log('PASS broad open clearings, no accidental articulation, max one intentional gate in each route/optional cave pair, all exits/caves/forks/chests reachable, deterministic provenance and old v3 intact',out);
