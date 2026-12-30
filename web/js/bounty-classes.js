@@ -143,7 +143,7 @@ const attackProfiles=Object.freeze({Red:{burst:1.10,hits:[1],splash:0},Yellow:{b
 const neutralProfile=Object.freeze({burst:1,hits:[1],splash:0});
 // Public description of actual basic color action, before independent shape and
 // weapon bonuses. Daggers split a single-strike color only, never add a third.
-function colorAttackDescription(u){const color=typeof u==='string'?u:u.active233?.spellColor||u.color,style=attackProfiles[color]||neutralProfile,w=weapon[color]||{},parts=typeof u!=='string'&&weaponKind255(u)==='daggers'&&style.hits.length===1?[.5,.5]:style.hits,statsList=[w.power?Math.round((w.power-1)*100)+'% attack':null,w.crit?'+'+w.crit+' crit pts':null,w.pierce?'+'+w.pierce+' pierce':null,w.drain?Math.round(w.drain*100)+'% lifesteal':null].filter(Boolean);return color+' · '+(parts.length===1?'1 strike':parts.length+' strikes ('+parts.map(x=>Math.round(x*100)).join('/')+'%)')+(style.splash?' · '+Math.round(style.splash*100)+'% adjacent splash':' · no color splash')+' · '+Math.round(style.burst*100)+'% base action budget'+(statsList.length?' · '+statsList.join(' · '):'');}
+function colorAttackDescription(u){const color=typeof u==='string'?u:u.active233?.spellColor||u.color,style=attackProfiles[color]||neutralProfile,w=weapon[color]||{},parts=typeof u!=='string'&&weaponKind255(u)==='daggers'&&style.hits.length===1?[.5,.5]:style.hits,statsList=[w.power?Math.round((w.power-1)*100)+'% attack':null,w.crit?'+'+w.crit+' crit pts':null,w.pierce?'+'+w.pierce+' pierce':null,w.drain&&!(color==='White'&&typeof u!=='string'&&weaponKind255(u)==='hammer')?Math.round(w.drain*100)+'% lifesteal':null].filter(Boolean);return color+' · '+(parts.length===1?'1 strike':parts.length+' strikes ('+parts.map(x=>Math.round(x*100)).join('/')+'%)')+(style.splash?' · '+Math.round(style.splash*100)+'% adjacent splash':' · no color splash')+' · '+Math.round(style.burst*100)+'% base action budget'+(statsList.length?' · '+statsList.join(' · '):'')+(color==='White'&&typeof u!=='string'&&weaponKind255(u)==='hammer'?' · heal each living teammate 5% of actual direct HP damage (max 3% of their max HP per action)':'');}
 
 function punch(m,a,b,seq,counter,events,action={}){
  const color=a.active233?.spellColor||a.color,S=stats(a),w=weapon[color]||{},style=attackProfiles[color]||neutralProfile,distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire,counterScale=counter&&a.defending?.70:1;
@@ -161,7 +161,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  const flurry=passiveValue(m,a,5,false,[1,1,1],false),allyWeight=alliedAura(m,a,5,[1,1,1],false),rawWeight=2*flurry+allyWeight,extraWeight=Math.min(3,rawWeight),extraPower=rawWeight>0?(2*passiveValue(m,a,5,false,[.17,.21,.25])+alliedAura(m,a,5,[.17,.21,.25]))/rawWeight:0;
  if(action.double){directBudget.push(Math.round(direct*.85*(action.doublePotency||1)));}if(action.extraStrike){directBudget.push(Math.round(direct*action.extraStrike));} if(extraWeight>0&&extraPower>0){const per=extraPower;for(let i=0;i<Math.ceil(extraWeight-1e-8);i++)directBudget.push(direct*per*Math.min(1,extraWeight-i));}
  const splash=style.splash?targets.filter(v=>distance(v.tile,b.tile)===1&&sight(m,b.tile,v.tile)):[],splashBudget=splash.map(v=>[v,damageFor(v)*style.splash*(kind255==='daggers'?1:scale255)]);
- let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false,openingLanded=false;
+ let total=0,splashDamage=0,blocked=false,actualHits=0,missed=0,landed=0,drained=0,critical=false,openingLanded=false;const paladin268=color==='White'&&kind255==='hammer',paladinPaid268=new Map();
  function emit(e){events.push({...e,counter,hitChance:100,weaponEdge:1});}
  function hit(v,budget,kind,index,bonus=0){
   if(v.hp<=0||a.hp<=0)return 0;const D=stats(v),before=v.hp,chance=kind==='hit'?Math.round(clamp(hitChance(a,v)+(action.accuracy||0)+accuracy255,65,98)):hitChance(a,v),key=Math.imul(seq,4099)+Math.imul(v.id,37)+index*131;
@@ -174,11 +174,13 @@ function punch(m,a,b,seq,counter,events,action={}){
   const sum=guardians.reduce((n,x)=>n+x.rate,0),totalTransfer=Math.min(.65,sum),intercepts=[];let transferred=0;
   for(const {g,rate} of guardians){const G=stats(g),prior=g.hp,pay=Math.min(prior*G.hp,Math.min(hpBudget,before*D.hp)*totalTransfer*rate/sum);if(pay>0){g.hp=clamp(prior-pay/G.hp,0,1);transferred+=pay;intercepts.push({kind:'guardian',actor:a.id,target:g.id,before:prior,hp:g.hp,actorHP:a.hp,damage:pay,critical:false,blocked:false,missed:false});}}
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
-  const drain=Math.min(.6,(w.drain||0)+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
+  const drain=Math.min(.6,(paladin268?0:w.drain||0)+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
   const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?undefined:kind,actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
+  if(paladin268&&kind==='hit'&&loss>0&&a.hp>0)for(const ally of live(m).filter(q=>q.side===a.side&&q.hp<1)){const H=stats(ally).hp,prior=ally.hp,paid=paladinPaid268.get(ally.id)||0,heal=Math.min((1-prior)*H,Math.max(0,.03*H-paid),damage*.05*(F()?.healScale(ally)??1));if(heal>1e-9){ally.hp=clamp(prior+heal/H,0,1);paladinPaid268.set(ally.id,paid+heal);emit({kind:'heal',effect:'paladin',actor:a.id,target:ally.id,before:prior,hp:ally.hp,actorHP:a.hp,damage:0,heal,missed:false});}}
+
   if(kind==='hit'){actualHits++;critical||=crit;if(dodge)missed++;else landed++;}else if(!dodge&&v.buff222?.kind==='guard')delete v.buff222;
   return damage;
  }
