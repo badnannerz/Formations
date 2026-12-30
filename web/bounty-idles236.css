@@ -1,9 +1,10 @@
 /* Tactical Bounties: one small CSS-only idle per normal/flipped class.
    Running only on calm, visible, unspent map units and the armory's single
-   recruit-detail portrait. No permanent filter, shadow, or will-change layer. */
+   recruit-detail portrait, and the visible scout groups. No permanent filter, shadow, or will-change layer. */
 #bounty215[aria-busy="false"]:not(.bou-idles-off236) :is(
   .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
-  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art,
+  .bou-scout-unit253
 ) > .bou-pixel-sprite[data-motion] {
   animation: var(--idle236,none) var(--idle-period236,4.4s) steps(3,end) var(--idle-delay236,.15s) infinite;
   transform-origin:50% 72%;
@@ -13,6 +14,18 @@
 #bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(3n+2) {--idle-delay236:.58s}
 #bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(3n) {--idle-delay236:1.04s}
 #bounty215 .bou-pixel-grid .bou-grid-tile:nth-child(5n+2) {--idle-delay236:1.4s}
+/* Each visible scout group reuses the native 20 class idles, with independent
+   phases across recruits and both enemy parties. No extra timer or DOM loop. */
+#bounty215 .bou-scout-unit253:nth-child(1){--idle-delay236:-.24s}
+#bounty215 .bou-scout-unit253:nth-child(2){--idle-delay236:-1.08s}
+#bounty215 .bou-scout-unit253:nth-child(3){--idle-delay236:-1.92s}
+#bounty215 .bou-scout-road253.road-1 .bou-scout-unit253:nth-child(1){--idle-delay236:-.71s}
+#bounty215 .bou-scout-road253.road-1 .bou-scout-unit253:nth-child(2){--idle-delay236:-1.57s}
+#bounty215 .bou-scout-road253.road-1 .bou-scout-unit253:nth-child(3){--idle-delay236:-2.43s}
+#bounty215 .bou-scout-party253 .bou-scout-unit253:nth-child(1){--idle-delay236:-1.28s}
+#bounty215 .bou-scout-party253 .bou-scout-unit253:nth-child(2){--idle-delay236:-2.14s}
+#bounty215 .bou-scout-party253 .bou-scout-unit253:nth-child(3){--idle-delay236:-2.86s}
+
 #bounty215 .bou-pixel-sprite[data-motion="roll"] {--idle236:bouIdleRoll236;--idle-period236:3.5s}
 #bounty215 .bou-pixel-sprite[data-motion="hover"] {--idle236:bouIdleHover236;--idle-period236:4.6s}
 #bounty215 .bou-pixel-sprite[data-motion="lean"] {--idle236:bouIdleLean236;--idle-period236:4s}
@@ -124,11 +137,13 @@
    Global quiet motion and persisted Idle Animations toggle behave alike. */
 body.quiet-motion #bounty215[aria-busy="false"] :is(
   .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
-  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+  .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art,
+  .bou-scout-unit253
 ) > .bou-pixel-sprite[data-motion] {animation:none}
 @media (prefers-reduced-motion:reduce) {
   #bounty215[aria-busy="false"] :is(
     .bou-pixel-grid .bou-grid-tile.visible:is(.friend,.enemy):not(.spent):not(.pixel-hop):not(.pixel-strike):not(.pixel-impact),
-    .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art
+    .bou-hero:has(> .bou-banner.armory) > .bou-team > .bou-art,
+  .bou-scout-unit253
   ) > .bou-pixel-sprite[data-motion] {animation:none!important}
 }
