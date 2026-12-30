@@ -39,7 +39,14 @@ function move(u){return Math.min(6,P(u).move+(u.wings235===undefined&&[9,10].inc
 const weaponKind255=u=>u?.weapon255||'legacy';
 function lanceReach255(u){return weaponKind255(u)==='lance'?(variant257(u).range??2):0;}
 function range(u){const kind=weaponKind255(u);return kind==='lance'?1:variant257(u).range??(['staff','focus'].includes(kind)?3:['blade','hammer','daggers'].includes(kind)?1:!u.flipped229&&u.shape===2?2:P(u).range);}
-function canBasicAim255(m,u,tile,from=u?.tile){if(!u||tile===from||distance(from,tile)>range(u)||m.walls?.includes(tile)||!sight(m,from,tile))return false;
+function diagonalAim258(u){return weaponKind255(u)==='daggers';}
+function canBasicAim255(m,u,tile,from=u?.tile){
+ if(!u||tile===from||m.walls?.includes(tile))return false;
+ const dx=Math.abs(from%N-tile%N),dy=Math.abs(Math.floor(from/N)-Math.floor(tile/N)),diagonal=diagonalAim258(u)&&dx===1&&dy===1;
+ // Daggers reach an adjacent corner as well as a cardinal tile. Two solid
+ // walls seal that corner; units in the side tiles do not block an attack.
+ if(diagonal){const a=Math.floor(from/N)*N+tile%N,b=Math.floor(tile/N)*N+from%N;if(m.walls?.includes(a)&&m.walls?.includes(b))return false;return true;}
+ if(distance(from,tile)>range(u)||!sight(m,from,tile))return false;
  if(!(variant257(u).straight??(weaponKind255(u)==='lance')))return true;
  if(from%N!==tile%N&&Math.floor(from/N)!==Math.floor(tile/N))return false;
  const d=distance(from,tile),step=(tile-from)/d;for(let i=1;i<d;i++){const mid=from+step*i;if(live(m).some(v=>v.id!==u.id&&v.tile===mid&&(v.side===u.side||weaponKind255(u)!=='lance')))return false;}
@@ -347,5 +354,5 @@ function activePreview(m,u,id,tile){const opt=activeOptions(m,u).find(v=>v.id===
 }
 function validActive(u){const x=u.active233;if(x===undefined)return true;const maxMP=mana({...u,active233:null}).maxMP;return x&&x.maxMP===maxMP&&Number.isInteger(x.mp)&&x.mp>=0&&x.mp<=maxMP&&typeof x.pentUsed==='boolean'&&Object.keys(x).every(k=>['mp','maxMP','pentUsed','boostMove','guard','inspire','taunt','spellColor'].includes(k))&&(!('boostMove'in x)||[1,2].includes(x.boostMove))&&['guard','inspire'].every(k=>!(k in x)||Number.isFinite(x[k])&&x[k]>=0&&x[k]<=.55)&&(!('taunt'in x)||x.taunt===true)&&(!('spellColor'in x)||['Red','Yellow','Blue'].includes(x.spellColor));}
 
-window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
+window.FormationsBountyClasses222=Object.freeze({profiles,profile:P,stats,growth,move,range,lanceReach255,diagonalAim258,canBasicAim255,forecast,heal,support,defend,supportLabel,supportRange:()=>2,weaponEdge,weaponMatchup,distance,sight,formation,loadoutFormation,formationDetails,passiveSummary,passiveStrength,passiveValue,buffInfo,attackProfiles,hitChance,activeOptions,activePreview,activeDescription,mana,validActive,equippedWings,validWings,gradePotency,masteryHistory,masteryChoices,masteryPlan,validMastery,hasAlternate,alternatePotency,advancedDescription});
 })();

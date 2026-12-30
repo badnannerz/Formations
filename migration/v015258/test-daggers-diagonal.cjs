@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict'),web=process.argv[2]||'web',ctx={window:{}};vm.createContext(ctx);
+for(const f of ['bounty-flips.js','bounty-weapons.js','bounty-weapon-variants.js','bounty-classes.js','bounty-tactics.js'])vm.runInContext(fs.readFileSync(path.join(web,'js',f),'utf8'),ctx);
+const {FormationsBountyClasses222:K,FormationsBountyTactics219:T}=ctx.window;
+function make(kind='daggers',variant='common',quality=0){const m=T.make(4,0,0,[{rosterId:1,shape:1,color:'Red',fusionGrade:1,kingdomHP:1,weapon255:kind,weapon257:{variant,quality}}],[{shape:1,color:'Red',fusionGrade:1}],true);m.walls=[];delete m.cache222;const [a,b]=m.units;a.tile=24;b.tile=32;return m;}
+let m=make(),[a,b]=m.units;assert(T.valid(m));assert.equal(K.range(a),1);assert(K.diagonalAim258(a));assert(K.canBasicAim255(m,a,32));assert(K.canBasicAim255(m,a,25));assert(!K.canBasicAim255(m,a,26));assert(!K.canBasicAim255(m,a,40));assert(T.targets(m,a).some(v=>v.id===b.id));assert(T.attackTiles254(m,a).includes(32));
+for(const walls of [[],[25],[31]]){m.walls=walls;assert(K.canBasicAim255(m,a,32));assert(T.targets(m,a).some(v=>v.id===b.id));}
+m.walls=[25,31];assert(!K.canBasicAim255(m,a,32));assert(!T.targets(m,a).length);assert(!T.attackTiles254(m,a).includes(32));assert(!T.forecast(m,a,b));const blocked=JSON.stringify(m);assert(!T.attack(m,a.id,b.id));assert.equal(JSON.stringify(m),blocked);
+m.walls=[];const prior=JSON.stringify(m),diag=T.forecast(m,a,b);assert(diag);assert.equal(JSON.stringify(m),prior);b.tile=25;const card=T.forecast(m,a,b);assert.equal(diag.notes[0].damage,card.notes[0].damage);assert.equal(diag.notes[0].hits,card.notes[0].hits);b.tile=32;assert(T.attack(m,a.id,b.id));assert(a.spent);assert(T.valid(m));
+// Other weapon classes and legacy untyped attacks do not gain diagonal reach.
+for(const kind of ['blade','legacy']){m=kind==='blade'?make('blade','militia'):make();[a,b]=m.units;if(kind==='legacy'){a.weapon255='legacy';delete a.weapon257;}assert(!K.diagonalAim258(a));assert(!T.targets(m,a).length);}
+m=make('daggers','throwing',100);[a,b]=m.units;assert.equal(K.range(a),2);assert(T.attackTiles254(m,a).includes(26));assert(T.attackTiles254(m,a).includes(32));m.walls=[25,31];assert(!T.targets(m,a).length);m.walls=[25];assert(T.targets(m,a).length);
+// Counter eligibility uses diagonal rules independent of player turn.
+m=make('blade','militia');[a,b]=m.units;a.shape=2;a.color='Blue';a.weapon255='focus';a.weapon257={variant:'apprentice',quality:0};b.weapon255='daggers';b.weapon257={variant:'common',quality:0};delete b.flipped229;assert(T.forecast(m,a,b).notes.some(n=>n.counter));m.walls=[25,31];assert(!T.forecast(m,a,b).notes.some(n=>n.counter));
+// AI recognizes diagonal target and acts without unnecessary movement.
+m=make('blade','militia');[a,b]=m.units;b.weapon255='daggers';b.weapon257={variant:'common',quality:0};delete b.flipped229;b.active233.mp=0;const trace=[];T.enemyTurn(m,x=>trace.push(x));assert(trace.some(x=>x.id===11&&x.kind==='attack'));assert(!trace.some(x=>x.id===11&&x.kind==='move'));assert(b.spent);
+console.log('PASS typed Daggers cardinal/diagonal, both-wall corner block, no extra damage/strike, Throwing range2, other/legacy unchanged, counter and AI direct diagonal.');
