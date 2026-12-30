@@ -129,7 +129,7 @@ function passiveSummary(u){if(u.flipped229){const pct=v=>Math.round(tier(u,v)*10
 // Native passive and donor contributions are distinct. Only the donor's own
 // geometric ability is shared; a donor's wing or its received abilities never
 // propagate recursively. Same-shape/alternating boost only the own ability.
-function passiveValue(m,u,shape,flipped,values,graded=true){if(!u||u.hp<=0)return 0;const f=formation(m,u),intrinsic=flipped?(F()?.strength(u,shape)||0):W275()?.has(m,u,shape)?0:strength(u,shape),own=intrinsic*tier(u,values,graded)*(1+stats(u).ability*.035)*(u.shape===shape&&!!u.flipped229===!!flipped?(1+f.amp)*abilityScale257(u):1);
+function passiveValue(m,u,shape,flipped,values,graded=true){if(!u||u.hp<=0)return 0;const f=formation(m,u),intrinsic=flipped?(W275()?.hasFlip?.(m,u,shape)&&u.shape!==shape?0:(F()?.strength(u,shape)||0)):W275()?.has(m,u,shape)?0:strength(u,shape),own=intrinsic*tier(u,values,graded)*(1+stats(u).ability*.035)*(u.shape===shape&&!!u.flipped229===!!flipped?(1+f.amp)*abilityScale257(u):1);
  const borrowed=f.abilities.filter(x=>x.shape===shape&&x.flipped===!!flipped).reduce((n,x)=>{const v=m.units.find(w=>w.id===x.sourceId);return v&&v.hp>0?n+x.rate*mastery(v)*tier(v,values,graded)*(1+stats(v).ability*.035)*abilityScale257(v):n;},0);return Math.max(own,borrowed);}
 function passiveStrength(m,u,shape,flipped=false){return passiveValue(m,u,shape,flipped,[1,1,1]);}
 function alliedAura(m,u,shape,values,graded=true){return live(m).filter(v=>v.side===u.side&&v.id!==u.id).reduce((n,v)=>n+passiveValue(m,v,shape,false,values,graded),0);}
@@ -179,7 +179,7 @@ function delivery269(u,color,enabled=true){
 function colorAttackDescription(u){const color=typeof u==='string'?u:u.active233?.spellColor||u.color,w=weapon[color]||{},style=delivery269(typeof u==='string'?{}:u,color),parts=style.hits,kind=typeof u==='string'?'legacy':weaponKind255(u),pct=n=>Math.round(n*1000)/10+'%',statsList=[w.power?pct(w.power-1)+' attack':null,w.crit?'+'+w.crit+' crit pts':null,w.pierce?'+'+w.pierce+' pierce':null,w.drain&&!(color==='White'&&kind==='hammer')?pct(w.drain)+' lifesteal':null,style.opener?'+'+pct(style.opener)+' first-strike damage':null,style.firstPierce?'+'+Math.round(style.firstPierce*100)/100+' first-strike pierce':null,style.woundedCrit?'+'+Math.round(style.woundedCrit*100)/100+' crit pts vs target below half HP':null,style.accuracy?'+'+Math.round(style.accuracy*100)/100+' hit pts':null,style.extraPierce?'+'+style.extraPierce+' pierce':null,style.extraPen?'+'+pct(style.extraPen)+' defense penetration':null,style.wound?pct(style.wound)+' target healing reduction for next 2 actions':null,style.extraDrain?'+'+pct(style.extraDrain)+' self lifesteal':null,style.guard?pct(style.guard)+' self direct damage reduction':null,style.collateralGuard?pct(style.collateralGuard)+' self collateral guard':null,style.counter?'+'+pct(style.counter)+' counter damage':null,style.menagerie?'+'+pct(style.menagerie)+' damage per distinct living other ally hue (max 15%)':null].filter(Boolean);return color+' · '+(parts.length===1?'1 strike':parts.length+' strikes ('+parts.map(x=>Math.round(x*100)).join('/')+'%)')+(style.splash?' · '+pct(style.splash)+' adjacent splash':' · no color splash')+' · '+pct(style.burst)+' base action budget'+(statsList.length?' · '+statsList.join(' · '):'')+(color==='White'&&kind==='hammer'?' · heal each living teammate 5% of actual direct HP damage (max 3% of their max HP per action)':'');}
 
 function punch(m,a,b,seq,counter,events,action={}){
- const wings=W275(),followup=action.wingFollowup275===true,wingChanged=action.wingChanged275||new Set(),starEvaded=new Set();
+ const wings=W275(),followup=action.wingFollowup275===true,wingChanged=action.wingChanged275||new Set(),starEvaded=new Set(),crownProtected=new Set();
  const color=a.active233?.spellColor||a.color,S=stats(a),w=weapon[color]||{},style=delivery269(a,color,!action.range),distanceAB=distance(a.tile,b.tile),buffA=a.buff222||{},inspire=combatInfo(m,a).inspire,counterScale=(counter&&a.defending?.70:1)*(counter?1+style.counter:1);
  const kind255=weaponKind255(a),typed255=kind255!=='legacy',basic255=!action.range,lance255=basic255&&!followup?lancePartner255(m,a,b):null,accuracy255=basic255?(kind255==='blade'?4:kind255==='hammer'?-8:0)+style.accuracy:0;
  const v257=variant257(a),scale255=basic255?(v257.damageScale??({hammer:1.08,daggers:.94,focus:.93,staff:.75}[kind255]||1)):1,parts255=followup?[1]:style.hits;
@@ -187,7 +187,7 @@ function punch(m,a,b,seq,counter,events,action={}){
  const menagerie=Math.min(.15,style.menagerie*new Set(live(m).filter(v=>v.side===a.side&&v.id!==a.id&&v.color!==a.color).map(v=>v.color)).size);
  function damageFor(v,firstPierce=0){const D=stats(v),info=combatInfo(m,v),moon=info.passiveGuard*(1-pen),guard=1-(1-moon)*(1-info.guardBuff);
   let raw=Math.max(1,S.attack*(w.power||1)*weaponEdge(color,v.color)*(F()?.attackScale(m,a,v,stats).scale||1)*(1+inspire)*style.burst*(1+menagerie)-Math.max(0,D.defense*(1-pen)-pierce-firstPierce));
-  raw*=1-guard;raw*=1-info.guardian;raw*=1-info.lastLight*(1-pen);raw/=1+info.bulwark;if(v.defending)raw*=.65;raw*=1-(wings?.squareGuard(m,v,a)||0);if(typed255&&['Orange','Green','Purple'].includes(color))raw*=1.05;return raw*counterScale;
+  raw*=(1+(wings?.diamondPower?.(m,a)||0))*(1+(wings?.expose?.(m,v)||0));raw*=1-guard;raw*=1-info.guardian;raw*=1-info.lastLight*(1-pen);raw/=1+info.bulwark;if(v.defending)raw*=.65;else raw*=1-(wings?.ringGuard?.(m,v)||0);raw*=1-(wings?.squareGuard(m,v,a)||0);if(typed255&&['Orange','Green','Purple'].includes(color))raw*=1.05;return raw*counterScale;
  }
  const targets=live(m).filter(v=>v.side===b.side&&v.id!==b.id&&v.id!==lance255?.id),ricochetTargets=targets.slice().sort((x,y)=>x.hp*stats(x).hp-y.hp*stats(y).hp||x.id-y.id),ninja=passiveStrength(m,a,9),nativeNinja=!a.flipped229&&a.shape===9,ricochet=!followup&&ricochetTargets.length&&ninja>0?ricochetTargets[0]:null;
  const direct=Math.max(1,Math.round(damageFor(b)*(action.scale||1)*scale255)),directBudget=parts255.map((part,i)=>i===parts255.length-1?direct-parts255.slice(0,i).reduce((n,q)=>n+Math.floor(direct*q),0):Math.floor(direct*part));
@@ -205,7 +205,13 @@ function punch(m,a,b,seq,counter,events,action={}){
   const crit=!dodge&&hash(m.seed,key+41771)<clamp(critChance+(kind==='hit'&&v.hp<.5?style.woundedCrit:0),0,65)/100;
   const flipGuard=!dodge&&budget>0&&F()?F().incoming(m,a,v,{kind:kind==='hit'?'hit':'splash',landed,budget:budget*(1+bonus)*(crit?1.65:1),stats,sight}):null;
   const victimStyle=delivery269(v,v.color),personalGuard=kind==='hit'?victimStyle.guard:victimStyle.collateralGuard;
-  const hpBudget=dodge?0:Math.max(0,Math.round(Math.max(0,budget)*(1+bonus)*(crit?1.65:1)*(flipGuard?.scale??1)*(1-personalGuard)));
+  const wingShield=kind==='hit'&&!dodge&&budget>0?(wings?.shieldGuard?.(m,v,landed)||0):0;
+  let hpBudget=dodge?0:Math.max(0,Math.round(Math.max(0,budget)*(1+bonus)*(crit?1.65:1)*(flipGuard?.scale??1)*(1-personalGuard)*(1-wingShield)));
+  let wingWard=0;
+  if(hpBudget>0){const ward=wings?.absorbWard?.(m,v,hpBudget);if(ward?.absorbed>0){hpBudget=ward.remaining;wingWard=ward.absorbed;wingChanged.add(v.id);}}
+  if(hpBudget>0&&kind==='hit'){if(!crownProtected.has(v.id)){const owner=wings?.crownOwner?.(m,v);if(owner&&wings.consumeFlip(m,owner,9)){crownProtected.add(v.id);wingChanged.add(owner.id);}}
+   if(crownProtected.has(v.id))hpBudget*=.50;
+  }
   // Guardian interception transfers actual post-mitigation HP damage to living
   // other living guardians anywhere. It never triggers cascades or extra ally actions.
   const intercepts=[];let transferred=0;
@@ -218,10 +224,15 @@ function punch(m,a,b,seq,counter,events,action={}){
   const loss=Math.min(v.hp,Math.max(0,hpBudget-transferred)/D.hp);v.hp=clamp(v.hp-loss,0,1);
   const drain=Math.min(.6,(paladin268?0:w.drain||0)+style.extraDrain+(action.extraDrain||0)+passiveValue(m,a,6,false,[.10,.15,.20])+alliedAura(m,a,6,[.10,.15,.20])),gain=drain&&loss>0?Math.min(.15-drained,loss*D.hp*drain/S.hp*(F()?.healScale(a)??1)):0;
   if(gain>0){a.hp=clamp(a.hp+gain,0,1);drained+=gain;}
-  const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?followup?'wingPent':undefined:kind,...(starEvaded.has(v.id)&&kind==='hit'?{wingEvade275:true}:{}),actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{})});
+  const damage=loss*D.hp;events.push({kind:kind==='hit'?'hit':'splash',effect:kind==='hit'?followup?'wingPent':undefined:kind,...(starEvaded.has(v.id)&&kind==='hit'?{wingEvade275:true}:{}),actor:a.id,target:v.id,before,hp:v.hp,actorHP:a.hp,damage,critical:crit,blocked:false,missed:dodge,hitChance:chance,counter,distance:distance(a.tile,v.tile),weaponEdge:weaponEdge(color,v.color),...(flipGuard&&flipGuard.scale<1?{flipGuard229:flipGuard}:{}),...(wingShield?{wingShield276:wingShield}:{}),...(wingWard?{wingWard276:wingWard}:{}),...(crownProtected.has(v.id)&&kind==='hit'?{wingCrown276:true}:{})});
   for(const e of intercepts)emit({...e,actorHP:a.hp});
   if(loss>0&&kind==='hit'&&style.wound&&v.hp>0)F()?.applyWeaponWound269(v,style.wound);
   if(loss>0&&F())F().afterHit(m,a,v,loss*D.hp,kind==='hit'?'hit':'splash',{stats,sight,emit});
+  if(loss>0){
+   if(kind==='hit'&&wings?.addWingBleed?.(m,a,v,damage)){wingChanged.add(v.id);}
+   const mend=wings?.mend?.(m,v,damage)||[];if(mend.length){wingChanged.add(v.id);for(const e of mend){wingChanged.add(e.target);emit(e);}}
+   if(kind==='hit'){const thorn=wings?.reflect?.(m,v,a,damage);if(thorn){wingChanged.add(v.id);wingChanged.add(a.id);emit(thorn);}}
+  }
   if(paladin268&&kind==='hit'&&loss>0&&a.hp>0)for(const ally of live(m).filter(q=>q.side===a.side&&q.hp<1)){const H=stats(ally).hp,prior=ally.hp,paid=paladinPaid268.get(ally.id)||0,heal=Math.min((1-prior)*H,Math.max(0,.03*H-paid),damage*.05*(F()?.healScale(ally)??1));if(heal>1e-9){ally.hp=clamp(prior+heal/H,0,1);paladinPaid268.set(ally.id,paid+heal);emit({kind:'heal',effect:'paladin',actor:a.id,target:ally.id,before:prior,hp:ally.hp,actorHP:a.hp,damage:0,heal,missed:false});}}
 
   if(kind==='hit'){actualHits++;critical||=crit;if(dodge)missed++;else landed++;}else if(!dodge&&v.buff222?.kind==='guard')delete v.buff222;
@@ -252,8 +263,11 @@ function forecast(m,attacker,target,helpers,action={}){
  const forms=[formation(sim,a),formation(sim,b)],notes=[],wings=W275(),changed=new Set();
  function bleed(v,counter){const before=v.hp,damage=F()?.tickBleed(v,stats)||0;if(damage>0)events.push({kind:'bleed',actor:v.id,target:v.id,before,hp:v.hp,actorHP:v.hp,damage,critical:false,blocked:false,missed:false,hitChance:100,counter,weaponEdge:1});}
  bleed(a,false);const initiated=a.hp>0;if(initiated)notes.push(punch(sim,a,b,n,false,events,{...action,wingChanged275:changed}));
+ const initiatingKill=initiated&&events.some(e=>e.actor===a.id&&e.target!==a.id&&e.before>0&&e.hp<=0&&sim.units.some(v=>v.id===e.target&&v.side!==a.side));
+ if(initiated&&a.hp>0&&wings?.braceAfterAttack?.(sim,a)){changed.add(a.id);events.push({kind:'wing-buff',effect:'ring',actor:a.id,target:a.id,before:a.hp,hp:a.hp,actorHP:a.hp,damage:0,hitChance:100,weaponEdge:1,counter:false});}
  if(a.hp>0&&b.hp>0&&canBasicAim255(sim,b,a.tile)){bleed(b,true);if(b.hp>0)notes.push(punch(sim,b,a,n+1,true,events,{wingChanged275:changed}));}
- if(initiated&&a.hp>0&&wings?.enabled(sim)){const prior=new Map(sim.units.map(v=>[v.id,wings.state(v)||{}]));for(const id of wings.afterAttack(sim,a)){changed.add(id);const v=sim.units.find(u=>u.id===id),before=prior.get(id),after=wings.state(v)||{};for(const kind of ['guard','inspire'])if(after[kind]&&JSON.stringify(after[kind])!==JSON.stringify(before[kind]))events.push({kind:'wing-buff',effect:kind,actor:a.id,target:v.id,before:v.hp,hp:v.hp,actorHP:a.hp,damage:0,hitChance:100,weaponEdge:1,counter:false});if(after.taunts?.[a.id]&&after.taunts[a.id]!==before.taunts?.[a.id])events.push({kind:'wing-buff',effect:'taunt',actor:a.id,target:v.id,before:v.hp,hp:v.hp,actorHP:a.hp,damage:0,hitChance:100,weaponEdge:1,counter:false});}}
+ if(initiatingKill&&a.hp>0&&wings?.grantDiamondAction?.(sim,a)){changed.add(a.id);notes.push({wingDiamond276:true,actor:a.id,target:b.id});}
+ if(initiated&&a.hp>0&&wings?.enabled(sim)){const prior=new Map(sim.units.map(v=>[v.id,wings.state(v)||{}]));for(const id of wings.afterAttack(sim,a)){changed.add(id);const v=sim.units.find(u=>u.id===id),before=prior.get(id),after=wings.state(v)||{};for(const kind of ['guard','inspire','exposed','ward','fury'])if(after[kind]&&JSON.stringify(after[kind])!==JSON.stringify(before[kind]))events.push({kind:'wing-buff',effect:kind,actor:a.id,target:v.id,before:v.hp,hp:v.hp,actorHP:a.hp,damage:0,hitChance:100,weaponEdge:1,counter:false});if(after.taunts?.[a.id]&&after.taunts[a.id]!==before.taunts?.[a.id])events.push({kind:'wing-buff',effect:'taunt',actor:a.id,target:v.id,before:v.hp,hp:v.hp,actorHP:a.hp,damage:0,hitChance:100,weaponEdge:1,counter:false});}}
  if(initiated&&b.hp>0&&wings?.enabled(sim)){const follow=wings.followupOwners(sim,a,b)[0];if(follow&&wings.consume(sim,follow,5)){changed.add(follow.id);notes.push(punch(sim,follow,b,n+2,false,events,{scale:.50,wingFollowup275:true,wingChanged275:changed}));}}
  if(initiated&&a.hp>0&&wings?.enabled(sim)&&!live(sim).some(v=>v.side!==a.side)){const healTarget=wings.healTargets(sim,a)[0];if(healTarget){const heal=wings.heal(sim,a,healTarget.id);if(heal){events.push(heal);changed.add(healTarget.id);changed.add(a.id);}}if(wings.pending(sim,a,9)&&wings.skip(sim,a,9))changed.add(a.id);}
  const packet=pack(m,a,b,attacker.hp,target.hp,notes);packet.events=events;packet.formation=forms;
