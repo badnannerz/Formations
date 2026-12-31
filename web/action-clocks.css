@@ -84,3 +84,5 @@
 .ac-barrier-zone{stroke:#d8f4ff;stroke-width:.65;fill:#8cd8ff38;pointer-events:none}.ac-barrier-zone.side1{stroke:#ffd9ce;fill:#f0a48d33}.ac-barrier-rim{stroke:#e4faff;stroke-width:.35;stroke-dasharray:2 1;fill:none;pointer-events:none}.ac-barrier-rim.side1{stroke:#ffd2c5}
 
 .ac-spike-field{fill:#b4566c33;stroke:#f095ac;stroke-width:.55;stroke-dasharray:1 1;pointer-events:none}.ac-spike-field.spikes{fill:none;stroke-width:.75;stroke-dasharray:none}.ac-spike-field.side1{fill:#d36c5933;stroke:#ffb39d}.ac-unit.projectile-guard img{filter:drop-shadow(0 0 3px #9ee4ff)}.ac-unit.reflecting img{filter:drop-shadow(0 0 4px #ffb2b2)}
+
+.ac-tenfold-preview{stroke:#f2c8ff;stroke-width:.65;stroke-dasharray:2 1;pointer-events:none}.ac-tenfold-preview.side1{stroke:#ffb9a9}.ac-tenfold-shot{fill:#d9a5ff!important;stroke:#fff0ff!important;stroke-width:.5}.ac-tenfold-shot.side1{fill:#ffa8a0!important;stroke:#ffeadf!important}

@@ -1094,3 +1094,7 @@ Twelfth class Octagon124HP speed6.75 auto11/9 damage. Overthrow enemy ≤13:10 d
 
 ### v0.15.319 — Team Fight Shield/Four-point Star/Crown
 18 selectable. Shield116HP/basic12 range9 damage, same-source direct hit ramp10% per prior hit cap40 window2.5s; aimed projected Shove20 range10 damage push6, quick Projectile Guard2.5s blocks actual incoming projectile origins. Four-point100HP/basic12 range8 damage, reflects15% actual direct HP loss, quick35% for3s; projected Spike Field24 cast radius8 four 5-damage ticks1s apart. Crown95HP/basic22, targeted other ally exact swap ≤24, quick lowest injured ally24 shield4s, passive weakest eligible injured ally6 shield3s every8s. Nonstacking, no self/recursive/DoT reflection. All native + mobile tests passed; mirror defensive Capture seed 439 simulated sec before winner, no forced timeout.
+
+
+### v0.15.320 — All twenty Team Fight classes
+Star Windrunner (15% movement, half storm pull), projected Meteor Dive and nearby other-ally missing-HP Last Shelter. Decagon Last Stand boosts launched damage by up to 30%, Tenfold Burst fires ten radial projectiles with one hit per enemy per cast, and Last Stand Guard is a temporary personal missing-HP absorb shield. Normal selector has all twenty. Native and genuine 320/390 mobile touch tests pass, including capture respawn and prior .319 native regression. Other modes and archived matches unaffected.
