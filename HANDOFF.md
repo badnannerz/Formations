@@ -1233,3 +1233,8 @@ Fresh Team Fight Royal Swap grants Crown an 18 HP temporary absorb shield for 3 
 
 ### v0.15.348 — Three-point Star Focus
 Fresh Team Fight Three-point Star gains 3 simulated seconds of +30% basic attack rate and +20% normal walking speed after three consecutive landed basic hits on the same enemy. Further hits cannot refresh or stack; credited kills while hasted extend attack haste only for 3 seconds. Pre-buff target swap, misses or long gaps reset buildup. Both existing class skills and Bleed remain.
+
+
+### v0.15.349 — Team Fight class inspector
+Team Fight roster selection automatically shows the highlighted class role, native stats, passive and both active skills with exact reach, current pace and gestures. Both teams in all match sizes and Solo practice have this nonblocking detail; landscape has independently scrolling setup columns and Start stays visible. An explicit Match Menu Class Info panel is available in combat without interrupting ordinary selection. No combat rule changes.
+Normal Star artwork is rendered 1.4× with optical vertical registration to compensate for its transparent margins; unit hitbox/body and native rules unchanged.

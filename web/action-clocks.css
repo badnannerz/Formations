@@ -196,3 +196,38 @@
 .ac-queue346.label{font-size:2.65px;fill:#ffdc92;stroke:#17202a;stroke-width:.4;paint-order:stroke;text-anchor:middle;font-weight:bold;pointer-events:none}
 .ac-queue346.preview.route,.ac-queue346.preview.target,.ac-queue346.preview.range{stroke:#f8eab2}
 .ac-unit.queued346.selected{outline-color:#ffd375}
+
+/* Nonblocking class inspector, actual profile at the selected game's pace. */
+.ac-battle-inspect349{position:absolute;inset:0;z-index:99;background:#0a131bcc;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;touch-action:auto}
+.ac-battle-inspect349>div{width:min(420px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;display:grid;gap:6px}
+.ac-battle-inspect349>div>button{justify-self:end;min-height:36px;padding:4px 12px;color:#ffedc2;background:#2d414d;border:1px solid #a29072;border-radius:4px}
+
+.ac-class-detail349{min-width:0;background:#101d27;border:1px solid #9a8e6c;border-radius:6px;padding:9px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.ac-class-detail349 header{display:flex;align-items:center;gap:7px}
+.ac-class-detail349 header img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.ac-class-detail349 h3{margin:0;font-size:17px;color:#ffe6ab;line-height:1.1}
+.ac-class-detail349 header small{color:#b9d3d6}
+.ac-class-stats349{display:flex;flex-wrap:wrap;gap:3px}
+.ac-class-stats349 span{font-size:10px;background:#2e414b;border-radius:3px;padding:4px 5px;white-space:nowrap}
+.ac-class-stats349 b{color:#ffe7b1}
+.ac-class-detail349 p{font-size:12px;line-height:1.25;margin:3px 0}
+.ac-class-passive349,.ac-class-skill349{border-top:1px solid #53656b;padding-top:5px}
+.ac-class-detail349 article{display:grid;gap:2px}
+.ac-class-detail349 article>b,.ac-class-passive349>b{color:#ffdd95;font-size:13px}
+.ac-class-detail349 small{font-size:10px;line-height:1.2}
+.ac-class-meta349,.ac-class-note349{color:#aed3d9}
+.ac-team-picks button.ac-inspect349{box-shadow:inset 0 0 0 1px #81d8e7}
+@media(orientation:landscape) and (min-width:600px){
+ .ac-setup341 .ac-setup-main341:has(.ac-class-detail349){grid-template-columns:minmax(225px,28%) minmax(170px,1fr) minmax(180px,31%);gap:7px}
+ .ac-setup341 .ac-setup-main341:has(.ac-class-detail349) .ac-setup-roster341{grid-template-columns:minmax(0,1fr)}
+ .ac-setup341 .ac-setup-main341:has(.ac-class-detail349) .ac-role321 .ac-team-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ac-setup341 .ac-class-detail349{align-self:stretch;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:7px;gap:4px}
+ .ac-setup341 .ac-class-detail349 header img{width:31px;height:31px}
+ .ac-setup341 .ac-class-detail349 h3{font-size:15px}
+ .ac-setup341 .ac-class-detail349 p{font-size:11px}
+ .ac-setup341 .ac-class-detail349 article>b,.ac-setup341 .ac-class-passive349>b{font-size:12px}
+}
+
+/* ac-star-registration349: Star artwork has unusually large transparent margins.
+   Match other silhouettes without touching its unit box, HP bar or native body. */
+#actionClocks290 img[src$="/sprites/star.png"]{transform:translateY(8%) scale(1.4);transform-origin:center;pointer-events:none}
