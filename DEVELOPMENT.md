@@ -1171,3 +1171,7 @@ Fresh Team Fight Circle maxHP80→70; unchanged Ring100, other 19 classes, dummy
 
 ## v0.15.338
 Fresh Team Fight Diamond passive absorb12→9 and active18→14, regen5s/duration4s preserved, Star Meteor Dive20→16 with unchanged range8 radius, delay900ms, range30, cooldown10s; other mechanics unchanged. Matched 896 CPU panel: Diamond73.6→71.7%, Star69.4→64.4%; isolated Diamond72.2%, Star63.4%. No errors/timeouts. Native and 320/390/844 mobile checks passed. SW SHA 1c800e4909670bed328d3d328751a86db19cb2e59213cd8b632bfcaa97fbea73.
+
+
+## v0.15.339
+Team Fight fresh match starts in actual landscape where possible (best-effort native lock, explicit rotate/portrait fallback); new world width actual viewport ratio ×100, same world speed/ranges. Full edge-to-edge board with overlay controls, actual 844×390 and915×412 within .016px. Capture zone 64×26 top-centered y18, timer untouched. Rotate-back pause/portrait restart retains physics. Installed PWA hides fullscreen controls globally; normal browser manual exit remains. Actual browser plus mocked native orientation/display-mode tests; physical phone install/orientation not verified. SW SHA b73f1a750a1142e9c391e4d0bad2e0f88d0fbca6e48acd18449c327c480536c5.

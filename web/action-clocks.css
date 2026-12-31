@@ -129,3 +129,6 @@
  .ac-play335 #acActions:has(.ac-result){display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;background:#17232df5;border:1px solid #9c8b71;border-radius:6px;padding:12px;gap:8px;align-items:center}
  .ac-play335 .ac-focus334,.ac-play335 .ac-deselect{top:max(5px,env(safe-area-inset-top))}
 }
+
+#acBoard{box-sizing:border-box}
+.ac-orientation339{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#17232df5;color:#f7eddb;padding:24px;text-align:center;touch-action:auto;overflow:auto}.ac-orientation339 b{font-size:20px}.ac-orientation339 p{max-width:280px;margin:0}.ac-orientation339 button{min-height:42px;min-width:170px}
