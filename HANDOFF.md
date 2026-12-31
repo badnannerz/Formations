@@ -1197,3 +1197,7 @@ Fresh Team Fight Diamond passive absorb12→9 and active18→14, regen5s/duratio
 
 ## v0.15.339
 Team Fight fresh match starts in actual landscape where possible (best-effort native lock, explicit rotate/portrait fallback); new world width actual viewport ratio ×100, same world speed/ranges. Full edge-to-edge board with overlay controls, actual 844×390 and915×412 within .016px. Capture zone 64×26 top-centered y18, timer untouched. Rotate-back pause/portrait restart retains physics. Installed PWA hides fullscreen controls globally; normal browser manual exit remains. Actual browser plus mocked native orientation/display-mode tests; physical phone install/orientation not verified. SW SHA b73f1a750a1142e9c391e4d0bad2e0f88d0fbca6e48acd18449c327c480536c5.
+
+
+## v0.15.340
+Fresh Team Fight Lens Expose placement range25→40, radius12/duration5s/ticks3×5/cooldown12s/vulnerability15% unchanged. All classes use second-finger aim/drag/release to cast, first contact release cancels, third ignored, explicit buttons/doubletap and movement preserved. Versioned current browser fixtures avoid broad historical triggers. Native exact and real touch checks. SW SHA f05cd9410e65b84a1c7b4167362dc9273269be1f56e790fc2f234b6ddb0e22a4.
