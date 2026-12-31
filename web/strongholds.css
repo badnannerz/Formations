@@ -135,3 +135,15 @@
 #strongholds282 .sh-order-choices.contextual{grid-template-columns:repeat(4,minmax(0,1fr))}
 #strongholds282 .sh-order-choices.contextual button{min-height:36px;font-size:11px;padding:2px}
 #strongholds282 .sh-wave-damage{color:#ffe28a;font-size:13px;top:52%}
+#strongholds282 .sh-role-guide{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px}
+#strongholds282 .sh-role-guide span{padding:3px 5px;border:1px solid #718c91;border-radius:4px;background:#1a3039}
+#strongholds282 .sh-role-guide .met{border-color:#9bd2a6;color:#b9f2c0}
+#strongholds282 .sh-role-guide .missing{border-color:#b9a272;color:#e4d2a9}
+#strongholds282 .sh-role{font-size:9px;line-height:1;white-space:nowrap;color:#e9ddbb}
+#strongholds282 .sh-role.tank{color:#9bd7ef}
+#strongholds282 .sh-role.damage{color:#ffc197}
+#strongholds282 .sh-role.healer{color:#a6edb7}
+#strongholds282 .sh-role.support{color:#dbb4f6}
+#strongholds282 .sh-gold{color:#ffdf83;font-size:10px}
+#strongholds282 .sh-reward-toast{background:#234034;border:1px solid #a0be85;border-radius:4px;color:#f3e6a5;text-align:center;padding:4px;font-size:11px}
+@media(min-height:621px){#strongholds282.sh-economy-order .sh-planning-map{width:min(100%,max(140px,calc(100dvh - 428px)))}}
