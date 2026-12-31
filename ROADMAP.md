@@ -432,3 +432,7 @@ New Clock Duel Circle/Triangle free auto basics: 100ms windup then fast fixed no
 
 ### v0.15.300 — Distinct Circle/Triangle auto identities
 Fresh Clock Duel Circle fires three real fixed nonhoming small projectiles at +100/250/400ms, exactly3.333/3.333/3.334 damage total10, same free cadence/range. Moving/stun/KO cancels only unreleased shots, launched independent. Triangle 100ms telegraph hits fixed 60° frontal wedge at range12, initial target11, other actual enemies6.05 (55%), no hits outside sector, same cadence/free. Moon and specials unchanged; historical markers retain old rules. Actual 320/390 three-shot/cleave and native cancellation, damage, Parry, CPU and save tests, foreground effects noninteractive.
+
+
+### v0.15.301 — Clock Duel 2v2
+New 2v2 battle pair chooser, three distinct mirrored class pairs, Beginner/Hard, exact shared energy and combat rules, defeat both opposing recruits. Independent pair save/resume/rematch preserves 1v1, 3v3 and practice. Native six CPU mirrors and real 320/390 all three choices, two-KO finish, resume and other save isolation passed. No balance changes.

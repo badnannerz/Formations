@@ -38,3 +38,5 @@
 /* Combat effects remain readable above close/overlapping sprites; actual range
    and movement aiming stay behind them. Neither layer accepts input. */
 .ac-effects{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none!important}.ac-effects *{pointer-events:none!important}
+
+.ac-pair-picks{display:grid;gap:6px}.ac-pair-picks button{display:flex;gap:9px;align-items:center;padding:6px 9px;min-height:66px}.ac-pair-picks button span{display:flex;gap:3px;flex:none}.ac-pair-picks img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
