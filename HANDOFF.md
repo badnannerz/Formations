@@ -1125,3 +1125,7 @@ Star Windrunner (15% movement, half storm pull), projected Meteor Dive and nearb
 ### v0.15.321 — Team Fight role groups and asymmetric lineups
 Four role groups, all twenty classes, independently editable own/CPU lineups across 1v1–3v3. Sticky lineup previews and explicit Mirror convenience, preferences only; practice mirrors dummies. Capture respawn uses actual side roster. No combat rebalance. Native and 320/390 actual mobile pass.
  Mixed-team testing found and fixed immediate tether range invalidation on Blink, verified both formerly failing capture seeds.
+
+
+### v0.15.322 — Triangle single-target basic
+Fresh Team Fight Triangle 11 damage short projectile replaces basic cleave; range/cadence, Charge, Rally Shield and aura unchanged. Native and actual 320/390 mobile tests pass. Same-pair native Hard CPU study (896 games, common resolved880): Triangle 84.4→82.0%, Elim79.2→78.3%, Capture89.5→85.7%. No other rebalance.
