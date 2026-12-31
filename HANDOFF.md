@@ -1242,3 +1242,7 @@ Normal Star artwork is rendered 1.4× with optical vertical registration to comp
 
 ### v0.15.350 — Lightning Marking Bolt and auto chain
 Lightning left held-second-tap/explicit directional Marking Bolt travels and stops on its first enemy, dealing 6 damage then marking up to two distinct nearby enemies through mark-only arcs for 8 seconds. Every third consecutive landed primary auto against the same target chains automatically; local hop limits apply except owned marked recipients, which still must be inside current dynamic auto radius. Right Storm, range stacking, instant primary attacks stay. Native CPU direction policy regression fixed; old archives unaffected. Matched 896 paired CPU games had zero invalid states; wide Lightning association 47.5% unchanged, portrait 58.3%→44.8%, no further tuning.
+
+
+### v0.15.351 — Star post-Dive rapid zaps
+Normal Star basic range decreases 16 to 12 (wide 21.6 to 16.2). Normal basic 8 damage/2100 ms unchanged. Successful Meteor Dive landing grants 4 simulated seconds of short instant zaps, 2.667 damage/700 ms, even if no enemy is hit. Interrupted Dive does not activate haste. Existing abilities and passive remain. Matched 896 CPU games per profile zero invalid; wide Star win association 64.2→54.7%, portrait 71.1→58.8%, no further tuning.

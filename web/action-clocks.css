@@ -231,3 +231,9 @@
 /* ac-star-registration349: Star artwork has unusually large transparent margins.
    Match other silhouettes without touching its unit box, HP bar or native body. */
 #actionClocks290 img[src$="/sprites/star.png"]{transform:translateY(8%) scale(1.4);transform-origin:center;pointer-events:none}
+
+/* Star's rapid individual landed basic: a short-lived celestial flash, no projectile simulation. */
+.ac-star-zap351{fill:none;stroke:#fff0bc;stroke-width:.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ac-star-zap351.side1{stroke:#ffb2ac}
+.ac-star-zap351.spark{fill:#fff5d7;stroke:#a98ce7;stroke-width:.4}
+.ac-star-zap351.spark.side1{fill:#ffe3c9;stroke:#e17989}
