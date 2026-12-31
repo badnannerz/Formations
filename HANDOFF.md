@@ -1221,3 +1221,7 @@ Fresh landscape Team Fight combat reach/radii ×1.35 (stable stored wide geometr
 
 ## v0.15.345
 Fresh Team Fight independent pace controls 50–200 step5, default100/100. New Movement100 reproduces old global200% ordinary walking real speed; Combat100 reproduces old125% simulation pace. Ordinary group/focus/CPU movement compensates for simulation pace; special committed movement, projectiles, cooldowns, effects and capture follow Combat clock. Legacy single preference migrates to new defaults while independent values persist; old archived matches unchanged. Native 9 combinations, all20 unchanged profiles, actual 320/390/844/915 settings/practice/landscape layout. No balance/range changes. SW SHA ff71038c6334dab7fb5897cef6919aed5f7f011b8245800f709557a18ded1d85.
+
+
+## v0.15.346
+Fresh Team Fight explicit ready valid unit-targeted ability orders move into actual native range and follow target until cast once, no cooldown before execution. Tether/Coil/Blink/Swap/Overthrow/Moon Mend/Crown Shield, ally/hostile dummies supported; automatic quick ally heal/shield prefers eligible in-range then farther injured ally. Guardian Dash already uncapped. Ground/directional/self/AOE and CPU decision policy unchanged. Queued amber target/path, manual move/Stop/focus/retarget/invalid/KO/stun cancellation, no basic during approach or grouped teammate interruption. Native targeted/dynamic/stun/KO tests, 24 randomized actual CPU fights with168 player queues zero invalid, actual 320/390/844/915 touch. SW SHA 9ee68176ccd1e84ea8cd0242ebedcc9acd6a6316f221d5026dd58c07a652b17a.

@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('path').join(process.argv[2]||'web','js/action-clocks-core.js'),'utf8'),ctx);const A=ctx.window.FormationsActionClocks290;
+let seed=7713,r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(r()*a.length)];
+let counts={games:0,queued:0,cast:0,canceled:0,invalid:0};
+for(let n=0;n<24;n++){const roster=[[10,9,18],[2,11,12],[18,10,2],[11,12,9]][n%4],enemy=[3,5,19],width=n%2?216.41:100;let s=A.create(n+1,{teamFight305:true,rules346:true,worldWidth335:width,teamRoster310:roster,enemyRoster321:enemy,objective310:n%3?'elimination':'capture',cpuSides:[1],difficulty:'hard'});assert(A.valid(s));for(let k=0;s.winner===null&&s.time<60000;k++){
+ if(k%5===0){const allies=s.units.filter(u=>u.side===0&&u.hp>0),foes=s.units.filter(u=>u.side===1&&u.hp>0),u=pick(allies);if(u){let a;if(r()<.75){const slot=pick(['attack','defend']),p=A.skills(u.shape,s)[slot],target=p.target==='ally'||p.swap319||p.royalShield319?pick(allies.filter(t=>t.id!==u.id)):p.target==='unit'?pick([...allies.filter(t=>t.id!==u.id),...foes]):pick(foes);a={type:slot,id:u.id,...(target?{target:target.id,x:target.x,y:target.y}:{})};}else a=r()<.5?{type:'stop',id:u.id}:{type:'move',id:u.id,x:3+r()*(width-6),y:3+r()*94};const v=A.preview(s,0,a);if(v.ok){const result=A.act(s,0,a);if(!result||!A.valid(result.state)){console.log('INVALID act',n,k,s.time,a,v,result?.event,JSON.stringify(result?.state?.units));process.exit(1)}if(result.event?.type==='cast-queued346')counts.queued++;s=result.state;}}}
+ const old=s; s=A.tick(s,100);if(!s||!A.valid(s)){console.log('INVALID tick',n,k,old.time,JSON.stringify(old.units),old.events.slice(-8));process.exit(2);}
+ }
+ counts.games++;for(const e of s.events)if(e.type==='cast-order-end346'){if(e.reason==='cast')counts.cast++;else counts.canceled++;}
+}
+console.log('PASS randomized user target orders and actual CPU fights',{games:counts.games,queued:counts.queued,invalid:counts.invalid});

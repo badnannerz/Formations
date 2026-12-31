@@ -187,3 +187,12 @@
  .ac-setup341 .ac-pace345 .ac-speed{min-width:0}
  .ac-setup341 .ac-pace345 .ac-speed span{gap:3px;white-space:nowrap}
 }
+
+/* A targeted skill can follow its target until cast range. Distinct from ordinary movement. */
+.ac-queue346.route,.ac-queue346.target,.ac-queue346.range{fill:none;stroke:#ffd375;stroke-width:.65;stroke-dasharray:1.8 1.3;pointer-events:none}
+.ac-queue346.route{stroke-width:.85}
+.ac-queue346.target{stroke-width:1;stroke-dasharray:2.5 1.1}
+.ac-queue346.range{stroke-width:.45;opacity:.6}
+.ac-queue346.label{font-size:2.65px;fill:#ffdc92;stroke:#17202a;stroke-width:.4;paint-order:stroke;text-anchor:middle;font-weight:bold;pointer-events:none}
+.ac-queue346.preview.route,.ac-queue346.preview.target,.ac-queue346.preview.range{stroke:#f8eab2}
+.ac-unit.queued346.selected{outline-color:#ffd375}
