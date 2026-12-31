@@ -1092,3 +1092,7 @@ Seventh class 68HP, range29 basic7 projectile1.8s cadence. Doubletap Ricochet em
 
 ### v0.15.313 — Team Fight Lightning Bolt
 Eighth class 78HP, base26-range single projectile7damage/1.9s, +1.5 range per landed primary max6→35, expires4s; actual range drives ring, targeting, projectile and CPU. Quick Chain Lightning resets once and empowers next auto with two distinct jumps60/35%, ≤12 local and within caster current auto radius after primary stack. Directional Storm drift32 over4s radius12, pull5/s, cooldown16s; no stun/damage passive. Native and actual 320/390 touch tests passed, prior Ninja unchanged.
+
+
+### v0.15.314 — Team Fight Hexagon
+Ninth class,85HP, basic23 range7damage/2.1s, 25% actual direct HP lifesteal. Quick Siphon Pact grants other allies within24 at cast25% direct-basic lifesteal for5s, CD12s. Death Coil point-target living enemy within24 at cast, slow homing speed22,16 damage + heal actual HP removed on contact only if original caster remains alive, target KO cancels, CD9s. Actual mobile and native tests passed, no other modes changed.

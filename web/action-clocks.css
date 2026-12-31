@@ -68,3 +68,7 @@
 .ac-lightning-shot{stroke:#f4e372;stroke-width:1.15;fill:none;filter:drop-shadow(0 0 2px #fff3a0);stroke-linecap:round;stroke-linejoin:round}.ac-lightning-shot.side1{stroke:#ffb38a}
 
 .ac-storm{stroke:#d0d4f3;stroke-width:.6;fill:#7986c833;stroke-dasharray:2 1;pointer-events:none}.ac-storm.side1{stroke:#ffad83;fill:#b36c4c33}.ac-storm-swirl{fill:none;stroke-width:.8;stroke-dasharray:none}.ac-storm-core{fill:#f9e9a8;opacity:.8;pointer-events:none}.ac-storm-core.side1{fill:#ffd092}.ac-storm-aim{stroke:#b9b2e74a;stroke-width:24!important;pointer-events:none}.ac-storm-outline{stroke:#d9c9ff;fill:none;stroke-width:.6;stroke-dasharray:2 1}.ac-displacement.chain{stroke:#fff494;stroke-width:1.8;stroke-dasharray:none}
+
+.ac-unit.enemy-target{outline:2px dashed #ffb977;border-radius:50%}.ac-hex-shot{fill:#a1f3c3!important;stroke:#245c49!important}.ac-hex-shot.side1{fill:#f6b58d!important;stroke:#6e4432!important}
+
+.ac-coil-shot{fill:#286f54;stroke:#a9f4cc;stroke-width:.8;filter:drop-shadow(0 0 3px #8df5ae);pointer-events:none}.ac-coil-shot.side1{fill:#a15b4c;stroke:#ffcf9b}.ac-coil-core{fill:#e8ffce;pointer-events:none}.ac-coil-lock{stroke:#a6f0c577;stroke-width:.35;stroke-dasharray:1 1;pointer-events:none}.ac-coil-lock.side1{stroke:#ffbda377}
