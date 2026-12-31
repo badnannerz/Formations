@@ -1153,3 +1153,7 @@ Basic interval1900→1267ms, fixed50ms engine effective1300ms. Instant windup, d
 
 ### v0.15.328 — Inverted Triangle support kit
 Directional Sanctuary Bolt range35 travels and heals other allies14, damages enemies14 each once; Guardian Dash quick doubletap tracks nearest other living ally at55/s, lands shield18/4s and pushes enemies5 with 7 damage radius9, no stun. First-hit Aegis remains, no solo/self, interruptions safe. Native/320/390 and previous flipped-class mobile pass. Same896 panel Inverted31.9→58.8%, Elim36.8→72.6 Capture26.5→43.9, 0 invalid.
+
+
+### v0.15.329 — Solo Practice
+Choose any one of20 classes grouped in four roles; exactly one own recruit vs three clustered stationary sandbags (80/90/100HP, 2s respawn), no CPU or objective, infinite practice. Reset and Change, speed and chosen class preferences only, no live save, separate group practice retained. Native all20 and genuine 320/390 Lens, Hexagon, Moon, Inverted controls pass.
