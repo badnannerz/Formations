@@ -529,3 +529,7 @@ Fresh Team Fight normal and chain-empowered Lightning zaps hit instantly after e
 
 ### v0.15.324 — Triangle Charge damage halve
 Fresh Team Fight Charge damage24→12 per swept foe; actual travel, stun, knockback, cooldown and basic unchanged. Native and 320/390 mobile tests pass. Matched896 Hard CPU games vs .323: Triangle82.1→70.8%, Elim78.3→63.2%, Capture85.8→78.3%; 884 resolved,12 timeout,0 invalid.
+
+
+### v0.15.325 — Royal Pulse and team diamonds
+Crown replaces passive recurring shield with radius12 Royal Pulse: 4 enemy damage and 4 healing other injured allies every2s, no self heal; active Royal Shield24 and Swap unchanged. Clear expanding pulse and blue/red overhead diamond team badges with slight horizontal offset visible even at identical positions. Native/actual 320/390 tests pass. Matched896-game panel Crown35.9→51.7%, no new invalid states.

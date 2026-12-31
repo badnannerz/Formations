@@ -91,3 +91,9 @@
 .ac-role321 .ac-team-picks button{scroll-margin-top:150px}
 .ac-triangle-shot{fill:#ffdf9d;stroke:#fef4d1;stroke-width:.5;pointer-events:none}.ac-triangle-shot.side1{fill:#fb9b79;stroke:#ffd7b1}
 .ac-zap323{stroke-width:1.5;stroke:#fff2a0;fill:none;pointer-events:none}.ac-zap323.side1{stroke:#ffb88f}
+.ac-crown-zone325{fill:#97e8bd0b;stroke:#a5e8bd77;stroke-width:.45;stroke-dasharray:2 1;pointer-events:none}.ac-crown-zone325.side1{fill:#e8bd970b;stroke:#f9c58c88}.ac-crown-pulse325{fill:none;stroke:#b3f4cc;stroke-width:1;pointer-events:none}.ac-crown-pulse325.side1{stroke:#ffba8d}
+/* Distinct team badges also when sprites overlap. Never intercept the field. */
+.ac-unit:not(.dead):not(.dummy)::after{content:"";position:absolute;left:calc(50% - 7px);top:0;width:8px;height:8px;transform:rotate(45deg);box-sizing:border-box;background:#46d5ff;border:1.5px solid #072e49;box-shadow:0 0 0 1px #d8f8ff,0 2px 3px #000a;z-index:6;pointer-events:none}
+.ac-unit.side1:not(.dead):not(.dummy)::after{left:calc(50% + 1px);background:#ff604f;border-color:#721c21;box-shadow:0 0 0 1px #ffe6cc,0 2px 3px #000a}
+.ac-unit.side0 .ac-hp i{background:#40cfff}.ac-unit.side1 .ac-hp i{background:#ff6658}
+.ac-roster button{border-color:#74c6ec}.ac-lineup321[data-side="0"] b{color:#8ae4ff}.ac-lineup321[data-side="1"] b{color:#ffa293}
