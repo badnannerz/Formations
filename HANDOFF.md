@@ -1286,3 +1286,7 @@ Team Fight no longer requests orientation lock or fullscreen or offers Continue 
 
 ### v0.15.361 — Regular Arena landscape layout
 Regular Arena wide recruiting now uses two actual shop tracks (recruit row and hold) and two readable board columns (shop and army/bench), replacing obsolete three-track CSS that collapsed shop cards to slivers. Battle header reserves real natural standings height; wide tools and result navigation remain visible, optional lower result details can scroll in short landscape. Deck1280×800 and phone844/915 wide responsive. Portrait CSS and native Arena rules untouched, Team Fight landscape requirement independent.
+
+
+### v0.15.362 — Pentagon rate trim
+Pentagon current rate reduced by requested10%; fixed-step interval1150→1300ms (actual −11.54%, nominal target1278). Surge ×1.5 nominal867ms/actual900ms. Quickstep15, damage, range, Momentum and cooldowns unchanged. Actual mandatory-landscape phone entry both widths and native tests pass. Matched 208/profile games 202 jointly resolved zero invalid; overall63.4→49.5%, wide/portrait each49.5%, no further tuning.
