@@ -662,3 +662,7 @@ Crown unified visual Royal Pulse now occurs every 3 simulated seconds instead of
 
 ### v0.15.357 — Team Fight event-driven battle animation polish
 All 40 active skills now have distinct native-event-backed visual overlays or retained actual projectile/zone/motion. Heptagon Blood Bloom has spreading tendrils and enemy-root wraps, Blood Tether has real direction-flow strands. Six formerly generic projected effects have additive exact geometry impact events, and utility/movement/guard/strike accents read actual events, no sprite sheets or mechanical timing changes. Lens 60° geometry validated; interrupted movement has no false land flare. 20 paired engine states identical excluding visual events/seq/marker, all40 native renderer and actual controlled DOM presence tests pass; manual Hept touch at all4 incl reduced motion and actual Lens long aim validated. Generic existing basic visual shapes retained, optional future polish.
+
+
+### v0.15.358 — Pentagon attack rate and Quickstep
+Pentagon normal attack interval 1500→1150 ms, +30.43% fixed-step actual rate. Surge remains ×1.5 nominal (767 ms, actual800ms). Damage, Momentum, reach and cooldowns unchanged. Quickstep12→15 units, speed60, CD6s and pure-movement wide rule unchanged. Native and actual four viewport timing verified. Matched 416 games zero invalid, wide37.5→66.0%, portrait40.0→63.4%; no further tuning.
