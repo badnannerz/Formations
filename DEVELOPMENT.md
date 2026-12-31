@@ -1127,3 +1127,7 @@ Beam19→25 damage, geometry/timing unchanged. Expose radius12, cast range25, 5s
 
 ### v0.15.327 — Lightning auto rate +50% nominal
 Basic interval1900→1267ms, fixed50ms engine effective1300ms. Instant windup, damage, range, chain/reset and spell cooldowns unchanged. Native and 320/390 mobile 150% pass. Same896 CPU panel Lightning33.2→48.1%, no new invalid.
+
+
+### v0.15.328 — Inverted Triangle support kit
+Directional Sanctuary Bolt range35 travels and heals other allies14, damages enemies14 each once; Guardian Dash quick doubletap tracks nearest other living ally at55/s, lands shield18/4s and pushes enemies5 with 7 damage radius9, no stun. First-hit Aegis remains, no solo/self, interruptions safe. Native/320/390 and previous flipped-class mobile pass. Same896 panel Inverted31.9→58.8%, Elim36.8→72.6 Capture26.5→43.9, 0 invalid.
