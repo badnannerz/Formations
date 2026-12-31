@@ -1129,3 +1129,7 @@ Four role groups, all twenty classes, independently editable own/CPU lineups acr
 
 ### v0.15.322 — Triangle single-target basic
 Fresh Team Fight Triangle 11 damage short projectile replaces basic cleave; range/cadence, Charge, Rally Shield and aura unchanged. Native and actual 320/390 mobile tests pass. Same-pair native Hard CPU study (896 games, common resolved880): Triangle 84.4→82.0%, Elim79.2→78.3%, Capture89.5→85.7%. No other rebalance.
+
+
+### v0.15.323 — Lightning instant basic
+Fresh Team Fight normal and chain-empowered Lightning zaps hit instantly after existing 100ms windup, at actual legal target range; no flight, same cadence and damage, shield/ghost rules preserved. Actual 320/390 mobile zap and native primary/chain/range tests pass. Matched 896-game Hard CPU panel: Lightning28.9→34.3%, Elim21.7→25.5%, Capture36.7→43.9%.
