@@ -5,7 +5,8 @@
   "description": "A strategy and tactical combat game.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#030908",
   "theme_color": "#030908",
   "icons": [

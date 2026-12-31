@@ -696,3 +696,7 @@ Shield quick cast anchors a 5s field at cast position, radius12 (wide16.2), each
 User approved populated phone/Deck screenshots before landing. Regular Arena landscape now uses tiny vertical competitor rail on left, main wide familiar shop top → active team → bench → compact controls/tools. Actual 2/3/4/8 competitors, mobile844/915 and Deck1280×800/720 native interactions pass, including safe-area12px override and zero document/main board scroll. Battle rail and result essentials visible; optional result details scroll internally. Portrait/other modes/native gameplay unchanged.
 
 Landscape final approved layout: generous 2×2 reserve bench, compact 2×2 crafting above Battle with fixed Shape/Color/Both scope and result space (no reflow), tiny rail power/Reverse footer; Sunny, gold/current tier, shop actions, and Architect ability inline below full-width shop cards. Recruit SVGs including crowns and populated bench fit at phone widths.
+
+
+### v0.15.366 — Installed PWA immersive display
+Web app manifest requests fullscreen display (standard fallback where unavailable), explicitly any orientation, retaining exact id/start_url/scope/icons and service-worker verified-cache update. Install prompt suppressed for already installed fullscreen or standalone sessions. Browser Fullscreen API entry/exit and native Android behavior unchanged; no forced orientation or fullscreen on Team Fight entry. Android system navigation bars depend on browser/OS and installed WebAPK manifest refresh; do not clear app storage or uninstall to force it.

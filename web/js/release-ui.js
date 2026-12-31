@@ -10,10 +10,10 @@
  }
  function renderInstall(){
   const home=mainMenu(),existing=document.getElementById('fs-install');
-  const native=document.getElementById('android-immersive-ui'),standalone=window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
+  const native=document.getElementById('android-immersive-ui'),standalone=window.matchMedia?.('(display-mode: standalone)').matches||window.matchMedia?.('(display-mode: fullscreen)').matches||navigator.standalone===true;
   if(!home||!installPrompt||standalone||native){existing?.remove();return;}
   if(existing)return;
-  const b=document.createElement('button');b.id='fs-install';b.className='r315-link';b.style.gridColumn='1/-1';b.style.fontSize='14px';b.textContent='Install app';b.title='Install Formations as a standalone app';
+  const b=document.createElement('button');b.id='fs-install';b.className='r315-link';b.style.gridColumn='1/-1';b.style.fontSize='14px';b.textContent='Install app';b.title='Install Formations as a fullscreen app';
   b.onclick=async()=>{const p=installPrompt;if(!p)return;installPrompt=null;renderInstall();try{await p.prompt();await p.userChoice;}catch{}};
   home.append(b);
  }
