@@ -440,3 +440,7 @@ New 2v2 battle pair chooser, three distinct mirrored class pairs, Beginner/Hard,
 
 ### v0.15.302 — Circle directional Dash
 Fresh Clock Duel Circle defense is Dash in place of Parry: 32 board units at64/s (~.5s), 24 upfront energy and 5s cooldown, direction aim beyond reach clamps actual endpoint, no damage/stun/i-frames or normal travel fee. Actual continuous swept body/boundary stop, ordinary move can be replaced, enemy stun interrupts, launched basics remain independently committed. New ordinary travel is 50% faster (Circle10.5, Moon7.5, Triangle9), distance energy rate unchanged and special dash/charge unchanged. Older saved duels retain Parry and prior normal speed. Native and actual mobile tests in migration/v015302.
+
+
+### v0.15.303 — Energy-only Clock Duel specials
+New matches remove all six explicit special cooldown timers; shared charge remains the resource, basic cadence unchanged; recharge returns to9/sec while stationary (no recharge during normal travel). Actual per-actor pending offensive windups, dash/charge travel and stun still block overlapping special casts, ordinary movement during Circle/Moon windup remains legal. Instant heal/shield can repeat with enough energy and existing no-overheal/nonstacking rules. Stored special timestamps zero/ignored in new mode, parked older matches retain old cooldowns. Native complete CPU mirrors and actual mobile consecutive Dash/Slash after genuine completion. No other modes affected.
