@@ -182,7 +182,7 @@ function weaponArmory255(x,button){
  const redeemed=Object.entries(old).filter(([,n])=>n).map(([c,n])=>'<div class="bou-weapon-kind255"><b>'+text(c+' legacy spare ×'+n)+'</b><div class="bou-paths">'+allowed.filter(k=>W.compatible(x,k,c)).map(k=>button('weapon-redeem255','Redeem as '+weaponName255(k),true,attrs(k,c))).join('')+'</div>'+(!allowed.some(k=>W.compatible(x,k,c))?'<small>Fits other classes; retained.</small>':'')+'</div>').join('');
  return '<section class="bou-armory255"><h3>Weapons</h3><div class="bou-weapon-equipped255"><b>'+text(eq||'Legacy weapon')+'</b>'+legacy+'<small>'+text(weaponTrait255(x.weapon255))+'</small><small>Compatible: '+allowed.map(weaponName255).join(' · ')+'</small><small>Swaps return your old weapon. No durability. Secondary hues add 5% to typed attack damage.</small></div><details><summary>Compatible weapons &amp; colors</summary>'+allowed.map(k=>row(k,'')).join('')+'</details><h3>Equip owned weapon</h3><div class="bou-paths">'+(equips||'<small>No other compatible weapon owned.</small>')+'</div>'+(stored?'<details><summary>Other stored weapons</summary>'+stored+'</details>':'')+'<details><summary>Class weapon palettes</summary>'+allowed.map(k=>row(k,'')).join('')+'</details><button data-bou="color-workshop262" class="bou-craft-shortcut262">✦ Workshop · merge essences &amp; imbue weapons</button>'+(x.weapon255&&x.weapon255!=='legacy'?button('recolor-equipped263','Re-imbue equipped weapon ›')+(x.weapon257?.quality>0&&x.weapon257.quality<100?button('armory-refine-equipped272','Blacksmith · improve equipped ›'):''):'')+(redeemed?'<h3>Legacy spare weapons</h3><small>Redeem one old spare into a compatible physical kind; keeps its color and quantity.</small>'+redeemed:'')+'</section>';
 }
-function workshopView(){const x=p.roster.find(x=>x.id===workshop);if(!x){workshop=null;return camp();}const u=own(x.id),button=(key,label,ok=true,extra='')=>'<button data-bou="'+key+'" data-id="'+x.id+'" '+extra+' '+(ok?'':'disabled')+'>'+label+'</button>',fragOptions=Object.keys(p.fragments).filter(c=>bagCount(p.fragments,c)>=6&&mergeResult(x.color,c));const grade=x.grade===1?'regular':'greater',cost=x.grade===1?2:3;return '<button data-bou="workshop-back">‹ Camp</button><div class="bou-hero"><div class="bou-banner armory"><p class="bou-kicker">ARMORY &amp; TRAINING</p><h2>'+text(x.color+' '+shapeLabel(x))+'</h2></div><div class="bou-team">'+unitTile(u,'<small>'+fmt(power([u]))+' estimated power</small>')+'</div>'+statsPanel234(u,x)+wingPanel235(x)+shapeClassPanel274(x)+(level(x)>=10&&!x.advanced274?'<button data-bou="breed-open" data-id="'+x.id+'" '+(B.eligibleParents(p).length<1||B.eligibleDonors(p).length<2?'disabled':'')+'>Merge lineage</button>':'')+supplies()+(W&&p.armory255?weaponArmory255(x,button):('<h3>Color weapons</h3><small>Equipped: '+text(x.color)+' weapon. Swap returns your old weapon to the armory. Geometry and grade are separate.</small><div class="bou-paths">'+colorList.filter(c=>c!==x.color&&bagCount(p.weapons221,c)>0).map(c=>button('weapon-swap','Equip '+c+' · ×'+bagCount(p.weapons221,c),true,'data-color="'+c+'"')).join('')+'</div><small>Weapons are found with recruits or rare map treasure. Combine two owned spare weapons with a valid recipe.</small><div class="bou-paths">'+Object.entries(fragments.recipes).filter(([c,parts])=>parts.every(k=>bagCount(p.weapons221,k)>0)).map(([c,parts])=>button('weapon-merge',parts.join(' + ')+' → '+c,true,'data-color="'+c+'"')).join('')+'</div><h3>Modify equipped weapon</h3><small>6 matching fragments upgrade the equipped weapon; split returns one selected component only.</small><div class="bou-paths">'+fragOptions.map(c=>button('color-merge',c+' ×6 → '+mergeResult(x.color,c),true,'data-color="'+c+'"')).join('')+((fragments.recipes[x.color]||[]).map(c=>button('color-split','Split → '+c,true,'data-color="'+c+'"')).join(''))+'</div>'+(!fragOptions.length?'<small>No compatible matching fragments yet.</small>':'')))+'<h3>Fusion evolution</h3>'+button('fuse',x.grade===3?'Platinum already':gradeUpgrade239(x)+' · '+bagCount(p.elements[grade],x.shape)+'/'+cost+' matching '+(x.grade===2?'Greater ':'')+'elements',x.grade<3&&bagCount(p.elements[grade],x.shape)>=cost)+button('promote','3 regular → 1 Greater '+names[x.shape],bagCount(p.elements.regular,x.shape)>=3)+masteryPanel240(x)+'<h3>Growth focus</h3><small>Bias future level rolls toward evasion or accuracy (slightly less growth elsewhere). No change to current stats.</small><div class="bou-paths">'+['balanced','accuracy','evasion'].map(f=>button('growth-focus',(f==='balanced'?'Balanced':f==='accuracy'?'Precision':'Evasion')+((x.focus222||'balanced')===f?' ✓':''),true,'data-focus="'+f+'"')).join('')+'</div><small>Class growth is rolled once on each level-up.</small>'+ '<h3>Class progression</h3><small>'+(x.advanced274?'Advanced '+shapeLabel(x)+' · levels 11–20 unlocked.':x.mastery229?'Legacy mastered '+shapeLabel(x)+' · retained.':x.wing221?'Legacy wing: '+shapeLabel({shape:x.ability220,flipped229:x.flipped229})+' · retained.':'At Lv10, advance this class or merge a Lv10+ main and any donor for a stronger Lv1 wing lineage.')+'</small>'+'</div><h3>Camp market</h3><small>Finite stock shared by the entire company. New supply after a full bounty clear.</small><button data-bou="market-open">Open trader</button>';}
+function workshopView(){const x=p.roster.find(x=>x.id===workshop);if(!x){workshop=null;return camp();}const u=own(x.id),button=(key,label,ok=true,extra='')=>'<button data-bou="'+key+'" data-id="'+x.id+'" '+extra+' '+(ok?'':'disabled')+'>'+label+'</button>',fragOptions=Object.keys(p.fragments).filter(c=>bagCount(p.fragments,c)>=6&&mergeResult(x.color,c));const grade=x.grade===1?'regular':'greater',cost=x.grade===1?2:3;return '<button data-bou="workshop-back">‹ Camp</button><div class="bou-hero bou-recruit-workshop369"><div class="bou-workshop-info369"><div class="bou-banner armory"><p class="bou-kicker">ARMORY &amp; TRAINING</p><h2>'+text(x.color+' '+shapeLabel(x))+'</h2></div><div class="bou-team">'+unitTile(u,'<small>'+fmt(power([u]))+' estimated power</small>')+'</div>'+statsPanel234(u,x)+'</div><div class="bou-workshop-controls369">'+wingPanel235(x)+shapeClassPanel274(x)+(level(x)>=10&&!x.advanced274?'<button data-bou="breed-open" data-id="'+x.id+'" '+(B.eligibleParents(p).length<1||B.eligibleDonors(p).length<2?'disabled':'')+'>Merge lineage</button>':'')+supplies()+(W&&p.armory255?weaponArmory255(x,button):('<h3>Color weapons</h3><small>Equipped: '+text(x.color)+' weapon. Swap returns your old weapon to the armory. Geometry and grade are separate.</small><div class="bou-paths">'+colorList.filter(c=>c!==x.color&&bagCount(p.weapons221,c)>0).map(c=>button('weapon-swap','Equip '+c+' · ×'+bagCount(p.weapons221,c),true,'data-color="'+c+'"')).join('')+'</div><small>Weapons are found with recruits or rare map treasure. Combine two owned spare weapons with a valid recipe.</small><div class="bou-paths">'+Object.entries(fragments.recipes).filter(([c,parts])=>parts.every(k=>bagCount(p.weapons221,k)>0)).map(([c,parts])=>button('weapon-merge',parts.join(' + ')+' → '+c,true,'data-color="'+c+'"')).join('')+'</div><h3>Modify equipped weapon</h3><small>6 matching fragments upgrade the equipped weapon; split returns one selected component only.</small><div class="bou-paths">'+fragOptions.map(c=>button('color-merge',c+' ×6 → '+mergeResult(x.color,c),true,'data-color="'+c+'"')).join('')+((fragments.recipes[x.color]||[]).map(c=>button('color-split','Split → '+c,true,'data-color="'+c+'"')).join(''))+'</div>'+(!fragOptions.length?'<small>No compatible matching fragments yet.</small>':'')))+'<h3>Fusion evolution</h3>'+button('fuse',x.grade===3?'Platinum already':gradeUpgrade239(x)+' · '+bagCount(p.elements[grade],x.shape)+'/'+cost+' matching '+(x.grade===2?'Greater ':'')+'elements',x.grade<3&&bagCount(p.elements[grade],x.shape)>=cost)+button('promote','3 regular → 1 Greater '+names[x.shape],bagCount(p.elements.regular,x.shape)>=3)+masteryPanel240(x)+'<h3>Growth focus</h3><small>Bias future level rolls toward evasion or accuracy (slightly less growth elsewhere). No change to current stats.</small><div class="bou-paths">'+['balanced','accuracy','evasion'].map(f=>button('growth-focus',(f==='balanced'?'Balanced':f==='accuracy'?'Precision':'Evasion')+((x.focus222||'balanced')===f?' ✓':''),true,'data-focus="'+f+'"')).join('')+'</div><small>Class growth is rolled once on each level-up.</small>'+ '<h3>Class progression</h3><small>'+(x.advanced274?'Advanced '+shapeLabel(x)+' · levels 11–20 unlocked.':x.mastery229?'Legacy mastered '+shapeLabel(x)+' · retained.':x.wing221?'Legacy wing: '+shapeLabel({shape:x.ability220,flipped229:x.flipped229})+' · retained.':'At Lv10, advance this class or merge a Lv10+ main and any donor for a stronger Lv1 wing lineage.')+'</small>'+'</div></div><h3>Camp market</h3><small>Finite stock shared by the entire company. New supply after a full bounty clear.</small><button data-bou="market-open">Open trader</button>';}
 
 function unlocks(){return '<section><h3>Specialists</h3><small>Earn recruit tickets from contracts; no permanent recruits are lost on defeat.</small></section>';}
 function ticketView(){return '<section class="bou-tickets"><h3>Recruit tickets <small>'+p.roster.length+'/'+G.maxRoster+' recruits</small></h3>'+(p.roster.length<3?'<p>Recruit at least 3 shapes to deploy.</p>':'')+'<div class="bou-ticket-grid">'+[1,2,3,4,5].map(t=>'<button data-bou="ticket-draw" data-id="'+t+'" aria-label="Draw tier '+t+' recruit, '+(p.tickets227?.[t]||0)+' tickets" '+(!p.tickets227?.[t]||p.roster.length>=G.maxRoster?'disabled':'')+'><b>'+t+' ★</b><span>×'+(p.tickets227?.[t]||0)+'</span></button>').join('')+'</div><details class="bou-odds"><summary>Recruit odds &amp; possible classes</summary>'+[1,2,3,4,5].map(t=>{const q=G.pools[t];return '<p><b>'+t+'★</b> '+q.shapes.map(s=>names[s]).join('/ ')+' · '+(W&&p.armory255?'Tier hues: '+q.colors.join(', ')+' · shapes equally likely · 25% flipped · compatible hue chosen uniformly, then compatible weapon kind chosen uniformly.'+(V&&p.armory257?' Variant odds (Standard → rarest): '+V.weights('recruit'+t).join(' / ')+'%. Nonstandard quality 1–100 is uniform.':''):q.colors.join(', ')+' · '+(q.shapes.length*q.colors.length)+' equally likely shape/color pairs · 25% flipped variant independently')+'</p>';}).join('')+'</details>'+(ticketReveal?'<div class="bou-ticket-reveal"><p class="bou-kicker">NEW RECRUIT</p>'+unitTile({...unit(ticketReveal.shape,ticketReveal.color),rarity227:ticketReveal.rarity227,flipped229:ticketReveal.flipped229,weapon255:ticketReveal.weapon255,weapon257:ticketReveal.weapon257})+'<button data-bou="ticket-dismiss">Continue</button></div>':'')+'</section>';}
@@ -826,6 +826,130 @@ body.quiet-motion #bounty215 .bou-float258,body.quiet-motion #bounty215 .pixel-a
 #bounty215 .bou-reclass-preview274{display:grid;gap:4px;padding:6px;background:#333e49;border:1px solid #977b4b}
 #bounty215 .bou-release-confirm274{border-color:#b35246!important;color:#ffd0bb!important}
 #bounty215 [data-shape-fallback274]{max-width:100%;margin-top:4px}
+
+/* v369 wide camp: all eight destinations stay visible while the selected
+   panel uses the remaining landscape space. Only the active body scrolls. */
+@media(orientation:landscape) and (min-width:700px){
+ #bounty215.bou-camp-scene252:has(.bou-camp-layout252:not(.parked)) .bou-content>header{
+  min-height:0;gap:6px;padding:max(2px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 2px max(8px,env(safe-area-inset-left))
+ }
+ #bounty215.bou-camp-scene252:has(.bou-camp-layout252:not(.parked)) .bou-content>header button{
+  min-height:36px
+ }
+ #bounty215.bou-camp-scene252:has(.bou-camp-layout252:not(.parked)) .bou-content>main{
+  overflow:hidden;display:flex;flex-direction:column;min-height:0;width:100%;max-width:none;align-self:stretch;box-sizing:border-box;padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked){
+  width:100%;max-width:1120px;height:auto;min-height:0;flex:1 1 0;margin:0 auto;display:grid;
+  grid-template-columns:clamp(178px,23vw,220px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px 7px;align-items:stretch
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-camp-menu252{
+  grid-column:1;grid-row:1/3;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(34px,42px);gap:2px;align-content:start;
+  min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1px
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-camp-menu252>button{
+  min-height:34px;height:auto;justify-content:flex-start;gap:7px;padding:3px 8px
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-camp-panel252{
+  grid-column:2;grid-row:2;order:0;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked) .bou-camp-panel-head252{
+  flex:0 0 auto;padding:2px 5px 2px 8px;min-height:0
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked) .bou-camp-panel-head252 button{
+  min-height:34px;min-width:36px;padding:0
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked) .bou-camp-panel-body252{
+  flex:1 1 auto;max-height:none;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:6px 9px
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271{
+  grid-column:2;grid-row:1;width:100%;max-width:none;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:5px;align-items:center;padding:3px 6px;font-size:12px
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>b,
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>small{grid-column:auto;line-height:1.1}
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>[data-bou=guide-open271],
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>[data-bou=guide-dismiss271]{
+  grid-column:auto;grid-row:auto;min-height:31px;min-width:31px;padding:2px 4px;white-space:nowrap;font-size:11px
+ }
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:450px){
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-camp-menu252{
+  grid-auto-rows:minmax(34px,1fr)
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271{
+  grid-template-columns:minmax(0,1fr) auto auto
+ }
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>b{grid-column:1;grid-row:1}
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>small{grid-column:1;grid-row:2}
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>[data-bou=guide-open271]{grid-column:2;grid-row:1/3}
+ #bounty215.bou-camp-scene252 .bou-camp-layout252:not(.parked)>.bou-guide-intro271>[data-bou=guide-dismiss271]{grid-column:3;grid-row:1/3}
+}
+/* v369 wide scout: the native road/company controls stay on the map,
+   their open detail panel gets the right side rather than hiding the map. */
+@media(orientation:landscape) and (min-width:700px){
+ #bounty215.bou-scout-scene253 .bou-content>main{
+  width:100%;max-width:none;min-height:0;align-self:stretch;overflow:hidden;
+  padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));
+ }
+ #bounty215.bou-scout-scene253 .bou-scout-layout253{
+  --map-w:clamp(210px,28vw,340px);width:min(100%,900px);max-width:none;height:100%;min-height:0;margin:0 auto;
+  display:grid;grid-template-columns:var(--map-w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:"title title" "map actions";gap:4px 8px;container-type:inline-size
+ }
+ #bounty215.bou-scout-scene253 .bou-scout-title253{grid-area:title;min-width:0;gap:6px;justify-content:flex-start}
+ #bounty215.bou-scout-scene253 .bou-crossroads253{grid-area:map;height:100%;width:100%;min-height:0;aspect-ratio:auto;overflow:visible}
+ #bounty215.bou-scout-scene253 .bou-crossroads253 .bou-cross-art253{overflow:hidden;border-radius:2px}
+ #bounty215.bou-scout-scene253 .bou-scout-panel253{
+  inset:0 auto 44px calc(100% + 8px);width:calc(100cqw - var(--map-w) - 8px);
+  max-height:none;min-height:0;overflow:hidden;box-sizing:border-box
+ }
+ #bounty215.bou-scout-scene253 .bou-scout-panel-head253{padding:2px 5px}
+ #bounty215.bou-scout-scene253 .bou-scout-panel-head253 button{min-height:34px;min-width:36px;padding:1px}
+ #bounty215.bou-scout-scene253 .bou-scout-panel-body253{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+ #bounty215.bou-scout-scene253 .bou-scout-actions253{grid-area:actions;align-self:end;min-width:0;gap:4px}
+ #bounty215.bou-scout-scene253 .bou-scout-actions253>button{min-height:39px;min-width:0;flex:1 1 0;white-space:normal;padding:3px 6px}
+ #bounty215.bou-scout-scene253 .bou-scout-road253,#bounty215.bou-scout-scene253 .bou-scout-party253{padding:2px;gap:1px}
+}
+
+/* v369 wide workshop and market: preserve native actions and portrait
+   flow while putting existing identity/stats alongside training controls. */
+#bounty215 :is(.bou-workshop-info369,.bou-workshop-controls369){display:contents}
+#bounty215 .bou-workshop-controls369>button:not(.bou-primary){width:100%}
+@media(orientation:landscape) and (min-width:700px){
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]){
+  position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0
+ }
+ #bounty215.bou-menu245:has(.bou-content>main>:is([data-bou=market-back],[data-bou=workshop-back])) .bou-content>header{
+  padding:max(2px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 2px max(8px,env(safe-area-inset-left));gap:5px
+ }
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main{
+  width:100%;max-width:none;min-height:0;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:4px
+ }
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main>[data-bou=market-back]{grid-column:1;grid-row:1;min-width:52px;min-height:36px}
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main>.bou-banner{grid-column:2;grid-row:1;min-height:36px;padding:2px 8px;display:flex;align-items:center;gap:8px}
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main>.bou-banner h2{margin:0;font-size:17px}
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main>.bou-banner p{margin:0}
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=market-back]) .bou-content>main>.bou-market237{
+  grid-column:1/-1;grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 4px
+ }
+ #bounty215.bou-menu245 .bou-market237 h3{margin:2px 0}
+ #bounty215.bou-menu245 .bou-market-grid237{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=workshop-back]) .bou-content>main{
+  width:100%;max-width:none;align-self:stretch;display:block;overflow:auto;padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));
+ }
+ #bounty215.bou-menu245:has(.bou-content>main>[data-bou=workshop-back]) .bou-content>main>[data-bou=workshop-back]{
+  position:sticky;top:0;z-index:5;min-height:34px;margin:0 0 4px
+ }
+ #bounty215 .bou-recruit-workshop369{display:grid;grid-template-columns:minmax(245px,32%) minmax(0,1fr);align-items:start;gap:8px;padding:6px}
+ #bounty215 .bou-workshop-info369{display:block;min-width:0;position:sticky;top:36px;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain}
+ #bounty215 .bou-workshop-controls369{display:block;min-width:0}
+ #bounty215 .bou-workshop-info369>.bou-banner{min-height:40px;padding:3px 5px}
+ #bounty215 .bou-workshop-info369>.bou-banner h2{font-size:17px;margin:1px 0}
+ #bounty215 .bou-workshop-info369 .bou-team{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px}
+ #bounty215 .bou-workshop-info369 .bou-recruit-stats234 h3{margin:3px 0}
+}
 `;document.head.append(css);
 const bountyThemeBefore225=cabinetTheme137;cabinetTheme137=function(){return root?'world6':bountyThemeBefore225.apply(this,arguments);};
 window.FormationsBounties215=Object.freeze({open,close,valid,active:()=>!!root,previewContract:(seed,difficulty,stage,typed=false,rolled=false,curve=false)=>ranks.includes(difficulty)&&num(seed,0xffffffff)&&num(stage,2)?copy(route({seed,difficulty,stage,class222:!!typed,rankV241:!!typed,...(curve===278?{rankCurve278:true}:{rankCurve270:!!curve}),weaponRules255:!!typed,variantRules257:!!typed&&!!rolled})):[]});
