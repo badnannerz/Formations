@@ -1064,3 +1064,7 @@ New standalone Team Fight supersedes visible Action Clocks entry. Movement and s
 
 ### v0.15.306 — Team Fight tuning
 Fresh Team Fight default speed75%, Circle basic 14 range, Lunar Mend only other injured allies. Saved previous speed and combat rule markers preserved. Historical stale CI fixtures corrected for secondary gate, legacy color matrix and gesture timing; no unrelated game rules changed.
+
+
+### v0.15.307 — Team Fight precise enemy approach
+Enemy approach assistance is now limited to the actual 2.5-unit physical body radius; tapping or dragging near enemy sprite edges uses literal ground movement. Friendly hit priority, collision, and skill targeting remain unchanged. Actual 320/390 touch tested.
