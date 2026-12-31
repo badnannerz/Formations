@@ -30,3 +30,11 @@
 .ac-unit.side1,.ac-unit.side1 *, .ac-lines,.ac-lines *{pointer-events:none!important}.ac-unit.side1{cursor:default;user-select:none}.ac-unit.side0{pointer-events:auto}
 
 .ac-melee-windup{stroke:#e7f5ff;stroke-width:.45;stroke-dasharray:.75 1;opacity:.45;pointer-events:none}.ac-melee-windup.side1{stroke:#ffb7a2}.ac-melee-shot{fill:none;stroke:#e4f8ff;stroke-linecap:round;stroke-width:1.5;pointer-events:none}.ac-melee-shot.side1{stroke:#ffb7a2}.ac-melee-shot.trail{stroke-width:.75;opacity:.45}.ac-melee-shot.jab{stroke-width:1.2}
+
+.ac-burst-shot{fill:#e9fbff;stroke:#75cfff;stroke-width:.55;pointer-events:none}.ac-burst-shot.side1{fill:#fff0df;stroke:#fc9c7e}.ac-basic-cleave{stroke-width:.55;stroke-linejoin:round;pointer-events:none}.ac-basic-cleave.side0{fill:#8edcf753;stroke:#a4e6ff}.ac-basic-cleave.side1{fill:#f29a8259;stroke:#ffc1a9}
+
+.ac-basic-cleave.ac-cleave-impact{opacity:.7;stroke-width:.85}
+
+/* Combat effects remain readable above close/overlapping sprites; actual range
+   and movement aiming stay behind them. Neither layer accepts input. */
+.ac-effects{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none!important}.ac-effects *{pointer-events:none!important}
