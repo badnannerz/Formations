@@ -7,7 +7,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  const errors=[];for(const width of [320,390]){
  const page=await browser.newPage({viewport:{width,height:720},hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));const url='http://127.0.0.1:'+server.address().port,key='formations:team-fight:cpu:v1',legacy='formations:action-clocks:cpu:v1',get=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),act=k=>page.locator('[data-ac="'+k+'"]'),unit=id=>page.locator('.ac-unit[data-id="'+id+'"]');
  await page.goto(url);await page.waitForFunction(()=>window.FormationsActionClocksUI290&&window.FormationsActionClocks290);
- await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();assert.equal(await page.getByRole('button',{name:'Combat · Action Clocks',exact:true}).count(),0);await page.getByRole('button',{name:'Combat · Team Fight',exact:true}).tap();
+ await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();assert.equal(await page.getByRole('button',{name:'Combat · Action Clocks',exact:true}).count(),0);await page.evaluate(()=>FormationsActionClocksUI290.open({archiveTeamFight:true}));
  await page.locator('[data-ac-speed]').evaluate(e=>{e.value='150';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('[data-ac-speed-value]').textContent(),'150%');
  const original=await page.evaluate(k=>{const s=FormationsActionClocks290.create(99,{energyOnly303:true});const raw=JSON.stringify(s);localStorage.setItem(k,raw);return raw;},legacy);
  await act('new').first().tap();let s=await get();assert.equal(s.speed305,150);assert.equal(s.teamFight305,true);assert.equal(await page.locator('.ac-meter').count(),0);

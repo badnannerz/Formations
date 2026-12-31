@@ -1050,3 +1050,7 @@ Enemy approach assistance is now limited to the actual 2.5-unit physical body ra
 
 ### v0.15.308 — Team Fight nonblocking recruits
 Team Fight recruits may cross and occupy exactly the same coordinates; normal/group movement, Dash/Charge and knockback no longer body-block. True board limits and damage geometry retained. Existing Team Fight state migrates on Resume. Direct drag on an enemy is literal; tap center still approaches. Compact friendly portrait selection resolves stacked units. Actual phone-size tests and native regressions passed.
+
+
+### v0.15.309 — Team Fight fresh battles
+Normal Team Fight no longer saves live matches or offers Resume, including practice and all team sizes. Previous archives remain intact; internal historical test view retains compatibility. Speed and solo/pair difficulty setup preference is saved separately. Fresh matches/rematch/reset and exit/reload verified at 320/390.
