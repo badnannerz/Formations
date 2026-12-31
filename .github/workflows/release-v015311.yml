@@ -1,0 +1,256 @@
+name: Verify and package Formations v0.15.311 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v015311.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formations-web-release-v015311
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='f751df70dad49c3f8a40aa4e6d59c47ca9ba7cede2f1aa49bc0a75f278c8b98a'
+          assert 'Formations v0.15.311</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.311' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==276 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.311-Flipped-Arena.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==len(hashes)+1
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Archive exact-hash web backup (independent of cumulative test result)
+        run: |
+          cd release-output
+          sha256sum Formations-v0.15.311-Flipped-Arena.zip > SHA256SUMS-web.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.311-web
+          path: release-output/*
+          if-no-files-found: error
+      - name: Cumulative gameplay and native regression checks
+        run: |
+          set -euo pipefail
+          node migration/v01520/test-expedition-interactions.cjs web
+          node migration/v01525/test-sticky-camera.cjs web
+          node migration/v01522/test-discovery-notices.cjs web
+          node migration/v015181/test-round-robin.cjs web
+          node migration/v015182/test-commander-colors.cjs web
+          node migration/v015183/test-slot-colors.cjs web
+          node migration/v015184/test-commander-tuning.cjs web
+          node migration/v015185/test-partner-pool.cjs web
+          node migration/v015186/test-fixed-cohorts.cjs web
+          node migration/v015187/test-focused-ninja.cjs web
+          node migration/v015188/test-reference-team.cjs web
+          node migration/v015189/test-import-grades.cjs web
+          node migration/v015180/test-ninja.cjs web
+          node migration/v015179/test-square.cjs web
+          node migration/v015178/test-hidden-recipe-shop.cjs web
+          node migration/v015177/test-pyramid.cjs web
+          node migration/v015176/test-arcane-tuning.cjs web
+          node migration/v015175/test-final-echo.cjs web
+          node migration/v015174/test-support-signatures.cjs web
+          node migration/v015172/test-collateral-revive.cjs web
+          node migration/v015191/test-circle-budget.cjs web
+          node migration/v015169/test-circle-first-hit.cjs web
+          node migration/v015207/test-arena-costs.cjs web
+          node migration/v015169/test-platinum-merge.cjs web
+          node migration/v015212/test-random-flipped.cjs web
+          node migration/v015266/test-bleed-native.cjs web
+          node migration/v015199/test-flipped-native.cjs web
+          node migration/v015200/test-expose-native.cjs web
+          node migration/v015201/test-expedition-alternates.cjs web
+          node migration/v015202/test-mirror-native.cjs web
+          node migration/v015266/test-credit-receipt.cjs web
+          node migration/v015266/test-credit-rate.cjs web
+          node migration/v015198/test-last-light.cjs web
+          node migration/v015197/test-menagerie.cjs web
+          node migration/v015196/test-moon-penetration.cjs web
+          node migration/v015194/test-self.cjs web
+          node migration/v015193/test-split-choices.cjs web
+          node migration/v01589/test-shop-split.cjs web
+          node migration/v01587/test-arcane-redistribution.cjs web
+          node migration/v015115/test-flipped-arcane.cjs web
+          node migration/v015120/test-flipped-ladders.cjs web
+          node migration/v015116/test-moon-self.cjs web
+          node migration/v015118/test-market-spectral.cjs web
+          node migration/v01523/test-arcane-scrolls.cjs web
+          node migration/v01523/test-offline-worker.cjs
+          node migration/v01524/test-ambience.cjs web
+          node migration/v01532/test-astral-ambience.cjs web
+          node migration/v01532/test-astral-world.cjs web
+          node migration/v01525/test-combat-world-turns.cjs web
+          node migration/v01526/test-journey-curriculum.cjs web
+          node migration/v01527/test-arc-amplification.cjs web
+          node migration/v03/test-save.cjs web
+          node migration/v01533/test-replayability.cjs web
+          node migration/v01533/test-keyed-vaults.cjs web
+          node migration/v01533/test-gear.cjs web
+          node migration/v01534/test-rolls-world.cjs web
+          node migration/v01535/test-family-gear.cjs web
+          node migration/v01535/test-native-family-gear.cjs web
+          node migration/v01535/test-special-gear.cjs web
+          node migration/v01536/test-rainbow-native.cjs web
+          node migration/v01538/test-aura-stack-native.cjs web
+          node migration/v01539/test-first-strike-native.cjs web
+          node migration/v01540/test-regional-floors.cjs web
+          node migration/v01541/test-red-damage.cjs web
+          node migration/v01555/test-expedition-flip-native.cjs web
+          node migration/v01556/test-trim-native.cjs web
+          node migration/v01557/test-triangle-stock.cjs web
+          node migration/v01558/test-rare-square.cjs web
+          node migration/v01559/test-shard-grades.cjs web
+          node migration/v015126/test-merchant-sell.cjs web
+          node migration/v015127/test-ironroot-cap.cjs web
+          node migration/v015129/test-trail-discoveries.cjs web
+          node migration/v015130/test-encounter-budget.cjs web
+          node migration/v015131/test-family-only.cjs web
+          node migration/v015132/test-budget-variety.cjs web
+          node migration/v015135/test-grove-budget.cjs web
+          node migration/v015136/test-tier-conversion.cjs web
+          node migration/v015136/test-grove-ceiling.cjs web
+          node migration/v015137/test-grove-floor-steps.cjs web
+          node migration/v015138/test-confluence-budget.cjs web
+          node migration/v015146/test-astral-budget.cjs web
+          node migration/v015150/test-astral-short.cjs web
+          node migration/v015153/test-alpha-budget.cjs web
+          node migration/v015276/test-support-calibration.cjs web
+          node migration/v015148/test-ordinary-unchanged.cjs web
+          node migration/v015148/test-grove-boss.cjs web
+          node migration/v015143/test-ironroot-carry.cjs web
+          node migration/v015144/test-station-variety.cjs web
+          node migration/v015139/test-random-grades.cjs web
+          node migration/v01562/test-late-grove.cjs web
+          node migration/v01564/test-pressure.cjs web
+          node migration/v015106/test-gradual-colors.cjs web
+          node migration/v015101/test-open-rooms.cjs web
+          node migration/v015102/test-traps.cjs web
+          node migration/v015218/test-bounty-training.cjs web
+          node migration/v015219/test-tactical-native.cjs web
+          node migration/v015220/test-bounty-ability.cjs web
+          node migration/v015221/test-bounty-level-training.cjs web
+          node migration/v015222/test-classes.cjs web
+          node migration/v015223/test-weapon-triangle.cjs web
+          node migration/v015224/test-six-color-triangle.cjs web
+          node migration/v015226/test-class-formation-color.cjs web
+          node migration/v015227/test-locked-class-formation.cjs web
+          node migration/v015259/test-passive-formations.cjs web
+          node migration/v015238/test-global-passives.cjs web
+          node migration/v015239/test-grade-potency.cjs web
+          node migration/v015240/test-evolution-mastery.cjs web
+          node migration/v015241/test-maps.cjs web/js/bounty-maps.js
+          node migration/v015241/test-ranks.cjs web
+          node migration/v015270/test-rank-curve.cjs web
+          node migration/v015278/test-rank-curve.cjs web
+          node migration/v015278/test-advanced-charms.cjs web web/js/bounty-charms.js
+          node migration/v015271/test-save-slots.cjs web
+          node migration/v015272/test-armory-merchant.cjs web
+          node migration/v015273/test-charms.cjs web
+          node migration/v015274/test-shape-shards.cjs web
+          node migration/v015275/test-bounty-wings-native.cjs web web/js/bounty-wings.js
+          node migration/v015275/test-wing-combat-forecast.cjs web web/js/bounty-wings.js
+          node migration/v015276/test-flipped-wings-native.cjs web web/js/bounty-wings.js
+          node migration/v015276/test-wing-combat.cjs web
+          node migration/v015280/test-legacy-color-edges.cjs web
+          node migration/v015280/test-tertiary-edges.cjs web
+          node migration/v015241/test-rank-integration.cjs web
+          node migration/v015248/test-rest-current.cjs web
+          node migration/v015248/test-ai-current.cjs web
+          node migration/v015248/test-chest-state.cjs web
+          node migration/v015247/test-type-preview.cjs web
+          node migration/v015243/test-journey-state.cjs web
+          node migration/v015243/test-journey-maps.cjs web
+          node migration/v015243/test-journey-integration.cjs web
+          node migration/v015244/test-alpha-keepers.cjs web
+          node migration/v015244/test-journey-exploration-maps.cjs web
+          node migration/v015249/test-journey-branches.cjs web
+          node migration/v015249/test-side-state.cjs web
+          node migration/v015244/test-auto-turn.cjs web
+          node migration/v015250/test-class-actives-current.cjs web
+          node migration/v015250/test-double-strike.cjs web
+          node migration/v015258/test-decimal-damage.cjs web
+          node migration/v015253/test-attack-range.cjs web
+          node migration/v015269/test-weapons.cjs web
+          node migration/v015277/test-advanced-imbue.cjs web
+          node migration/v015277/test-color-crafting.cjs web
+          node migration/v015269/test-weapon-combat-adjacent.cjs web
+          node migration/v015274/test-physical-weapon-traits-adjacent.cjs web
+          node migration/v015276/test-typed-breeding.cjs web/js
+          node migration/v015255/test-breed-ui.cjs web
+          node migration/v015274/test-weapon-variants.cjs web
+          node migration/v015257/test-variant-combat.cjs web
+          node migration/v015258/test-daggers-diagonal.cjs web
+          node migration/v015257/test-variant-breeding.cjs web/js
+          node migration/v015274/test-breeding.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
+          node migration/v015274/test-shape-merge.cjs web/js/bounty-breeding.js web/js/bounty-tickets.js
+          node migration/v015237/test-market.cjs web/js/bounty-market.js web/js/expeditions-world.js
+          node migration/v015235/test-heritage-wings.cjs web
+          node migration/v015227/test-tickets.cjs
+          node migration/v015228/test-evasion.cjs web
+          node migration/v015229/test-flipped-classes.cjs web
+          node migration/v015229/test-flipped-ticket.cjs web
+          node migration/v015217/test-fragments.cjs web
+          node migration/v015103/test-elemental-potions.cjs web
+          node migration/v015104/test-arcane-knowledge.cjs web
+          node migration/v01565/test-fusion-economy.cjs web
+          node migration/v01566/test-veil.cjs web
+          node migration/v01567/test-guard-pressure.cjs web
+          node migration/v01568/test-love.cjs web
+          node migration/v01568/test-love-chain.cjs web
+          node migration/v01569/test-alphas.cjs web
+          node migration/v01570/test-ritual.cjs web
+          node migration/v01571/test-field-gear.cjs web
+          node migration/v01572/test-black-hole.cjs web
+          node migration/v01573/test-scroll-random.cjs web
+          node migration/v01574/test-mastery.cjs web
+          node migration/v01575/test-support-gear.cjs web
+          node migration/v01577/test-safe-entrances.cjs web
+          node migration/v015107-entry/test-three-routes.cjs web
+          node migration/v01579/test-patrol-density.cjs web
+          node migration/v01579/test-crown-crest.cjs web
+          node migration/v01580/test-enemy-recovery.cjs web
+          node migration/v015242/test-victory-pause-current.cjs web
+          node migration/v015259/test-five-payoff.cjs web
+          node migration/v01584/test-local-ladders.cjs web
+          node migration/v01585/test-arena-defaults.cjs web
+          node migration/v01543/test-balance-native.cjs
+          node migration/v01544/test-surge-native.cjs web
+          node migration/v01545/test-dispersion.cjs web
+          node migration/v01546/test-moon-scaling.cjs web
+          node migration/v01549/test-friends-service.mjs
+          python3 mobile/prepare.py web "$RUNNER_TEMP/native-preflight"
+          node migration/v01520/test-expedition-interactions.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-sticky-camera.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01522/test-discovery-notices.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01523/test-arcane-scrolls.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v03/test-save.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01524/test-ambience.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01532/test-astral-ambience.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01532/test-astral-world.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01525/test-combat-world-turns.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01526/test-journey-curriculum.cjs "$RUNNER_TEMP/native-preflight"
+          node migration/v01527/test-arc-amplification.cjs "$RUNNER_TEMP/native-preflight"

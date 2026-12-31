@@ -58,3 +58,7 @@
 .ac-roll-line{stroke:#c7a8ff;stroke-width:.8;stroke-dasharray:2 1;fill:none;pointer-events:none}.ac-roll-line.side1{stroke:#fbb4a8}.ac-unit.rolling img{transform:rotate(25deg) scaleX(1.12);filter:drop-shadow(0 0 3px #c7a8ff)}
 
 .ac-displacement{stroke:#ffe0a0;stroke-width:1;stroke-dasharray:2 1;pointer-events:none}.ac-displacement.pull{stroke:#d7b6ff}
+
+.ac-team-picks .ac-passive-tag{color:#e6cf9a;font-size:9px}.ac-passive-guide{font-size:11px;line-height:1.35}.ac-passive-guide summary{cursor:pointer;color:#ffe1a0}.ac-passive-guide p{margin:5px 0}.ac-passive-guide p b{color:#ffdda1}
+
+.ac-pent-shot{stroke-width:.55;filter:drop-shadow(0 0 1px #fff1a8)}

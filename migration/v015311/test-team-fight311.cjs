@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(process.argv[2]||'web','js/action-clocks-core.js'),'utf8'),ctx);
+const A=ctx.window.FormationsActionClocks290,make=(opts={})=>A.create(198,{teamFight305:true,rules311:true,cpuSides:[],teamRoster310:[1,3,6],...opts}),f=(s,id)=>A.find(s,id),clone=s=>JSON.parse(JSON.stringify(s));
+function tick(s,n){for(let i=0;i<n;i+=50){s=A.tick(s,50);assert(s&&A.valid(s),'invalid '+JSON.stringify(s));}return s;}
+function setup(s,pos,active=[]){for(const [id,x,y] of pos)Object.assign(f(s,id),{x,y});for(const u of s.units)u.cooldowns.basic=active.includes(u.id)?0:100000;assert(A.valid(s));return s;}
+function act(s,side,a){const r=A.act(s,side,a);assert(r,JSON.stringify(A.preview(s,side,a)));assert(A.valid(r.state));return r.state;}
+assert.equal(A.skills(5,make()).hp,100);assert.equal(A.skills(5,A.create(198,{teamFight305:true,rules310:true,teamRoster310:[5]})).hp,95);
+let pent=setup(make({teamRoster310:[6]}),[[6,40,50],[16,56,50]],[6]);assert.equal(f(pent,6).hp,70);pent=tick(pent,200);assert.equal(pent.projectiles299.length,1);assert.equal(pent.projectiles299[0].range,18);pent=tick(pent,400);assert.equal(f(pent,16).hp,62);assert.equal(f(pent,6).momentum311,1);assert.equal(A.unitSpeed(pent,f(pent,6)),9.09);pent=tick(pent,1500);assert.equal(f(pent,16).hp,53.68);assert.equal(f(pent,6).momentum311,2);f(pent,6).cooldowns.basic=100000;pent=tick(pent,2500);assert.equal(f(pent,6).momentum311,undefined);
+let surge=setup(make({teamRoster310:[6]}),[[6,40,50],[16,56,50]],[6]);surge=act(surge,0,{type:'attack',id:6});assert.equal(f(surge,6).surgeUntil311,4000);assert.equal(A.basicCadence(surge,f(surge,6)),1000);surge=tick(surge,4000);assert.equal(A.basicCadence(surge,f(surge,6)),1500);assert(!f(surge,6).surgeUntil311);
+let dash=setup(make({teamRoster310:[6]}),[[6,40,50],[16,46,50]]);dash=act(dash,0,{type:'defend',id:6,x:90,y:50});assert.equal(f(dash,6).dash302.speed,60);dash=tick(dash,200);assert.equal(f(dash,6).x,52);assert.equal(f(dash,16).hp,70);
+console.log('PASS Pentagon actual midrange projectile, landed Momentum/damage/speed and expiry, Surge cadence, free 12-unit Quickstep');
+let circle=setup(make({teamRoster310:[1]}),[[1,40,50],[11,50,50]],[1]);circle=tick(circle,1000);assert.equal(f(circle,11).hp,70);assert(f(circle,1).circleHasteUntil311>circle.time);assert.equal(A.unitSpeed(circle,f(circle,1)),12.075);f(circle,1).cooldowns.basic=100000;circle=tick(circle,2500);assert.equal(A.unitSpeed(circle,f(circle,1)),10.5);
+let moon=setup(make({teamRoster310:[1,2]}),[[2,40,64],[1,35,64],[12,55,64]],[2]);f(moon,1).hp=40;f(moon,2).hp=25;moon=tick(moon,1600);assert.equal(f(moon,1).hp,44);assert.equal(f(moon,2).hp,25);
+let aura=setup(make(),[[1,40,27],[3,40,45],[11,50,27]],[1]);aura=tick(aura,1000);assert(Math.abs(f(aura,11).hp-69.2)<.002);
+let square=setup(make({teamRoster310:[1,4]}),[[1,40,36],[14,50,36]],[1]);square=tick(square,1000);assert(Math.abs(f(square,14).hp-116.2)<.002);
+let steel=setup(make({teamRoster310:[1,4]}),[[1,40,36],[14,50,36]],[1]);steel=act(steel,1,{type:'defend',id:14});steel=tick(steel,1000);assert(Math.abs(f(steel,14).hp-122.5)<.002);
+console.log('PASS Circle burst sprint, Moon heal other nearby ally, Triangle aura, Square inherent mitigation and Steel max');
+let ring=setup(make({teamRoster310:[2,5]}),[[2,40,36],[15,50,36]],[2]);ring=act(ring,1,{type:'defend',id:15,x:50,y:97});ring=tick(ring,50); // test actual incoming fixed impact while moving via committed telegraph
+f(ring,15).roll310.dx=0;f(ring,15).roll310.dy=1; // unchanged valid heading
+const a=ring.pendingAttacks.find(a=>a.actor===2);a.x=50;a.y=82.5;
+ring=tick(ring,1500);assert.equal(f(ring,15).maxHP,100);assert(Math.abs(f(ring,15).hp-93.6)<.002);assert(f(ring,15).roll310);
+let cap=setup(make({teamRoster310:[6],objective310:'capture'}),[[6,40,50],[16,50,50]],[16]);f(cap,6).hp=1;f(cap,6).momentum311=10;f(cap,6).momentumUntil311=2500;f(cap,6).surgeUntil311=4000;cap=tick(cap,700);assert.equal(f(cap,6).hp,0);assert(!f(cap,6).momentum311&&!f(cap,6).surgeUntil311);assert(f(cap,6).respawnAt310);cap=tick(cap,6000);assert.equal(f(cap,6).hp,70);assert(!f(cap,6).momentum311);
+console.log('PASS actual Ring rolling 20% DR and capture KO clears Pentagon buffs before respawn');
+for(const objective310 of ['elimination','capture']){let cpu=make({teamRoster310:[2,4,6],objective310,cpuSides:[0,1],difficulty:'hard'});for(let i=0;i<1000&&cpu.winner===null;i++)cpu=tick(cpu,500);assert.notEqual(cpu.winner,null);console.log('PASS CPU',objective310,cpu.time,cpu.winner);}

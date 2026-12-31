@@ -1080,3 +1080,7 @@ Normal Team Fight no longer saves live matches or offers Resume, including pract
 
 ### v0.15.310 — Team Fight capture and new classes
 Team Fight five-class custom mirrors (1/2/3 picks) with optional central Capture Point: hold uncontested20 sim seconds, capture-only full-HP home respawn6s and cooldowns elapse normally. Square Gravity Pull (radius21, damage10, pull14; hold second tap350ms) and Steel (75% DR for3s quick doubletap). Ring Shockwave (radius13, damage17, radial push7) and Rolling Rush (directional speed30, damage16 once per enemy, one wall bounce then stop or manual Stop, cooldown9s starts end). No active match saves; other modes unchanged. Actual 320/390 controls and complete Capture match verified.
+
+
+### v0.15.311 — Team Fight Pentagon and passives
+Pentagon (70HP, range18, damage8,1.5s cadence projectile) Momentum on landed basics max10 +4% basic damage/+1% move each, expires2.5s; Surge 4s+50% attack rate/CD10s, Quickstep12/CD6s. Circle full landed burst +15% move2.5s; Moon landed basic heals other nearby injured ally4; Triangle +8% nearby ally basic; Square intrinsic12% DR, Steel overrides; Ring20% DR while rolling,100HP (previous95). Six selectable, capture resets new timed buffs on KO. Actual 320/390 and native and prior mode regressions passed, no other mode changes.
