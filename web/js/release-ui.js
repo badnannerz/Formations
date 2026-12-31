@@ -3,11 +3,22 @@
  const flush=()=>{if(FormationsSave.status().locked)return;try{if(p290Eligible())p290Write();window.p294Journey?.checkpoint();}catch(e){console.warn('Checkpoint failed',e);}};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});window.addEventListener('pagehide',flush);
  let offline='Offline not prepared';let registration=null;
- let updating=false,updateMessage='',lastCheck=0,checking=false;
+ let updating=false,updateMessage='',lastCheck=0,checking=false,installPrompt=null;
  function mainMenu(){
   const home=document.querySelector('#panel .a08-menu[data-page="home"] .r315-home');
   return home&&!home.hidden&&home.getClientRects().length&&!document.querySelector('dialog[open],#exp1,#k12-shell')&&!window.FormationsKingdoms?.active?.()&&!window.FormationsExpeditions?.active?.()?home:null;
  }
+ function renderInstall(){
+  const home=mainMenu(),existing=document.getElementById('fs-install');
+  const native=document.getElementById('android-immersive-ui'),standalone=window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(!home||!installPrompt||standalone||native){existing?.remove();return;}
+  if(existing)return;
+  const b=document.createElement('button');b.id='fs-install';b.className='r315-link';b.style.gridColumn='1/-1';b.style.fontSize='14px';b.textContent='Install app';b.title='Install Formations as a standalone app';
+  b.onclick=async()=>{const p=installPrompt;if(!p)return;installPrompt=null;renderInstall();try{await p.prompt();await p.userChoice;}catch{}};
+  home.append(b);
+ }
+ window.addEventListener('beforeinstallprompt',e=>{if(document.getElementById('android-immersive-ui'))return;e.preventDefault();installPrompt=e;renderInstall();});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;renderInstall();});
  function renderUpdate(){
   const home=mainMenu(),existing=document.getElementById('fs-update');
   if(!home||!registration?.waiting){if(!updating)existing?.remove();return;}
@@ -60,7 +71,7 @@
    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload();});
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
    window.addEventListener('focus',()=>checkUpdate());
-   setInterval(()=>{renderUpdate();checkUpdate();},2000);
+   setInterval(()=>{renderUpdate();renderInstall();checkUpdate();},2000);
   }
   prepare();
  }

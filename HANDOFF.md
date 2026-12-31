@@ -1181,3 +1181,7 @@ Field crosshair beside Deselect: drag to living enemy or tap then target. Select
 
 ### v0.15.335 — Wide landscape Team Fight and capture rectangle
 Fresh landscape world180 or200 ×100, portrait100×100, same speed/ability ranges. Capture top center fixed48×15 at y13, living centers only, adjustable10–120s step5. Full field landscape focus/deselect default, HUD and tiny optional menu, gestures and Q/E/F/S/1–3/Space/M hotkeys. Midmatch orientation preserves geometry. Native width/score/boundary/skills and 20 wide CPU games; actual 844×390/740×360 and320/390 portrait Lens/group/focus, keyboard Stop and old capture regression pass.
+
+
+## v0.15.336
+Installable standalone PWA with original launcher icons, manifest, native install prompt when supported and exact offline cache (281 assets). Hide Siege launcher; modes and saves remain intact. No combat change. SW SHA ff67a8d6f82cc8bdc835af14e7bc9e25023206aa13ef4b3fe16b400f705903c5.
