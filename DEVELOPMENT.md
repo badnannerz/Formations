@@ -1143,3 +1143,7 @@ Quick doubletap Rally Shield replaced by teammate-only Inspire radius14, +20% no
 
 ### v0.15.331 — Lens input swap
 Fresh Lens held second tap aims directional beam, releases even outside range; first finger hold plus second field contact immediately places Expose (no release wait), quick doubletap/cancel no cast, explicit buttons unchanged. Actual 320/390 at75/150 and prior flipped/Lens mobile regressions pass. No combat rule or balance change.
+
+
+### v0.15.332 — Lens variable Beam spread
+Raw drag distance ≤5 retains line radius2.5, range42/damage25; linear lerp to distance40+ range24/damage14/60° cone. Same projected windup, wall clip, single-hit per enemy. Live exact range/dmg/angle readout and footprint, held second tap or explicit button drag. CPU geometry-aware narrow/medium/wide. Native and actual 320/390 pass, previous gesture regression passes. Matched896 CPU Lens44.5→46.4%, 889 resolved/7 timeouts/0 invalid.
