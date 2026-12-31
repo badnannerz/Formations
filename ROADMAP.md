@@ -621,3 +621,7 @@ Fresh Team Fight explicit ready valid unit-targeted ability orders move into act
 
 ### v0.15.347 — Crown sustain
 Fresh Team Fight Royal Swap grants Crown an 18 HP temporary absorb shield for 3 simulated seconds only on execution, including move-to-cast. Stronger existing shields are retained, never stacked. Royal Pulse now heals wounded Crown as well as nearby allies for 4 HP per 2 simulated seconds; enemy damage and Royal Shield unchanged. Historical rules retained.
+
+
+### v0.15.348 — Three-point Star Focus
+Fresh Team Fight Three-point Star gains 3 simulated seconds of +30% basic attack rate and +20% normal walking speed after three consecutive landed basic hits on the same enemy. Further hits cannot refresh or stack; credited kills while hasted extend attack haste only for 3 seconds. Pre-buff target swap, misses or long gaps reset buildup. Both existing class skills and Bleed remain.
