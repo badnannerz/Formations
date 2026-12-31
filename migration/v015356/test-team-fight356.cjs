@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(process.argv[2]||'web','js/action-clocks-core.js'),'utf8'),ctx);
+const A=ctx.window.FormationsActionClocks290,f=(s,id)=>A.find(s,id);
+function make(fresh=true){const s=A.create(42,{teamFight305:true,rules355:true,...(fresh?{rules356:true}:{}),worldWidth335:216.41,teamRoster310:[18,2],enemyRoster321:[1,3],cpuSides:[]});assert(s&&A.valid(s));for(const u of s.units)u.cooldowns.basic=100000;Object.assign(f(s,38),{x:30,y:50,hp:50});Object.assign(f(s,2),{x:35,y:50,hp:50});Object.assign(f(s,11),{x:40,y:50});Object.assign(f(s,13),{x:80,y:80});return s;}
+function tick(s,n){for(let i=0;i<n;i+=50){s=A.tick(s,50);assert(s&&A.valid(s));}return s;}
+let s=make();s=tick(s,2000);assert.equal(f(s,38).hp,50);assert.equal(f(s,2).hp,50);assert.equal(f(s,11).hp,70);s=tick(s,1000);assert.equal(f(s,38).hp,54);assert.equal(f(s,2).hp,54);assert.equal(f(s,11).hp,66);assert.equal(s.events.filter(e=>e.type==='crown-pulse325').length,1);s=tick(s,3000);assert.equal(f(s,38).hp,58);assert.equal(f(s,2).hp,58);assert.equal(f(s,11).hp,62);assert.equal(f(s,13).hp,100);
+let old=make(false);old=tick(old,2000);assert.equal(f(old,38).hp,54);assert.equal(f(old,2).hp,54);assert.equal(f(old,11).hp,66);
+console.log('PASS Crown unified 4 heal/damage pulse at3/6s, old2s preserved, self and nearby allies/enemies only.');

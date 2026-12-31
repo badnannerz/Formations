@@ -1240,3 +1240,7 @@ Ordinary tap on an enemy core sets a preferred basic target for selected living 
 
 ### v0.15.355 — Lightning marks and Moon healing
 A marked primary Lightning landed auto consumes only its owned mark and chains immediately, preserving collateral marks and dynamic auto-range constraints. Every third unmarked same-target basic still chains; simultaneous triggers resolve once. Moon basic bolts now visibly home to the original living target after launch, with 8 damage/3000 ms cadence unchanged, target KO cancels and projectile guards/evade still work. Lunar Mend cooldown18→12 sim s; Moonshot remains aimed, projected and dodgeable, with existing enemy damage and 12 HP healing to the caster per distinct enemy successfully hit. No ally healing, no heal if miss, capped by caster max HP; caster KO prevents cross-life healing.
+
+
+### v0.15.356 — Crown Royal Pulse cadence
+Crown unified visual Royal Pulse now occurs every 3 simulated seconds instead of 2, healing self and nearby allies by 4 and damaging nearby foes by 4, unchanged amounts and targeting. Older markers retain 2s. Guardian Swap and Royal Shield unchanged. Both native and actual four viewport tests verify 3/6s pulses and actual one unified ring.
