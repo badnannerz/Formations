@@ -22,3 +22,5 @@
 .ac-unit.charge-windup img{transform:scaleX(.87) rotate(-10deg);filter:drop-shadow(0 0 3px #ffd17a)}.ac-charge-label{align-self:center;font-size:13px;color:#ffe2a0}
 
 .ac-basic-range{fill:none;stroke-width:.35;stroke-dasharray:.7 1.4;opacity:.42;pointer-events:none}.ac-basic-range.side0{stroke:#a6eaff}.ac-basic-range.side1{stroke:#ffaaa2}
+
+.ac-unit.heal-target{outline:2px dashed #91efa1;border-radius:50%}.ac-float.ac-heal{fill:#a6ffbb;stroke:#154b28}
