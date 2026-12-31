@@ -97,3 +97,4 @@
 .ac-unit.side1:not(.dead):not(.dummy)::after{left:calc(50% + 1px);background:#ff604f;border-color:#721c21;box-shadow:0 0 0 1px #ffe6cc,0 2px 3px #000a}
 .ac-unit.side0 .ac-hp i{background:#40cfff}.ac-unit.side1 .ac-hp i{background:#ff6658}
 .ac-roster button{border-color:#74c6ec}.ac-lineup321[data-side="0"] b{color:#8ae4ff}.ac-lineup321[data-side="1"] b{color:#ffa293}
+.ac-exposure-zone326{fill:#af6cde3d;stroke:#e6b7ff;stroke-width:.7;pointer-events:none}.ac-exposure-rim326{fill:none;stroke:#edc5ff99;stroke-width:.4;stroke-dasharray:2 2;pointer-events:none}.ac-exposure-zone326.side1{fill:#c94b7240;stroke:#ffafc3}.ac-exposure-rim326.side1{stroke:#ffafc399}.ac-exposure-aim326{fill:#ac72db33;stroke:#e8c0ff;stroke-width:.8}.ac-exposure-aim326.invalid{fill:#c9474733;stroke:#ff9090}.ac-exposure-range326{fill:none;stroke:#e4c3ff99;stroke-width:.4;stroke-dasharray:2 2;pointer-events:none}

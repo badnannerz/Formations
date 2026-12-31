@@ -533,3 +533,7 @@ Fresh Team Fight Charge damage24→12 per swept foe; actual travel, stun, knockb
 
 ### v0.15.325 — Royal Pulse and team diamonds
 Crown replaces passive recurring shield with radius12 Royal Pulse: 4 enemy damage and 4 healing other injured allies every2s, no self heal; active Royal Shield24 and Swap unchanged. Clear expanding pulse and blue/red overhead diamond team badges with slight horizontal offset visible even at identical positions. Native/actual 320/390 tests pass. Matched896-game panel Crown35.9→51.7%, no new invalid states.
+
+
+### v0.15.326 — Lens Beam and placed Expose
+Beam19→25 damage, geometry/timing unchanged. Expose radius12, cast range25, 5s, 3 damage each second and +15% incoming damage only inside, nonstacking and tick not amplified. Held second-tap drag/release or explicit button targeting, clamped live aim, quick tap/cancel no cast. Native and actual 320/390 pass. Matched896 Hard CPU Lens24.5→47.2%, no new invalids.
