@@ -638,3 +638,7 @@ Lightning left held-second-tap/explicit directional Marking Bolt travels and sto
 
 ### v0.15.351 — Star post-Dive rapid zaps
 Normal Star basic range decreases 16 to 12 (wide 21.6 to 16.2). Normal basic 8 damage/2100 ms unchanged. Successful Meteor Dive landing grants 4 simulated seconds of short instant zaps, 2.667 damage/700 ms, even if no enemy is hit. Interrupted Dive does not activate haste. Existing abilities and passive remain. Matched 896 CPU games per profile zero invalid; wide Star win association 64.2→54.7%, portrait 71.1→58.8%, no further tuning.
+
+
+### v0.15.352 — Ring roll cancellation
+Ring can stop Rolling Rush with Stop, short tapping its currently selected unit/portrait, valid move/focus orders, or immediately use ready Shockwave to stop at the current position and cast once. Full roll cooldown begins at stop; invalid/cooling Shockwave does not stop the roll. Hold/aim and bounce/unique impact semantics remain unchanged. Native and actual four viewport touch tests, 128 CPU stress games zero invalid.
