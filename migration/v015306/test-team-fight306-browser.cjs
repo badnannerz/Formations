@@ -1,0 +1,16 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(process.argv[2]||'web'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mp3':'audio/mpeg','.wav':'audio/wav','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',f=path.resolve(root,name);if(!f.startsWith(root+path.sep))throw Error();const b=fs.readFileSync(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(b);}catch{res.writeHead(404);res.end();}});
+const clone=x=>JSON.parse(JSON.stringify(x));
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+
+
+ const errors=[];for(const width of [320,390]){
+ const page=await browser.newPage({viewport:{width,height:720},hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));const url='http://127.0.0.1:'+server.address().port,key='formations:team-fight:cpu:v1',get=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),act=k=>page.locator('[data-ac="'+k+'"]'),unit=id=>page.locator('.ac-unit[data-id="'+id+'"]');
+ await page.goto(url);await page.waitForFunction(()=>window.FormationsActionClocksUI290&&window.FormationsActionClocks290);await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.getByRole('button',{name:'Combat · Team Fight',exact:true}).tap();assert.equal(await page.locator('[data-ac-speed]').inputValue(),'75');
+ await act('new').first().tap();let s=await get();assert.equal(s.speed305,75);assert.equal(s.rules306,true);assert.equal(await page.locator('.ac-basic-range[r="14"]').count(),2);assert.equal(await page.locator('.ac-basic-range[r="12"]').count(),2);assert.equal(await page.locator('.ac-basic-range[r="29"]').count(),2);
+ await act('menu').tap();await page.evaluate(k=>{const s=FormationsActionClocks290.create(4,{teamFight305:true,rules306:true,speed305:125,cpuSides:[]});s.units.forEach(u=>u.cooldowns.basic=99999);s.units[1].hp=10;s.units[0].hp=30;s.units[2].hp=50;localStorage.setItem(k,JSON.stringify(s));},key);await act('resume').tap();assert.equal((await get()).speed305,125);await unit(2).tap();await act('defend').tap();s=await get();assert.equal(s.units[1].hp,10);assert.equal(s.units[0].hp,54);assert.equal(s.units[2].hp,50);
+ await act('menu').tap();assert.equal(await page.locator('[data-ac-speed]').inputValue(),'75');
+ await act('solo-choose').tap();await page.locator('[data-ac="solo-new"][data-shape="2"]').tap();assert.equal(await act('defend').isDisabled(),true);assert((await act('defend').textContent()).includes('Needs injured ally'));await page.close();
+ }assert.equal(errors.length,0,errors.join('; '));console.log('PASS actual 320/390 new speed75, resume125 preserved, Circle14/Moon29/Triangle12 rings, no self-heal and disabled solo Mend.');
+ }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

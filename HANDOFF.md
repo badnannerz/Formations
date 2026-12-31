@@ -1060,3 +1060,7 @@ Double-tap a friendly recruit: Circle Quick Slash, Triangle Shield, Moon Mend au
 
 ### v0.15.305 — Team Fight
 New standalone Team Fight supersedes visible Action Clocks entry. Movement and specials spend no energy, individual six-skill cooldowns restored, 50–200% saved simulation speed slider, 1v1/2v2/3v3 and sandbags independent save keys, mobile box select and stable-offset group movement, on-field Deselect leaves travel intact. Historical Action Clocks engine/saves retained and regression-tested. No Arena, Bounties or Siege rule changes.
+
+
+### v0.15.306 — Team Fight tuning
+Fresh Team Fight default speed75%, Circle basic 14 range, Lunar Mend only other injured allies. Saved previous speed and combat rule markers preserved. Historical stale CI fixtures corrected for secondary gate, legacy color matrix and gesture timing; no unrelated game rules changed.
