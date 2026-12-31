@@ -1120,3 +1120,8 @@ Twelfth class Octagon124HP speed6.75 auto11/9 damage. Overthrow enemy ≤13:10 d
 
 ### v0.15.320 — All twenty Team Fight classes
 Star Windrunner (15% movement, half storm pull), projected Meteor Dive and nearby other-ally missing-HP Last Shelter. Decagon Last Stand boosts launched damage by up to 30%, Tenfold Burst fires ten radial projectiles with one hit per enemy per cast, and Last Stand Guard is a temporary personal missing-HP absorb shield. Normal selector has all twenty. Native and genuine 320/390 mobile touch tests pass, including capture respawn and prior .319 native regression. Other modes and archived matches unaffected.
+
+
+### v0.15.321 — Team Fight role groups and asymmetric lineups
+Four role groups, all twenty classes, independently editable own/CPU lineups across 1v1–3v3. Sticky lineup previews and explicit Mirror convenience, preferences only; practice mirrors dummies. Capture respawn uses actual side roster. No combat rebalance. Native and 320/390 actual mobile pass.
+ Mixed-team testing found and fixed immediate tether range invalidation on Blink, verified both formerly failing capture seeds.
