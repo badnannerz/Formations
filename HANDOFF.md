@@ -992,3 +992,7 @@ Optional fixed manually edited reference roster, 3/5 synchronized slots with exa
 
 ### v0.15.189 Reference import and manual fusion arrangements
 Actual Formation Lab A/B, Matchup Analyzer reference/challenger, Arena round history and Counter Lab history import exact deployed shapes/colors/grades/order and recorded taunt overrides. Unsupported flipped Arena stance explicitly normalized with notice, no original data mutation; Back restores actual origin DOM. Generated slot grade and commander-only defaults, exact fusion investments, paired Arcane grade consistency. Legacy Veil browser fixture now accepts actual automatic immediate victory (requires +1 battle win/gold/turn and no hero move or Veil charge use), not just transient pending. No gameplay changes.
+
+
+### v0.15.289 — Siege towers
+New Siege matches only: four 8HP towers. Each intact tower stops opposing waves and fires for 2 wave HP per round. A legal in-range Aggress escort spends its full action; surviving arriving wave supplies the tower damage, with no stacking or bypass. Crystal damage begins on subsequent steps after destruction. Front waypoints and tower HP on field; prior saves unchanged. Native and portrait browser tests in migration/v015289.

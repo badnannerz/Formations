@@ -161,3 +161,10 @@
 #strongholds282 .sh-planning-map .kit-target{outline:2px solid #e9a8ff;outline-offset:-2px;z-index:2}
 #strongholds282 .sh-kit-choices button[data-unready=true]{opacity:.65}
 #strongholds282 .sh-planning-map .kit-chosen{outline:3px solid #ffe4a2;outline-offset:-3px;z-index:3}
+
+/* Siege towers are distinct from living recruits and wave counters. */
+.sh-tower{position:absolute;z-index:3;left:2px;top:2px;display:flex;align-items:center;gap:1px;padding:1px 3px;border-radius:3px;background:#111b28dd;color:#f6d78b;font-size:10px;line-height:1;pointer-events:none;box-shadow:0 0 0 1px #f6d78b88}.sh-tower i{font-size:15px;font-style:normal}.sh-tower.side0{color:#91dfff;box-shadow:0 0 0 1px #91dfff88}.sh-tower.side1{color:#ffad83;box-shadow:0 0 0 1px #ffad8388}.sh-tower.ruined{opacity:.48;filter:grayscale(1)}
+
+#strongholds282.sh-tower-order .sh-order-choices.destinations{grid-template-columns:repeat(6,minmax(0,1fr))}
+#strongholds282.sh-tower-order .sh-order-choices.destinations button{font-size:9px;padding:1px;overflow-wrap:normal}
+@media(max-height:620px){#strongholds282.sh-tower-order .sh-order-choices.destinations button{min-height:28px}#strongholds282.sh-tower-order .sh-order-choices.contextual button{min-height:30px}}
