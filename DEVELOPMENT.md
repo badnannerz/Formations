@@ -1179,3 +1179,7 @@ Team Fight fresh match starts in actual landscape where possible (best-effort na
 
 ## v0.15.340
 Fresh Team Fight Lens Expose placement range25→40, radius12/duration5s/ticks3×5/cooldown12s/vulnerability15% unchanged. All classes use second-finger aim/drag/release to cast, first contact release cancels, third ignored, explicit buttons/doubletap and movement preserved. Versioned current browser fixtures avoid broad historical triggers. Native exact and real touch checks. SW SHA f05cd9410e65b84a1c7b4167362dc9273269be1f56e790fc2f234b6ddb0e22a4.
+
+
+## v0.15.341
+Team Fight setup landscape left compact settings and independent lineup/Start controls, right role-group roster; actual 844×390,915×412,320×720,390×844. Menu upper-left; selected portrait + two actual cooldown/skill buttons bottom-right; focus/Deselect upper-right. No reserve field pixels, group/no selection hides controls, portrait unchanged and no gameplay changes. SW SHA 7f686db08c7c4f8115002b529afdc2f462e481f5e2dad7de6afbc860317a34a1.

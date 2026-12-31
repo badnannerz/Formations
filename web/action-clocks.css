@@ -132,3 +132,45 @@
 
 #acBoard{box-sizing:border-box}
 .ac-orientation339{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#17232df5;color:#f7eddb;padding:24px;text-align:center;touch-action:auto;overflow:auto}.ac-orientation339 b{font-size:20px}.ac-orientation339 p{max-width:280px;margin:0}.ac-orientation339 button{min-height:42px;min-width:170px}
+
+/* Team Fight setup only: keep Start and independent lineups in sight, with
+   one separately scrollable roster. Portrait uses the existing DOM flow. */
+.ac-setup-side341,.ac-setup-settings341,.ac-setup-roster341{display:contents}
+@media (orientation:landscape) and (min-width:600px){
+ #actionClocks290.ac-setup341:not(.ac-play335){width:min(calc(100vw - 16px),1100px);height:calc(100dvh - 12px);max-height:none;overflow:hidden;display:flex;flex-direction:column;margin:auto}
+ #actionClocks290.ac-setup341>.ac-header{flex:none;min-height:38px;padding:3px 12px}
+ .ac-setup341 .ac-setup-main341{display:grid;grid-template-columns:minmax(225px,29%) minmax(0,1fr);gap:10px;flex:1;min-height:0;padding:8px;overflow:hidden}
+ .ac-setup341 .ac-setup-side341{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px;border-right:1px solid #6e796e;padding-right:10px}
+ .ac-setup341 .ac-setup-settings341{display:flex;flex-direction:column;gap:3px;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+ .ac-setup341 .ac-setup-settings341 h2{font-size:17px;line-height:1.1}
+ .ac-setup341 .ac-setup-settings341 p,.ac-setup341 .ac-setup-settings341 small{font-size:10.5px;line-height:1.16}
+ .ac-setup341 .ac-speed{padding:0 2px;gap:0}
+ .ac-setup341 .ac-speed span{font-size:11px;line-height:12px}
+ .ac-setup341 .ac-speed input{height:22px;margin:0}
+ .ac-setup341 .ac-solo-difficulty{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .ac-setup341 .ac-solo-difficulty button,.ac-setup341 .ac-objective-choice button{min-height:34px;font-size:12px;padding:2px 5px}
+ .ac-setup341 .ac-lineups321{position:static;flex:none;margin-top:auto;gap:4px;padding:3px 0;background:none}
+ .ac-setup341 .ac-lineup321{min-height:35px!important;padding:3px 5px!important;font-size:12px}
+ .ac-setup341 .ac-lineup321 img{width:25px;height:25px}
+ .ac-setup341 .ac-lineup-actions321 .ac-start-team,.ac-setup341 .ac-lineup-actions321 .ac-mirror321{min-height:37px!important}
+ .ac-setup341 .ac-setup-roster341{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px 9px;overflow-y:auto;overflow-x:hidden;min-width:0;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px}
+ .ac-setup341 .ac-setup-roster341>small,.ac-setup341 .ac-setup-roster341>details{grid-column:1/-1;font-size:11px}
+ .ac-setup341 .ac-role321 h3{margin:0 0 3px;font-size:11px}
+ .ac-setup341 .ac-role321 .ac-team-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .ac-setup341 .ac-role321 .ac-team-picks button{min-height:62px;padding:3px;gap:1px;scroll-margin-top:4px}
+ .ac-setup341 .ac-role321 .ac-team-picks img{width:26px;height:26px}
+ .ac-setup341 .ac-role321 .ac-team-picks b{font-size:11px;line-height:1.1}
+ .ac-setup341 .ac-role321 .ac-team-picks small{font-size:9px;line-height:1.05}
+ .ac-setup341 .ac-role321 .ac-team-picks .ac-passive-tag{font-size:8px}
+ .ac-setup341 .ac-setup-main341[data-setup="home"]{grid-template-columns:minmax(240px,40%) minmax(0,1fr);align-items:stretch}
+ .ac-setup341 .ac-setup-main341[data-setup="home"] .ac-setup-roster341{grid-template-columns:1fr;gap:7px}
+ .ac-setup341 .ac-setup-main341[data-setup="home"] .ac-setup-roster341 button{min-height:42px}
+ .ac-play335 #acActions.ac-selected-skills341{display:flex;position:absolute;left:auto;top:auto;bottom:max(5px,env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right));z-index:14;max-width:min(270px,32vw);width:auto;min-height:42px;background:#17232dec;padding:3px;border-radius:5px;gap:3px;align-items:stretch}
+ .ac-play335 .ac-land-menu335{top:max(5px,env(safe-area-inset-top));bottom:auto}
+ .ac-play335 .ac-land-panel335:not([hidden]){top:40px;bottom:auto}
+ .ac-play335 #acMeters{left:calc(max(6px,env(safe-area-inset-left)) + 38px)}
+ .ac-selected-portrait341{display:grid;place-items:center;flex:0 0 34px;border:1px solid #76b9d5;border-radius:4px;background:#263e48}
+ .ac-selected-portrait341 img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+ .ac-play335 #acActions.ac-selected-skills341 button{flex:0 1 92px;min-width:70px;min-height:40px;font-size:10px;padding:3px 4px;white-space:normal;overflow-wrap:anywhere}
+ .ac-selected-skills341 button small{font-size:9px}
+}
