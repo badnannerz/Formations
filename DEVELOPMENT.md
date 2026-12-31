@@ -1086,3 +1086,7 @@ Eleventh class flipped Hexagon,74HP, basic range13/8 damage, landed direct basic
 
 ### v0.15.317 — Team Fight Octagon and Strongholds visibility
 Twelfth class Octagon124HP speed6.75 auto11/9 damage. Overthrow enemy ≤13:10 damage, moves target5 behind caster on opposite ray,1.5s stun. Bulwark quick snapshot other allies ≤16,15HP shield3s. Bodyguard diverts15% actual post-mitigation/shield nearby other ally HP loss within14, capped by own currentHP, no recursion or ghost bypass, exact total. Visible white absorb and target icons. Strongholds Control hidden from normal menu, new Siege-only launcher retained; old control code/data and internal regression untouched. Native and actual mobile tests passed.
+
+
+### v0.15.318 — Team Fight Lens/Inverted Triangle/Diamond
+15 selectable classes, compact chooser. Lens80HP range28/7 basic with up to25% extra by launch distance; narrow fixed Beam42 range19 damage/1.1s delay, Expose enemies within18 +15% damage4s. Inverted Triangle95HP/range20, Sanctuary placed ≤22 radius10 basic35% DR4s; Ward nearby other allies shield12/3s; first hit ally guard25%, 8s per recipient, strongest mitigation. Diamond100HP/range13; baseline white12 absorb regenerates5s after incoming hit, separate active18/4s white shield; projected actual leap25 range/radius9 damage18 stun1.5s, interrupts from root/stun/KO. Native and actual mobile all new abilities and prior Octagon pass.
