@@ -120,3 +120,18 @@
 @media(max-height:620px){#strongholds282 .sh-planning-map{width:min(100%,max(155px,calc(100dvh - 350px)))}}
 #strongholds282.sh-siege-order .sh-planning-map{width:min(100%,max(145px,calc(100dvh - 380px)))}
 @media(max-height:620px){#strongholds282.sh-siege-order .sh-planning-map{width:min(100%,max(142px,calc(100dvh - 390px)))}}
+/* New Siege orders distinguish movement from acting in place. A direct map
+   waypoint tap chooses movement; the parallel row is the larger touch target. */
+#strongholds282 .sh-waypoint{position:absolute;left:var(--wx);top:var(--wy);transform:translate(-50%,-50%);width:22px;height:22px;min-height:0;padding:0;border:1px solid #ffe2a0;border-radius:50%;background:#1d3239db;color:#ffe2a0;font-size:12px;line-height:1;z-index:7;box-shadow:0 1px 3px #17212c}
+#strongholds282 .sh-waypoint.chosen{color:#17212c;background:#ffdf87;border-color:#fff2c1}
+#strongholds282 .sh-planning-map .planned-path{box-shadow:inset 0 0 0 2px #ffd575}
+#strongholds282 .sh-planning-map .planned-destination{outline:2px dashed #ffedab;outline-offset:-2px}
+#strongholds282 .sh-dest-controls{display:grid;gap:2px}
+#strongholds282 .sh-dest-controls>small{font-size:9px;line-height:1.1;color:#d9cdb0}
+#strongholds282 .sh-order-choices.stationary{grid-template-columns:repeat(5,minmax(0,1fr))}
+#strongholds282 .sh-order-choices.stationary button,#strongholds282 .sh-order-choices.destinations button{min-height:34px;padding:2px;font-size:10px}
+#strongholds282.sh-destination-order .sh-planning-map{width:min(100%,max(140px,calc(100dvh - 405px)))}
+@media(max-height:620px){#strongholds282.sh-destination-order .sh-planning-map{width:min(100%,max(130px,calc(100dvh - 420px)))}#strongholds282 .sh-waypoint{width:18px;height:18px;font-size:10px}}
+#strongholds282 .sh-order-choices.contextual{grid-template-columns:repeat(4,minmax(0,1fr))}
+#strongholds282 .sh-order-choices.contextual button{min-height:36px;font-size:11px;padding:2px}
+#strongholds282 .sh-wave-damage{color:#ffe28a;font-size:13px;top:52%}

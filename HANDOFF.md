@@ -1,4 +1,8 @@
 
+### v0.15.286 — Siege contextual destination and farming trial
+New Siege matches only use one choice per recruit per round: MOVE to a named node (left lane, right lane, center, home, retreat) along exact legal paths with a route/ETA preview, or ACT in place. Move spends whole action even at arrival; no opportunistic roaming/attack. Lane contextual Farm directly deals 1 enemy wave HP (2 Platinum), only when enemy token in reach; Aggress attacks local enemy recruits, Base/Retreat move; beacon Contest/Defend; home/transit safe defensive/support/deploy choices. Wave spawn opportunities odd completed rounds1/3/5 etc, missing tokens only; existing tokens advance/clash each round. Farm can destroy actual enemy token and allow surviving friendly wave breakthrough; no generic non-Farm pressure, no damage if enemy wave disappeared. No direct crystal damage from Farm. UI shows legal context, named map waypoints and visible route/ETA, next spawn and actual wave HP. Old marked .284 or .285 Siege retains prior orders/waves; Control unchanged. Full native and complete actual mobile CPU match passes; symmetric CPU samples may draw at round cap, experimental balance. XP/gold and role guidance pending separately.
+
+
 ### v0.15.285 — Field-first order planning
 Strongholds Control and experimental Siege order planning now shows the exact public 7x7 field, or a read-only native deployment preview before round one. Tap one own unit on the field or one of three compact portraits, then its one current order set. Enemy tap shows public HP only. Prior revealed orders stay selected; other new orders remain sealed. Map and lock button verified together on 320x568, 320x720 and 390x720 portrait; no native rules or saves changed.
 
