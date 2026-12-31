@@ -1161,3 +1161,7 @@ Choose any one of20 classes grouped in four roles; exactly one own recruit vs th
 
 ### v0.15.330 — Triangle Inspire
 Quick doubletap Rally Shield replaced by teammate-only Inspire radius14, +20% normal move and basic attack rate for4s, old cooldown16s, no self/shield or special cooldown. Passive +8% damage aura and Charge12 unchanged. Native and 320/390 real touch pass, prior .328/.329 native pass. Same896 CPU panel Triangle68.1→62.9%, Elim62.3→50.0 Capture74→76,0 invalid.
+
+
+### v0.15.331 — Lens input swap
+Fresh Lens held second tap aims directional beam, releases even outside range; first finger hold plus second field contact immediately places Expose (no release wait), quick doubletap/cancel no cast, explicit buttons unchanged. Actual 320/390 at75/150 and prior flipped/Lens mobile regressions pass. No combat rule or balance change.
