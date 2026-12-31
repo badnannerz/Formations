@@ -1268,3 +1268,7 @@ Regular Arena wide recruiting now uses two actual shop tracks (recruit row and h
 
 ### v0.15.362 — Pentagon rate trim
 Pentagon current rate reduced by requested10%; fixed-step interval1150→1300ms (actual −11.54%, nominal target1278). Surge ×1.5 nominal867ms/actual900ms. Quickstep15, damage, range, Momentum and cooldowns unchanged. Actual mandatory-landscape phone entry both widths and native tests pass. Matched 208/profile games 202 jointly resolved zero invalid; overall63.4→49.5%, wide/portrait each49.5%, no further tuning.
+
+
+### v0.15.363 — Decagon live-aim turret
+Decagon right aimed Tenfold Burst becomes stationary turret, 10 automatic traveling nonhoming first-contact skill shells, 5 nominal damage × existing missingHP bonus, 450ms apart, range32 base/wide43.2 speed40. Live hold/drag field retarget updates future shots; release retains direction. No ordinary auto/movement while active. Shield doubletap stays stationary; Stop/single retap or valid move/focus/stun/root/KO cancels remaining, launched projectiles independent. Full11s cooldown on finish/cancel; other recruit remains controllable. Native and actual 844/915 touch pass. Matched 216/profile games zero invalid, 209 joint resolved, Decagon association42.1→51.7 (wide35.2→46.7, portrait49→56.7). Historical radial retained.
