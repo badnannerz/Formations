@@ -1157,3 +1157,7 @@ Directional Sanctuary Bolt range35 travels and heals other allies14, damages ene
 
 ### v0.15.329 — Solo Practice
 Choose any one of20 classes grouped in four roles; exactly one own recruit vs three clustered stationary sandbags (80/90/100HP, 2s respawn), no CPU or objective, infinite practice. Reset and Change, speed and chosen class preferences only, no live save, separate group practice retained. Native all20 and genuine 320/390 Lens, Hexagon, Moon, Inverted controls pass.
+
+
+### v0.15.330 — Triangle Inspire
+Quick doubletap Rally Shield replaced by teammate-only Inspire radius14, +20% normal move and basic attack rate for4s, old cooldown16s, no self/shield or special cooldown. Passive +8% damage aura and Charge12 unchanged. Native and 320/390 real touch pass, prior .328/.329 native pass. Same896 CPU panel Triangle68.1→62.9%, Elim62.3→50.0 Capture74→76,0 invalid.
