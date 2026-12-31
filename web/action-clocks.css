@@ -237,3 +237,5 @@
 .ac-star-zap351.side1{stroke:#ffb2ac}
 .ac-star-zap351.spark{fill:#fff5d7;stroke:#a98ce7;stroke-width:.4}
 .ac-star-zap351.spark.side1{fill:#ffe3c9;stroke:#e17989}
+
+.ac-unit[data-basic-priority354]:not(.enemy-target){outline:1px dashed #ffd88a;outline-offset:1px;border-radius:50%}

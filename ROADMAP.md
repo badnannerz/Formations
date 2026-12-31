@@ -646,3 +646,7 @@ Ring can stop Rolling Rush with Stop, short tapping its currently selected unit/
 
 ### v0.15.353 — Inverted Triangle sustain
 Successful Guardian Dash landing now grants Inverted Triangle and the selected ally independent 18 HP/4s absorb shields (stronger self shield retained). Sanctuary Bolt heals the caster 7 HP per distinct living ally/enemy physically contacted, including full HP ally; capped only by caster maxHP, no double contacts or post-KO healing. Original 14 ally healing/enemy damage, repel and passive unchanged. Native and four viewport actual checks; paired 128 wide CPU games zero invalid, Inverted 17/32 wins unchanged.
+
+
+### v0.15.354 — Tap basic target priority
+Ordinary tap on an enemy core sets a preferred basic target for selected living recruits without chasing; current ordinary movement stops, and out-of-range targets wait rather than automatically attacking others. Deliberate movement retains this target preference; explicit Stop, Attack Order follow, new target, target KO or caster KO clears/replaces it. Already launched attacks and committed skills remain valid. Long drag remains literal, explicit Attack Order remains continuous following, no changes to CPU combat or balance.
