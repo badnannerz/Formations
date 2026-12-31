@@ -561,3 +561,7 @@ Fresh Lens held second tap aims directional beam, releases even outside range; f
 
 ### v0.15.332 — Lens variable Beam spread
 Raw drag distance ≤5 retains line radius2.5, range42/damage25; linear lerp to distance40+ range24/damage14/60° cone. Same projected windup, wall clip, single-hit per enemy. Live exact range/dmg/angle readout and footprint, held second tap or explicit button drag. CPU geometry-aware narrow/medium/wide. Native and actual 320/390 pass, previous gesture regression passes. Matched896 CPU Lens44.5→46.4%, 889 resolved/7 timeouts/0 invalid.
+
+
+### v0.15.333 — Auto attack body-edge contact
+Basic ring remains exact range; living enemy body radius4, dummy3.5. Tangent now acquires and real basic hits, outside does not; actual projectile contact, Lightning dynamic chain and CPU movement use same rule. Specials unchanged. Faint near-target body and contact marker, compact solo header. Native all20 and real320/390 before/after reproduction pass. Matched896: 887 common resolved,222 winner changes,0 invalid,3 Capture timeout. No other rebalance.
