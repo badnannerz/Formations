@@ -998,3 +998,7 @@ Combat 1v1 battle: choose mirrored Circle, Moon or Triangle, Beginner/Hard, inde
 
 ### v0.15.295 — Gradual energy, targeted heal, longer cooldowns
 New Clock Duel matches: actual normal movement debits .9 per unit traveled, no upfront charge; no recharge while own normal movement active, then +6/sec. Multiple movers share deterministic budget, Stop retains remaining charge, energy exhaustion stops at actual location. Enemy tap approaches its current position to 92% native basic range (no chase, no enemy inspection, no move if already in range). Special dash and skills retain upfront cost, no duplicate fee. Moon Lunar Mend targeted heal up to24HP within26 range, invalid/full no spend, hold/tap aim; all six specials cooldown doubled, basic cadence unchanged. Existing parked games retain original markers. Native and actual mobile tests in migration/v015295.
+
+
+### v0.15.296 — Enemy sprite movement drag
+Dragging a friendly recruit onto an enemy sprite now resolves the same direct approach-to-basic-range action as normal enemy tap, no occupied-box rejection, no enemy inspection, no move/spend if already in range. Valid/canceled/invalid and targeted skills unchanged. Circle faint dotted basic range ring is exact radius10, matching Moon radius29. Actual CDP melee drag/auto hit and existing controls verified. No native balance changes.
