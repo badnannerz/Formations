@@ -1004,3 +1004,7 @@ Alternate Modes → Combat · Action Clocks. Independent fixed mirrored Circle/M
 
 ### v0.15.291 — Action Clocks touch aim
 Hold a targeted class skill, drag to the board and release on a legal target, or keep tap-then-target fallback. Live true hit footprint, valid/invalid color, Moon crescent and Triangle point glyph within actual hit geometry. Cancel/invalid no charge or cooldown. Circle self slash and conditional Parry remain tap instant. CDP touch tests confirm both targeted skills, invalid/cancel and fallback. No native balance changes.
+
+
+### v0.15.292 — Clock Duel practice and pace
+New duels default Beginner (Hard remains available; legacy saved duels retain original rules). Beginner uses less frequent decisions, 1–2 second public telegraph reactions, deliberately imperfect aiming and rare dodge attempts. Both new difficulties use half travel speed (Circle7, Moon5, Triangle6 units/sec) and +50% charge cost for deliberate movement/skills, same basic cadence and charge recharge. Rally Shield one tap automatically shields a nearby eligible most wounded recruit, self fallback; Moon Ward, Quick Slash and Parry remain immediate. Directed Moonshot/Piercing Strike retain touch aim. Native and mobile verification in migration/v015292.

@@ -25,6 +25,6 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  await unit(3).tap();q=await get();n=q.events.filter(e=>e.type==='telegraph'&&e.actor===3&&!e.basic).length;await drag('attack',91,10,false,'invalid');q=await get();assert.equal(q.events.filter(e=>e.type==='telegraph'&&e.actor===3&&!e.basic).length,n);assert.equal(q.units[2].cooldowns.attack,0);assert.equal(q.units[2].moving,null);
  await drag('attack',44,75,true);q=await get();assert.equal(q.units[2].cooldowns.attack,0);assert.equal(q.units[2].moving,null);
  await drag('attack',44,75,false,'triangle');q=await get();assert(q.pendingAttacks.some(a=>a.actor===3&&!a.basic&&a.kind==='line'));assert(q.units[2].cooldowns.attack>q.time);
- await page.setViewportSize({width:320,height:568});await unit(3).tap();await act('defend').tap();await unit(3).tap();q=await get();assert(q.units[2].shield);assert.equal(errors.length,0,errors.join('; '));
- console.log('PASS real CDP mobile hold/drag/release Moon AoE and Triangle line, exact live aim, rejected out-of-range and canceled no spend/cooldown/move, accessible tap ally shield fallback.');
+ await page.setViewportSize({width:320,height:568});await unit(3).tap();await act('defend').tap();q=await get();assert(q.units.some(u=>u.side===0&&u.shield));assert.equal(await page.locator('[data-ac=cancel]').count(),0);assert.equal(errors.length,0,errors.join('; '));
+ console.log('PASS real CDP mobile hold/drag/release Moon AoE and Triangle line, exact live aim, rejected out-of-range and canceled no spend/cooldown/move, instant auto Rally Shield.');
  }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
