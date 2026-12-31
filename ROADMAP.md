@@ -392,3 +392,7 @@ New Siege matches only: four 8HP towers. Each intact tower stops opposing waves 
 
 ### v0.15.290 — Action Clocks combat experiment
 Alternate Modes → Combat · Action Clocks. Independent fixed mirrored Circle/Moon/Triangle 3v3 CPU duel. Shared charge 100, +9/sec, movement costs ceil(0.6 × distance), real continuous speeds14/10/12 units/sec and no-refund Stop; concurrent trips, collision and visible both-side routes. Stationary units automatically basic attack (free, own cadence), telegraphed fixed impacts can miss. Circle Quick Slash 360-degree AoE and conditional timed basic Parry; Moon ranged Moonshot and Ward nearby allies; Triangle Piercing Strike and ally Rally Shield. No draft, level, loot, respawn or other-mode changes. Simulation pauses when hidden, independent local resume. Native deterministic full CPU mirror and actual mobile touch tests in migration/v015290. Physical phone/online not verified; CPU only.
+
+
+### v0.15.291 — Action Clocks touch aim
+Hold a targeted class skill, drag to the board and release on a legal target, or keep tap-then-target fallback. Live true hit footprint, valid/invalid color, Moon crescent and Triangle point glyph within actual hit geometry. Cancel/invalid no charge or cooldown. Circle self slash and conditional Parry remain tap instant. CDP touch tests confirm both targeted skills, invalid/cancel and fallback. No native balance changes.

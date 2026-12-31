@@ -8,3 +8,5 @@
 .ac-unit::before{content:"";position:absolute;left:14%;right:14%;bottom:5px;height:10px;border:1px solid #75d4ff;background:#238ec72e;border-radius:50%;pointer-events:none;z-index:-1}.ac-unit.side1::before{border-color:#ff947c;background:#bd443b36}.ac-unit.selected::before{border-color:#ffdf80;border-width:2px}.ac-unit.dead::before{display:none}
 
 .ac-route.side1,.ac-endpoint.side1{stroke:#ff9b80}.ac-route.side0,.ac-endpoint.side0{stroke:#82dcff}
+
+.ac-board,.ac-actions button{touch-action:none}.ac-aim.valid{fill:#a6e6ff45;stroke:#9eeaff;opacity:.8}.ac-aim.invalid{fill:#ff696445;stroke:#ff7477;opacity:.8}.ac-shape-glyph{stroke-width:.75;stroke-linejoin:round;fill:none!important;opacity:.95}.ac-aim.ac-shape-glyph{stroke:#f9f4d7}.ac-telegraph.ac-shape-glyph{stroke:#f8e6c5}
