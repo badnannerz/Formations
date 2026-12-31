@@ -1250,3 +1250,7 @@ Normal Star basic range decreases 16 to 12 (wide 21.6 to 16.2). Normal basic 8 d
 
 ### v0.15.352 — Ring roll cancellation
 Ring can stop Rolling Rush with Stop, short tapping its currently selected unit/portrait, valid move/focus orders, or immediately use ready Shockwave to stop at the current position and cast once. Full roll cooldown begins at stop; invalid/cooling Shockwave does not stop the roll. Hold/aim and bounce/unique impact semantics remain unchanged. Native and actual four viewport touch tests, 128 CPU stress games zero invalid.
+
+
+### v0.15.353 — Inverted Triangle sustain
+Successful Guardian Dash landing now grants Inverted Triangle and the selected ally independent 18 HP/4s absorb shields (stronger self shield retained). Sanctuary Bolt heals the caster 7 HP per distinct living ally/enemy physically contacted, including full HP ally; capped only by caster maxHP, no double contacts or post-KO healing. Original 14 ally healing/enemy damage, repel and passive unchanged. Native and four viewport actual checks; paired 128 wide CPU games zero invalid, Inverted 17/32 wins unchanged.
