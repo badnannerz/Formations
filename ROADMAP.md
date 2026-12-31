@@ -617,3 +617,7 @@ Fresh Team Fight independent pace controls 50–200 step5, default100/100. New M
 
 ## v0.15.346
 Fresh Team Fight explicit ready valid unit-targeted ability orders move into actual native range and follow target until cast once, no cooldown before execution. Tether/Coil/Blink/Swap/Overthrow/Moon Mend/Crown Shield, ally/hostile dummies supported; automatic quick ally heal/shield prefers eligible in-range then farther injured ally. Guardian Dash already uncapped. Ground/directional/self/AOE and CPU decision policy unchanged. Queued amber target/path, manual move/Stop/focus/retarget/invalid/KO/stun cancellation, no basic during approach or grouped teammate interruption. Native targeted/dynamic/stun/KO tests, 24 randomized actual CPU fights with168 player queues zero invalid, actual 320/390/844/915 touch. SW SHA 9ee68176ccd1e84ea8cd0242ebedcc9acd6a6316f221d5026dd58c07a652b17a.
+
+
+### v0.15.347 — Crown sustain
+Fresh Team Fight Royal Swap grants Crown an 18 HP temporary absorb shield for 3 simulated seconds only on execution, including move-to-cast. Stronger existing shields are retained, never stacked. Royal Pulse now heals wounded Crown as well as nearby allies for 4 HP per 2 simulated seconds; enemy damage and Royal Shield unchanged. Historical rules retained.
