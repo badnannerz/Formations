@@ -1266,3 +1266,7 @@ A marked primary Lightning landed auto consumes only its owned mark and chains i
 
 ### v0.15.356 — Crown Royal Pulse cadence
 Crown unified visual Royal Pulse now occurs every 3 simulated seconds instead of 2, healing self and nearby allies by 4 and damaging nearby foes by 4, unchanged amounts and targeting. Older markers retain 2s. Guardian Swap and Royal Shield unchanged. Both native and actual four viewport tests verify 3/6s pulses and actual one unified ring.
+
+
+### v0.15.357 — Team Fight event-driven battle animation polish
+All 40 active skills now have distinct native-event-backed visual overlays or retained actual projectile/zone/motion. Heptagon Blood Bloom has spreading tendrils and enemy-root wraps, Blood Tether has real direction-flow strands. Six formerly generic projected effects have additive exact geometry impact events, and utility/movement/guard/strike accents read actual events, no sprite sheets or mechanical timing changes. Lens 60° geometry validated; interrupted movement has no false land flare. 20 paired engine states identical excluding visual events/seq/marker, all40 native renderer and actual controlled DOM presence tests pass; manual Hept touch at all4 incl reduced motion and actual Lens long aim validated. Generic existing basic visual shapes retained, optional future polish.
