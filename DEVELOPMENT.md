@@ -1066,3 +1066,7 @@ Pentagon (70HP, range18, damage8,1.5s cadence projectile) Momentum on landed bas
 
 ### v0.15.312 — Team Fight Ninja Star
 Seventh class 68HP, range29 basic7 projectile1.8s cadence. Doubletap Ricochet empowers5s and one basic reset; two nearby distinct bounces60/35%. Every landed basic and bounce marks6s. Long directional Shuriken range48,20 normal/26 marked consumes mark and pierces, stops first unmarked, no repeat; 600ms projection then actual travel. Capture KO clears marks/buff. Actual mobile marks and visible projectile, native aligned26/26/20 and miss, prior native/mobile Pentagon intact.
+
+
+### v0.15.313 — Team Fight Lightning Bolt
+Eighth class 78HP, base26-range single projectile7damage/1.9s, +1.5 range per landed primary max6→35, expires4s; actual range drives ring, targeting, projectile and CPU. Quick Chain Lightning resets once and empowers next auto with two distinct jumps60/35%, ≤12 local and within caster current auto radius after primary stack. Directional Storm drift32 over4s radius12, pull5/s, cooldown16s; no stun/damage passive. Native and actual 320/390 touch tests passed, prior Ninja unchanged.
