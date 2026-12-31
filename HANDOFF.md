@@ -1008,3 +1008,7 @@ Hold a targeted class skill, drag to the board and release on a legal target, or
 
 ### v0.15.292 — Clock Duel practice and pace
 New duels default Beginner (Hard remains available; legacy saved duels retain original rules). Beginner uses less frequent decisions, 1–2 second public telegraph reactions, deliberately imperfect aiming and rare dodge attempts. Both new difficulties use half travel speed (Circle7, Moon5, Triangle6 units/sec) and +50% charge cost for deliberate movement/skills, same basic cadence and charge recharge. Rally Shield one tap automatically shields a nearby eligible most wounded recruit, self fallback; Moon Ward, Quick Slash and Parry remain immediate. Directed Moonshot/Piercing Strike retain touch aim. Native and mobile verification in migration/v015292.
+
+
+### v0.15.293 — Clock Duel practice range
+Separate Combat menu Practice range · Sandbags, independent save and reset. Fixed Circle/Moon/Triangle, actual normal fresh movement/charge/skills and stationary dummies with 80/90/100 HP. Dummies never act or retaliate. Real KO respawns after 2 seconds, no duel end. Native six KO/reset and actual mobile hit/reload/reset verified; normal duels unchanged.
