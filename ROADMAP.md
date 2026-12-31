@@ -674,3 +674,7 @@ Star base basic remains 8 damage/2100ms/range12. Rate scales continuously with m
 
 ### v0.15.360 — Team Fight actual landscape only
 Team Fight no longer requests orientation lock or fullscreen or offers Continue Portrait. Starting or rematching in portrait leaves setup with rotate-and-start guidance; actual landscape starts full viewport immediately. A running landscape match rotated portrait pauses and can return safely to menu or resume on actual rotation. User pause remains respected; stale lock unlock is best effort via window.screen.orientation.unlock, no global orientation setting. Historical portrait test fixtures use explicit local-only test preload, not production bypass. Browser320→844 and simulated installed390→915 actual integration verified lock0/fullscreen0/unlock1; physical Android unverified.
+
+
+### v0.15.361 — Regular Arena landscape layout
+Regular Arena wide recruiting now uses two actual shop tracks (recruit row and hold) and two readable board columns (shop and army/bench), replacing obsolete three-track CSS that collapsed shop cards to slivers. Battle header reserves real natural standings height; wide tools and result navigation remain visible, optional lower result details can scroll in short landscape. Deck1280×800 and phone844/915 wide responsive. Portrait CSS and native Arena rules untouched, Team Fight landscape requirement independent.

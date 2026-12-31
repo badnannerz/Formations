@@ -9,6 +9,7 @@ function playbackGet(){try{const raw=FormationsSave.getItem(playbackKey);return 
 function playbackSet(speed){const n=playbackValue(speed);if(n===null)return;try{FormationsSave.setItem(playbackKey,String(n));}catch(_){}}
 window.FormationsArenaPlaybackSpeed={get:playbackGet,set:playbackSet};
 function compact(root,v){
+ if(standard(v))root.classList.add('f361-arena-wide');
  if(root.classList.contains('f1389-compact'))return;
  root.classList.add('f1389-compact');
  const title=root.querySelector('.f189title'),name=title?.querySelector('strong'),bottom=root.querySelector(':scope > .f86bottom'),strip=root.querySelector(':scope > .f99strip'),ready=bottom?.querySelector('[data-command="ready"]'),controls=root.querySelector(':scope > .f86controls'),head=root.querySelector('.f89head .f86top')||root.querySelector('.f86top');
@@ -26,7 +27,7 @@ function compact(root,v){
   if(prior){const q=document.createElement('button');q.type='button';q.textContent='Formation explanations';q.onclick=()=>{details.remove();prior.click();};actions.append(q);}
  };}
 }
-f77Render=function(){const r=oldRender.apply(this,arguments);try{const v=f77&&f86View(),root=document.querySelector('.f91board');if(root&&v?.phase==='recruit'&&(standard(v)||v.settings?.journey))compact(root,v);}catch(e){console.warn('Compact layout unavailable',e);}return r;};
+f77Render=function(){const r=oldRender.apply(this,arguments);try{const v=f77&&f86View(),root=document.querySelector('.f91board');if(root&&v?.phase==='recruit'&&(standard(v)||v.settings?.journey))compact(root,v);if(standard(v))document.querySelector('#panel .f86battle')?.classList.add('f361-arena-wide');}catch(e){console.warn('Compact layout unavailable',e);}return r;};
 const css=document.createElement('style');css.id='f1389-compact-style';css.textContent=`
 html body #panel .f91board.f1389-compact:has(>.p219-army){grid-template-areas:"head" "shop" "controls" "tools" "title" "army"!important;grid-template-rows:max-content minmax(124px,1.1fr) max-content max-content max-content minmax(145px,1fr)!important;gap:2px!important;align-content:stretch!important}
 html body #panel .f1389-compact>:is(.f86bottom,.f99strip)[hidden]{display:none!important}
@@ -76,6 +77,54 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
 .f1389-team-actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.f1389-team-actions button{flex:1}
 .f1389-result{padding:8px;border:1px solid #719b80;border-radius:9px;background:#13251f;color:#eaf5ec;display:grid;gap:5px;text-align:center}.f1389-result h3{margin:0;font-size:clamp(16px,4vw,21px)}.f1389-result p{margin:0;font-size:13px}.f1389-result .f1389-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px}.f1389-result .f1389-metrics>div{padding:6px;background:#0b1915;border-radius:5px}.f1389-result strong{display:block;font-size:clamp(16px,4vw,24px)}.f1389-result small{font-size:10px;line-height:1.2}.f1389-report-details>summary{font-size:12px;cursor:pointer;color:#b8d2bc}.f1389-report-details>.run309-report{margin-top:5px}.f1389-result + .f1389-report-details{margin:4px 0}
 @media(orientation:landscape) and (min-width:700px) and (max-height:520px){html body #panel .f91board.f1389-compact:has(>.p219-army){grid-template-areas:"head head" "controls title" "shop army" "tools tools"!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:max-content max-content minmax(145px,1fr) max-content!important}}
+
+/* Regular Arena wide layout. Compact shop rendered two visible children after
+   Sunny moves into controls; force the actual 2-track grid, not the old 3. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"head head" "controls title" "shop army" "tools tools"!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;
+  grid-template-rows:max-content max-content minmax(145px,1fr) max-content!important;
+  align-content:stretch!important;gap:3px!important;overflow-x:hidden!important;
+ }
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop,html body #panel.f78-full .f91board.f361-arena-wide>.f86shop:has(.f86hold [data-zone=held]){
+  grid-template-columns:minmax(0,1fr) minmax(42px,.14fr)!important;gap:3px!important;min-height:0!important;min-width:0!important;
+ }
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop>.f86shoprow{grid-column:1!important;grid-row:1!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop>.f86hold{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop>.f86shoprow:is([style*="--count:6"],[style*="--count:7"],[style*="--count:8"]){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.p219-army{min-height:145px!important;min-width:0!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.f86party:not(.p219-bench){min-height:90px!important;flex:1 1 90px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:42px!important;flex:0 0 42px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86controls,html body #panel.f78-full .f91board.f361-arena-wide .f189title{min-width:0!important;align-content:center!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f91modes{min-width:0!important;align-self:stretch!important}
+ html body #panel.f78-full .f91board.f361-arena-wide :is(.f86shoprow,.f86party)>.f86tile{min-width:0!important;max-width:100%!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86shoprow .f86tile>svg{width:min(85%,80px)!important;max-height:70%!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-bench-label{font-size:9px!important;line-height:1.1!important;white-space:normal!important}
+ /* Battle header must reserve natural standings height: former fixed 27/32px
+    track let standings overlap the opponent lane. Preserve native top/bottom lanes. */
+ html body #panel.f78-full .f86battle.f361-arena-wide{
+  grid-template-rows:max-content minmax(0,1fr) max-content!important;min-width:0!important;gap:3px!important;
+ }
+ html body #panel.f78-full .f86battle.f361-arena-wide>.f89head{min-height:0!important;align-self:start!important;overflow:visible!important}
+ html body #panel.f78-full .f86battle.f361-arena-wide>.f86bottom{min-height:24px!important}
+ html body #panel.f78-full .f86battle.f361-arena-wide .f78arena,html body #panel.f78-full .f86battle.f361-arena-wide .f78lane,html body #panel.f78-full .f86battle.f361-arena-wide .f77units{min-width:0!important;min-height:0!important}
+ html body #panel.f78-full .f86battle.f361-arena-wide .f78combatlog{min-height:0!important;overflow:hidden!important;overflow-wrap:anywhere!important}
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:450px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){grid-template-rows:max-content max-content minmax(130px,1fr) max-content!important;gap:2px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.p219-army{min-height:130px!important;gap:2px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.f86party:not(.p219-bench){min-height:78px!important;flex:1 1 78px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:36px!important;flex:0 0 36px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench .f86tile>svg{max-height:25px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86controls button,html body #panel.f78-full .f91board.f361-arena-wide .f189title button{font-size:11px!important;min-height:27px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f91modes>button{min-height:31px!important;font-size:12px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f40-tip{padding:2px 4px!important;font-size:10px!important;line-height:1.15!important}
+}
+@media(orientation:landscape) and (min-width:700px) and (min-height:521px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){grid-template-rows:max-content max-content minmax(200px,min(48dvh,360px)) max-content!important;align-content:center!important;gap:6px!important;}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:55px!important;flex:0 0 55px!important}
+}
 `;document.head.append(css);
 // Remove non-native oversized gray outline around a native Square in replay; keep non-square equipped taunt outline.
 const healthShape=f188HealthShape;f188HealthShape=function(u,shape,fill){const h=healthShape.apply(this,arguments);if(p241Corner(u)!==4||!p245Native(u)||!f113Taunt(u))return h;return h.replace(/<g fill="none" stroke="#9ca3af"[^>]*>[\s\S]*?<\/g>/,'');};
