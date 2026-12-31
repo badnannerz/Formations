@@ -996,3 +996,7 @@ Actual Formation Lab A/B, Matchup Analyzer reference/challenger, Arena round his
 
 ### v0.15.289 — Siege towers
 New Siege matches only: four 8HP towers. Each intact tower stops opposing waves and fires for 2 wave HP per round. A legal in-range Aggress escort spends its full action; surviving arriving wave supplies the tower damage, with no stacking or bypass. Crystal damage begins on subsequent steps after destruction. Front waypoints and tower HP on field; prior saves unchanged. Native and portrait browser tests in migration/v015289.
+
+
+### v0.15.290 — Action Clocks combat experiment
+Alternate Modes → Combat · Action Clocks. Independent fixed mirrored Circle/Moon/Triangle 3v3 CPU duel. Shared charge 100, +9/sec, movement costs ceil(0.6 × distance), real continuous speeds14/10/12 units/sec and no-refund Stop; concurrent trips, collision and visible both-side routes. Stationary units automatically basic attack (free, own cadence), telegraphed fixed impacts can miss. Circle Quick Slash 360-degree AoE and conditional timed basic Parry; Moon ranged Moonshot and Ward nearby allies; Triangle Piercing Strike and ally Rally Shield. No draft, level, loot, respawn or other-mode changes. Simulation pauses when hidden, independent local resume. Native deterministic full CPU mirror and actual mobile touch tests in migration/v015290. Physical phone/online not verified; CPU only.
