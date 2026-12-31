@@ -650,3 +650,7 @@ Successful Guardian Dash landing now grants Inverted Triangle and the selected a
 
 ### v0.15.354 — Tap basic target priority
 Ordinary tap on an enemy core sets a preferred basic target for selected living recruits without chasing; current ordinary movement stops, and out-of-range targets wait rather than automatically attacking others. Deliberate movement retains this target preference; explicit Stop, Attack Order follow, new target, target KO or caster KO clears/replaces it. Already launched attacks and committed skills remain valid. Long drag remains literal, explicit Attack Order remains continuous following, no changes to CPU combat or balance.
+
+
+### v0.15.355 — Lightning marks and Moon healing
+A marked primary Lightning landed auto consumes only its owned mark and chains immediately, preserving collateral marks and dynamic auto-range constraints. Every third unmarked same-target basic still chains; simultaneous triggers resolve once. Moon basic bolts now visibly home to the original living target after launch, with 8 damage/3000 ms cadence unchanged, target KO cancels and projectile guards/evade still work. Lunar Mend cooldown18→12 sim s; Moonshot remains aimed, projected and dodgeable, with existing enemy damage and 12 HP healing to the caster per distinct enemy successfully hit. No ally healing, no heal if miss, capped by caster max HP; caster KO prevents cross-life healing.
