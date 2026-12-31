@@ -3,7 +3,7 @@ for(const f of ['bounty-flips.js','bounty-weapons.js','bounty-weapon-variants.js
 const S=ctx.window.StrongholdsCore,CPU=ctx.window.FormationsStrongholdsCPU283,snap=x=>JSON.stringify(x),copy=x=>JSON.parse(snap(x)),same=(a,b)=>snap(a)===snap(b);
 assert.equal(CPU.choose(S.create(100),1),null);assert.equal(CPU.orders(S.create(100),1),null);
 const samples=[];let secretChecks=0,choiceChecks=0,orderSets=new Set(),buildSets=new Set();
-for(const seed of [19,71,203]){let s=S.create(seed),steps=0,policy=seed===71?'cpu-self':'alternate';assert(S.valid(s));
+for(const seed of [19,71,203]){let s=S.create(seed,false),steps=0,policy=seed===71?'cpu-self':'alternate';assert(S.valid(s));
  while(s.phase!=='finished'&&steps++<1000){const before=snap(s);let r;
   if(s.phase==='orders'){
    const bot=CPU.orders(s,1),repeated=CPU.orders(s,1),hidden={...copy(s),pendingOrders:Object.fromEntries(s.picks[0].map(id=>[id,'guard'])),privateOpponentOrders:{pretend:'secret'}};

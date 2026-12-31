@@ -79,3 +79,14 @@
 #strongholds282 .sh-order-choices button{font-size:11px;min-width:0;padding:3px}
 #strongholds282 .sh-order-choices button[aria-pressed=true]{background:#a97931;border-color:#ffd980;color:#fff;outline:1px solid #f3d49b}
 #strongholds282 .sh-order-list small{font-size:11px}
+#strongholds282 .sh-siege-entry{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#17272de0;border:1px solid #c6ab72;padding:7px;border-radius:6px}
+#strongholds282 .sh-siege-entry b,#strongholds282 .sh-siege-entry small{grid-column:1/-1}
+#strongholds282 .sh-siege-entry small{font-size:11px}
+#strongholds282 .sh-siege-entry button{font-size:12px}
+#strongholds282 .siege-score strong{color:#ffe0a4}
+#strongholds282 .sh-tile.lane{outline:1px solid #aa774b55;outline-offset:-1px}
+#strongholds282 .sh-crystal{position:absolute;color:var(--team);font-size:24px;text-shadow:0 1px #172129,0 0 5px #f9d680;left:2px;top:0;z-index:2}
+#strongholds282 .sh-wave-row{position:absolute;bottom:6px;left:1px;right:1px;display:flex;justify-content:center;gap:1px;pointer-events:none;z-index:4}
+#strongholds282 .sh-wave{background:#182933e8;border:1px solid var(--team);border-radius:2px;color:var(--team);font-size:9px;line-height:1;padding:1px}
+#strongholds282 .sh-wave-summary{display:grid;gap:3px;background:#17272d;border:1px solid #647e7c;border-radius:5px;padding:6px;line-height:1.2;font-size:11px}
+#strongholds282 .sh-wave-summary b{color:#ffdd8c}

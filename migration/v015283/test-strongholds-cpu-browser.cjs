@@ -31,8 +31,8 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  for(const id of p.picks[0])await page.locator('[data-sh=order][data-id="'+id+'"][data-order="hunt"]').tap();await sh('orders-lock').tap();ordered++;continue;}
  throw Error('Unexpected phase '+p.phase);
  }
- p=await get();assert.equal(p.phase,'finished');assert.equal(humanPicks,3);assert.equal(humanSpec,3);assert.equal(humanWeapons,3);assert(humanUpgrades>=1&&ordered>=2&&reloaded);assert.equal(p.picks[1].length,3);assert.equal(Object.keys(p.builds).length,6);assert(await page.locator('.sh-result').count());
+ p=await get();assert.equal(p.phase,'finished');assert.equal(humanPicks,3);assert.equal(humanSpec,0);assert.equal(humanWeapons,0);assert(humanUpgrades>=1&&ordered>=2&&reloaded);assert.equal(p.picks[1].length,3);assert.equal(Object.keys(p.builds).length,6);assert(await page.locator('.sh-result').count());
  for(const width of [320,390]){await page.setViewportSize({width,height:720});assert(await page.locator('.sh-map').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().width<=innerWidth));}
  assert.deepEqual(await page.evaluate(()=>({career:JSON.stringify(FormationsCareer41.snapshot()),exp:FormationsSave.getItem('formations:expeditions:profile:v2'),b:FormationsSave.getItem('formations:bounties:profile:v1'),local:localStorage.getItem('formations:strongholds:local:v1'),online:localStorage.getItem('formations:strongholds-online:282')})),before);assert.equal(errors.length,0,errors.join('; '));
- console.log('PASS actual mobile CPU complete match round '+p.turns[0]+' score '+p.scores.join('–')+' winner '+p.winner+', human made only 3 of each draft, '+humanUpgrades+' own upgrades, '+ordered+' own orders, independent resume and other saves unchanged.');
+ console.log('PASS actual mobile CPU complete match round '+p.turns[0]+' score '+p.scores.join('–')+' winner '+p.winner+', human made 3 basic picks and no initial specialization/weapon choices, '+humanUpgrades+' own upgrades, '+ordered+' own orders, independent resume and other saves unchanged.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

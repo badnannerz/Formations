@@ -83,6 +83,7 @@ async function receive(n,l,m){
  if(m.type==='order-ack'&&n.role==='host'&&l.hello&&n.lastOrderProof?.acked===false&&m.revision===n.revision&&m.revision===n.lastOrderProof.revision){n.lastOrderProof.acked=true;if(!save(n)){n.lastOrderProof.acked=false;failOrder(n,'Order save unavailable.');return;}notify(n);return;}
  if(n.role==='host'){
   if(!l.hello){
+   if(m.type==='hello'&&n.state?.autoWeapons285===true&&m.basicDraft285!==true){l.send({type:'denied',error:'Update Formations to join the simplified Strongholds draft.'});l.flush();setTimeout(()=>dropLink(n,l),100);return;}
    if(m.type!=='hello'||m.wire!==wire||!validSecret(m.token)||n.guestToken!==null&&n.guestToken!==m.token){l.send({type:'denied',error:'Room is reserved for its original player.'});l.flush();setTimeout(()=>dropLink(n,l),100);return;}
    n.guestToken=m.token;n.names[1]=name(m.name);l.hello=true;clearTimeout(l.handshake);clearTimeout(n.timer);n.packet=null;n.pending=null;
    if(!save(n)){dropLink(n,l);setStatus(n,'error','Room save unavailable.');return;}
@@ -117,7 +118,7 @@ function transport(n,c){
  c.on('data',raw=>{if(session!==n||n.link!==l||!l.open||typeof raw!=='string'||raw.length>50000)return;let p;try{p=JSON.parse(raw);}catch{return;}if(p?.wire!==wire||!safeInt(p.seq,1)||!safeInt(p.total,1,25)||!safeInt(p.i,0,p.total-1)||typeof p.part!=='string'||p.part.length>8000)return;
   if(p.i===0)l.incoming={seq:p.seq,total:p.total,parts:[]};const a=l.incoming;if(!a||a.seq!==p.seq||a.total!==p.total||a.parts.length!==p.i)return;a.parts.push(p.part);if(a.parts.length!==a.total)return;l.incoming=null;let message;try{message=JSON.parse(a.parts.join(''));}catch{return;}l.receiving=l.receiving.then(()=>receive(n,l,message)).catch(()=>{if(session===n&&n.link===l)failOrder(n,'Invalid room message. Rejoin to resume.');});
  });
- c.on('open',()=>{if(session!==n||n.link!==l)return;l.open=true;if(n.role==='guest')l.send({type:'hello',wire,token:n.token,name:n.names[1]});});
+ c.on('open',()=>{if(session!==n||n.link!==l)return;l.open=true;if(n.role==='guest')l.send({type:'hello',wire,token:n.token,name:n.names[1],basicDraft285:true});});
  const dropped=()=>{if(session!==n||n.link!==l)return;const prior=l.hello;dropLink(n,l);if(n.role==='host'&&!prior)setStatus(n,n.guestToken?'disconnected':'waiting',n.guestToken?'Waiting for original friend to rejoin.':'');else stopped(n);};
  c.on('close',dropped);c.on('error',dropped);l.handshake=setTimeout(dropped,20000);return l;
 }

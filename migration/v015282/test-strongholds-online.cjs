@@ -23,7 +23,7 @@ const sync=async rev=>{await until(()=>host.online.snapshot()?.revision===rev&&g
 function forge(link,m,seq=999){link.send(JSON.stringify({wire,seq,total:1,i:0,part:JSON.stringify(m)}));}
 (async()=>{
  try{
-  const initial=host.core.create(51822);assert(await host.online.host(initial,host.opts('H')));await until(()=>host.online.snapshot().status==='waiting','host waiting');const code=host.online.snapshot().code;assert.equal(host.online.roomId(code),wire+'-'+code.toLowerCase());
+  const initial=host.core.create(51822,false);assert(await host.online.host(initial,host.opts('H')));await until(()=>host.online.snapshot().status==='waiting','host waiting');const code=host.online.snapshot().code;assert.equal(host.online.roomId(code),wire+'-'+code.toLowerCase());
   assert(await guest.online.join(code,guest.opts('G')));await until(()=>host.online.snapshot().connected&&guest.online.snapshot().connected,'both connected');await sync(0);assert.deepEqual(clone(host.online.snapshot().names),['H','G']);assert(!guest.online.submit({type:'pick',id:initial.pool[0].id}));
   let state=host.online.snapshot().state;let card=state.pool[0].id;assert(host.online.submit({type:'pick',id:card}));await sync(1);assert(!host.online.submit({type:'pick',id:state.pool[1].id}));assert(guest.online.submit({type:'pick',id:state.pool[1].id}));assert(!guest.online.submit({type:'pick',id:state.pool[2].id}));await sync(2);
   const guestLink=connections[0];forge(guestLink,{type:'action',request:99,revision:1,action:{type:'pick',id:state.pool[2].id}});await delay();await sync(2);forge(guestLink,{type:'action',request:100,revision:2,action:{type:'pick',id:card}});await delay();await sync(2);
