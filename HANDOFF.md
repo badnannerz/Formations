@@ -1177,3 +1177,7 @@ Basic ring remains exact range; living enemy body radius4, dummy3.5. Tangent now
 
 ### v0.15.334 — Explicit auto focus orders
 Field crosshair beside Deselect: drag to living enemy or tap then target. Selected recruits individually follow and stop at body-edge auto range, prioritize that target and chase again until manual movement/Stop/new target/KO. Committed specials not interrupted, unrelated units unchanged. Group Stop, aim and persistent target marker. Native & real320/390 single/group/retarget/cancel and Lens regression pass. No autonomous CPU balance changes.
+
+
+### v0.15.335 — Wide landscape Team Fight and capture rectangle
+Fresh landscape world180 or200 ×100, portrait100×100, same speed/ability ranges. Capture top center fixed48×15 at y13, living centers only, adjustable10–120s step5. Full field landscape focus/deselect default, HUD and tiny optional menu, gestures and Q/E/F/S/1–3/Space/M hotkeys. Midmatch orientation preserves geometry. Native width/score/boundary/skills and 20 wide CPU games; actual 844×390/740×360 and320/390 portrait Lens/group/focus, keyboard Stop and old capture regression pass.
