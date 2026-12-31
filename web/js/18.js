@@ -52,6 +52,25 @@
  .a08-menu[data-page=arena] .r315-actions .r315-link{min-height:40px!important}
 }
 
+@media(orientation:landscape) and (min-width:650px){
+ .a08-menu[data-page=play] .r315-body{width:min(100%,1040px)!important;margin-inline:auto;padding-inline:clamp(18px,3vw,36px);align-items:stretch}
+ .a08-menu[data-page=play] .r315-page[aria-label="Training Grounds"]{width:100%;max-width:none}
+ .a08-menu[data-page=play] .r315-page[aria-label="Training Grounds"]>.a08-intro{max-width:none}
+ .a08-menu[data-page=play] .r315-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;column-gap:18px!important;align-items:start}
+ .a08-menu[data-page=play] .r315-actions>:not(.f114-training){grid-column:1;min-width:0}
+ .a08-menu[data-page=play] .r315-actions>.f114-training{grid-column:2;grid-row:1/span 10;min-width:0;margin:0;padding:10px 12px;border:1px solid #507c61;background:#07120fd9;border-radius:8px}
+ .a08-menu[data-page=play] .r315-actions>.f114-training .r315-link{width:100%;white-space:normal;min-height:44px!important}
+ .a08-menu[data-page=play] .r315-actions>.a08-note{margin-left:12px}
+}
+@media(orientation:landscape) and (min-width:650px) and (max-height:440px){
+ .a08-menu[data-page=play] .r315-body{padding-block:8px}
+ .a08-menu[data-page=play] .r315-page[aria-label="Training Grounds"]>.a08-intro{margin-bottom:3px;font-size:13px}
+ .a08-menu[data-page=play] .r315-actions{margin-top:3px}
+ .a08-menu[data-page=play] .r315-actions>.a08-primary{min-height:44px!important;padding:6px 12px!important;font-size:20px!important}
+ .a08-menu[data-page=play] .r315-actions>.f114-training{padding:7px 10px}
+ .a08-menu[data-page=play] .f114-training h3,.a08-menu[data-page=play] .f114-training p{margin-block:3px}
+}
+
 `;document.head.append(css);
  const arenaThemeKey='rooted-arena-theme-v1';
  const arenaThemes=['original','grove','prism','mountain','river','astral','citadel','shatter','eternal'];
@@ -71,7 +90,7 @@
   const active=fullscreenActive24(),fs=button(active?'Exit fullscreen':'Fullscreen',()=>{fullButton?.click()},'fullnav24');fs.dataset.fullscreenCorner339='';fs.setAttribute('aria-label',active?'Exit fullscreen':'Toggle fullscreen');fs.setAttribute('aria-pressed',String(active));corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.15.369');
+  const version=make('small','r315-ver','v0.15.370');
   const pages={};let analysisOrigin='home';
   function show(key,focus=true){if(key==='analysis'&&menu.dataset.page!=='analysis')analysisOrigin=menu.dataset.page==='play'?'play':'home';menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?analysisOrigin:'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}
