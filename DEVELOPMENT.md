@@ -1111,3 +1111,7 @@ Fresh Team Fight Triangle 11 damage short projectile replaces basic cleave; rang
 
 ### v0.15.323 — Lightning instant basic
 Fresh Team Fight normal and chain-empowered Lightning zaps hit instantly after existing 100ms windup, at actual legal target range; no flight, same cadence and damage, shield/ghost rules preserved. Actual 320/390 mobile zap and native primary/chain/range tests pass. Matched 896-game Hard CPU panel: Lightning28.9→34.3%, Elim21.7→25.5%, Capture36.7→43.9%.
+
+
+### v0.15.324 — Triangle Charge damage halve
+Fresh Team Fight Charge damage24→12 per swept foe; actual travel, stun, knockback, cooldown and basic unchanged. Native and 320/390 mobile tests pass. Matched896 Hard CPU games vs .323: Triangle82.1→70.8%, Elim78.3→63.2%, Capture85.8→78.3%; 884 resolved,12 timeout,0 invalid.
