@@ -1084,3 +1084,7 @@ Team Fight five-class custom mirrors (1/2/3 picks) with optional central Capture
 
 ### v0.15.311 — Team Fight Pentagon and passives
 Pentagon (70HP, range18, damage8,1.5s cadence projectile) Momentum on landed basics max10 +4% basic damage/+1% move each, expires2.5s; Surge 4s+50% attack rate/CD10s, Quickstep12/CD6s. Circle full landed burst +15% move2.5s; Moon landed basic heals other nearby injured ally4; Triangle +8% nearby ally basic; Square intrinsic12% DR, Steel overrides; Ring20% DR while rolling,100HP (previous95). Six selectable, capture resets new timed buffs on KO. Actual 320/390 and native and prior mode regressions passed, no other mode changes.
+
+
+### v0.15.312 — Team Fight Ninja Star
+Seventh class 68HP, range29 basic7 projectile1.8s cadence. Doubletap Ricochet empowers5s and one basic reset; two nearby distinct bounces60/35%. Every landed basic and bounce marks6s. Long directional Shuriken range48,20 normal/26 marked consumes mark and pierces, stops first unmarked, no repeat; 600ms projection then actual travel. Capture KO clears marks/buff. Actual mobile marks and visible projectile, native aligned26/26/20 and miss, prior native/mobile Pentagon intact.
