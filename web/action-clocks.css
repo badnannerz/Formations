@@ -28,3 +28,5 @@
 /* Opponents are scenery for hit testing, not controls. Board coordinates
    decide friendly selection and intended movement even when sprites overlap. */
 .ac-unit.side1,.ac-unit.side1 *, .ac-lines,.ac-lines *{pointer-events:none!important}.ac-unit.side1{cursor:default;user-select:none}.ac-unit.side0{pointer-events:auto}
+
+.ac-melee-windup{stroke:#e7f5ff;stroke-width:.45;stroke-dasharray:.75 1;opacity:.45;pointer-events:none}.ac-melee-windup.side1{stroke:#ffb7a2}.ac-melee-shot{fill:none;stroke:#e4f8ff;stroke-linecap:round;stroke-width:1.5;pointer-events:none}.ac-melee-shot.side1{stroke:#ffb7a2}.ac-melee-shot.trail{stroke-width:.75;opacity:.45}.ac-melee-shot.jab{stroke-width:1.2}

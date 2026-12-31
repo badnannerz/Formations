@@ -1032,3 +1032,7 @@ Faint dotted noninteractive basic attack range rings for every living recruit on
 
 ### v0.15.298 — Overlapping sprite touch fix
 Enemy sprites, labels, status/HP and rings are noninteractive visual content, not buttons. Battlefield coordinate hit testing prioritizes nearest friendly recruit in overlap; drag away, ordinary enemy approach, directed aim and friendly target support remain valid. Actual 320/390 CDP overlapping rectangles regression proved selected own recruit, one move, exact gradual spend. No native combat or physics changes.
+
+
+### v0.15.299 — True short melee basics
+New Clock Duel Circle/Triangle free auto basics: 100ms windup then fast fixed nonhoming projectile (45 units/sec, radius1.25, native range10/12, damage10/11 and cadence2.2/2.8s unchanged). Swept first legal victim only, no AoE; actual movement/dodge can miss. Movement/stun before release cancels windup, launched projectile survives later movement/stun. Conditional Parry predicts real projectile threat. Actual mobile short Circle slash/Triangle jab plus impact trace, Moon basic and all specials/old saves unchanged. Native and mobile tests in migration/v015299.
