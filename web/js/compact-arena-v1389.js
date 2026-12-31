@@ -132,7 +132,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  html body #panel.f78-full:has(.f361-arena-wide){padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;box-sizing:border-box!important}
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
   grid-template-areas:"rail head" "rail shop" "rail title" "rail army" "rail controls" "rail tools"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1fr)!important;
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1fr)!important;
   grid-template-rows:max-content minmax(86px,1fr) max-content minmax(100px,1fr) max-content max-content!important;
   gap:3px 6px!important;align-content:stretch!important;
  }
@@ -170,7 +170,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  html body #panel.f78-full .f91board.f361-arena-wide .f91modes>button{min-height:29px!important}
  html body #panel.f78-full .f86battle.f361-arena-wide{
   grid-template-areas:"rail head" "rail arena" "rail bottom"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1fr)!important;
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1fr)!important;
   grid-template-rows:max-content minmax(0,1fr) max-content!important;gap:3px 6px!important
  }
  html body #panel.f78-full .f86battle.f361-arena-wide>#f77battle{grid-area:arena;min-width:0!important;min-height:0!important}
@@ -227,7 +227,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
 @media(orientation:landscape) and (min-width:700px){
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
   grid-template-areas:"rail head head head" "rail shop shop shop" "rail title title title" "rail army army army" "rail label tools controls" "rail bench tools controls"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr)!important;
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr)!important;
   grid-template-rows:max-content minmax(76px,1.25fr) max-content minmax(48px,.9fr) max-content minmax(67px,1fr)!important;gap:2px 5px!important;align-content:stretch!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide button:focus-visible{outline-offset:-2px!important}
@@ -270,7 +270,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
 @media(orientation:landscape) and (min-width:700px){
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
   grid-template-areas:"rail head head head head" "rail shop shop shop shop" "rail title title economy economy" "rail army army army army" "rail label tools sunny gold" "rail bench tools battle battle"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.15fr) minmax(0,.9fr) minmax(36px,.25fr) minmax(0,.75fr)!important;
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.15fr) minmax(0,.9fr) minmax(36px,.25fr) minmax(0,.75fr)!important;
   padding-bottom:3px!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{display:contents!important}
@@ -293,7 +293,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
   position:relative!important;
   grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label tools spare" "rail bench tools spare"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.25fr) minmax(0,1.12fr) minmax(112px,.63fr)!important
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.25fr) minmax(0,1.12fr) minmax(112px,.63fr)!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{
   grid-area:economy!important;display:flex!important;flex-wrap:nowrap!important;position:static!important;
@@ -326,11 +326,11 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title>strong,
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title .f1389-team-name{position:static!important}
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title .f1389-team-name .f13810-power{
-  position:absolute!important;left:0!important;bottom:31px!important;width:clamp(76px,9%,105px)!important;
+  position:absolute!important;left:0!important;bottom:31px!important;width:clamp(44px,5%,56px)!important;
   display:flex!important;justify-content:center!important;align-items:center!important;gap:2px!important;font-size:11px!important;white-space:nowrap!important;z-index:3
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title [data-command="reversearmy"]{
-  position:absolute!important;left:0!important;bottom:3px!important;width:clamp(76px,9%,105px)!important;
+  position:absolute!important;left:0!important;bottom:3px!important;width:clamp(44px,5%,56px)!important;
   min-width:0!important;min-height:25px!important;height:25px!important;padding:0 1px!important;font-size:11px!important;z-index:3
  }
 }
@@ -339,7 +339,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
    crafting consumes a compact two-by-two grid on its right. */
 @media(orientation:landscape) and (min-width:700px){
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.8fr) minmax(0,.9fr) minmax(112px,.3fr)!important;overflow-y:hidden!important;padding-bottom:5px!important
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.8fr) minmax(0,.9fr) minmax(112px,.3fr)!important;overflow-y:hidden!important;padding-bottom:5px!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench .f86tile.f86tile[data-zone="party"]>svg{
   width:42px!important;height:42px!important;max-width:42px!important;flex:0 1 42px!important;max-height:100%!important
@@ -351,7 +351,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
 @media(orientation:landscape) and (min-width:700px){
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
   grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label architect tools" "rail bench bench tools"!important;
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.35fr) minmax(0,.95fr) minmax(145px,.7fr)!important
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.35fr) minmax(0,.95fr) minmax(145px,.7fr)!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{justify-content:center!important}
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
@@ -368,7 +368,7 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
    Native scope choices occupy their own third column, not tiny extra rows. */
 @media(orientation:landscape) and (min-width:700px){
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
-  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.35fr) minmax(0,.95fr) minmax(190px,.7fr)!important
+  grid-template-columns:clamp(44px,5%,56px) minmax(0,1.35fr) minmax(0,.95fr) minmax(190px,.7fr)!important
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench-label{min-height:22px!important;align-items:center!important}
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
@@ -435,6 +435,40 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  }
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect svg{width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important;flex:0 1 17px!important}
+}
+
+/* v367 tiny rail: HP directly below the name, tier in the name row.
+   Keep the native scout button, flash, and full accessible labels. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army),html body #panel.f78-full .f86battle.f361-arena-wide{column-gap:2px!important}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings{
+  gap:1px!important;padding-left:0!important;padding-right:0!important;padding-top:1px!important;
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat]{
+  position:relative!important;padding:1px!important;min-height:25px!important;gap:0!important;border-left-width:1px!important;
+  justify-content:center!important;align-items:flex-start!important;font-size:10px!important;line-height:1!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings .p305-seatline{
+  display:block!important;line-height:1.05!important;font-size:10px!important;white-space:nowrap!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings .p305-seatline>b{
+  display:block!important;font-size:10px!important;line-height:1.05!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings [data-scout-seat]>.p305-tier{
+  position:absolute!important;top:3px!important;right:1px!important;font-size:8px!important;line-height:1!important;opacity:.85
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings [data-scout-seat]>.p305-tier-up{
+  position:absolute!important;bottom:2px!important;right:1px!important;font-size:0!important;line-height:1!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings [data-scout-seat]>.p305-tier-up::before{
+  content:'↑';font-size:9px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title .f1389-team-name .f13810-power{
+  font-size:10px!important;gap:1px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title [data-command="reversearmy"]{
+  font-size:9px!important;gap:0!important;padding:0!important;white-space:nowrap!important
+ }
 }
 `;document.head.append(css);
 // Remove non-native oversized gray outline around a native Square in replay; keep non-square equipped taunt outline.

@@ -700,3 +700,7 @@ Landscape final approved layout: generous 2×2 reserve bench, compact 2×2 craft
 
 ### v0.15.366 — Installed PWA immersive display
 Web app manifest requests fullscreen display (standard fallback where unavailable), explicitly any orientation, retaining exact id/start_url/scope/icons and service-worker verified-cache update. Install prompt suppressed for already installed fullscreen or standalone sessions. Browser Fullscreen API entry/exit and native Android behavior unchanged; no forced orientation or fullscreen on Team Fight entry. Android system navigation bars depend on browser/OS and installed WebAPK manifest refresh; do not clear app storage or uninstall to force it.
+
+
+### v0.15.367 — Narrow Arena standings rail
+Regular landscape Arena only: 44px phone standings rail, HP directly below compact names, tier tucked right; divider gap 2px recovers ~35px for shop/active/bench, all8 competitors and power/Reverse footer remain. Approved .365 control arrangement, fixed crafting scopes and portrait untouched. CDP safe-area audit: viewport-fit=cover already present, Arena panel/overlay and backgrounds occupy entire 844×390 and390×844 emulated viewport; controls respect safe areas. Actual Android OS reserved cutout beyond the browser viewport is not controllable from web CSS; no speculative edge change.
