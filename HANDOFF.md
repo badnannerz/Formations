@@ -1298,3 +1298,9 @@ Decagon right aimed Tenfold Burst becomes stationary turret, 10 automatic travel
 
 ### v0.15.364 — Shield Sanctuary and Renewal
 Shield quick cast anchors a 5s field at cast position, radius12 (wide16.2), each1s grants living self/ally inside +4 absorb capped12, expires2s from last pulse. No projectile immunity, strongest external shield retained, no additive external pool. Sanctuary Renewal replaces consecutive-hit DR: actual consumed sanctuary absorb restores50% as recipient HP after loss, capped missing, no revive/no external conversion. Zone fixed, persists after caster KO. Shove unchanged. Native/actual both phone→landscape tests pass incl actual enemy hit absorb3.333/heal1.667. Matched216 games/profile200 commonly resolved zero invalid; overall40.5→60%, Capture38.7→63.4, timeouts4→14. No further tuning.
+
+
+### v0.15.365 — Approved regular Arena stacked landscape layout
+User approved populated phone/Deck screenshots before landing. Regular Arena landscape now uses tiny vertical competitor rail on left, main wide familiar shop top → active team → bench → compact controls/tools. Actual 2/3/4/8 competitors, mobile844/915 and Deck1280×800/720 native interactions pass, including safe-area12px override and zero document/main board scroll. Battle rail and result essentials visible; optional result details scroll internally. Portrait/other modes/native gameplay unchanged.
+
+Landscape final approved layout: generous 2×2 reserve bench, compact 2×2 crafting above Battle with fixed Shape/Color/Both scope and result space (no reflow), tiny rail power/Reverse footer; Sunny, gold/current tier, shop actions, and Architect ability inline below full-width shop cards. Recruit SVGs including crowns and populated bench fit at phone widths.

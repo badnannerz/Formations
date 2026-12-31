@@ -125,6 +125,317 @@ html body #panel .f78arena .f10-unit-health{top:1px!important;bottom:auto!import
  html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){grid-template-rows:max-content max-content minmax(200px,min(48dvh,360px)) max-content!important;align-content:center!important;gap:6px!important;}
  html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:55px!important;flex:0 0 55px!important}
 }
+
+/* Regular Arena landscape v365: keep the familiar vertical shop/army stack,
+   with only the existing competitor controls in a tiny left rail. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full:has(.f361-arena-wide){padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;box-sizing:border-box!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"rail head" "rail shop" "rail title" "rail army" "rail controls" "rail tools"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1fr)!important;
+  grid-template-rows:max-content minmax(86px,1fr) max-content minmax(100px,1fr) max-content max-content!important;
+  gap:3px 6px!important;align-content:stretch!important;
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head{
+  display:contents!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f86top{
+  grid-area:head;min-width:0!important;min-height:0!important;align-self:center!important;
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings{
+  grid-area:rail;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:3px!important;padding:2px 3px 2px 0!important;margin:0!important;min-width:0!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;
+  border-right:1px solid #8fa98142;align-self:stretch!important
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat]{
+  flex:0 0 auto!important;min-height:29px!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+  padding:1px 3px!important;border:0!important;border-left:2px solid #6b795f!important;border-radius:1px!important;background:transparent!important;box-shadow:none!important;
+  font-size:10px!important;line-height:1.12!important;text-align:left!important;overflow:hidden!important;white-space:nowrap!important;
+ }
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat].self{border-left-color:#f6d281!important;color:#ffe49b!important}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat].opp{border-left-color:#ed9a7f!important}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat]:focus-visible{outline:2px solid #e9d9a1!important;outline-offset:-1px}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings :is(.p305-seatline,.p305-tier){max-width:100%!important;font-size:10px!important;min-width:0!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop{min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(45px,.09fr)!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.f86shop>.f86shoprow:is([style*="--count:6"],[style*="--count:7"],[style*="--count:8"]){grid-template-columns:repeat(var(--count),minmax(0,1fr))!important}
+ html body #panel.f78-full .f91board.f361-arena-wide>.p219-army{min-height:100px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.f86party:not(.p219-bench){min-height:62px!important;flex:1 1 62px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:30px!important;flex:0 0 30px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench .f86tile>svg{max-height:22px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86controls{flex-wrap:nowrap!important;gap:3px!important;min-width:0!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86controls .f86tools{flex-wrap:nowrap!important;gap:3px!important;min-width:0!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f189title{min-height:0!important;gap:1px!important;padding:0 3px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f40-tip{padding:1px 4px!important;font-size:10px!important;line-height:1.12!important;margin:1px 0!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f91modes>button{min-height:29px!important}
+ html body #panel.f78-full .f86battle.f361-arena-wide{
+  grid-template-areas:"rail head" "rail arena" "rail bottom"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1fr)!important;
+  grid-template-rows:max-content minmax(0,1fr) max-content!important;gap:3px 6px!important
+ }
+ html body #panel.f78-full .f86battle.f361-arena-wide>#f77battle{grid-area:arena;min-width:0!important;min-height:0!important}
+ html body #panel.f78-full .f86battle.f361-arena-wide>.f86bottom{grid-area:bottom}
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:450px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-rows:max-content minmax(76px,1fr) max-content minmax(90px,1.1fr) max-content max-content!important;gap:2px 5px!important
+ }
+ html body #panel.f78-full .f91board.f361-arena-wide>.p219-army{min-height:90px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.f86party:not(.p219-bench){min-height:53px!important;flex:1 1 53px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:28px!important;flex:0 0 28px!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f86shoprow .f86tile>svg{width:min(85%,64px)!important;max-height:68%!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.f86party:not(.p219-bench) .f86tile>svg{max-height:60%!important;width:min(78%,64px)!important}
+ html body #panel.f78-full .f91board.f361-arena-wide .f91modes>button{min-height:28px!important}
+}
+@media(orientation:landscape) and (min-width:700px) and (min-height:521px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-rows:max-content minmax(120px,min(28dvh,220px)) max-content minmax(160px,min(34dvh,260px)) max-content max-content!important;align-content:center!important;gap:5px 8px!important
+ }
+ html body #panel.f78-full .f91board.f361-arena-wide .p219-army>.p219-bench{height:48px!important;flex:0 0 48px!important}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings>[data-scout-seat]{min-height:34px!important;font-size:11px!important}
+ html body #panel.f78-full :is(.f91board,.f86battle).f361-arena-wide>.f89head>.f89standings :is(.p305-seatline,.p305-tier){font-size:11px!important}
+}
+
+/* v365 sprite fit: earlier accessibility stylesheet fixes 52px art even
+   inside short landscape cards. Reserve top room for crowns and bottom badges;
+   let the art shrink to its actual available content row, not the viewport. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-army>.f86party:not(.p219-bench) .f86tile.f86tile[data-zone="party"]{
+   padding:4px 2px 15px!important;min-height:0!important;justify-content:center!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-army>.f86party:not(.p219-bench) .f86tile.f86tile[data-zone="party"]>svg{
+   flex:0 1 52px!important;width:min(78%,52px)!important;height:52px!important;max-height:100%!important;min-height:0!important;overflow:visible!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench .f86tile.f86tile[data-zone="party"]{
+   padding:3px 2px 2px!important;min-height:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench .f86tile.f86tile[data-zone="party"]>svg{
+   flex:0 1 28px!important;height:28px!important;width:28px!important;max-height:100%!important;min-height:0!important;overflow:visible!important
+ }
+}
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
+  min-height:0!important;gap:3px!important;padding:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>button{
+  min-height:25px!important;height:25px!important;padding:0 3px!important;line-height:1.05!important
+ }
+}
+
+/* v365 bench grid: active row remains full width, bottom area becomes
+   reserves 2x2 / crafting 2x2 / economy and battle. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"rail head head head" "rail shop shop shop" "rail title title title" "rail army army army" "rail label tools controls" "rail bench tools controls"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr)!important;
+  grid-template-rows:max-content minmax(76px,1.25fr) max-content minmax(48px,.9fr) max-content minmax(67px,1fr)!important;gap:2px 5px!important;align-content:stretch!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide button:focus-visible{outline-offset:-2px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.p219-army{display:contents!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-army>.f86party:not(.p219-bench){
+  grid-area:army!important;height:auto!important;min-height:0!important;align-self:stretch!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-army>.p219-bench-label{
+  grid-area:label!important;display:flex!important;flex-wrap:wrap!important;gap:2px!important;line-height:1!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-army>.p219-bench{
+  grid-area:bench!important;width:100%!important;height:auto!important;max-width:none!important;min-height:0!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:2px!important;align-self:stretch!important;margin:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench>.f86slot{min-height:0!important;height:auto!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench .f86tile.f86tile[data-zone="party"]>svg{
+  width:36px!important;height:36px!important;max-width:36px!important;flex:0 1 36px!important;max-height:100%!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
+  grid-area:tools!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;
+  align-content:stretch!important;align-items:stretch!important;justify-items:stretch!important;gap:2px!important;min-height:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>button{
+  min-width:0!important;min-height:0!important;height:auto!important;width:100%!important;padding:1px 3px!important;line-height:1!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect{grid-column:1/-1!important;min-height:0!important;overflow:hidden!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect svg{width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;max-height:100%!important;flex:0 1 16px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{
+  grid-area:controls!important;display:flex!important;flex-wrap:wrap!important;align-content:space-between!important;align-items:center!important;
+  justify-content:space-between!important;gap:2px!important;padding:0!important;min-height:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f86controls .f86tools{
+  flex:1 1 100%!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:1px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f86controls .f90-battle-controls{flex:1 1 auto!important;justify-content:flex-end!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f86controls button{min-height:22px!important;padding:1px 3px!important}
+}
+
+/* v365 economy inline: economy controls next to Reverse, no duplicate buttons. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"rail head head head head" "rail shop shop shop shop" "rail title title economy economy" "rail army army army army" "rail label tools sunny gold" "rail bench tools battle battle"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.15fr) minmax(0,.9fr) minmax(36px,.25fr) minmax(0,.75fr)!important;
+  padding-bottom:3px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{display:contents!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f86tools{
+  grid-area:economy!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:1px!important;min-width:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f86tools>button{min-width:0!important;padding:1px 2px!important;font-size:11px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f13811-sunny{grid-area:sunny!important;align-self:center!important;justify-self:center!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>b{grid-area:gold!important;align-self:center!important;justify-self:end!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f90-battle-controls{
+  grid-area:battle!important;justify-content:flex-end!important;align-self:end!important;min-width:0!important;margin:0!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f90-battle-controls button{min-height:29px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f21-unlocks{grid-area:battle!important;align-self:end!important;justify-self:start!important;z-index:2}
+}
+
+/* v365 sunny inline: fit the whole economy strip on the Reverse row,
+   keeping Battle in the reserved lower-right space. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  position:relative!important;
+  grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label tools spare" "rail bench tools spare"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.25fr) minmax(0,1.12fr) minmax(112px,.63fr)!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{
+  grid-area:economy!important;display:flex!important;flex-wrap:nowrap!important;position:static!important;
+  align-items:center!important;align-self:start!important;justify-content:flex-end!important;gap:2px!important;padding:0!important;min-width:0!important;height:27px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f86tools{
+  flex:0 1 auto!important;min-width:0!important;gap:1px!important;justify-content:flex-end!important;flex-wrap:nowrap!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f13811-sunny{
+  flex:0 0 22px!important;width:22px!important;min-width:22px!important;min-height:24px!important;height:24px!important;max-height:24px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f13811-sunny>svg{width:21px!important;height:21px!important;max-height:21px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f13811-sunny>small{display:none!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>b{font-size:11px!important;flex:0 0 auto!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f21-unlocks{
+  min-width:20px!important;width:20px!important;position:static!important;flex:0 0 20px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls>.f90-battle-controls{
+  position:absolute!important;bottom:3px!important;right:0!important;justify-content:flex-end!important;height:29px!important;min-width:0!important
+ }
+}
+
+/* v365 reverse lower-left: reserve the rail footer for team power and
+   existing Reverse control. The same actual controls remain clickable. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f89head>.f89standings{
+  padding-bottom:54px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title,
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title>strong,
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title .f1389-team-name{position:static!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title .f1389-team-name .f13810-power{
+  position:absolute!important;left:0!important;bottom:31px!important;width:clamp(76px,9%,105px)!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;gap:2px!important;font-size:11px!important;white-space:nowrap!important;z-index:3
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f189title [data-command="reversearmy"]{
+  position:absolute!important;left:0!important;bottom:3px!important;width:clamp(76px,9%,105px)!important;
+  min-width:0!important;min-height:25px!important;height:25px!important;padding:0 1px!important;font-size:11px!important;z-index:3
+ }
+}
+
+/* v365 wider bench: reserves are the dominant lower block;
+   crafting consumes a compact two-by-two grid on its right. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.8fr) minmax(0,.9fr) minmax(112px,.3fr)!important;overflow-y:hidden!important;padding-bottom:5px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench .f86tile.f86tile[data-zone="party"]>svg{
+  width:42px!important;height:42px!important;max-width:42px!important;flex:0 1 42px!important;max-height:100%!important
+ }
+}
+
+/* v365 far-right craft: bench dominates lower space, architect action
+   sits in its label row; compact crafting stays directly above Battle. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label architect tools" "rail bench bench tools"!important;
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.35fr) minmax(0,.95fr) minmax(145px,.7fr)!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide>.f86controls{justify-content:center!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
+  position:static!important;padding-bottom:31px!important;grid-auto-rows:minmax(0,1fr)!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect{
+  position:absolute!important;grid-area:architect!important;inset:0!important;align-self:center!important;justify-self:end!important;
+  width:auto!important;min-width:100px!important;max-width:100%!important;height:100%!important;min-height:22px!important;padding:0 4px!important;
+  z-index:2
+ }
+}
+
+/* v365 expanded craft scopes: the four actions retain a 2x2 area.
+   Native scope choices occupy their own third column, not tiny extra rows. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-columns:clamp(76px,9%,105px) minmax(0,1.35fr) minmax(0,.95fr) minmax(190px,.7fr)!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench-label{min-height:22px!important;align-items:center!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;gap:1px 2px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="mode-split"]{grid-column:2!important;grid-row:1/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="mode-merge"]{grid-column:3!important;grid-row:1/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="mode-trim"]{grid-column:2!important;grid-row:4/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="mode-add"]{grid-column:3!important;grid-row:4/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="split-scope-shape+color"]{grid-column:1!important;grid-row:1/span 2!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="split-scope-shape"]{grid-column:1!important;grid-row:3/span 2!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="split-scope-color"]{grid-column:1!important;grid-row:5/span 2!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="scope-1"]{grid-column:1!important;grid-row:1/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>[data-command="scope-4"]{grid-column:1!important;grid-row:4/span 3!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.f206splitPreview{
+  position:absolute!important;right:96px!important;bottom:3px!important;left:auto!important;width:94px!important;height:29px!important;
+  min-width:0!important;min-height:0!important;max-height:29px!important;padding:0!important;margin:0!important;gap:1px!important;
+  font-size:8px!important;line-height:9px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;overflow:hidden!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.f206splitPreview:has(>button){flex-wrap:nowrap!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.f206splitPreview>button{
+  width:auto!important;min-width:0!important;min-height:0!important;height:25px!important;padding:1px!important;gap:1px!important;font-size:8px!important;flex:0 1 auto!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.f206splitPreview>button>span{width:12px!important;height:12px!important;flex:0 0 12px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.f206splitPreview svg{width:11px!important;height:11px!important;max-width:11px!important;max-height:11px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>:is([data-command^="scope-"],[data-command^="split-scope-"]){background:#173326aa!important;border:1px solid #7b9b6c66!important;border-radius:3px!important;font-size:11px!important;white-space:nowrap!important}
+}
+
+/* v365 architect shop: put the native Architect action at the far right
+   of the shop. Reserve auto-fusion action but remove routine bench labels. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army){
+  grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label label tools" "rail bench bench tools"!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army):has(.f91modes>.a106-architect){
+  grid-template-areas:"rail head head head" "rail shop shop shop" "rail title economy economy" "rail army army army" "rail label label tools" "rail bench bench tools"!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(.f91modes>.a106-architect)>.f86shop{
+  padding-left:clamp(35px,4vw,65px)!important;padding-right:clamp(128px,12vw,160px)!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect{
+  grid-area:shop!important;height:38px!important;max-height:38px!important;min-height:30px!important;width:auto!important;max-width:100%!important;min-width:0!important;
+  align-self:center!important;justify-self:end!important;padding:1px 5px!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect svg{width:26px!important;height:26px!important;max-height:26px!important;flex:0 1 26px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench-label{min-height:0!important;padding:0!important;margin:0!important;justify-content:flex-end!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench-label:not(:has(button)){display:none!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .p219-bench-label> :is(span,small){
+  position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important
+ }
+}
+
+/* v365 architect inline economy: Architect belongs to the shop ACTIONS
+   row, not the shop card row. Keep the full-width centered card row. */
+@media(orientation:landscape) and (min-width:700px){
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(>.p219-army):has(.f40-tip){grid-template-rows:max-content minmax(76px,1.15fr) max-content minmax(48px,.85fr) max-content minmax(96px,1fr)!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(.f91modes>.a106-architect)>.f86shop{padding:2px!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide:has(.f91modes>.a106-architect)>.f86controls{
+  padding-right:clamp(105px,12vw,128px)!important;justify-content:center!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect{
+  grid-area:economy!important;height:27px!important;max-height:27px!important;min-height:0!important;min-width:0!important;max-width:clamp(105px,12vw,128px)!important;
+  align-self:start!important;justify-self:end!important;padding:1px 3px!important;gap:2px!important;font-size:11px!important;white-space:nowrap!important
+ }
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ html body #panel.f78-full .f91board.f1389-compact.f361-arena-wide .f91modes>.a106-architect svg{width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important;flex:0 1 17px!important}
+}
 `;document.head.append(css);
 // Remove non-native oversized gray outline around a native Square in replay; keep non-square equipped taunt outline.
 const healthShape=f188HealthShape;f188HealthShape=function(u,shape,fill){const h=healthShape.apply(this,arguments);if(p241Corner(u)!==4||!p245Native(u)||!f113Taunt(u))return h;return h.replace(/<g fill="none" stroke="#9ca3af"[^>]*>[\s\S]*?<\/g>/,'');};
