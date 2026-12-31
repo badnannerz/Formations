@@ -48,3 +48,5 @@
 .ac-speed{display:grid;gap:4px;padding:5px 2px}.ac-speed span{display:flex;align-items:center;justify-content:space-between;font-size:12px}.ac-speed input{width:100%;height:34px;accent-color:#dbba70;touch-action:pan-x}.ac-speed b{color:#ffe0a0}
 
 .ac-deselect{position:absolute;right:5px;top:5px;z-index:8;padding:4px 7px;font-size:10px;line-height:1.2;min-height:24px;opacity:.87;pointer-events:auto;touch-action:manipulation}.ac-deselect[hidden]{display:none}
+
+.ac-roster{display:flex;gap:4px;align-items:center}.ac-roster button{display:flex;align-items:center;gap:2px;min-width:36px;min-height:30px;border:1px solid #758c93;border-radius:4px;background:#20333e;color:#c7eaf5;padding:2px;touch-action:manipulation}.ac-roster button[aria-pressed=true]{border-color:#ffdb83;background:#415055}.ac-roster button:disabled{opacity:.35}.ac-roster button img{width:23px;height:23px;object-fit:contain;image-rendering:pixelated;pointer-events:none}.ac-roster button small{font-size:9px;pointer-events:none}.ac-roster button.moving{border-style:dashed}.ac-combat-count.side0{flex:0 1 auto}

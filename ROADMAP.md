@@ -460,3 +460,7 @@ Fresh Team Fight default speed75%, Circle basic 14 range, Lunar Mend only other 
 
 ### v0.15.307 — Team Fight precise enemy approach
 Enemy approach assistance is now limited to the actual 2.5-unit physical body radius; tapping or dragging near enemy sprite edges uses literal ground movement. Friendly hit priority, collision, and skill targeting remain unchanged. Actual 320/390 touch tested.
+
+
+### v0.15.308 — Team Fight nonblocking recruits
+Team Fight recruits may cross and occupy exactly the same coordinates; normal/group movement, Dash/Charge and knockback no longer body-block. True board limits and damage geometry retained. Existing Team Fight state migrates on Resume. Direct drag on an enemy is literal; tap center still approaches. Compact friendly portrait selection resolves stacked units. Actual phone-size tests and native regressions passed.

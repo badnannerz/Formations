@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(process.argv[2]||'web','js/action-clocks-core.js'),'utf8'),ctx);
+const A=ctx.window.FormationsActionClocks290,make=(opts={})=>A.create(198,{teamFight305:true,rules306:true,rules308:true,cpuSides:[],...opts}),f=(s,id)=>A.find(s,id),clone=s=>JSON.parse(JSON.stringify(s));
+function tick(s,n){for(let i=0;i<n;i+=50){s=A.tick(s,50);assert(s&&A.valid(s));}return s;}
+function set(s,pos){for(const [id,x,y] of pos)Object.assign(f(s,id),{x,y});for(const u of s.units)u.cooldowns.basic=10000;assert(A.valid(s));return s;}
+function act(s,side,a){let r=A.act(s,side,a);assert(r,JSON.stringify(A.preview(s,side,a)));return r.state;}
+let s=set(make(),[[1,20,27],[2,30,27],[11,45,27]]);s=act(s,0,{type:'move',id:1,x:45,y:27});s=tick(s,2500);assert.equal(f(s,1).x,45);assert.equal(f(s,11).x,45);assert(A.valid(clone(s)));assert(!A.preview(s,0,{type:'move',id:1,x:98,y:27}).ok);
+const old=clone(s);delete old.rules308;assert.equal(A.valid(old),false);
+let grp=set(make(),[[1,15,30],[2,15,30],[11,40,30]]);grp=act(grp,0,{type:'group-move',ids:[1,2],x:40,y:30});let checkpoint=tick(grp,1000);assert.deepEqual(clone(tick(checkpoint,2500)),clone(tick(clone(checkpoint),2500)));grp=tick(checkpoint,2500);assert.equal(f(grp,1).x,40);assert.equal(f(grp,2).x,40);assert.equal(f(grp,11).x,40);assert.equal(grp.groupMoves305[0],null);
+console.log('PASS normal and group exact occupied destination, same coordinates save/restore and boundary');
+let dash=set(make(),[[1,20,27],[2,30,27],[11,52,27]]);dash=act(dash,0,{type:'defend',id:1,x:90,y:27});dash=tick(dash,500);assert.equal(f(dash,1).x,52);assert.equal(f(dash,11).hp,80);
+let q=set(make(),[[3,20,73],[2,25,73],[11,32,73],[12,39,73],[13,46,73]]);q=act(q,0,{type:'attack',id:3,x:42,y:73});q=tick(q,1800);assert.equal(f(q,3).x,42);assert.equal(f(q,11).hp,56);assert.equal(f(q,12).hp,66);assert(q.events.filter(e=>e.type==='hit'&&e.target===11&&e.actor===3).length===1);assert.equal(f(q,11).x,39);assert.equal(f(q,12).x,46);assert(q.events.some(e=>e.type==='charge-end'&&e.reason==='arrived'));
+console.log('PASS Dash crosses allies/enemies with zero damage; Charge crosses ally and hits each enemy once; knockback onto occupied point');
+for(const shape of [1,2,3]){let same=set(make({duelShape294:shape}),[[shape,50,50],[10+shape,50,50]]);f(same,shape).cooldowns.basic=0;same=tick(same,2000);assert(f(same,10+shape).hp<f(same,10+shape).maxHP);console.log('PASS overlapping enemy basic hit',shape);}
+for(const difficulty of ['beginner','hard']){let cpu=make({difficulty,cpuSides:[0,1]});for(let i=0;i<160&&cpu.winner===null;i++)cpu=tick(cpu,500);assert.notEqual(cpu.winner,null);console.log('PASS native CPU 3v3',difficulty,cpu.time,cpu.winner);}
