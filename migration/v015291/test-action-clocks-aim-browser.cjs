@@ -16,7 +16,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 
 
 
- const key='formations:action-clocks:cpu:v1',get=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),act=k=>page.locator('[data-ac="'+k+'"]'),unit=id=>page.locator('.ac-unit[data-id="'+id+'"]'),entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.getByRole('button',{name:'Combat · Action Clocks',exact:true}).tap();await page.locator('#actionClocks290').waitFor();};
+ const key='formations:action-clocks:cpu:v1',get=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),act=k=>page.locator('[data-ac="'+k+'"]'),unit=id=>page.locator('.ac-unit[data-id="'+id+'"]'),entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.evaluate(()=>FormationsActionClocksUI290.open({legacy:true}));await page.locator('#actionClocks290').waitFor();};
  await page.evaluate(key=>{let s=FormationsActionClocks290.create(4,{cpuSides:[]});s.units[0].x=20;s.units[0].y=25;s.units[1].x=25;s.units[1].y=50;s.units[2].x=25;s.units[2].y=75;s.units[3].x=49;s.units[3].y=50;s.units[4].x=75;s.units[4].y=35;s.units[5].x=44;s.units[5].y=75;localStorage.setItem(key,JSON.stringify(s));},key);
  await entry();await act('resume').tap();await page.setViewportSize({width:390,height:720});const cdp=await page.context().newCDPSession(page);
  const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:(type==='touchEnd'||type==='touchCancel')?[]:[{x,y}]});

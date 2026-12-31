@@ -448,3 +448,7 @@ New matches remove all six explicit special cooldown timers; shared charge remai
 
 ### v0.15.304 — Direct touch combat shortcuts
 Double-tap a friendly recruit: Circle Quick Slash, Triangle Shield, Moon Mend automatically heals lowest injured eligible HP percentage (ties HP then id). Moon button same immediate auto target, no spend without eligible target. Hold own recruit and tap field with second finger casts aimed Dash/Moonshot/Charge at that second pointerdown, once per hold, no accidental movement/spend if invalid. Short tap on ordinary moving recruit stops only on release, retains unused energy; committed special travel unaffected. One-finger drag, explicit buttons and overlapping friendly priority retained. Actual CDP two/three contacts, all six skills, invalid/full/no spend, prior UI regressions pass. No native combat changes.
+
+
+### v0.15.305 — Team Fight
+New standalone Team Fight supersedes visible Action Clocks entry. Movement and specials spend no energy, individual six-skill cooldowns restored, 50–200% saved simulation speed slider, 1v1/2v2/3v3 and sandbags independent save keys, mobile box select and stable-offset group movement, on-field Deselect leaves travel intact. Historical Action Clocks engine/saves retained and regression-tested. No Arena, Bounties or Siege rule changes.
