@@ -82,3 +82,5 @@
 .ac-team-picks{grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px}.ac-team-picks button{min-height:78px;padding:4px;overflow:hidden}.ac-team-picks img{width:38px;height:38px}.ac-team-picks b{font-size:11px;line-height:1.1}.ac-team-picks small{font-size:9px;line-height:1.1}.ac-team-picks .ac-passive-tag{font-size:8px}.ac-start-team{position:sticky;bottom:5px;z-index:2;box-shadow:0 4px 12px #111a}
 
 .ac-barrier-zone{stroke:#d8f4ff;stroke-width:.65;fill:#8cd8ff38;pointer-events:none}.ac-barrier-zone.side1{stroke:#ffd9ce;fill:#f0a48d33}.ac-barrier-rim{stroke:#e4faff;stroke-width:.35;stroke-dasharray:2 1;fill:none;pointer-events:none}.ac-barrier-rim.side1{stroke:#ffd2c5}
+
+.ac-spike-field{fill:#b4566c33;stroke:#f095ac;stroke-width:.55;stroke-dasharray:1 1;pointer-events:none}.ac-spike-field.spikes{fill:none;stroke-width:.75;stroke-dasharray:none}.ac-spike-field.side1{fill:#d36c5933;stroke:#ffb39d}.ac-unit.projectile-guard img{filter:drop-shadow(0 0 3px #9ee4ff)}.ac-unit.reflecting img{filter:drop-shadow(0 0 4px #ffb2b2)}

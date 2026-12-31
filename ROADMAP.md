@@ -504,3 +504,7 @@ Twelfth class Octagon124HP speed6.75 auto11/9 damage. Overthrow enemy ≤13:10 d
 
 ### v0.15.318 — Team Fight Lens/Inverted Triangle/Diamond
 15 selectable classes, compact chooser. Lens80HP range28/7 basic with up to25% extra by launch distance; narrow fixed Beam42 range19 damage/1.1s delay, Expose enemies within18 +15% damage4s. Inverted Triangle95HP/range20, Sanctuary placed ≤22 radius10 basic35% DR4s; Ward nearby other allies shield12/3s; first hit ally guard25%, 8s per recipient, strongest mitigation. Diamond100HP/range13; baseline white12 absorb regenerates5s after incoming hit, separate active18/4s white shield; projected actual leap25 range/radius9 damage18 stun1.5s, interrupts from root/stun/KO. Native and actual mobile all new abilities and prior Octagon pass.
+
+
+### v0.15.319 — Team Fight Shield/Four-point Star/Crown
+18 selectable. Shield116HP/basic12 range9 damage, same-source direct hit ramp10% per prior hit cap40 window2.5s; aimed projected Shove20 range10 damage push6, quick Projectile Guard2.5s blocks actual incoming projectile origins. Four-point100HP/basic12 range8 damage, reflects15% actual direct HP loss, quick35% for3s; projected Spike Field24 cast radius8 four 5-damage ticks1s apart. Crown95HP/basic22, targeted other ally exact swap ≤24, quick lowest injured ally24 shield4s, passive weakest eligible injured ally6 shield3s every8s. Nonstacking, no self/recursive/DoT reflection. All native + mobile tests passed; mirror defensive Capture seed 439 simulated sec before winner, no forced timeout.
