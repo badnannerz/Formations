@@ -601,3 +601,7 @@ Team Fight setup landscape left compact settings and independent lineup/Start co
 
 ## v0.15.342
 Solo Practice now starts actor18 units from enemy center; noncontrollable blue friendly training dummy10 units away,50/100 HP then reverts to half after2.5s without actual HP change. Hold and drag to reposition (350ms); short tap no selection, second-finger ally target priority. All enemy abilities and focus legal when in range, forced displacement and root practice supported; hostile KO resets training positions. Valid targeted preview range ring and reason. No normal match changes. Native all20 and actual 320/390/844 practice. Old Solo marker fixtures use explicit CI-only legacy creation wrapper; new test unmodified. SW SHA dee3b48c83d5948bac657e19d8e2cc2414d4c6f7a53f531f8dc54ac35d7b87f6.
+
+
+## v0.15.343
+Fresh Team Fight valid active skill auto-stops ordinary walking/focus, detaches only caster from group, validates legal/cooldown/target first; invalid does not stop or spend, committed specials remain locked and launched projectiles survive. Native all40 skill checks and actual moving casts. Friendly cooldown-ready plain text above recruit once, 1.4s, no enemy/dummy/reset/respawn spam. Compact bottom-left landscape friendly portraits with two 7px LEDs attack→defend red/green, 36×38 touch target, selected border, KO portraits dim/red, lower-right skills unchanged. Actual 320/390/844/915 mobile. SW SHA 16eb9a4a9cec64caff933fa00e6e48a19d58b7ccaeed951a19156a19badacff2.
