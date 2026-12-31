@@ -597,3 +597,7 @@ Fresh Team Fight Lens Expose placement range25→40, radius12/duration5s/ticks3�
 
 ## v0.15.341
 Team Fight setup landscape left compact settings and independent lineup/Start controls, right role-group roster; actual 844×390,915×412,320×720,390×844. Menu upper-left; selected portrait + two actual cooldown/skill buttons bottom-right; focus/Deselect upper-right. No reserve field pixels, group/no selection hides controls, portrait unchanged and no gameplay changes. SW SHA 7f686db08c7c4f8115002b529afdc2f462e481f5e2dad7de6afbc860317a34a1.
+
+
+## v0.15.342
+Solo Practice now starts actor18 units from enemy center; noncontrollable blue friendly training dummy10 units away,50/100 HP then reverts to half after2.5s without actual HP change. Hold and drag to reposition (350ms); short tap no selection, second-finger ally target priority. All enemy abilities and focus legal when in range, forced displacement and root practice supported; hostile KO resets training positions. Valid targeted preview range ring and reason. No normal match changes. Native all20 and actual 320/390/844 practice. Old Solo marker fixtures use explicit CI-only legacy creation wrapper; new test unmodified. SW SHA dee3b48c83d5948bac657e19d8e2cc2414d4c6f7a53f531f8dc54ac35d7b87f6.
