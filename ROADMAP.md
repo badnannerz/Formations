@@ -581,3 +581,7 @@ Installable standalone PWA with original launcher icons, manifest, native instal
 
 ## v0.15.337
 Fresh Team Fight Circle maxHP80→70; unchanged Ring100, other 19 classes, dummy HP, range/burst/haste, archived rules. 896 portrait paired CPU matches: Circle51.7→42.2% overall, Elim61.9→50.5%, Capture41.5→34.0%; one draw, zero timeouts/errors, 38 winner flips. 224 wide sample Circle38.5%. Native and actual 320/390/844 mobile checks passed. SW SHA c5095b181d268f69a526ca26d7fa60c92dd9ceeca4582e543c266c2cb41386d2.
+
+
+## v0.15.338
+Fresh Team Fight Diamond passive absorb12→9 and active18→14, regen5s/duration4s preserved, Star Meteor Dive20→16 with unchanged range8 radius, delay900ms, range30, cooldown10s; other mechanics unchanged. Matched 896 CPU panel: Diamond73.6→71.7%, Star69.4→64.4%; isolated Diamond72.2%, Star63.4%. No errors/timeouts. Native and 320/390/844 mobile checks passed. SW SHA 1c800e4909670bed328d3d328751a86db19cb2e59213cd8b632bfcaa97fbea73.
