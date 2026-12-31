@@ -577,3 +577,7 @@ Fresh landscape world180 or200 ×100, portrait100×100, same speed/ability range
 
 ## v0.15.336
 Installable standalone PWA with original launcher icons, manifest, native install prompt when supported and exact offline cache (281 assets). Hide Siege launcher; modes and saves remain intact. No combat change. SW SHA ff67a8d6f82cc8bdc835af14e7bc9e25023206aa13ef4b3fe16b400f705903c5.
+
+
+## v0.15.337
+Fresh Team Fight Circle maxHP80→70; unchanged Ring100, other 19 classes, dummy HP, range/burst/haste, archived rules. 896 portrait paired CPU matches: Circle51.7→42.2% overall, Elim61.9→50.5%, Capture41.5→34.0%; one draw, zero timeouts/errors, 38 winner flips. 224 wide sample Circle38.5%. Native and actual 320/390/844 mobile checks passed. SW SHA c5095b181d268f69a526ca26d7fa60c92dd9ceeca4582e543c266c2cb41386d2.
