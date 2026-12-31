@@ -1274,3 +1274,7 @@ All 40 active skills now have distinct native-event-backed visual overlays or re
 
 ### v0.15.358 — Pentagon attack rate and Quickstep
 Pentagon normal attack interval 1500→1150 ms, +30.43% fixed-step actual rate. Surge remains ×1.5 nominal (767 ms, actual800ms). Damage, Momentum, reach and cooldowns unchanged. Quickstep12→15 units, speed60, CD6s and pure-movement wide rule unchanged. Native and actual four viewport timing verified. Matched 416 games zero invalid, wide37.5→66.0%, portrait40.0→63.4%; no further tuning.
+
+
+### v0.15.359 — Star missing-health attack rate, Dive burst and Shelter
+Star base basic remains 8 damage/2100ms/range12. Rate scales continuously with missing HP up to +50%; no timed rapid-zap haste. Successful Meteor Dive arms one next landed primary within4s: normal 8 hit and 6 collateral to distinct other enemies within actual basic edge reach, no duplicate procs. Shelter activates a 4s window, landed primary basics grant Star 3HP and nearby other allies 1.5HP temporary absorb for3s, nonstacking and stronger shields retained. Native and actual four viewport tests cover new effects. Overtuned 5HP/5s candidate not published.
