@@ -1076,3 +1076,7 @@ Team Fight recruits may cross and occupy exactly the same coordinates; normal/gr
 
 ### v0.15.309 — Team Fight fresh battles
 Normal Team Fight no longer saves live matches or offers Resume, including practice and all team sizes. Previous archives remain intact; internal historical test view retains compatibility. Speed and solo/pair difficulty setup preference is saved separately. Fresh matches/rematch/reset and exit/reload verified at 320/390.
+
+
+### v0.15.310 — Team Fight capture and new classes
+Team Fight five-class custom mirrors (1/2/3 picks) with optional central Capture Point: hold uncontested20 sim seconds, capture-only full-HP home respawn6s and cooldowns elapse normally. Square Gravity Pull (radius21, damage10, pull14; hold second tap350ms) and Steel (75% DR for3s quick doubletap). Ring Shockwave (radius13, damage17, radial push7) and Rolling Rush (directional speed30, damage16 once per enemy, one wall bounce then stop or manual Stop, cooldown9s starts end). No active match saves; other modes unchanged. Actual 320/390 controls and complete Capture match verified.
