@@ -1145,3 +1145,7 @@ Crown replaces passive recurring shield with radius12 Royal Pulse: 4 enemy damag
 
 ### v0.15.326 — Lens Beam and placed Expose
 Beam19→25 damage, geometry/timing unchanged. Expose radius12, cast range25, 5s, 3 damage each second and +15% incoming damage only inside, nonstacking and tick not amplified. Held second-tap drag/release or explicit button targeting, clamped live aim, quick tap/cancel no cast. Native and actual 320/390 pass. Matched896 Hard CPU Lens24.5→47.2%, no new invalids.
+
+
+### v0.15.327 — Lightning auto rate +50% nominal
+Basic interval1900→1267ms, fixed50ms engine effective1300ms. Instant windup, damage, range, chain/reset and spell cooldowns unchanged. Native and 320/390 mobile 150% pass. Same896 CPU panel Lightning33.2→48.1%, no new invalid.
