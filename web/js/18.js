@@ -15,6 +15,43 @@
 .a08-menu .r315-body{box-sizing:border-box}
 @media(orientation:portrait){.a08-menu .r315-home{width:min(100%,440px);grid-template-columns:minmax(0,1fr);gap:4px}.a08-menu .r315-home .r315-link{font-size:20px}.a08-menu .r315-brand h1{font-size:clamp(30px,10vw,76px)}}
 @media(orientation:landscape) and (max-height:440px){.a08-menu .r315-brand h1{font-size:clamp(30px,6vw,48px)}.a08-menu .r315-home{gap:0 18px}.a08-menu .r315-home .r315-link{min-height:40px!important}.a08-menu .r315-home .a08-primary{min-height:44px!important}.a08-menu .a08-intro{margin-bottom:5px}.a08-menu .a08-note{margin-bottom:4px}}
+/* Short/wide menus use the available horizontal space without changing portrait. */
+@media(orientation:landscape) and (min-width:650px){
+ .a08-menu[data-page=home] .r315-body{width:min(100%,920px)!important;margin-inline:auto;padding-inline:clamp(20px,4vw,42px);align-items:flex-start}
+ .a08-menu[data-page=home] .r315-home{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+ .a08-menu[data-page=home] .r315-home .mastery-home-arena{grid-column:auto;min-width:0}
+ .a08-menu[data-page=home] .r315-home .r315-link{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px!important}
+ .a08-menu[data-page=arena] .r315-body,.a08-menu[data-page=settings] .r315-body{width:min(100%,1160px)!important;margin-inline:auto;padding-inline:clamp(18px,3vw,34px);align-items:stretch}
+ .a08-menu[data-page=arena] .r315-page[aria-label=Arena]{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);gap:6px 16px;align-items:start}
+ .a08-menu[data-page=arena] .r315-page[aria-label=Arena]>.r315-back{grid-column:1/-1;grid-row:1;width:max-content;z-index:1;margin:0;min-height:36px!important;align-self:center}
+ .a08-menu[data-page=arena] .r315-page[aria-label=Arena]>h2{grid-column:1/-1;grid-row:1;margin:0 0 0 70px;align-self:center;min-width:0}
+ .a08-menu[data-page=arena] .r315-page[aria-label=Arena]>.r315-controls{max-width:none;min-width:0;width:100%;box-sizing:border-box;grid-column:1;grid-row:2}
+ .a08-menu[data-page=arena] .r315-page[aria-label=Arena]>.r315-actions{min-width:0;width:100%;grid-column:2;grid-row:2;position:sticky;top:8px;margin-top:0}
+ .a08-menu[data-page=arena] .r315-actions .r315-link,.a08-menu[data-page=arena] .r315-actions button{min-width:0;max-width:100%;width:100%;box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2}
+ .a08-menu[data-page=arena] .r315-actions .a08-note{margin-left:8px}
+ .a08-menu[data-page=settings] .r315-page[aria-label=Settings]{width:100%;max-width:none}
+ .a08-menu[data-page=settings] .r315-controls{max-width:none;width:100%;box-sizing:border-box;display:block;column-count:2;column-gap:20px;column-fill:balance}
+ .a08-menu[data-page=settings] .r315-controls>:not([hidden]){break-inside:avoid;box-sizing:border-box;max-width:100%;margin-bottom:8px}
+ .a08-menu[data-page=settings] .r315-controls>button,.a08-menu[data-page=settings] .r315-controls>fieldset,.a08-menu[data-page=settings] .r315-controls>details,.a08-menu[data-page=settings] .r315-controls>.r315-audio{width:100%}
+ .a08-menu[data-page=settings] .r315-controls>button{display:block;white-space:normal;overflow-wrap:anywhere}
+ .a08-menu[data-page=settings] .r315-controls>label{width:100%}
+}
+@media(orientation:landscape) and (min-width:800px){
+ .a08-menu[data-page=arena] #f110-mode .f111-mode-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .a08-menu[data-page=arena] #f110-mode .f111-mode-card{gap:4px;padding-inline:5px!important}
+ .a08-menu[data-page=arena] #f110-mode .f111-mode-copy strong{font-size:clamp(12px,1.4vw,14px)}
+}
+@media(orientation:landscape) and (min-width:650px) and (max-height:440px){
+ .a08-menu[data-page=home] .r315-body{padding-block:10px;justify-content:flex-start}
+ .a08-menu[data-page=home] .r315-brand{margin-bottom:5px}
+ .a08-menu[data-page=home] .r315-brand h1{font-size:clamp(30px,5vw,42px)}
+ .a08-menu[data-page=home] .onboard38-welcome{padding:6px 10px;margin-bottom:3px}
+ .a08-menu[data-page=home] .r315-home .r315-link{font-size:clamp(15px,2vw,19px);padding-block:3px!important}
+ .a08-menu[data-page=home] .r315-home .a08-primary{font-size:22px!important;padding:5px 12px!important}
+ .a08-menu[data-page=arena] .r315-body,.a08-menu[data-page=settings] .r315-body{padding-block:8px}
+ .a08-menu[data-page=arena] .r315-actions .r315-link{min-height:40px!important}
+}
+
 `;document.head.append(css);
  const arenaThemeKey='rooted-arena-theme-v1';
  const arenaThemes=['original','grove','prism','mountain','river','astral','citadel','shatter','eternal'];
@@ -34,7 +71,7 @@
   const active=fullscreenActive24(),fs=button(active?'Exit fullscreen':'Fullscreen',()=>{fullButton?.click()},'fullnav24');fs.dataset.fullscreenCorner339='';fs.setAttribute('aria-label',active?'Exit fullscreen':'Toggle fullscreen');fs.setAttribute('aria-pressed',String(active));corner.append(fs);
   const body=make('div','r315-body'), brand=make('div','r315-brand','<h1>FORMATIONS</h1><small>BUILD · ADAPT · SURVIVE</small>');
   const home=make('nav','r315-home');home.setAttribute('aria-label','Main menu');
-  const version=make('small','r315-ver','v0.15.367');
+  const version=make('small','r315-ver','v0.15.368');
   const pages={};let analysisOrigin='home';
   function show(key,focus=true){if(key==='analysis'&&menu.dataset.page!=='analysis')analysisOrigin=menu.dataset.page==='play'?'play':'home';menu.dataset.page=key;home.hidden=key!=='home';for(const [k,p] of Object.entries(pages))p.root.hidden=k!==key;body.scrollTop=0;if(focus){const el=key==='home'?home.querySelector('button'):pages[key]?.root.querySelector('.r315-back');el?.focus({preventScroll:true});}}
   function page(key,title){const root=make('section','r315-page');root.hidden=true;root.setAttribute('aria-label',title);root.append(button('‹ Back',()=>show(key==='analysis'?analysisOrigin:'home'),'r315-back'),make('h2','',title));const controls=make('div','r315-controls'),actions=make('div','r315-actions');root.append(controls,actions);pages[key]={root,controls,actions};return pages[key];}

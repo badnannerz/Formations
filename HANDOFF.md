@@ -1312,3 +1312,7 @@ Web app manifest requests fullscreen display (standard fallback where unavailabl
 
 ### v0.15.367 — Narrow Arena standings rail
 Regular landscape Arena only: 44px phone standings rail, HP directly below compact names, tier tucked right; divider gap 2px recovers ~35px for shop/active/bench, all8 competitors and power/Reverse footer remain. Approved .365 control arrangement, fixed crafting scopes and portrait untouched. CDP safe-area audit: viewport-fit=cover already present, Arena panel/overlay and backgrounds occupy entire 844×390 and390×844 emulated viewport; controls respect safe areas. Actual Android OS reserved cutout beyond the browser viewport is not controllable from web CSS; no speculative edge change.
+
+
+### v0.15.368 — Landscape Home, Arena setup, Settings
+Responsive menu CSS only: Home landscape three-column primary navigation, even first-run all controls visible at844×390 and915×412; Arena setup four mode cards across with wide form and fully readable launch rail, no horizontal clipping, Shape/Match settings visible; Settings two balanced columns reduces wasted vertical room, all controls visible at Deck1280×800. Actual navigation, Settings toggle, Arena mode/shape/contestant and launch/architect/game entry tested in all three landscape sizes plus390×844 portrait, unchanged portrait metrics. Alternate Modes and Team Fight setup already fit and remain untouched. Bounties responsive camp separate.
