@@ -1278,3 +1278,7 @@ Pentagon normal attack interval 1500→1150 ms, +30.43% fixed-step actual rate. 
 
 ### v0.15.359 — Star missing-health attack rate, Dive burst and Shelter
 Star base basic remains 8 damage/2100ms/range12. Rate scales continuously with missing HP up to +50%; no timed rapid-zap haste. Successful Meteor Dive arms one next landed primary within4s: normal 8 hit and 6 collateral to distinct other enemies within actual basic edge reach, no duplicate procs. Shelter activates a 4s window, landed primary basics grant Star 3HP and nearby other allies 1.5HP temporary absorb for3s, nonstacking and stronger shields retained. Native and actual four viewport tests cover new effects. Overtuned 5HP/5s candidate not published.
+
+
+### v0.15.360 — Team Fight actual landscape only
+Team Fight no longer requests orientation lock or fullscreen or offers Continue Portrait. Starting or rematching in portrait leaves setup with rotate-and-start guidance; actual landscape starts full viewport immediately. A running landscape match rotated portrait pauses and can return safely to menu or resume on actual rotation. User pause remains respected; stale lock unlock is best effort via window.screen.orientation.unlock, no global orientation setting. Historical portrait test fixtures use explicit local-only test preload, not production bypass. Browser320→844 and simulated installed390→915 actual integration verified lock0/fullscreen0/unlock1; physical Android unverified.
