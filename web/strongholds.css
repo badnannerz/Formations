@@ -1,0 +1,81 @@
+/* Isolated Strongholds battlefield and shared draft. */
+#strongholds282{color:#f7edcf;background:#202c32;border:1px solid #c6ab72;border-radius:10px;width:min(96vw,570px);max-width:570px;max-height:94dvh;padding:0;overflow:auto;box-sizing:border-box;font-family:inherit;box-shadow:0 18px 80px #000b}
+#strongholds282::backdrop{background:#0d161ee6}
+#strongholds282 *{box-sizing:border-box}
+#strongholds282 button,#strongholds282 input{font:inherit;min-height:40px}
+#strongholds282 button{color:inherit;background:#344650;border:1px solid #75857f;border-radius:6px;padding:7px;cursor:pointer}
+#strongholds282 button:disabled{opacity:.48;cursor:default}
+#strongholds282 button:focus-visible,#strongholds282 input:focus-visible{outline:2px solid #ffd66e;outline-offset:2px}
+#strongholds282 h2,#strongholds282 h3,#strongholds282 p{margin:0}
+#strongholds282 .sh-body{padding:8px;display:grid;gap:8px}
+#strongholds282 .sh-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid #8e805d;background:#18252b;position:sticky;top:0;z-index:5}
+#strongholds282 .sh-header b{letter-spacing:1px;color:#f9d995}
+#strongholds282 .sh-header button{min-height:34px;font-size:12px}
+#strongholds282 .sh-home{min-height:55vh;display:grid;align-content:end;gap:9px;padding:20px 10px;background:linear-gradient(0deg,#101d23 10%,#101d2350 65%,#101d2300),url('assets/bounty-pixel/banners/route-crossroads.webp') center 43%/cover;border-radius:8px}
+#strongholds282 .sh-home h2{color:#ffda91;font-size:26px;text-shadow:0 2px #182129}
+#strongholds282 .sh-home p{font-size:13px;line-height:1.35;text-shadow:0 1px 3px #000}
+#strongholds282 .sh-join{display:flex;gap:5px}
+#strongholds282 .sh-join input{min-width:0;flex:1;border:1px solid #9aab9c;border-radius:5px;background:#14242b;color:white;text-transform:uppercase;padding:8px}
+#strongholds282 .sh-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px;text-align:center;background:#15242a;border:1px solid #55666b;border-radius:6px;padding:5px;font-size:12px}
+#strongholds282 .sh-score strong{display:block;font-size:23px;line-height:1.1}
+#strongholds282 .side0{--team:#8bd5f7}
+#strongholds282 .side1{--team:#ffb18c}
+#strongholds282 .sh-team{color:var(--team);font-weight:700}
+#strongholds282 .sh-score .active{border-bottom:2px solid var(--team)}
+#strongholds282 .sh-parties{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#strongholds282 .sh-parties>section{min-width:0;background:#17272d;padding:5px;border:1px solid var(--team);border-radius:5px}
+#strongholds282 .sh-party-row{display:flex;gap:3px;align-items:center;min-height:49px}
+#strongholds282 .sh-mini{position:relative;width:32%;min-width:0;display:grid;justify-items:center;gap:0;text-align:center;font-size:10px}
+#strongholds282 .sh-mini img{width:min(100%,42px);height:42px;object-fit:contain;image-rendering:pixelated}
+#strongholds282 .sh-mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#strongholds282 .sh-pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#strongholds282 .sh-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;font-size:10px;line-height:1.1;padding:3px;gap:3px;min-height:76px}
+#strongholds282 .sh-card img{width:44px;height:44px;image-rendering:pixelated;object-fit:contain}
+#strongholds282 .sh-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;white-space:nowrap}
+#strongholds282 .sh-color{display:inline-block;width:10px;height:10px;background:var(--c);border:1px solid #c7d6d7;border-radius:50%;flex:none}
+#strongholds282 .sh-draft-info{display:grid;gap:5px;font-size:12px}
+#strongholds282 .sh-note{font-size:11px;color:#e4d8b7;line-height:1.4}
+#strongholds282 .sh-map{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#162924;aspect-ratio:1;position:relative;border:1px solid #9a9874}
+#strongholds282 .sh-tile{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0!important;border-radius:0!important;background-image:var(--tile);background-size:100% 100%;image-rendering:pixelated;border:0!important;aspect-ratio:1;isolation:isolate}
+#strongholds282 .sh-tile.move{box-shadow:inset 0 0 0 2px #94f2b8;cursor:pointer}
+#strongholds282 .sh-tile.aim{box-shadow:inset 0 0 0 2px #ffc084;cursor:pointer}
+#strongholds282 .sh-tile.skill{box-shadow:inset 0 0 0 2px #e9a8ff;cursor:pointer}
+#strongholds282 .sh-tile.selected{box-shadow:inset 0 0 0 3px #ffffa1}
+#strongholds282 .sh-tile.point::before{content:'◆';color:#ffdb67;position:absolute;font-size:17px;bottom:2px;left:3px;text-shadow:0 1px #58391f;z-index:2}
+#strongholds282 .sh-tile.zone{outline:1px solid #bd9e4b80;outline-offset:-1px}
+#strongholds282 .sh-tile img{width:91%;height:91%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 0 var(--team));pointer-events:none}
+#strongholds282 .sh-tile .sh-hp{position:absolute;left:8%;right:8%;bottom:2px;height:4px;background:#411c27;border:1px solid #172129;z-index:3}
+#strongholds282 .sh-tile .sh-hp i{display:block;height:100%;background:var(--team)}
+#strongholds282 .sh-tile .sh-tag{position:absolute;right:2px;top:2px;background:#17262ce6;border:1px solid var(--team);padding:1px 2px;font-size:9px;line-height:1.1;z-index:3}
+#strongholds282 .sh-tile.spent img{opacity:.7;filter:saturate(.55) drop-shadow(0 1px var(--team))}
+#strongholds282 .sh-actions{display:flex;gap:4px;flex-wrap:wrap}
+#strongholds282 .sh-actions button{flex:1;min-width:0;font-size:12px;line-height:1.1;padding:5px}
+#strongholds282 .sh-actions .primary,#strongholds282 .sh-home .primary{background:#a97931;color:#fff4d5;border-color:#e9c16d;font-weight:bold}
+#strongholds282 .sh-focus{display:grid;gap:3px;min-height:43px;font-size:12px}
+#strongholds282 .sh-focus b{color:#ffdf94}
+#strongholds282 .sh-result{font-size:15px;font-weight:700;color:#ffe19d;text-align:center}
+#strongholds282 .sh-rejoin{padding:8px;background:#202f37;border:1px solid #9a9874;border-radius:6px;display:grid;gap:5px}
+#strongholds282 .sh-room{display:grid;gap:8px;padding:12px;text-align:center;background:#182b32;border-radius:6px}
+#strongholds282 .sh-room code{font-size:24px;color:#ffe09f;letter-spacing:3px}
+#strongholds282 .sh-handoff{display:grid;place-items:center;gap:12px;padding:15px;background:#1d333d;border:1px solid #b8a46d;border-radius:8px}
+#strongholds282 .sh-handoff button{width:100%}
+#strongholds282 .sh-fell{opacity:.7}
+@media(max-width:340px){#strongholds282{width:98vw}#strongholds282 .sh-body{padding:5px}#strongholds282 .sh-pool{grid-template-columns:repeat(4,minmax(0,1fr))}#strongholds282 .sh-card img{width:36px;height:36px}#strongholds282 .sh-card{min-height:65px}}
+#strongholds282 .sh-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#strongholds282 .sh-plans button{display:grid;align-content:start;text-align:left;gap:4px;min-height:46px;font-size:12px;line-height:1.2}
+#strongholds282 .sh-plans small{font-size:10px;color:#e4d8b7}
+#strongholds282 .sh-tile.scurry img{animation:shScurry .4s ease-out both}
+#strongholds282 .sh-tile.impact img{animation:shImpact .35s ease-out both}
+#strongholds282 .sh-damage{position:absolute;z-index:4;top:16%;font-weight:800;font-size:14px;color:#ffc78b;text-shadow:0 1px 2px #141313;animation:shDamage .7s ease-out both;pointer-events:none}
+@keyframes shScurry{0%{transform:translateY(7px) scale(.8,1.12)}70%{transform:translateY(-2px) scale(1.06,.92)}100%{transform:none}}
+@keyframes shImpact{0%,100%{transform:none}35%{transform:translateX(3px) scale(.86,1.12);filter:brightness(1.7)}65%{transform:translateX(-2px)}}
+@keyframes shDamage{0%{transform:translateY(5px);opacity:1}80%{opacity:1}100%{transform:translateY(-13px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#strongholds282 .sh-tile img,#strongholds282 .sh-damage{animation:none!important}}
+#strongholds282 .sh-order-list{display:grid;gap:8px}
+#strongholds282 .sh-order-list section{display:grid;gap:5px;background:#17272d;border:1px solid #65766b;border-radius:6px;padding:7px}
+#strongholds282 .sh-order-name{display:flex;align-items:center;gap:6px}
+#strongholds282 .sh-order-name img{width:36px;height:36px;image-rendering:pixelated;object-fit:contain}
+#strongholds282 .sh-order-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#strongholds282 .sh-order-choices button{font-size:11px;min-width:0;padding:3px}
+#strongholds282 .sh-order-choices button[aria-pressed=true]{background:#a97931;border-color:#ffd980;color:#fff;outline:1px solid #f3d49b}
+#strongholds282 .sh-order-list small{font-size:11px}
