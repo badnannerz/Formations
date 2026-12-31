@@ -3,7 +3,7 @@
  * No dependencies on Arena, Expeditions, Bounties, DOM or wall clock. */
 (()=>{
 'use strict';
-const VERSION=1,DUMMY_X=60,DUMMY_RESET_MS=2000,STEP=50,MIN=3,MAX=97,RADIUS=2.5,SEP=2*RADIUS,CHARGE_RATE=9,MOVE_RATE=.6,CPU_INTERVAL=500,EVENT_LIMIT=48;
+const VERSION=1,STUN294_MS=1500,CHARGE294_SPEED=42,CHARGE294_DELAY=1200,KNOCKBACK294=7,DUMMY_X=60,DUMMY_RESET_MS=2000,STEP=50,MIN=3,MAX=97,RADIUS=2.5,SEP=2*RADIUS,CHARGE_RATE=9,MOVE_RATE=.6,CPU_INTERVAL=500,EVENT_LIMIT=48;
 const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),r3=x=>Math.round(x*1000)/1000,finite=x=>Number.isFinite(x),int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const row=(name,hp,speed,basic,attack,defend)=>Object.freeze({name,hp,speed,basic:Object.freeze(basic),attack:Object.freeze(attack),defend:Object.freeze(defend)});
 const parrySkill=Object.freeze({label:'Parry',range:0,cost:16,duration:800,cooldown:2500,target:'self',conditional:'basic impact'});
@@ -17,30 +17,38 @@ const difficulty=s=>s?.difficulty==='beginner'?'beginner':'hard';
 const beginner=s=>difficulty(s)==='beginner';
 function roll(s,n){let x=(s.seed^Math.imul(n+1,0x9e3779b9))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;}
 const decisionRoll=(s,side,salt)=>roll(s,Math.imul(Math.floor(s.time/cpuDifficulties.beginner.decisionMs),131)+side*10007+salt);
-const config=Object.freeze({practice:{dummyX:DUMMY_X,resetMs:DUMMY_RESET_MS},cpuDifficulties,parry:parrySkill,version:VERSION,stepMs:STEP,boardSize:100,boardMin:MIN,boardMax:MAX,unitRadius:RADIUS,chargeMax:100,chargePerSecond:CHARGE_RATE,moveChargePerUnit:MOVE_RATE,cpuDecisionMs:CPU_INTERVAL,profiles});
+const config=Object.freeze({triangleStunMs:0,practice:{dummyX:DUMMY_X,resetMs:DUMMY_RESET_MS},cpuDifficulties,parry:parrySkill,version:VERSION,stepMs:STEP,boardSize:100,boardMin:MIN,boardMax:MAX,unitRadius:RADIUS,chargeMax:100,chargePerSecond:CHARGE_RATE,moveChargePerUnit:MOVE_RATE,cpuDecisionMs:CPU_INTERVAL,profiles});
 const newRules=s=>s?.rules292===true;
 const profiles292=Object.freeze(Object.fromEntries(Object.entries(profiles).map(([shape,p])=>[shape,row(p.name,p.hp,p.speed/2,p.basic,{...p.attack,cost:Math.ceil(p.attack.cost*1.5)},{...p.defend,cost:Math.ceil(p.defend.cost*1.5)})])));
-const skills=(shape,s)=> (newRules(s)?profiles292:profiles)[shape]||null,moveRate=s=>newRules(s)?.9:MOVE_RATE;
-const effectiveConfig=s=>newRules(s)?{...config,profiles:profiles292,parry:profiles292[1].defend,moveChargePerUnit:moveRate(s)}:config;
+const triangle294=row(profiles292[3].name,profiles292[3].hp,profiles292[3].speed,profiles292[3].basic,{...profiles292[3].attack,label:'Piercing Charge',delay:CHARGE294_DELAY,charge294:true,chargeSpeed:CHARGE294_SPEED,knockback:KNOCKBACK294,stunMs:STUN294_MS},profiles292[3].defend);
+const profiles294=Object.freeze({...profiles292,3:triangle294});
+const skills=(shape,s)=> (s?.stun294===true?profiles294:newRules(s)?profiles292:profiles)[shape]||null,moveRate=s=>newRules(s)?.9:MOVE_RATE;
+const effectiveConfig=s=>newRules(s)?{...config,triangleStunMs:s?.stun294?STUN294_MS:0,profiles:s?.stun294?profiles294:profiles292,parry:profiles292[1].defend,moveChargePerUnit:moveRate(s)}:config;
 const find=(s,id)=>s.units.find(x=>x.id===id),living=(s,side)=>s.units.filter(u=>u.hp>0&&(side===undefined||u.side===side));
 const point=(x,y)=>({x:r3(Number(x)),y:r3(Number(y))}),inBoard=p=>finite(p.x)&&finite(p.y)&&p.x>=MIN&&p.x<=MAX&&p.y>=MIN&&p.y<=MAX,validAim=p=>finite(p.x)&&finite(p.y)&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100;
 function makeUnit(side,shape){const p=profiles[shape];return {id:side*10+shape,side,shape,color:side?'Red':'Blue',x:side?85:15,y:[0,27,50,73][shape],hp:p.hp,maxHP:p.hp,moving:null,cooldowns:{basic:0,attack:0,defend:0},firstSpecialUsed:false,guard:null,shield:null,parry:null};}
 function create(seed=1,opts={}){
- if(!int(seed,0,0xffffffff)||opts.difficulty!==undefined&&!['beginner','hard'].includes(opts.difficulty)||opts.rules292!==undefined&&opts.rules292!==true||opts.practice293!==undefined&&opts.practice293!==true)return null;const practice=opts.practice293===true,cpuSides=practice?[]:opts.cpuSides===undefined?[1]:opts.cpuSides;if(!Array.isArray(cpuSides)||cpuSides.some(x=>x!==0&&x!==1)||new Set(cpuSides).size!==cpuSides.length)return null;
- return {version:VERSION,seed,time:0,carry:0,charges:[100,100],cpuSides:cpuSides.slice().sort(),nextCPU:[opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL,opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL],...(opts.difficulty!==undefined?{difficulty:opts.difficulty}:{}),...(opts.rules292===true||practice?{rules292:true}:{}),...(practice?{practice293:true}:{}),units:[0,1].flatMap(side=>[1,2,3].map(shape=>{const u=makeUnit(side,shape);if(practice&&side===1){u.x=DUMMY_X;u.dummy293=true;}return u;})),pendingAttacks:[],events:[],seq:0,attackSeq:0,winner:null};
+ if(!int(seed,0,0xffffffff)||opts.difficulty!==undefined&&!['beginner','hard'].includes(opts.difficulty)||opts.rules292!==undefined&&opts.rules292!==true||opts.practice293!==undefined&&opts.practice293!==true||opts.duelShape294!==undefined&&(![1,2,3].includes(opts.duelShape294)||opts.practice293===true)||opts.stun294!==undefined&&opts.stun294!==true)return null;const duel=opts.duelShape294,practice=opts.practice293===true,cpuSides=practice?[]:opts.cpuSides===undefined?[1]:opts.cpuSides;if(!Array.isArray(cpuSides)||cpuSides.some(x=>x!==0&&x!==1)||new Set(cpuSides).size!==cpuSides.length)return null;
+ return {version:VERSION,seed,time:0,carry:0,charges:[100,100],cpuSides:cpuSides.slice().sort(),nextCPU:[opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL,opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL],...(opts.difficulty!==undefined?{difficulty:opts.difficulty}:{}),...(opts.rules292===true||practice||duel||opts.stun294===true?{rules292:true}:{}),...(opts.stun294===true?{stun294:true}:{}),...(practice?{practice293:true}:{}),...(duel?{duelShape294:duel}:{}),units:[0,1].flatMap(side=>(duel?[duel]:[1,2,3]).map(shape=>{const u=makeUnit(side,shape);if(duel)u.y=50;if(practice&&side===1){u.x=DUMMY_X;u.dummy293=true;}return u;})),pendingAttacks:[],events:[],seq:0,attackSeq:0,winner:null};
 }
 function segmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy,t=d?clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/d,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t);}
 function attackContains(a,p){return a.kind==='line'?segmentDistance(p,{x:a.originX,y:a.originY},{x:a.x,y:a.y})<=a.width+1e-7:Math.hypot(p.x-a.x,p.y-a.y)<=a.radius+1e-7;}
 function predictedPosition(u,ms,s){if(!u.moving||ms<=0)return point(u.x,u.y);const d=dist(u,u.moving);if(d<1e-6)return point(u.moving.x,u.moving.y);const v=Math.min(1,skills(u.shape,s).speed*ms/1000/d);return point(u.x+(u.moving.x-u.x)*v,u.y+(u.moving.y-u.y)*v);}
-function validAttack(a,s){return a&&int(a.id,1,s.attackSeq)&&int(a.actor,1,13)&&find(s,a.actor)?.side===a.side&&find(s,a.actor)?.shape===a.shape&&[0,1].includes(a.side)&&typeof a.basic==='boolean'&&['circle','line'].includes(a.kind)&&inBoard({x:a.originX,y:a.originY})&&validAim(a)&&int(a.impactAt,s.time+1,s.time+5000)&&finite(a.damage)&&a.damage>0&&a.damage<=40&&(a.kind==='line'?finite(a.width)&&a.width>0&&a.width<=10:finite(a.radius)&&a.radius>0&&a.radius<=12);}
+function validAttack(a,s){return a&&(!Object.hasOwn(a,'charge294')||a.charge294===true&&s.stun294===true&&a.shape===3&&!a.basic&&a.kind==='line'&&inBoard(a))&&(!s.stun294||a.shape!==3||a.basic||a.charge294===true)&&int(a.id,1,s.attackSeq)&&int(a.actor,1,13)&&find(s,a.actor)?.side===a.side&&find(s,a.actor)?.shape===a.shape&&[0,1].includes(a.side)&&typeof a.basic==='boolean'&&['circle','line'].includes(a.kind)&&inBoard({x:a.originX,y:a.originY})&&validAim(a)&&int(a.impactAt,s.time+1,s.time+5000)&&finite(a.damage)&&a.damage>0&&a.damage<=40&&(a.kind==='line'?finite(a.width)&&a.width>0&&a.width<=10:finite(a.radius)&&a.radius>0&&a.radius<=12);}
+function validCharge294(u,s){
+ if(!Object.hasOwn(u,'charge294'))return true;
+ const a=u.charge294;return s.stun294===true&&u.shape===3&&u.hp>0&&u.moving===null&&u.stunUntil294===undefined&&a&&a.charge294===true&&a.actor===u.id&&a.side===u.side&&a.shape===3&&a.basic===false&&a.kind==='line'&&int(a.id,1,s.attackSeq)&&int(a.impactAt,0,s.time)&&inBoard({x:a.originX,y:a.originY})&&inBoard(a)&&finite(a.width)&&a.width===profiles[3].attack.width&&a.damage===profiles[3].attack.damage&&Array.isArray(a.hitIds)&&a.hitIds.length<=s.units.length&&new Set(a.hitIds).size===a.hitIds.length&&a.hitIds.every(id=>find(s,id)?.side!==u.side&&!!find(s,id))&&segmentDistance(u,{x:a.originX,y:a.originY},a)<.03;
+}
+const charging294=(s,u)=>!!u.charge294||s.pendingAttacks.some(a=>a.charge294&&a.actor===u.id);
 function valid(s){try{return validRecord(s);}catch{return false;}}
 function validRecord(s){
- if(!s||s.version!==VERSION||Object.hasOwn(s,'difficulty')&&!['beginner','hard'].includes(s.difficulty)||Object.hasOwn(s,'rules292')&&s.rules292!==true||Object.hasOwn(s,'practice293')&&(s.practice293!==true||s.rules292!==true||s.cpuSides?.length!==0)||!int(s.seed,0,0xffffffff)||!int(s.time,0,36000000)||s.time%STEP!==0||(!finite(s.carry)||s.carry<0||s.carry>=STEP)||!Array.isArray(s.charges)||s.charges.length!==2||s.charges.some(c=>!finite(c)||c<0||c>100)||!Array.isArray(s.cpuSides)||s.cpuSides.some(x=>x!==0&&x!==1)||new Set(s.cpuSides).size!==s.cpuSides.length||!Array.isArray(s.nextCPU)||s.nextCPU.length!==2||s.nextCPU.some(x=>!int(x,0,36010000))||!Array.isArray(s.units)||s.units.length!==6||new Set(s.units.map(u=>u.id)).size!==6||!int(s.seq,0,1000000)||!int(s.attackSeq,0,1000000)||!Array.isArray(s.pendingAttacks)||s.pendingAttacks.length>30||new Set(s.pendingAttacks.map(a=>a.id)).size!==s.pendingAttacks.length||!Array.isArray(s.events)||s.events.length>EVENT_LIMIT||!s.events.every(e=>e&&int(e.seq,1,s.seq)&&int(e.time,0,s.time)&&typeof e.type==='string')||![null,0,1,'draw'].includes(s.winner))return false;
- for(const u of s.units){const p=profiles[u.shape];if(!p||![0,1].includes(u.side)||u.id!==u.side*10+u.shape||u.color!==(u.side?'Red':'Blue')||u.maxHP!==p.hp||!inBoard(u)||!finite(u.hp)||u.hp<0||u.hp>u.maxHP||typeof u.firstSpecialUsed!=='boolean'||!u.cooldowns||['basic','attack','defend'].some(k=>!int(u.cooldowns[k],0,36010000))||u.moving!==null&&(!inBoard(u.moving)||u.hp<=0)||u.guard!==null&&(!int(u.guard.until,s.time+1,36010000)||!finite(u.guard.rate)||u.guard.rate<0||u.guard.rate>.45)||u.parry!==null&&(!u.parry||!int(u.parry.until,s.time+1,36010000))||u.shield!==null&&(!int(u.shield.until,s.time+1,36010000)||!finite(u.shield.amount)||u.shield.amount<=0||u.shield.amount>18))return false;}
+ if(!s||s.version!==VERSION||Object.hasOwn(s,'difficulty')&&!['beginner','hard'].includes(s.difficulty)||Object.hasOwn(s,'rules292')&&s.rules292!==true||Object.hasOwn(s,'practice293')&&(s.practice293!==true||s.rules292!==true||s.cpuSides?.length!==0)||Object.hasOwn(s,'duelShape294')&&(![1,2,3].includes(s.duelShape294)||s.practice293===true||s.rules292!==true)||Object.hasOwn(s,'stun294')&&(s.stun294!==true||s.rules292!==true)||!int(s.seed,0,0xffffffff)||!int(s.time,0,36000000)||s.time%STEP!==0||(!finite(s.carry)||s.carry<0||s.carry>=STEP)||!Array.isArray(s.charges)||s.charges.length!==2||s.charges.some(c=>!finite(c)||c<0||c>100)||!Array.isArray(s.cpuSides)||s.cpuSides.some(x=>x!==0&&x!==1)||new Set(s.cpuSides).size!==s.cpuSides.length||!Array.isArray(s.nextCPU)||s.nextCPU.length!==2||s.nextCPU.some(x=>!int(x,0,36010000))||!Array.isArray(s.units)||s.units.length!==(s.duelShape294?2:6)||new Set(s.units.map(u=>u.id)).size!==s.units.length||!int(s.seq,0,1000000)||!int(s.attackSeq,0,1000000)||!Array.isArray(s.pendingAttacks)||s.pendingAttacks.length>30||new Set(s.pendingAttacks.map(a=>a.id)).size!==s.pendingAttacks.length||!Array.isArray(s.events)||s.events.length>EVENT_LIMIT||!s.events.every(e=>e&&int(e.seq,1,s.seq)&&int(e.time,0,s.time)&&typeof e.type==='string')||![null,0,1,'draw'].includes(s.winner))return false;
+ if(s.duelShape294&&(!s.units.every(u=>u.shape===s.duelShape294)||!s.units.some(u=>u.side===0)||!s.units.some(u=>u.side===1)))return false;
+ for(const u of s.units){const p=profiles[u.shape];if(!validCharge294(u,s)||!p||![0,1].includes(u.side)||u.id!==u.side*10+u.shape||u.color!==(u.side?'Red':'Blue')||u.maxHP!==p.hp||!inBoard(u)||!finite(u.hp)||u.hp<0||u.hp>u.maxHP||typeof u.firstSpecialUsed!=='boolean'||!u.cooldowns||['basic','attack','defend'].some(k=>!int(u.cooldowns[k],0,36010000))||u.moving!==null&&(!inBoard(u.moving)||u.hp<=0)||Object.hasOwn(u,'stunUntil294')&&(s.stun294!==true||!int(u.stunUntil294,s.time+1,s.time+STUN294_MS)||u.hp<=0||u.moving!==null)||u.guard!==null&&(!int(u.guard.until,s.time+1,36010000)||!finite(u.guard.rate)||u.guard.rate<0||u.guard.rate>.45)||u.parry!==null&&(!u.parry||!int(u.parry.until,s.time+1,36010000))||u.shield!==null&&(!int(u.shield.until,s.time+1,36010000)||!finite(u.shield.amount)||u.shield.amount<=0||u.shield.amount>18))return false;}
  for(const u of s.units){const dummy=s.practice293===true&&u.side===1;if(dummy){if(u.dummy293!==true||u.x!==DUMMY_X||u.y!==[0,27,50,73][u.shape]||u.moving!==null||u.firstSpecialUsed||u.guard||u.shield||u.parry||Object.values(u.cooldowns).some(x=>x!==0)||u.hp===0&&!int(u.respawnAt293,s.time+1,s.time+DUMMY_RESET_MS)||u.hp>0&&Object.hasOwn(u,'respawnAt293'))return false;}else if(Object.hasOwn(u,'dummy293')||Object.hasOwn(u,'respawnAt293'))return false;}
  const live=living(s),occupied=s.practice293?s.units.filter(u=>u.hp>0||u.dummy293):live;for(let i=0;i<occupied.length;i++)for(let j=i+1;j<occupied.length;j++)if(dist(occupied[i],occupied[j])<SEP-1e-4)return false;
  const counts=[0,1].map(side=>live.some(u=>u.side===side)),winner=s.practice293?null:counts[0]&&counts[1]?null:counts[0]?0:counts[1]?1:'draw';if(s.winner!==winner||s.winner!==null&&s.pendingAttacks.length)return false;
- return s.pendingAttacks.every(a=>validAttack(a,s)&&(!s.practice293||a.side===0));
+ return s.pendingAttacks.every(a=>validAttack(a,s)&&(!s.practice293||a.side===0)&&(!a.charge294||(!find(s,a.actor)?.moving&&!find(s,a.actor)?.charge294&&!find(s,a.actor)?.stunUntil294)));
 }
 function event(s,type,data={}){const e={seq:++s.seq,time:s.time,type,...data};s.events.push(e);if(s.events.length>EVENT_LIMIT)s.events.splice(0,s.events.length-EVENT_LIMIT);return e;}
 function obstructed(s,u,destination,whole=true){
@@ -56,6 +64,8 @@ function preview(s,side,a){
  if(!s||s.winner!==null||![0,1].includes(side)||s.practice293&&side!==0||!a||typeof a.type!=='string')return fail('Match unavailable.');
  const u=find(s,a.id);if(!u||u.side!==side||u.hp<=0)return fail('Choose your living recruit.');
  const p=skills(u.shape,s),charge=s.charges[side];
+ if(u.stunUntil294>s.time)return fail('Recruit is stunned.',{stunMs:u.stunUntil294-s.time});
+ if(charging294(s,u))return fail('Piercing Charge is committed.');
  if(a.type==='stop')return u.moving?{ok:true,cost:0,position:point(u.x,u.y)}:fail('Recruit is not moving.');
  if(a.type==='move'){
   const destination=point(a.x,a.y),distance=dist(u,destination),cost=Math.max(1,Math.ceil(distance*moveRate(s)-1e-8)),extra={cost,distance:r3(distance),durationMs:Math.ceil(distance/p.speed*1000),destination};
@@ -78,8 +88,8 @@ function preview(s,side,a){
  if(a.type==='attack'){
   let aim;if(skill.target==='self')aim=point(u.x,u.y);else if(a.x!==undefined||a.y!==undefined){if(!finite(a.x)||!finite(a.y))return fail('Choose a valid aim point.',extra);aim=point(a.x,a.y);}
   else {const v=find(s,a.target);if(!v||v.side===side||v.hp<=0)return fail('Choose a living enemy or aim point.',extra);aim=point(v.x,v.y);}
-  const distance=dist(u,aim),geometry={kind:skill.kind,originX:u.x,originY:u.y,x:aim.x,y:aim.y,...(skill.kind==='line'?{width:skill.width}:{radius:skill.radius}),impactAt:s.time+skill.delay};
-  if(!validAim(aim)||distance>skill.range+1e-6||skill.target!=='self'&&distance<.01)return fail('Aim is outside skill range.',{...extra,distance:r3(distance),geometry});
+  const distance=dist(u,aim),geometry={kind:skill.kind,originX:u.x,originY:u.y,x:aim.x,y:aim.y,...(skill.kind==='line'?{width:skill.width}:{radius:skill.radius}),impactAt:s.time+skill.delay,...(skill.charge294?{charge294:true}:{})};
+  if(!validAim(aim)||skill.charge294&&!inBoard(aim)||distance>skill.range+1e-6||skill.target!=='self'&&distance<.01)return fail('Aim is outside skill range.',{...extra,distance:r3(distance),geometry});
   return {ok:true,...extra,distance:r3(distance),geometry};
  }
  let target=u;
@@ -105,21 +115,74 @@ function actMutable(s,side,a){
 }
 function act(s,side,a){if(!valid(s)||s.cpuSides.includes(side))return null;const n=copy(s),e=actMutable(n,side,a);return e?{state:n,event:e}:null;}
 function moveUnits(s){for(const u of living(s)){if(!u.moving)continue;const d=dist(u,u.moving),next=predictedPosition(u,STEP,s);if(obstructed(s,u,next,false)){u.moving=null;event(s,'stop',{actor:u.id,side:u.side,position:point(u.x,u.y),reason:'collision'});continue;}u.x=next.x;u.y=next.y;if(d<=skills(u.shape,s).speed*STEP/1000+.002){u.moving=null;event(s,'arrive',{actor:u.id,side:u.side,position:point(u.x,u.y)});}}}
+function stunOnImpact294(s,a,u,hadMotion){
+ if(s.stun294!==true||a.basic||a.shape!==3)return;
+ // Impact collection already removed all attacks due on this exact tick.
+ // Only future attacks are still windups, so no same-tick ordering changes.
+ if(u.charge294){const active=u.charge294;delete u.charge294;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'charge',attackId:active.id,position:point(u.x,u.y)});}
+ if(hadMotion){u.moving=null;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'movement',position:point(u.x,u.y)});}
+ const interrupted=s.pendingAttacks.filter(x=>x.actor===u.id&&x.impactAt>s.time);
+ if(interrupted.length){s.pendingAttacks=s.pendingAttacks.filter(x=>x.actor!==u.id||x.impactAt<=s.time);for(const x of interrupted)event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'attack',attackId:x.id,basic:x.basic});}
+ if(u.hp>0){u.stunUntil294=Math.max(u.stunUntil294||0,s.time+STUN294_MS);event(s,'stun',{actor:a.actor,target:u.id,side:a.side,until:u.stunUntil294,durationMs:STUN294_MS});}
+}
 function applyDamage(s,a,u){
  if(a.basic&&u.parry&&u.parry.until>=s.time){u.parry=null;event(s,'parry-block',{actor:u.id,target:a.actor,side:u.side,attackId:a.id,basic:true,damage:0,position:point(u.x,u.y)});return;}
- const before=u.hp,guard=u.guard?.until>s.time?u.guard.rate:0,raw=r3(a.damage*(1-guard)),absorbed=u.shield?.until>s.time?Math.min(raw,u.shield.amount):0;
+ const before=u.hp,hadMotion=!!u.moving,guard=u.guard?.until>s.time?u.guard.rate:0,raw=r3(a.damage*(1-guard)),absorbed=u.shield?.until>s.time?Math.min(raw,u.shield.amount):0;
  if(absorbed){u.shield.amount=r3(u.shield.amount-absorbed);if(u.shield.amount<=0)u.shield=null;}
- u.hp=r3(Math.max(0,u.hp-(raw-absorbed)));if(u.hp===0){u.moving=null;u.guard=null;u.shield=null;u.parry=null;}
+ u.hp=r3(Math.max(0,u.hp-(raw-absorbed)));if(u.hp===0){u.moving=null;u.guard=null;u.shield=null;u.parry=null;delete u.stunUntil294;}
  event(s,'hit',{actor:a.actor,target:u.id,side:a.side,attackId:a.id,basic:a.basic,damage:r3(before-u.hp),absorbed:r3(absorbed),before,hp:u.hp,position:point(u.x,u.y),guard});
+ stunOnImpact294(s,a,u,hadMotion);
  if(u.hp===0){
+  if(s.stun294){const windups=s.pendingAttacks.filter(x=>x.actor===u.id&&x.charge294&&x.impactAt>s.time);s.pendingAttacks=s.pendingAttacks.filter(x=>!windups.includes(x));for(const x of windups)event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'attack',attackId:x.id,basic:false});}
+  if(u.charge294){const active=u.charge294;delete u.charge294;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'charge',attackId:active.id,position:point(u.x,u.y)});}
   if(u.dummy293)u.respawnAt293=s.time+DUMMY_RESET_MS;
   event(s,'ko',{actor:a.actor,target:u.id,side:u.side,...(u.dummy293?{dummy293:true,respawnAt293:u.respawnAt293}:{})});
+ }
+}
+function chargeEnd294(s,u,reason){const a=u.charge294;if(!a)return;delete u.charge294;event(s,'charge-end',{actor:u.id,side:u.side,attackId:a.id,reason,position:point(u.x,u.y),hits:a.hitIds.slice()});if(!a.hitIds.length)event(s,'miss',{actor:u.id,side:u.side,attackId:a.id,basic:false,x:u.x,y:u.y});}
+function startCharge294(s,a){
+ const u=find(s,a.actor);if(!u||u.hp<=0||u.stunUntil294>s.time||u.moving||u.charge294)return;
+ // A charge windup locks movement, so it always starts at the visible cast origin.
+ if(Math.hypot(u.x-a.originX,u.y-a.originY)>.003){event(s,'interrupt',{actor:u.id,target:u.id,side:u.side,kind:'charge',attackId:a.id,position:point(u.x,u.y)});return;}
+ u.charge294={...a,hitIds:[]};event(s,'charge-start',{actor:u.id,side:u.side,attackId:a.id,from:point(u.x,u.y),to:point(a.x,a.y),speed:CHARGE294_SPEED,durationMs:Math.ceil(dist(u,a)/CHARGE294_SPEED*1000)});
+}
+function knockback294(s,a,u,dx,dy){
+ if(u.hp<=0||u.dummy293)return;
+ const from=point(u.x,u.y);let remaining=KNOCKBACK294;
+ while(remaining>.001){const amount=Math.min(.25,remaining),next=point(u.x+dx*amount,u.y+dy*amount);if(!inBoard(next)||dist(from,next)>KNOCKBACK294+1e-6||obstructed(s,u,next,false))break;const travel=dist(u,next);if(travel<.001)break;u.x=next.x;u.y=next.y;remaining-=travel;}
+ const pushed=dist(from,u);if(pushed>.001)event(s,'knockback',{actor:a.actor,target:u.id,side:a.side,attackId:a.id,from,to:point(u.x,u.y),distance:r3(pushed)});
+}
+function chargeUnits294(s){
+ if(!s.stun294)return;
+ for(const u of living(s)){
+  const a=u.charge294;if(!a)continue;const length=Math.hypot(a.x-a.originX,a.y-a.originY);if(length<.001){chargeEnd294(s,u,'arrived');continue;}const dx=(a.x-a.originX)/length,dy=(a.y-a.originY)/length;
+  let budget=CHARGE294_SPEED*STEP/1000;
+  // Small swept segments find all contacts, resolve nearest blockers before
+  // crossing their space, and allow a pushed enemy to clear the route.
+  while(budget>.001&&u.charge294){
+   const left=dist(u,a);if(left<=.002){u.x=a.x;u.y=a.y;chargeEnd294(s,u,'arrived');break;}
+   // Advance along the original straight segment (reproject each substep to
+   // avoid cumulative rounding drift across many animation ticks).
+   const projection=(u.x-a.originX)*dx+(u.y-a.originY)*dy,nextProjection=Math.min(length,projection+Math.min(.25,budget,left)),next=point(a.originX+dx*nextProjection,a.originY+dy*nextProjection),travel=dist(u,next);
+   if(!inBoard(next)||travel<.001){chargeEnd294(s,u,'boundary');break;}
+   const contacts=s.units.filter(v=>v.id!==u.id&&(v.hp>0||s.practice293&&v.dummy293)&&segmentDistance(v,u,next)<=SEP+1e-5).sort((v,w)=>dist(u,v)-dist(u,w)||v.id-w.id);
+   // An ally or an already-hit/immovable body is a physical blocker, not a
+   // way to tunnel through and strike an enemy on the far side.
+   if(contacts.some(v=>v.side===u.side&&segmentDistance(v,u,next)<SEP-1e-5)){chargeEnd294(s,u,'ally-block');break;}
+   for(const v of contacts){
+    if(v.side===u.side||v.hp<=0||a.hitIds.includes(v.id))continue;a.hitIds.push(v.id);applyDamage(s,a,v);knockback294(s,a,v,dx,dy);
+   }
+   if(!u.charge294)break;
+   if(obstructed(s,u,next,false)){chargeEnd294(s,u,'collision');break;}
+   u.x=next.x;u.y=next.y;budget-=travel;
+   if(dist(u,a)<=.002){u.x=a.x;u.y=a.y;chargeEnd294(s,u,'arrived');break;}
+  }
  }
 }
 function impacts(s){
  const due=s.pendingAttacks.filter(a=>a.impactAt<=s.time).sort((a,b)=>a.impactAt-b.impactAt||a.id-b.id);s.pendingAttacks=s.pendingAttacks.filter(a=>a.impactAt>s.time);
  // Same-tick committed telegraphs resolve, even if their caster was just KO'd.
- for(const a of due){let hits=living(s,1-a.side).filter(u=>attackContains(a,u));if(a.basic)hits=hits.sort((x,y)=>dist(x,a)-dist(y,a)||x.id-y.id).slice(0,1);
+ for(const a of due){if(a.charge294){startCharge294(s,a);continue;}let hits=living(s,1-a.side).filter(u=>attackContains(a,u));if(a.basic)hits=hits.sort((x,y)=>dist(x,a)-dist(y,a)||x.id-y.id).slice(0,1);
   if(!hits.length)event(s,'miss',{actor:a.actor,side:a.side,attackId:a.id,basic:a.basic,x:a.x,y:a.y});
   else for(const u of hits)applyDamage(s,a,u);
  }
@@ -128,15 +191,15 @@ function resetDummies(s){
  if(!s.practice293)return;
  for(const u of s.units){if(!u.dummy293||u.hp!==0||u.respawnAt293>s.time)continue;u.hp=u.maxHP;delete u.respawnAt293;event(s,'dummy-reset',{actor:u.id,target:u.id,side:u.side,hp:u.hp,position:point(u.x,u.y)});}
 }
-function checkWinner(s){if(s.practice293)return;const a=living(s,0).length,b=living(s,1).length;if(a&&b)return;s.winner=a?0:b?1:'draw';s.pendingAttacks=[];for(const u of s.units)u.moving=null;event(s,'finish',{winner:s.winner});}
+function checkWinner(s){if(s.practice293)return;const a=living(s,0).length,b=living(s,1).length;if(a&&b)return;s.winner=a?0:b?1:'draw';s.pendingAttacks=[];for(const u of s.units){u.moving=null;delete u.charge294;}event(s,'finish',{winner:s.winner});}
 function basicFire(s){
- for(const u of living(s)){const b=profiles[u.shape].basic;if(u.dummy293||u.moving||u.cooldowns.basic>s.time)continue;const enemy=living(s,1-u.side).filter(v=>dist(u,v)<=b.range+1e-6).sort((a,b)=>dist(u,a)-dist(u,b)||a.id-b.id)[0];if(!enemy)continue;
+ for(const u of living(s)){const b=profiles[u.shape].basic;if(u.dummy293||u.moving||u.stunUntil294>s.time||charging294(s,u)||u.cooldowns.basic>s.time)continue;const enemy=living(s,1-u.side).filter(v=>dist(u,v)<=b.range+1e-6).sort((a,b)=>dist(u,a)-dist(u,b)||a.id-b.id)[0];if(!enemy)continue;
   u.cooldowns.basic=s.time+b.cadence;scheduleAttack(s,u,{kind:'circle',originX:u.x,originY:u.y,x:enemy.x,y:enemy.y,radius:b.radius,impactAt:s.time+b.delay},b.damage,true);
  }
 }
 function noticed(s,a,u){
  if(!beginner(s))return true;
- const k=Math.imul(a.id,311)+Math.imul(u.id,79)+u.side*1597,profile=profiles[a.shape][a.basic?'basic':'attack'],castAt=a.impactAt-profile.delay,delay=1000+50*Math.floor(roll(s,k+71)*21);
+ const k=Math.imul(a.id,311)+Math.imul(u.id,79)+u.side*1597,profile=skills(a.shape,s)[a.basic?'basic':'attack'],castAt=a.impactAt-profile.delay,delay=1000+50*Math.floor(roll(s,k+71)*21);
  return s.time>=castAt+delay&&roll(s,k+17)<cpuDifficulties.beginner.dodgeChance;
 }
 function cpuDodge(s,side){
@@ -173,7 +236,7 @@ function cpuAct(s,side){
  if(cpuDodge(s,side))return;
  const candidates=[];
  for(const u of living(s,side)){
-  const p=profiles[u.shape],foes=living(s,1-side);
+  const p=skills(u.shape,s),foes=living(s,1-side);
   if(u.moving){const near=foes.find(v=>dist(u,v)<=p.basic.range*.82);if(near){actMutable(s,side,{type:'stop',id:u.id});return;}continue;}
   for(const target of foes){const aim=beginner(s)?point(target.x,target.y):predictedPosition(target,p.attack.delay,s),action={type:'attack',id:u.id,...aim},v=preview(s,side,action);
    if(v.ok){const hits=beginner(s)?foes.filter(x=>attackContains(v.geometry,x)).length:foes.filter(x=>attackContains(v.geometry,predictedPosition(x,p.attack.delay,s))).length,damage=p.attack.damage*(1+(u.firstSpecialUsed?0:p.attack.firstBonus||0)),kill=target.hp<=damage?8:0;if(hits||beginner(s))candidates.push({action,score:beginner(s)?damage+2-distanceScore(u,target)+decisionRoll(s,side,2771+target.id)*7:damage*hits+kill});}}
@@ -190,8 +253,8 @@ function cpuAct(s,side){
 }
 function step(s){
  s.time+=STEP;for(let i=0;i<2;i++)s.charges[i]=r3(Math.min(100,s.charges[i]+CHARGE_RATE*STEP/1000));
- for(const u of s.units){if(u.guard&&u.guard.until<=s.time)u.guard=null;if(u.shield&&u.shield.until<=s.time)u.shield=null;}
- moveUnits(s);impacts(s);resetDummies(s);for(const u of s.units)if(u.parry&&u.parry.until<=s.time){u.parry=null;event(s,'parry-expired',{actor:u.id,side:u.side});}checkWinner(s);if(s.winner!==null)return;
+ for(const u of s.units){if(u.stunUntil294!==undefined&&u.stunUntil294<=s.time){delete u.stunUntil294;event(s,'stun-expired',{actor:u.id,target:u.id,side:u.side});}if(u.guard&&u.guard.until<=s.time)u.guard=null;if(u.shield&&u.shield.until<=s.time)u.shield=null;}
+ moveUnits(s);chargeUnits294(s);impacts(s);resetDummies(s);for(const u of s.units)if(u.parry&&u.parry.until<=s.time){u.parry=null;event(s,'parry-expired',{actor:u.id,side:u.side});}checkWinner(s);if(s.winner!==null)return;
  // Specials/dodges obey the same exact public preview rules. No hidden CPU speed.
  for(const side of s.cpuSides){if(s.nextCPU[side]<=s.time){s.nextCPU[side]=s.time+cpuDifficulties[difficulty(s)].decisionMs;cpuAct(s,side);}}
  basicFire(s);

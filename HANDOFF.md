@@ -1012,3 +1012,7 @@ New duels default Beginner (Hard remains available; legacy saved duels retain or
 
 ### v0.15.293 — Clock Duel practice range
 Separate Combat menu Practice range · Sandbags, independent save and reset. Fixed Circle/Moon/Triangle, actual normal fresh movement/charge/skills and stationary dummies with 80/90/100 HP. Dummies never act or retaliate. Real KO respawns after 2 seconds, no duel end. Native six KO/reset and actual mobile hit/reload/reset verified; normal duels unchanged.
+
+
+### v0.15.294 — One-on-one and real charge
+Combat 1v1 battle: choose mirrored Circle, Moon or Triangle, Beginner/Hard, independent save/rematch. Native fixed-angle Piercing Charge replaces stationary line in new matches: 1.2s windup, actual 42 units/sec dash, 24 damage once per swept target, 1.5s stun and up to 7-unit bounded knockback, interrupted commitments/cooldowns preserved. Directional target release beyond reach casts fixed legal endpoint; placed Moon AoE remains constrained. Direct recruit drag-to-move with exact preview, cancel/invalid spend none. Faint Moon basic range rings match native 29. Fixed result persistence: finished duel UI no longer accesses removed action controls. Legacy old saves unchanged. Native and actual mobile tests in migration/v015294.
