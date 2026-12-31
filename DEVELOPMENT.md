@@ -1314,3 +1314,7 @@ Bounties camp hamburger → Isometric Trial: an ephemeral fixed 3v3 encounter on
 
 ### v0.15.373 — Missions: Woodland Crossing
 Alternate Modes → Missions offers isolated Woodland Crossing plus preserved Flat Trial. Handcrafted native 3v3 map with river, two real bridge/step routes and blocked water/tree, raised woodland banks with shaded sidewalls and depth-sorted original pixel art. Height is presentation only; native square-grid battle/forecast/skills/AI rules and campaign saves unchanged. Native `T.valid` and both actual bridge paths verified. Actual 844×390 and390×844 move/skill/attack/AI/restart/exit storage byte-equivalent, no errors. 5/7-unit formations are deferred: existing native validation caps six total and formation recognizer exactly three; no unsafe campaign rule expansion. No new art files or music.
+
+
+### v0.15.374 — Missions inside Bounties
+Navigation only: Alternate Modes no separate Missions launcher; Bounties camp hamburger → Missions replaces Isometric Trial shortcut, picker holds Woodland Crossing and Flat Trial. Contracts/Company unchanged. Exit/Restart returns picker and Back returns same camp with hamburger closed. Native map/rules and no campaign storage/progression change. Actual 844×390 and390×844 both maps and return navigation with byte-equivalent localStorage; updated versioned current tests for new entry. Future irregular map/5s/7s/co-op deferred.
