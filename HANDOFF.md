@@ -1096,3 +1096,7 @@ Eighth class 78HP, base26-range single projectile7damage/1.9s, +1.5 range per la
 
 ### v0.15.314 — Team Fight Hexagon
 Ninth class,85HP, basic23 range7damage/2.1s, 25% actual direct HP lifesteal. Quick Siphon Pact grants other allies within24 at cast25% direct-basic lifesteal for5s, CD12s. Death Coil point-target living enemy within24 at cast, slow homing speed22,16 damage + heal actual HP removed on contact only if original caster remains alive, target KO cancels, CD9s. Actual mobile and native tests passed, no other modes changed.
+
+
+### v0.15.315 — Team Fight Heptagon
+Tenth class flipped Lightning,88HP/range24 basic7/2.1s. Basic Blood Mark6s gives +30% self-healing from actual ability damage to marked foe, independent Ninja mark. Blood Tether targets ally/enemy24 range,5 ticks500ms; ally spend up to6HP for up to9 useful heal, never below1; enemy5HP drain/tick, actual loss only. Break on move, Stop, stun, KO or range; CD10s. Blood Bloom quick doubletap projected circle15 radius,1s delay, other ally heal12, enemy damage10 siphon +1.5s movement-only root, CD14s. Native and actual mobile including allied transfer/root and prior Hex pass.

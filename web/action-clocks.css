@@ -72,3 +72,5 @@
 .ac-unit.enemy-target{outline:2px dashed #ffb977;border-radius:50%}.ac-hex-shot{fill:#a1f3c3!important;stroke:#245c49!important}.ac-hex-shot.side1{fill:#f6b58d!important;stroke:#6e4432!important}
 
 .ac-coil-shot{fill:#286f54;stroke:#a9f4cc;stroke-width:.8;filter:drop-shadow(0 0 3px #8df5ae);pointer-events:none}.ac-coil-shot.side1{fill:#a15b4c;stroke:#ffcf9b}.ac-coil-core{fill:#e8ffce;pointer-events:none}.ac-coil-lock{stroke:#a6f0c577;stroke-width:.35;stroke-dasharray:1 1;pointer-events:none}.ac-coil-lock.side1{stroke:#ffbda377}
+
+.ac-blood-shot{fill:#cf7b95!important;stroke:#68293b!important}.ac-blood-shot.side1{fill:#ff9b89!important;stroke:#78362b!important}.ac-blood-tether{stroke:#c9577b;stroke-width:1.5;stroke-dasharray:2 1;pointer-events:none}.ac-blood-tether.ally{stroke:#e7a8ba}.ac-unit.rooted{filter:drop-shadow(0 0 4px #cb5978)}
