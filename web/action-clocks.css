@@ -24,3 +24,7 @@
 .ac-basic-range{fill:none;stroke-width:.35;stroke-dasharray:.7 1.4;opacity:.42;pointer-events:none}.ac-basic-range.side0{stroke:#a6eaff}.ac-basic-range.side1{stroke:#ffaaa2}
 
 .ac-unit.heal-target{outline:2px dashed #91efa1;border-radius:50%}.ac-float.ac-heal{fill:#a6ffbb;stroke:#154b28}
+
+/* Opponents are scenery for hit testing, not controls. Board coordinates
+   decide friendly selection and intended movement even when sprites overlap. */
+.ac-unit.side1,.ac-unit.side1 *, .ac-lines,.ac-lines *{pointer-events:none!important}.ac-unit.side1{cursor:default;user-select:none}.ac-unit.side0{pointer-events:auto}

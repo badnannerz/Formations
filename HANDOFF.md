@@ -1028,3 +1028,7 @@ Dragging a friendly recruit onto an enemy sprite now resolves the same direct ap
 
 ### v0.15.297 — All Clock Duel range rings
 Faint dotted noninteractive basic attack range rings for every living recruit on both teams: Circle10, Moon29, Triangle12; passive sandbag dummies excluded. Actual mobile 1v1 shape tests verify exact geometry. No native balance changes.
+
+
+### v0.15.298 — Overlapping sprite touch fix
+Enemy sprites, labels, status/HP and rings are noninteractive visual content, not buttons. Battlefield coordinate hit testing prioritizes nearest friendly recruit in overlap; drag away, ordinary enemy approach, directed aim and friendly target support remain valid. Actual 320/390 CDP overlapping rectangles regression proved selected own recruit, one move, exact gradual spend. No native combat or physics changes.
