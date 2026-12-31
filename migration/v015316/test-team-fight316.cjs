@@ -1,0 +1,19 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(process.argv[2]||'web','js/action-clocks-core.js'),'utf8'),ctx);
+const A=ctx.window.FormationsActionClocks290,make=(opts={})=>A.create(198,{teamFight305:true,rules316:true,cpuSides:[],teamRoster310:[1,7,11],...opts}),f=(s,id)=>A.find(s,id),clone=s=>JSON.parse(JSON.stringify(s));
+function tick(s,n){for(let i=0;i<n;i+=50){s=A.tick(s,50);assert(s&&A.valid(s),'invalid '+JSON.stringify(s));}return s;}
+function setup(s,pos,active=[]){for(const [id,x,y] of pos)Object.assign(f(s,id),{x,y});for(const u of s.units)u.cooldowns.basic=active.includes(u.id)?0:100000;assert(A.valid(s));return s;}
+function act(s,side,a){const r=A.act(s,side,a);assert(r,JSON.stringify(A.preview(s,side,a)));assert(A.valid(r.state));return r.state;}
+assert.deepEqual(clone(make().units.map(u=>u.id)),[1,7,31,11,17,41]);
+let bleed=setup(make({teamRoster310:[11]}),[[31,40,50],[41,50,50]],[31]);bleed=tick(bleed,500);assert.equal(f(bleed,41).hp,66);assert.equal(f(bleed,41).bleeds316.length,1);f(bleed,31).cooldowns.basic=100000;let saved=clone(bleed);bleed=tick(bleed,3000);assert.deepEqual(clone(bleed),clone(tick(saved,3000)));assert.equal(f(bleed,41).hp,63);assert(!f(bleed,41).bleeds316);assert.equal(bleed.events.filter(e=>e.type==='bleed-tick').length,3);
+let ghost=setup(make({teamRoster310:[11]}),[[31,40,50],[41,50,50]],[31]);ghost=act(ghost,1,{type:'defend',id:41});ghost=tick(ghost,2200);assert.equal(f(ghost,41).hp,74);assert(!f(ghost,41).bleeds316);assert.equal(ghost.events.filter(e=>e.type==='evade316').length,2);ghost=tick(ghost,800);assert(!f(ghost,41).ghostUntil316);
+let mixed=setup(make(),[[1,40,27],[41,48,27]],[1]);mixed=act(mixed,1,{type:'defend',id:41});mixed=act(mixed,0,{type:'attack',id:1});mixed=tick(mixed,1000);assert.equal(f(mixed,41).hp,41.6);assert.equal(mixed.events.filter(e=>e.type==='evade316').length,3);
+let existing=setup(make({teamRoster310:[11]}),[[31,40,50],[41,50,50]],[31]);existing=tick(existing,500);f(existing,31).cooldowns.basic=100000;existing=act(existing,1,{type:'defend',id:41});existing=tick(existing,3000);assert.equal(f(existing,41).hp,63);
+console.log('PASS unique IDs, actual bleed 3 ticks, no recursive stack, Ghost evades all basics but not ability/status, save reload');
+let jump=setup(make(),[[31,40,73],[7,45,73],[17,55,73]]);jump=act(jump,0,{type:'attack',id:31,target:17});assert.equal(f(jump,31).x,59);assert.equal(f(jump,17).hp,68);
+let ally=setup(make(),[[31,40,73],[7,45,73]]);ally=act(ally,0,{type:'attack',id:31,target:7});assert.equal(f(ally,31).x,45);assert.equal(f(ally,31).y,73);
+let edge=setup(make(),[[31,88,73],[17,96,73]]);edge=act(edge,0,{type:'attack',id:31,target:17});assert.equal(f(edge,31).x,97);
+let root=setup(make(),[[31,40,73],[17,55,73]]);f(root,31).rootUntil315=1500;assert(!A.preview(root,0,{type:'attack',id:31,target:17}).ok);assert(A.preview(root,0,{type:'defend',id:31}).ok);
+console.log('PASS allied exact overlap, enemy behind offset4, edge clamp, root blocks blink but permits Ghost');
+let cap=setup(make({teamRoster310:[11],objective310:'capture'}),[[31,40,50],[41,50,50]],[31]);cap=tick(cap,500);assert(f(cap,41).bleeds316);f(cap,31).hp=1;f(cap,41).cooldowns.basic=0;cap=tick(cap,500);assert.equal(f(cap,31).hp,0);assert(!f(cap,41).bleeds316);cap=tick(cap,6000);assert.equal(f(cap,31).hp,74);
+console.log('PASS capture KO removes bleed from living enemies and respawns correctly');
+for(const objective310 of ['elimination','capture']){let cpu=make({teamRoster310:[2,4,11],objective310,cpuSides:[0,1],difficulty:'hard'});for(let i=0;i<1400&&cpu.winner===null;i++)cpu=tick(cpu,500);assert.notEqual(cpu.winner,null);console.log('PASS CPU',objective310,cpu.time,cpu.winner);}
