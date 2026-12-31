@@ -1002,3 +1002,7 @@ New Clock Duel matches: actual normal movement debits .9 per unit traveled, no u
 
 ### v0.15.296 — Enemy sprite movement drag
 Dragging a friendly recruit onto an enemy sprite now resolves the same direct approach-to-basic-range action as normal enemy tap, no occupied-box rejection, no enemy inspection, no move/spend if already in range. Valid/canceled/invalid and targeted skills unchanged. Circle faint dotted basic range ring is exact radius10, matching Moon radius29. Actual CDP melee drag/auto hit and existing controls verified. No native balance changes.
+
+
+### v0.15.297 — All Clock Duel range rings
+Faint dotted noninteractive basic attack range rings for every living recruit on both teams: Circle10, Moon29, Triangle12; passive sandbag dummies excluded. Actual mobile 1v1 shape tests verify exact geometry. No native balance changes.
