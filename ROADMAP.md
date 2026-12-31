@@ -496,3 +496,7 @@ Tenth class flipped Lightning,88HP/range24 basic7/2.1s. Basic Blood Mark6s gives
 
 ### v0.15.316 — Team Fight Three-point Star
 Eleventh class flipped Hexagon,74HP, basic range13/8 damage, landed direct basic stack3 ticks1 damage over3s max5. Ghost Step quick doubletap3s evades basic-origin damage (including collateral) before on-hit; abilities and statuses still apply,12s CD. Blink target ally or enemy within20, ally exact spot or 4 behind enemy on caster→enemy ray; no damage/stun, root blocks blink,8s CD. IDs31/41 avoid collision with historical IDs. Native and actual mobile passed and Heptagon regression preserved.
+
+
+### v0.15.317 — Team Fight Octagon and Strongholds visibility
+Twelfth class Octagon124HP speed6.75 auto11/9 damage. Overthrow enemy ≤13:10 damage, moves target5 behind caster on opposite ray,1.5s stun. Bulwark quick snapshot other allies ≤16,15HP shield3s. Bodyguard diverts15% actual post-mitigation/shield nearby other ally HP loss within14, capped by own currentHP, no recursion or ghost bypass, exact total. Visible white absorb and target icons. Strongholds Control hidden from normal menu, new Siege-only launcher retained; old control code/data and internal regression untouched. Native and actual mobile tests passed.

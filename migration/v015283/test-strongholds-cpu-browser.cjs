@@ -14,7 +14,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 
  const before=await page.evaluate(()=>({career:JSON.stringify(FormationsCareer41.snapshot()),exp:FormationsSave.getItem('formations:expeditions:profile:v2'),b:FormationsSave.getItem('formations:bounties:profile:v1'),local:localStorage.getItem('formations:strongholds:local:v1'),online:localStorage.getItem('formations:strongholds-online:282')}));
  const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('formations:strongholds:cpu:v1'))),sh=(key,id)=>page.locator('[data-sh="'+key+'"]'+(id===undefined?'':'[data-id="'+id+'"]'));
- const entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.getByRole('button',{name:'Strongholds · Prototype',exact:true}).tap();await page.locator('#strongholds282').waitFor();};
+ const entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.evaluate(()=>FormationsStrongholds282.open());await page.locator('#strongholds282').waitFor();};
  // Accelerate only the actual UI's two presentation delays; same native actions,
  // saves and browser click handlers run, no direct combat state mutation.
  const fast=async()=>page.evaluate(()=>{const old=window.setTimeout.bind(window);window.setTimeout=(fn,ms,...args)=>old(fn,ms===350||ms===520?8:ms,...args);});await fast();

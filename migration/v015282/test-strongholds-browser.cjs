@@ -13,7 +13,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 
  const before=await page.evaluate(()=>({career:JSON.stringify(FormationsCareer41.snapshot()),exp:FormationsSave.getItem('formations:expeditions:profile:v2'),b:FormationsSave.getItem('formations:bounties:profile:v1')}));
  const get=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('formations:strongholds:local:v1'))),sh=(key,id)=>page.locator('[data-sh="'+key+'"]'+(id===undefined?'':'[data-id="'+id+'"]'));
- const entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.getByRole('button',{name:'Strongholds · Prototype',exact:true}).tap();await page.locator('#strongholds282').waitFor();};
+ const entry=async()=>{await page.getByRole('button',{name:'Alternate Modes',exact:true}).tap();await page.evaluate(()=>FormationsStrongholds282.open());await page.locator('#strongholds282').waitFor();};
  const ready=async()=>{if(await sh('ready').count())await sh('ready').tap();};
  await entry();await sh('local-new').tap();let p=await get();assert.equal(p.phase,'draft');assert.equal(p.pool.length,20);assert.equal(await sh('pick').count(),20);
  for(let i=0;i<6;i++){await ready();await sh('pick').first().tap();}

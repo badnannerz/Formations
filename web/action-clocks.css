@@ -76,3 +76,5 @@
 .ac-blood-shot{fill:#cf7b95!important;stroke:#68293b!important}.ac-blood-shot.side1{fill:#ff9b89!important;stroke:#78362b!important}.ac-blood-tether{stroke:#c9577b;stroke-width:1.5;stroke-dasharray:2 1;pointer-events:none}.ac-blood-tether.ally{stroke:#e7a8ba}.ac-unit.rooted{filter:drop-shadow(0 0 4px #cb5978)}
 
 .ac-unit.ghost img{opacity:.35;filter:drop-shadow(0 0 3px #b5d7ed)}.ac-bleed-shot{fill:#d46b79!important;stroke:#692337!important}.ac-displacement.blink{stroke:#b8d7ec;stroke-width:1;stroke-dasharray:1 1}
+
+.ac-hp{position:relative;overflow:visible!important}.ac-hp em{position:absolute;display:block;height:3px;right:0;top:-3px;background:#fff6e6;border-radius:2px;box-shadow:0 0 2px #fff}.ac-hp em[hidden]{display:none}.ac-displacement.intercept{stroke:#f6efdf;stroke-width:1.3}
