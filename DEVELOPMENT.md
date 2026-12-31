@@ -1,4 +1,8 @@
 
+### v0.15.283 — Strongholds CPU practice
+Separate CPU practice save and menu entry. Human chooses only own draft, specialization, gear, upgrades and secret orders; CPU uses only public canonical state to choose its own legal cards and orders. Same native automatic combat, no changes to local/online or Bounties. Three complete seeded native matches and actual mobile complete match/reload verified.
+
+
 ### v0.15.282 — Strongholds prototype
 Standalone two-player tactical draft and beacon control, independent of all Arena/Expeditions/Bounties career saves. Shared 20 basic shape cards, then six alternating Advanced/Wing specializations, then 30 finite compatible weapon cards with a lawful reserve fallback. Each player may choose or skip one equal per-round Fusion/Wing/Weapon/Advanced upgrade. Secret Capture/Guard/Hunt/Support orders are locked before both reveal (online salted commitment and validation); deterministic native map combat executes automatically. Hold the center uncontested after both sides act (first round is deployment), first five control points; 24-round cap uses score tiebreak, exact tie draws. KO misses the next entire own turn, then respawns at home with full HP/MP. Same-device pass-and-play and independent PeerJS room code/host-authoritative online transport. Real external PeerJS CDN unreachable in test executor; paired transport browser and protocol tests are controlled rather than external NAT verification. Recruit replacement remains future scope. No global combat or progression changes.
 
