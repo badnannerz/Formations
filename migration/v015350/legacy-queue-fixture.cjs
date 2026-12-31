@@ -1,0 +1,29 @@
+// Current .346 tests exercise real move-to-cast without this hook. Historical
+// fixtures deliberately retain prior queue, pace, reach and solo rules.
+const {chromium}=require('playwright');
+const only350=process.env.TF350_ONLY==='1',launch=chromium.launch.bind(chromium),legacySolo=process.env.TF346_LEGACY_SOLO==='1',legacyRange=process.env.TF346_LEGACY_RANGE==='1',legacyPace=process.env.TF346_LEGACY_PACE==='1';
+chromium.launch=async function(...args){
+ const browser=await launch(...args),newPage=browser.newPage.bind(browser);
+ browser.newPage=async function(...pageArgs){
+  const page=await newPage(...pageArgs);
+  await page.addInitScript(({legacySolo,legacyRange,legacyPace,only350})=>{
+   let value;
+   Object.defineProperty(window,'FormationsActionClocks290',{configurable:true,get:()=>value,set(real){
+    if(!real?.create){value=real;return;}
+    value={...real,create(seed,opts={}){
+     if(opts.rules350){const {rules350,...previous}=opts;opts={...previous,rules348:true};}
+     if(only350)return real.create(seed,opts);
+     if(opts.rules348){const {rules348,...previous}=opts;opts={...previous,rules347:true};}
+     if(opts.rules347){const {rules347,...previous}=opts;opts={...previous,rules346:true};}
+     if(opts.rules346){const {rules346,...previous}=opts;opts={...previous,rules345:true};}
+     if(legacyPace&&opts.rules345){const {rules345,movePct345,combatPct345,...previous}=opts;opts={...previous,rules344:true,speed305:combatPct345??100};}
+     if(legacyRange&&opts.rules344){const {rules344,...previous}=opts;opts={...previous,rules343:true};}
+     if(legacySolo&&opts.rules342&&opts.soloPractice329){const {rules342,...previous}=opts;opts={...previous,rules340:true};}
+     return real.create(seed,opts);
+    }};
+   }});
+  },{legacySolo,legacyRange,legacyPace,only350});
+  return page;
+ };
+ return browser;
+};

@@ -1216,3 +1216,7 @@ Fresh Team Fight Three-point Star gains 3 simulated seconds of +30% basic attack
 ### v0.15.349 — Team Fight class inspector
 Team Fight roster selection automatically shows the highlighted class role, native stats, passive and both active skills with exact reach, current pace and gestures. Both teams in all match sizes and Solo practice have this nonblocking detail; landscape has independently scrolling setup columns and Start stays visible. An explicit Match Menu Class Info panel is available in combat without interrupting ordinary selection. No combat rule changes.
 Normal Star artwork is rendered 1.4× with optical vertical registration to compensate for its transparent margins; unit hitbox/body and native rules unchanged.
+
+
+### v0.15.350 — Lightning Marking Bolt and auto chain
+Lightning left held-second-tap/explicit directional Marking Bolt travels and stops on its first enemy, dealing 6 damage then marking up to two distinct nearby enemies through mark-only arcs for 8 seconds. Every third consecutive landed primary auto against the same target chains automatically; local hop limits apply except owned marked recipients, which still must be inside current dynamic auto radius. Right Storm, range stacking, instant primary attacks stay. Native CPU direction policy regression fixed; old archives unaffected. Matched 896 paired CPU games had zero invalid states; wide Lightning association 47.5% unchanged, portrait 58.3%→44.8%, no further tuning.
