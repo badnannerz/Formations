@@ -90,3 +90,33 @@
 #strongholds282 .sh-wave{background:#182933e8;border:1px solid var(--team);border-radius:2px;color:var(--team);font-size:9px;line-height:1;padding:1px}
 #strongholds282 .sh-wave-summary{display:grid;gap:3px;background:#17272d;border:1px solid #647e7c;border-radius:5px;padding:6px;line-height:1.2;font-size:11px}
 #strongholds282 .sh-wave-summary b{color:#ffdd8c}
+/* Orders stay together with the public field. One selected recruit, one action
+   set; prior revealed orders are shown only as this player's default choices. */
+#strongholds282.sh-order-view{max-height:96dvh}
+#strongholds282.sh-order-view .sh-header{padding:5px 8px;min-height:34px}
+#strongholds282.sh-order-view .sh-header button{min-height:29px;padding:4px 7px}
+#strongholds282.sh-order-view .sh-body{padding:5px;gap:4px}
+#strongholds282 .sh-order-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px}
+#strongholds282 .sh-order-heading small{font-size:10px;color:#d5ceb6}
+#strongholds282.sh-order-view .sh-score{padding:2px 5px;font-size:10px}
+#strongholds282.sh-order-view .sh-score strong{font-size:18px}
+#strongholds282 .sh-planning-map{width:min(100%,max(178px,calc(100dvh - 265px)));justify-self:center}
+#strongholds282 .sh-order-fieldinfo,#strongholds282 .sh-order-help{line-height:1.15;font-size:10px;color:#e6dabc;min-height:12px}
+#strongholds282 .sh-order-crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#strongholds282 .sh-order-crew button{display:flex;align-items:center;gap:3px;min-height:40px;min-width:0;padding:3px;text-align:left;border-color:var(--team)}
+#strongholds282 .sh-order-crew button[aria-pressed=true]{outline:2px solid #ffdc82;outline-offset:-2px;background:#68532f}
+#strongholds282 .sh-order-crew img{width:29px;height:29px;object-fit:contain;image-rendering:pixelated;flex:none}
+#strongholds282 .sh-order-crew span{min-width:0;display:grid;gap:2px}
+#strongholds282 .sh-order-crew b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+#strongholds282 .sh-order-crew small{font-size:9px;line-height:1.1}
+#strongholds282 .sh-order-choices.compact{gap:3px}
+#strongholds282 .sh-order-choices.compact button{min-height:36px;font-size:11px;line-height:1.1}
+#strongholds282 .sh-order-lock{min-height:38px;background:#a97931;border-color:#e8c472;color:#fff4d5;font-weight:bold}
+#strongholds282 .sh-order-locked{display:grid;gap:3px;text-align:center;background:#17272d;border:1px solid #6d8583;padding:8px;border-radius:4px}
+@media(max-height:620px){#strongholds282 .sh-planning-map{width:min(100%,max(160px,calc(100dvh - 250px)))}#strongholds282 .sh-order-crew img{width:23px;height:23px}}
+/* Reserve enough vertical room for the entire selected-recruit command strip,
+   including two rows of Siege choices, on short portrait phones. */
+#strongholds282 .sh-planning-map{width:min(100%,max(160px,calc(100dvh - 340px)))}
+@media(max-height:620px){#strongholds282 .sh-planning-map{width:min(100%,max(155px,calc(100dvh - 350px)))}}
+#strongholds282.sh-siege-order .sh-planning-map{width:min(100%,max(145px,calc(100dvh - 380px)))}
+@media(max-height:620px){#strongholds282.sh-siege-order .sh-planning-map{width:min(100%,max(142px,calc(100dvh - 390px)))}}

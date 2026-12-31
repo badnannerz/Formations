@@ -111,6 +111,8 @@ function nextAuto(s){if(!s||s.phase!=='battle'||!valid(s))return null;const side
  if(u.hp<.65&&l.canRest)return {type:'rest',id:u.id};
  return {type:'defend',id:u.id};
 }
-const api=Object.freeze({N,GOAL,ORDERS,POINTS,WALLS,ORDER,HOME,create,valid,draft,act,apply,choices,orderChoices,resolveOrders,team,nextAuto,legal,forecast,skillForecast,control,unit,distance});
+// Read-only deployment preview: the same native map that order resolution will create.
+function orderMap(s){return s?.phase==='orders'&&valid(s)?(s.map?copy(s.map):makeMap(s)):null;}
+const api=Object.freeze({N,GOAL,ORDERS,POINTS,WALLS,ORDER,HOME,create,valid,draft,act,apply,choices,orderChoices,resolveOrders,orderMap,team,nextAuto,legal,forecast,skillForecast,control,unit,distance});
 window.FormationsStrongholdsCore282=api;window.StrongholdsCore=api;
 })();

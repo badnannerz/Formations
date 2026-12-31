@@ -161,6 +161,8 @@ function cpuOrders(s,side=1){if(s.phase!=='orders')return null;const teamNow=tea
  else out[c.cardId]='push';
  }return out;}
 const seatCoin=seed=>hash(typeof seed==='object'?seed.seed:seed,284917)%2;
-const api=Object.freeze({N,GOAL,seatCoin,playerSide:seatCoin,CRYSTAL,CRYSTAL_HP:CRYSTAL,LANES,LANEX,ORDERS,POINTS,WALLS,ORDER,HOME,create,valid,draft,act,apply,choices,orderChoices,resolveOrders,team,nextAuto,cpuChoose,cpuOrders,missionDestination,inHome,legal,forecast,skillForecast,control,unit,distance});
+// Read-only deployment preview: the same native map that order resolution will create.
+function orderMap(s){return s?.phase==='orders'&&valid(s)?(s.map?copy(s.map):makeMap(s)):null;}
+const api=Object.freeze({N,GOAL,seatCoin,playerSide:seatCoin,CRYSTAL,CRYSTAL_HP:CRYSTAL,LANES,LANEX,ORDERS,POINTS,WALLS,ORDER,HOME,create,valid,draft,act,apply,choices,orderChoices,resolveOrders,orderMap,team,nextAuto,cpuChoose,cpuOrders,missionDestination,inHome,legal,forecast,skillForecast,control,unit,distance});
 window.FormationsStrongholdsSiege284=api;
 })();

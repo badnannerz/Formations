@@ -19,7 +19,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  for(let i=0;i<6;i++){await ready();await sh('pick').first().tap();}
  p=await get();assert.equal(p.phase,'orders');assert.equal(new Set(p.picks.flat()).size,6);assert.equal(new Set(Object.values(p.builds).map(b=>b.weaponId)).size,6);assert(Object.values(p.builds).every(b=>b.grade===1&&b.wings235.length===0));assert.equal(await sh('plan-choice').count(),0);
  if(p.phase==='orders'){
-  await ready();const id=p.picks[0][0];await page.locator('[data-sh=order][data-id="'+id+'"][data-order="hunt"]').tap();await sh('orders-lock').tap();assert.equal(await sh('ready').count(),1);assert(!(await page.locator('#strongholds282').innerText()).includes('Hunt'));await ready();assert.equal(await page.locator('[data-sh=order][aria-pressed=true][data-order=capture]').count(),3);await sh('orders-lock').tap();
+  await ready();const id=p.picks[0][0];await page.locator('[data-sh=order][data-id="'+id+'"][data-order="hunt"]').tap();await sh('orders-lock').tap();assert.equal(await sh('ready').count(),1);assert(!(await page.locator('#strongholds282').innerText()).includes('Hunt'));await ready();assert.equal(await page.locator('.sh-order-crew button').count(),3);assert.equal(await page.locator('.sh-order-crew small').filter({hasText:'Capture'}).count(),3);await sh('orders-lock').tap();
  }else throw Error('Expected sealed orders phase');
  await page.locator('.sh-map').waitFor();const committed=await get();assert.equal(committed.phase,'battle');assert.equal(committed.orders[String(p.picks[0][0])],'hunt');
  assert.equal(await sh('tile').count(),49);
