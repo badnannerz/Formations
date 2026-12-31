@@ -3,7 +3,7 @@
  * No dependencies on Arena, Expeditions, Bounties, DOM or wall clock. */
 (()=>{
 'use strict';
-const VERSION=1,BURST300_COUNT=3,BURST300_SPACING=150,BURST300_DAMAGE=Object.freeze([0,3.333,3.333,3.334]),WEDGE300_ANGLE=30,WEDGE300_COLLATERAL=.55,MELEE299_WINDUP=100,MELEE299_SPEED=45,MELEE299_WIDTH=1.25,STUN294_MS=1500,CHARGE294_SPEED=42,CHARGE294_DELAY=1200,KNOCKBACK294=7,DUMMY_X=60,DUMMY_RESET_MS=2000,STEP=50,MIN=3,MAX=97,RADIUS=2.5,SEP=2*RADIUS,CHARGE_RATE=9,MOVE_RATE=.6,CPU_INTERVAL=500,EVENT_LIMIT=48;
+const VERSION=1,DASH302_RANGE=32,DASH302_SPEED=64,BURST300_COUNT=3,BURST300_SPACING=150,BURST300_DAMAGE=Object.freeze([0,3.333,3.333,3.334]),WEDGE300_ANGLE=30,WEDGE300_COLLATERAL=.55,MELEE299_WINDUP=100,MELEE299_SPEED=45,MELEE299_WIDTH=1.25,STUN294_MS=1500,CHARGE294_SPEED=42,CHARGE294_DELAY=1200,KNOCKBACK294=7,DUMMY_X=60,DUMMY_RESET_MS=2000,STEP=50,MIN=3,MAX=97,RADIUS=2.5,SEP=2*RADIUS,CHARGE_RATE=9,MOVE_RATE=.6,CPU_INTERVAL=500,EVENT_LIMIT=48;
 const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),r3=x=>Math.round(x*1000)/1000,finite=x=>Number.isFinite(x),int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const row=(name,hp,speed,basic,attack,defend)=>Object.freeze({name,hp,speed,basic:Object.freeze(basic),attack:Object.freeze(attack),defend:Object.freeze(defend)});
 const parrySkill=Object.freeze({label:'Parry',range:0,cost:16,duration:800,cooldown:2500,target:'self',conditional:'basic impact'});
@@ -31,16 +31,19 @@ const meleeProfile299=p=>Object.freeze(Object.fromEntries(Object.entries(p).map(
 const meleeProfiles299=new Map([profiles,profiles292,profiles294,profiles295,profiles295Charge,...doubled295.values()].map(p=>[p,meleeProfile299(p)]));
 const basicProfile300=p=>Object.freeze({...p,1:row(p[1].name,p[1].hp,p[1].speed,{...p[1].basic,burst300:true,shots:BURST300_COUNT,shotSpacing:BURST300_SPACING,shotDamage:BURST300_DAMAGE.slice(1)},p[1].attack,p[1].defend),3:row(p[3].name,p[3].hp,p[3].speed,{label:p[3].basic.label,range:p[3].basic.range,damage:p[3].basic.damage,cadence:p[3].basic.cadence,delay:MELEE299_WINDUP,kind:'wedge',halfAngle:WEDGE300_ANGLE,collateral:WEDGE300_COLLATERAL,wedge300:true},p[3].attack,p[3].defend)});
 const basicProfiles300=new Map([...meleeProfiles299].map(([base,p])=>[base,basicProfile300(p)]));
-const displayProfiles=s=>s?.basic300===true?basicProfiles300.get(effectiveProfiles(s)):s?.melee299===true?meleeProfiles299.get(effectiveProfiles(s)):effectiveProfiles(s);
+const displayProfilesBase=s=>s?.basic300===true?basicProfiles300.get(effectiveProfiles(s)):s?.melee299===true?meleeProfiles299.get(effectiveProfiles(s)):effectiveProfiles(s);
+const dashSkill302=Object.freeze({label:'Dash',range:DASH302_RANGE,cost:24,cooldown:5000,speed:DASH302_SPEED,target:'direction',dash302:true});
+const dashProfiles302=new Map([...new Set([profiles,profiles292,profiles294,profiles295,profiles295Charge,...doubled295.values(),...meleeProfiles299.values(),...basicProfiles300.values()])].map(p=>[p,Object.freeze(Object.fromEntries(Object.entries(p).map(([shape,q])=>[shape,row(q.name,q.hp,q.speed*1.5,q.basic,q.attack,Number(shape)===1?dashSkill302:q.defend)])))]));
+const displayProfiles=s=>s?.dash302===true?dashProfiles302.get(displayProfilesBase(s)):displayProfilesBase(s);
 const skills=(shape,s)=>displayProfiles(s)[shape]||null,moveRate=s=>newRules(s)?.9:MOVE_RATE;
-const effectiveConfig=s=>newRules(s)?{...config,triangleStunMs:s?.stun294?STUN294_MS:0,profiles:displayProfiles(s),parry:displayProfiles(s)[1].defend,moveChargePerUnit:moveRate(s),...(drainRules(s)?{gradualMovement:true,chargePerSecond:6}: {})}:config;
+const effectiveConfig=s=>newRules(s)?{...config,triangleStunMs:s?.stun294?STUN294_MS:0,profiles:displayProfiles(s),parry:s?.dash302?null:displayProfiles(s)[1].defend,...(s?.dash302?{dash:displayProfiles(s)[1].defend}:{}),moveChargePerUnit:moveRate(s),...(drainRules(s)?{gradualMovement:true,chargePerSecond:6}: {})}:config;
 const find=(s,id)=>s.units.find(x=>x.id===id),living=(s,side)=>s.units.filter(u=>u.hp>0&&(side===undefined||u.side===side));
 const point=(x,y)=>({x:r3(Number(x)),y:r3(Number(y))}),inBoard=p=>finite(p.x)&&finite(p.y)&&p.x>=MIN&&p.x<=MAX&&p.y>=MIN&&p.y<=MAX,validAim=p=>finite(p.x)&&finite(p.y)&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100;
 function makeUnit(side,shape){const p=profiles[shape];return {id:side*10+shape,side,shape,color:side?'Red':'Blue',x:side?85:15,y:[0,27,50,73][shape],hp:p.hp,maxHP:p.hp,moving:null,cooldowns:{basic:0,attack:0,defend:0},firstSpecialUsed:false,guard:null,shield:null,parry:null};}
 const validPair301=p=>Array.isArray(p)&&p.length===2&&p.every(x=>[1,2,3].includes(x))&&p[0]!==p[1];
 function create(seed=1,opts={}){
- if(!int(seed,0,0xffffffff)||opts.difficulty!==undefined&&!['beginner','hard'].includes(opts.difficulty)||opts.rules292!==undefined&&opts.rules292!==true||opts.practice293!==undefined&&opts.practice293!==true||opts.duelShape294!==undefined&&(![1,2,3].includes(opts.duelShape294)||opts.practice293===true)||opts.stun294!==undefined&&opts.stun294!==true||opts.drain295!==undefined&&opts.drain295!==true||opts.heal295!==undefined&&opts.heal295!==true||opts.cooldown295!==undefined&&opts.cooldown295!==true||opts.melee299!==undefined&&opts.melee299!==true||opts.basic300!==undefined&&opts.basic300!==true||opts.duelPair301!==undefined&&(!validPair301(opts.duelPair301)||opts.duelShape294!==undefined||opts.practice293===true))return null;const pair=opts.duelPair301===undefined?null:opts.duelPair301.slice().sort((a,b)=>a-b),duel=opts.duelShape294,practice=opts.practice293===true,cpuSides=practice?[]:opts.cpuSides===undefined?[1]:opts.cpuSides;if(!Array.isArray(cpuSides)||cpuSides.some(x=>x!==0&&x!==1)||new Set(cpuSides).size!==cpuSides.length)return null;
- return {version:VERSION,seed,time:0,carry:0,charges:[100,100],cpuSides:cpuSides.slice().sort(),nextCPU:[opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL,opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL],...(opts.difficulty!==undefined?{difficulty:opts.difficulty}:{}),...(opts.rules292===true||practice||duel||pair||opts.stun294===true||opts.drain295===true||opts.heal295===true||opts.cooldown295===true||opts.melee299===true||opts.basic300===true?{rules292:true}:{}),...(opts.drain295===true?{drain295:true}:{}),...(opts.stun294===true?{stun294:true}:{}),...(opts.heal295===true?{heal295:true}:{}),...(opts.cooldown295===true?{cooldown295:true}:{}),...(opts.melee299===true||opts.basic300===true?{melee299:true}:{}),...(opts.basic300===true?{basic300:true}:{}),...(practice?{practice293:true}:{}),...(duel?{duelShape294:duel}:{}),...(pair?{duelPair301:pair.slice()}:{}),units:[0,1].flatMap(side=>(duel?[duel]:pair||[1,2,3]).map((shape,i)=>{const u=makeUnit(side,shape);if(duel)u.y=50;else if(pair)u.y=i===0?36:64;if(practice&&side===1){u.x=DUMMY_X;u.dummy293=true;}return u;})),pendingAttacks:[],...(opts.melee299===true||opts.basic300===true?{projectiles299:[]} :{}),events:[],seq:0,attackSeq:0,winner:null};
+ if(!int(seed,0,0xffffffff)||opts.difficulty!==undefined&&!['beginner','hard'].includes(opts.difficulty)||opts.rules292!==undefined&&opts.rules292!==true||opts.practice293!==undefined&&opts.practice293!==true||opts.duelShape294!==undefined&&(![1,2,3].includes(opts.duelShape294)||opts.practice293===true)||opts.stun294!==undefined&&opts.stun294!==true||opts.drain295!==undefined&&opts.drain295!==true||opts.heal295!==undefined&&opts.heal295!==true||opts.cooldown295!==undefined&&opts.cooldown295!==true||opts.melee299!==undefined&&opts.melee299!==true||opts.basic300!==undefined&&opts.basic300!==true||opts.duelPair301!==undefined&&(!validPair301(opts.duelPair301)||opts.duelShape294!==undefined||opts.practice293===true)||opts.dash302!==undefined&&opts.dash302!==true)return null;const pair=opts.duelPair301===undefined?null:opts.duelPair301.slice().sort((a,b)=>a-b),duel=opts.duelShape294,practice=opts.practice293===true,cpuSides=practice?[]:opts.cpuSides===undefined?[1]:opts.cpuSides;if(!Array.isArray(cpuSides)||cpuSides.some(x=>x!==0&&x!==1)||new Set(cpuSides).size!==cpuSides.length)return null;
+ return {version:VERSION,seed,time:0,carry:0,charges:[100,100],cpuSides:cpuSides.slice().sort(),nextCPU:[opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL,opts.difficulty==='beginner'?cpuDifficulties.beginner.decisionMs:CPU_INTERVAL],...(opts.difficulty!==undefined?{difficulty:opts.difficulty}:{}),...(opts.rules292===true||practice||duel||pair||opts.stun294===true||opts.drain295===true||opts.heal295===true||opts.cooldown295===true||opts.melee299===true||opts.basic300===true||opts.dash302===true?{rules292:true}:{}),...(opts.drain295===true?{drain295:true}:{}),...(opts.stun294===true?{stun294:true}:{}),...(opts.heal295===true?{heal295:true}:{}),...(opts.cooldown295===true?{cooldown295:true}:{}),...(opts.melee299===true||opts.basic300===true?{melee299:true}:{}),...(opts.basic300===true?{basic300:true}:{}),...(opts.dash302===true?{dash302:true}:{}),...(practice?{practice293:true}:{}),...(duel?{duelShape294:duel}:{}),...(pair?{duelPair301:pair.slice()}:{}),units:[0,1].flatMap(side=>(duel?[duel]:pair||[1,2,3]).map((shape,i)=>{const u=makeUnit(side,shape);if(duel)u.y=50;else if(pair)u.y=i===0?36:64;if(practice&&side===1){u.x=DUMMY_X;u.dummy293=true;}return u;})),pendingAttacks:[],...(opts.melee299===true||opts.basic300===true?{projectiles299:[]} :{}),events:[],seq:0,attackSeq:0,winner:null};
 }
 function segmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy,t=d?clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/d,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t);}
 function attackContains(a,p){
@@ -49,13 +52,20 @@ function attackContains(a,p){
 // Quantized movement never spends more than available charge. Reducing the
 // final rounded displacement by a millipoint avoids overdraft at low energy.
 function affordablePoint(u,destination,limit){const d=dist(u,destination);if(d<1e-9||limit<=0)return point(u.x,u.y);let step=Math.min(d,limit);for(let i=0;i<4;i++){const next=point(u.x+(destination.x-u.x)*step/d,u.y+(destination.y-u.y)*step/d);if(dist(u,next)<=limit+1e-10)return next;step=Math.max(0,step-.001);}return point(u.x,u.y);}
-function predictedPosition(u,ms,s){if(!u.moving||ms<=0)return point(u.x,u.y);const d=dist(u,u.moving);if(d<1e-6)return point(u.moving.x,u.moving.y);if(drainRules(s))return affordablePoint(u,u.moving,Math.min(skills(u.shape,s).speed*ms/1000,s.charges[u.side]/moveRate(s)));const v=Math.min(1,skills(u.shape,s).speed*ms/1000/d);return point(u.x+(u.moving.x-u.x)*v,u.y+(u.moving.y-u.y)*v);}
+function predictedPosition(u,ms,s){
+ if(u.dash302&&ms>0){const d=dist(u,u.dash302);if(d<.001)return point(u.dash302.x,u.dash302.y);const k=Math.min(1,DASH302_SPEED*ms/1000/d);return point(u.x+(u.dash302.x-u.x)*k,u.y+(u.dash302.y-u.y)*k);}
+ if(!u.moving||ms<=0)return point(u.x,u.y);const d=dist(u,u.moving);if(d<1e-6)return point(u.moving.x,u.moving.y);if(drainRules(s))return affordablePoint(u,u.moving,Math.min(skills(u.shape,s).speed*ms/1000,s.charges[u.side]/moveRate(s)));const v=Math.min(1,skills(u.shape,s).speed*ms/1000/d);return point(u.x+(u.moving.x-u.x)*v,u.y+(u.moving.y-u.y)*v);}
 function validBurst300(a,s){return a.shape===1&&a.basic===true&&a.melee299===true&&s.basic300===true&&int(a.burst300,1,BURST300_COUNT)&&a.burstCount300===BURST300_COUNT&&a.damage===BURST300_DAMAGE[a.burst300];}
 function validWedge300(a,s){return s.basic300===true&&a.shape===3&&a.basic===true&&a.kind==='wedge'&&a.wedge300===true&&a.range===profiles[3].basic.range&&a.halfAngle===WEDGE300_ANGLE&&a.damage===profiles[3].basic.damage&&find(s,a.target300)?.side===1-a.side&&a.impactAt-s.time<=MELEE299_WINDUP;}
 function validAttack(a,s){return a&&(!Object.hasOwn(a,'burst300')||validBurst300(a,s))&&(!Object.hasOwn(a,'burstCount300')||validBurst300(a,s))&&(!Object.hasOwn(a,'wedge300')||validWedge300(a,s))&&(!Object.hasOwn(a,'melee299')||a.melee299===true&&s.melee299===true&&a.basic===true&&[1,3].includes(a.shape)&&a.kind==='line'&&a.width===MELEE299_WIDTH&&find(s,a.target299)?.side===1-a.side&&a.impactAt-s.time<=(a.burst300?MELEE299_WINDUP+(a.burst300-1)*BURST300_SPACING:MELEE299_WINDUP))&&(!s.melee299||!a.basic||a.shape===2||a.melee299===true||validWedge300(a,s))&&(!s.basic300||!a.basic||a.shape===2||a.shape===1&&validBurst300(a,s)||validWedge300(a,s))&&(!Object.hasOwn(a,'charge294')||a.charge294===true&&s.stun294===true&&a.shape===3&&!a.basic&&a.kind==='line'&&inBoard(a))&&(!s.stun294||a.shape!==3||a.basic||a.charge294===true)&&int(a.id,1,s.attackSeq)&&int(a.actor,1,13)&&find(s,a.actor)?.side===a.side&&find(s,a.actor)?.shape===a.shape&&[0,1].includes(a.side)&&typeof a.basic==='boolean'&&['circle','line','wedge'].includes(a.kind)&&inBoard({x:a.originX,y:a.originY})&&validAim(a)&&int(a.impactAt,s.time+1,s.time+5000)&&finite(a.damage)&&a.damage>0&&a.damage<=40&&(a.kind==='wedge'?validWedge300(a,s):a.kind==='line'?finite(a.width)&&a.width>0&&a.width<=10:finite(a.radius)&&a.radius>0&&a.radius<=12);}
 function validProjectile299(a,s){
  if(!a||a.melee299!==true||a.basic!==true||a.kind!=='line'||![1,3].includes(a.shape)||s.basic300&&a.shape!==1||find(s,a.actor)?.shape!==a.shape||find(s,a.actor)?.side!==a.side||find(s,a.target299)?.side!==1-a.side||!int(a.id,1,s.attackSeq)||a.width!==MELEE299_WIDTH||a.speed!==MELEE299_SPEED||a.range!==profiles[a.shape].basic.range||(s.basic300&&a.shape===1?!validBurst300(a,s):Object.hasOwn(a,'burst300')||Object.hasOwn(a,'burstCount300')||a.damage!==profiles[a.shape].basic.damage)||!inBoard({x:a.originX,y:a.originY})||!inBoard(a)||!inBoard({x:a.px,y:a.py})||!int(a.launchAt,0,s.time)||!int(a.impactAt,s.time+1,s.time+1000)||!finite(a.distance299)||a.distance299<=0||a.distance299>a.range+1e-3)return false;
  const origin={x:a.originX,y:a.originY},len=dist(origin,a),actual=projectilePoint299(a,s.time);return Math.abs(a.distance299-len)<.003&&Math.abs(actual.x-a.px)<.003&&Math.abs(actual.y-a.py)<.003;
+}
+function validDash302(u,s){
+ if(!Object.hasOwn(u,'dash302'))return true;
+ const a=u.dash302;if(s.dash302!==true||u.shape!==1||u.hp<=0||u.dummy293||u.moving!==null||u.charge294||u.stunUntil294!==undefined||!a||a.range!==DASH302_RANGE||a.speed!==DASH302_SPEED||!int(a.startedAt,0,s.time)||s.time-a.startedAt>1000||!inBoard({x:a.originX,y:a.originY})||!inBoard(a))return false;
+ const origin={x:a.originX,y:a.originY},d=dist(origin,a);return d>.001&&d<=DASH302_RANGE+.002&&segmentDistance(u,origin,a)<.03;
 }
 function validCharge294(u,s){
  if(!Object.hasOwn(u,'charge294'))return true;
@@ -64,15 +74,15 @@ function validCharge294(u,s){
 const charging294=(s,u)=>!!u.charge294||s.pendingAttacks.some(a=>a.charge294&&a.actor===u.id);
 function valid(s){try{return validRecord(s);}catch{return false;}}
 function validRecord(s){
- if(!s||s.version!==VERSION||Object.hasOwn(s,'difficulty')&&!['beginner','hard'].includes(s.difficulty)||Object.hasOwn(s,'rules292')&&s.rules292!==true||Object.hasOwn(s,'practice293')&&(s.practice293!==true||s.rules292!==true||s.cpuSides?.length!==0)||Object.hasOwn(s,'duelShape294')&&(![1,2,3].includes(s.duelShape294)||s.practice293===true||s.rules292!==true)||Object.hasOwn(s,'stun294')&&(s.stun294!==true||s.rules292!==true)||Object.hasOwn(s,'drain295')&&(s.drain295!==true||s.rules292!==true)||Object.hasOwn(s,'heal295')&&(s.heal295!==true||s.rules292!==true)||Object.hasOwn(s,'cooldown295')&&(s.cooldown295!==true||s.rules292!==true)||Object.hasOwn(s,'melee299')&&(s.melee299!==true||s.rules292!==true)||Object.hasOwn(s,'projectiles299')!==(s.melee299===true)||Object.hasOwn(s,'basic300')&&(s.basic300!==true||s.melee299!==true||s.rules292!==true)||Object.hasOwn(s,'duelPair301')&&(!validPair301(s.duelPair301)||s.duelPair301[0]>=s.duelPair301[1]||s.duelShape294!==undefined||s.practice293===true||s.rules292!==true)||!int(s.seed,0,0xffffffff)||!int(s.time,0,36000000)||s.time%STEP!==0||(!finite(s.carry)||s.carry<0||s.carry>=STEP)||!Array.isArray(s.charges)||s.charges.length!==2||s.charges.some(c=>!finite(c)||c<0||c>100)||!Array.isArray(s.cpuSides)||s.cpuSides.some(x=>x!==0&&x!==1)||new Set(s.cpuSides).size!==s.cpuSides.length||!Array.isArray(s.nextCPU)||s.nextCPU.length!==2||s.nextCPU.some(x=>!int(x,0,36010000))||!Array.isArray(s.units)||s.units.length!==(s.duelShape294?2:s.duelPair301?4:6)||new Set(s.units.map(u=>u.id)).size!==s.units.length||!int(s.seq,0,1000000)||!int(s.attackSeq,0,1000000)||!Array.isArray(s.pendingAttacks)||s.pendingAttacks.length>30||new Set(s.pendingAttacks.map(a=>a.id)).size!==s.pendingAttacks.length||!Array.isArray(s.events)||s.events.length>EVENT_LIMIT||!s.events.every(e=>e&&int(e.seq,1,s.seq)&&int(e.time,0,s.time)&&typeof e.type==='string')||![null,0,1,'draw'].includes(s.winner))return false;
+ if(!s||s.version!==VERSION||Object.hasOwn(s,'difficulty')&&!['beginner','hard'].includes(s.difficulty)||Object.hasOwn(s,'rules292')&&s.rules292!==true||Object.hasOwn(s,'practice293')&&(s.practice293!==true||s.rules292!==true||s.cpuSides?.length!==0)||Object.hasOwn(s,'duelShape294')&&(![1,2,3].includes(s.duelShape294)||s.practice293===true||s.rules292!==true)||Object.hasOwn(s,'stun294')&&(s.stun294!==true||s.rules292!==true)||Object.hasOwn(s,'drain295')&&(s.drain295!==true||s.rules292!==true)||Object.hasOwn(s,'heal295')&&(s.heal295!==true||s.rules292!==true)||Object.hasOwn(s,'cooldown295')&&(s.cooldown295!==true||s.rules292!==true)||Object.hasOwn(s,'melee299')&&(s.melee299!==true||s.rules292!==true)||Object.hasOwn(s,'projectiles299')!==(s.melee299===true)||Object.hasOwn(s,'basic300')&&(s.basic300!==true||s.melee299!==true||s.rules292!==true)||Object.hasOwn(s,'duelPair301')&&(!validPair301(s.duelPair301)||s.duelPair301[0]>=s.duelPair301[1]||s.duelShape294!==undefined||s.practice293===true||s.rules292!==true)||Object.hasOwn(s,'dash302')&&(s.dash302!==true||s.rules292!==true)||!int(s.seed,0,0xffffffff)||!int(s.time,0,36000000)||s.time%STEP!==0||(!finite(s.carry)||s.carry<0||s.carry>=STEP)||!Array.isArray(s.charges)||s.charges.length!==2||s.charges.some(c=>!finite(c)||c<0||c>100)||!Array.isArray(s.cpuSides)||s.cpuSides.some(x=>x!==0&&x!==1)||new Set(s.cpuSides).size!==s.cpuSides.length||!Array.isArray(s.nextCPU)||s.nextCPU.length!==2||s.nextCPU.some(x=>!int(x,0,36010000))||!Array.isArray(s.units)||s.units.length!==(s.duelShape294?2:s.duelPair301?4:6)||new Set(s.units.map(u=>u.id)).size!==s.units.length||!int(s.seq,0,1000000)||!int(s.attackSeq,0,1000000)||!Array.isArray(s.pendingAttacks)||s.pendingAttacks.length>30||new Set(s.pendingAttacks.map(a=>a.id)).size!==s.pendingAttacks.length||!Array.isArray(s.events)||s.events.length>EVENT_LIMIT||!s.events.every(e=>e&&int(e.seq,1,s.seq)&&int(e.time,0,s.time)&&typeof e.type==='string')||![null,0,1,'draw'].includes(s.winner))return false;
  if(s.duelShape294&&(!s.units.every(u=>u.shape===s.duelShape294)||!s.units.some(u=>u.side===0)||!s.units.some(u=>u.side===1)))return false;
  if(s.duelPair301&&![0,1].every(side=>s.duelPair301.every(shape=>s.units.some(u=>u.side===side&&u.shape===shape))))return false;
- for(const u of s.units){const p=profiles[u.shape];if(!validCharge294(u,s)||!p||![0,1].includes(u.side)||u.id!==u.side*10+u.shape||u.color!==(u.side?'Red':'Blue')||u.maxHP!==p.hp||!inBoard(u)||!finite(u.hp)||u.hp<0||u.hp>u.maxHP||typeof u.firstSpecialUsed!=='boolean'||!u.cooldowns||['basic','attack','defend'].some(k=>!int(u.cooldowns[k],0,36010000))||u.moving!==null&&(!inBoard(u.moving)||u.hp<=0)||Object.hasOwn(u,'stunUntil294')&&(s.stun294!==true||!int(u.stunUntil294,s.time+1,s.time+STUN294_MS)||u.hp<=0||u.moving!==null)||u.guard!==null&&(!int(u.guard.until,s.time+1,36010000)||!finite(u.guard.rate)||u.guard.rate<0||u.guard.rate>.45)||u.parry!==null&&(!u.parry||!int(u.parry.until,s.time+1,36010000))||u.shield!==null&&(!int(u.shield.until,s.time+1,36010000)||!finite(u.shield.amount)||u.shield.amount<=0||u.shield.amount>18))return false;}
+ for(const u of s.units){const p=profiles[u.shape];if(!validDash302(u,s)||!validCharge294(u,s)||!p||![0,1].includes(u.side)||u.id!==u.side*10+u.shape||u.color!==(u.side?'Red':'Blue')||u.maxHP!==p.hp||!inBoard(u)||!finite(u.hp)||u.hp<0||u.hp>u.maxHP||typeof u.firstSpecialUsed!=='boolean'||!u.cooldowns||['basic','attack','defend'].some(k=>!int(u.cooldowns[k],0,36010000))||u.moving!==null&&(!inBoard(u.moving)||u.hp<=0)||Object.hasOwn(u,'stunUntil294')&&(s.stun294!==true||!int(u.stunUntil294,s.time+1,s.time+STUN294_MS)||u.hp<=0||u.moving!==null)||u.guard!==null&&(!int(u.guard.until,s.time+1,36010000)||!finite(u.guard.rate)||u.guard.rate<0||u.guard.rate>.45)||u.parry!==null&&(s.dash302===true||!u.parry||!int(u.parry.until,s.time+1,36010000))||u.shield!==null&&(!int(u.shield.until,s.time+1,36010000)||!finite(u.shield.amount)||u.shield.amount<=0||u.shield.amount>18))return false;}
  for(const u of s.units){const dummy=s.practice293===true&&u.side===1;if(dummy){if(u.dummy293!==true||u.x!==DUMMY_X||u.y!==[0,27,50,73][u.shape]||u.moving!==null||u.firstSpecialUsed||u.guard||u.shield||u.parry||Object.values(u.cooldowns).some(x=>x!==0)||u.hp===0&&!int(u.respawnAt293,s.time+1,s.time+DUMMY_RESET_MS)||u.hp>0&&Object.hasOwn(u,'respawnAt293'))return false;}else if(Object.hasOwn(u,'dummy293')||Object.hasOwn(u,'respawnAt293'))return false;}
  const live=living(s),occupied=s.practice293?s.units.filter(u=>u.hp>0||u.dummy293):live;for(let i=0;i<occupied.length;i++)for(let j=i+1;j<occupied.length;j++)if(dist(occupied[i],occupied[j])<SEP-1e-4)return false;
  const counts=[0,1].map(side=>live.some(u=>u.side===side)),winner=s.practice293?null:counts[0]&&counts[1]?null:counts[0]?0:counts[1]?1:'draw';if(s.winner!==winner||s.winner!==null&&s.pendingAttacks.length)return false;
  if(s.melee299&&(!Array.isArray(s.projectiles299)||s.projectiles299.length>12||new Set([...s.pendingAttacks,...s.projectiles299].map(a=>a.id)).size!==s.pendingAttacks.length+s.projectiles299.length||s.projectiles299.some(a=>!validProjectile299(a,s))||s.winner!==null&&s.projectiles299.length))return false;
- return s.pendingAttacks.every(a=>validAttack(a,s)&&(!s.practice293||a.side===0)&&(!a.charge294||(!find(s,a.actor)?.moving&&!find(s,a.actor)?.charge294&&!find(s,a.actor)?.stunUntil294)));
+ return s.pendingAttacks.every(a=>validAttack(a,s)&&(!s.practice293||a.side===0)&&(!a.melee299||!find(s,a.actor)?.dash302)&&(!a.charge294||(!find(s,a.actor)?.moving&&!find(s,a.actor)?.charge294&&!find(s,a.actor)?.stunUntil294)));
 }
 function event(s,type,data={}){const e={seq:++s.seq,time:s.time,type,...data};s.events.push(e);if(s.events.length>EVENT_LIMIT)s.events.splice(0,s.events.length-EVENT_LIMIT);return e;}
 function obstructed(s,u,destination,whole=true){
@@ -93,7 +103,7 @@ function firstProjectileHit299(s,a,start,end,ms=0,details=false){
  hits.sort((a,b)=>a.entry-b.entry||a.u.id-b.u.id);return details?hits[0]||null:hits[0]?.u||null;
 }
 function meleeLaunchGeometry299(s,a,launchAt,forecast=false){
- const u=find(s,a.actor),v=find(s,a.target299);if(!u||u.hp<=0||u.moving||u.stunUntil294>s.time||!v||v.hp<=0)return null;
+ const u=find(s,a.actor),v=find(s,a.target299);if(!u||u.hp<=0||u.moving||u.dash302||u.stunUntil294>s.time||!v||v.hp<=0)return null;
  const origin=point(u.x,u.y),aim=forecast?predictedPosition(v,Math.max(0,launchAt-s.time),s):point(v.x,v.y),range=profiles[a.shape].basic.range,d=dist(origin,aim);if(d<.001||a.burst300&&d>range+1e-7)return null;
  const end=point(origin.x+(aim.x-origin.x)*Math.min(1,range/d),origin.y+(aim.y-origin.y)*Math.min(1,range/d)),distance299=dist(origin,end);
  return {...a,originX:origin.x,originY:origin.y,x:end.x,y:end.y,px:origin.x,py:origin.y,range,speed:MELEE299_SPEED,distance299,launchAt,impactAt:launchAt+Math.max(STEP,Math.ceil(distance299/MELEE299_SPEED*1000/STEP)*STEP)};
@@ -109,6 +119,11 @@ function basicThreat299(s,u,duration){
  const melee=s.melee299?[...s.pendingAttacks.filter(a=>a.melee299),...s.projectiles299].filter(a=>a.side!==u.side).map(a=>projectileThreat299(s,a,u,duration)).filter(Boolean):[];
  return [...old,...melee].sort((a,b)=>a.impactAt-b.impactAt||a.id-b.id)[0];
 }
+function dashDestination302(u,x,y){
+ const dx=x-u.x,dy=y-u.y,d=Math.hypot(dx,dy);if(d<.01)return null;const ux=dx/d,uy=dy/d;
+ let distance=DASH302_RANGE;if(ux>0)distance=Math.min(distance,(MAX-u.x)/ux);else if(ux<0)distance=Math.min(distance,(MIN-u.x)/ux);if(uy>0)distance=Math.min(distance,(MAX-u.y)/uy);else if(uy<0)distance=Math.min(distance,(MIN-u.y)/uy);
+ if(distance<.001)return null;return point(clamp(u.x+ux*distance,MIN,MAX),clamp(u.y+uy*distance,MIN,MAX));
+}
 const fail=(reason,extra={})=>({ok:false,reason,...extra});
 function preview(s,side,a){
  if(!s||s.winner!==null||![0,1].includes(side)||s.practice293&&side!==0||!a||typeof a.type!=='string')return fail('Match unavailable.');
@@ -116,6 +131,7 @@ function preview(s,side,a){
  const p=skills(u.shape,s),charge=s.charges[side];
  if(u.stunUntil294>s.time)return fail('Recruit is stunned.',{stunMs:u.stunUntil294-s.time});
  if(charging294(s,u))return fail('Piercing Charge is committed.');
+ if(u.dash302)return fail('Dash is committed.');
  if(a.type==='stop')return u.moving?{ok:true,cost:0,position:point(u.x,u.y)}:fail('Recruit is not moving.');
  if(a.type==='move'){
   const destination=point(a.x,a.y),distance=dist(u,destination),gradual=drainRules(s),rate=moveRate(s),cost=gradual?r3(distance*rate):Math.max(1,Math.ceil(distance*rate-1e-8)),reach=gradual?affordablePoint(u,destination,charge/rate):destination,reachableDistance=dist(u,reach),extra={cost,distance:r3(distance),durationMs:Math.ceil(distance/p.speed*1000),destination,...(gradual?{gradual:true,upfrontCost:0,estimatedCost:cost,reachableDestination:reach,reachableDistance:r3(reachableDistance),reachableDurationMs:Math.ceil(reachableDistance/p.speed*1000),estimatedCharge:r6(reachableDistance*rate),limited:reachableDistance+1e-6<distance}: {})};
@@ -125,6 +141,14 @@ function preview(s,side,a){
   if(obstructed(s,u,destination))return fail('Path or destination is occupied.',extra);
   if(gradual?charge<=0:charge+1e-8<cost)return fail('Not enough team charge.',extra);
   return {ok:true,...extra};
+ }
+ if(u.shape===1&&s.dash302===true&&(a.type==='defend'||a.type==='parry')){
+  const skill=p.defend,wait=Math.max(0,u.cooldowns.defend-s.time),extra={cost:skill.cost,range:skill.range,cooldownMs:wait,skill};
+  if(a.type==='parry')return fail('Circle now uses Dash.',extra);
+  if(wait)return fail('Skill is cooling down.',extra);if(charge+1e-8<skill.cost)return fail('Not enough team charge.',extra);
+  if(!finite(a.x)||!finite(a.y)||!validAim(a))return fail('Choose a dash direction.',extra);
+  const destination=dashDestination302(u,a.x,a.y);if(!destination)return fail('No space in that direction.',extra);const distance=dist(u,destination);
+  return {ok:true,...extra,destination,distance:r3(distance),durationMs:Math.ceil(distance/skill.speed*1000),geometry:{kind:'line',originX:u.x,originY:u.y,x:destination.x,y:destination.y,width:RADIUS}};
  }
  if(u.shape===1&&(a.type==='defend'||a.type==='parry')){
   const wait=Math.max(0,u.cooldowns.defend-s.time),incoming=basicThreat299(s,u,p.defend.duration),extra={cost:p.defend.cost,cooldownMs:wait,skill:p.defend,incoming:incoming?.id??null,affected:[u.id],target:u.id};
@@ -160,6 +184,11 @@ function actMutable(s,side,a){
  if(type==='move'){
   if(s.melee299){const windups=s.pendingAttacks.filter(x=>x.actor===u.id&&(x.melee299||x.wedge300)&&x.impactAt>s.time);if(windups.length){s.pendingAttacks=s.pendingAttacks.filter(x=>!windups.includes(x));for(const x of windups)event(s,'interrupt',{actor:u.id,target:u.id,side,kind:'attack',attackId:x.id,basic:true,reason:'moved before launch'});}}
   u.moving={...v.destination};return event(s,'move',{actor:u.id,side,from:point(u.x,u.y),to:copy(u.moving),cost:drainRules(s)?0:v.cost,...(drainRules(s)?{estimatedCost:v.cost,gradual:true}:{}),durationMs:v.durationMs});}
+ if(u.shape===1&&s.dash302===true&&type==='defend'){
+  if(u.moving){u.moving=null;event(s,'interrupt',{actor:u.id,target:u.id,side,kind:'movement',position:point(u.x,u.y),reason:'dash'});}
+  const windups=s.pendingAttacks.filter(x=>x.actor===u.id&&x.basic&&x.impactAt>s.time);if(windups.length){s.pendingAttacks=s.pendingAttacks.filter(x=>!windups.includes(x));for(const x of windups)event(s,'interrupt',{actor:u.id,target:u.id,side,kind:'attack',attackId:x.id,basic:true,reason:'dash before launch'});}
+  u.cooldowns.defend=s.time+p.defend.cooldown;u.dash302={originX:u.x,originY:u.y,x:v.destination.x,y:v.destination.y,startedAt:s.time,speed:DASH302_SPEED,range:DASH302_RANGE};return event(s,'dash-start',{actor:u.id,side,from:point(u.x,u.y),to:copy(v.destination),speed:DASH302_SPEED,durationMs:v.durationMs,cost:v.cost});
+ }
  if(u.shape===1&&(type==='defend'||type==='parry')){u.cooldowns.defend=s.time+p.defend.cooldown;u.parry={until:s.time+p.defend.duration};return event(s,'parry-ready',{actor:u.id,side,until:u.parry.until,attackId:v.incoming});}
  const skill=p[type];u.cooldowns[type]=s.time+skill.cooldown;
  if(type==='attack'){const damage=skill.damage*(u.firstSpecialUsed?1:1+(skill.firstBonus||0));u.firstSpecialUsed=true;return scheduleAttack(s,u,v.geometry,damage,false);}
@@ -174,6 +203,7 @@ function stunOnImpact294(s,a,u,hadMotion){
  // Impact collection already removed all attacks due on this exact tick.
  // Only future attacks are still windups, so no same-tick ordering changes.
  if(u.charge294){const active=u.charge294;delete u.charge294;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'charge',attackId:active.id,position:point(u.x,u.y)});}
+ if(u.dash302){delete u.dash302;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'dash',position:point(u.x,u.y)});}
  if(hadMotion){u.moving=null;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'movement',position:point(u.x,u.y)});}
  const interrupted=s.pendingAttacks.filter(x=>x.actor===u.id&&x.impactAt>s.time);
  if(interrupted.length){s.pendingAttacks=s.pendingAttacks.filter(x=>x.actor!==u.id||x.impactAt<=s.time);for(const x of interrupted)event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'attack',attackId:x.id,basic:x.basic});}
@@ -189,8 +219,21 @@ function applyDamage(s,a,u){
  if(u.hp===0){
   if(s.stun294){const windups=s.pendingAttacks.filter(x=>x.actor===u.id&&(x.charge294||x.melee299||x.wedge300)&&x.impactAt>s.time);s.pendingAttacks=s.pendingAttacks.filter(x=>!windups.includes(x));for(const x of windups)event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'attack',attackId:x.id,basic:x.basic});}
   if(u.charge294){const active=u.charge294;delete u.charge294;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'charge',attackId:active.id,position:point(u.x,u.y)});}
+  if(u.dash302){delete u.dash302;event(s,'interrupt',{actor:a.actor,target:u.id,side:a.side,kind:'dash',position:point(u.x,u.y)});}
   if(u.dummy293)u.respawnAt293=s.time+DUMMY_RESET_MS;
   event(s,'ko',{actor:a.actor,target:u.id,side:u.side,...(u.dummy293?{dummy293:true,respawnAt293:u.respawnAt293}:{})});
+ }
+}
+function dashEnd302(s,u,reason){if(!u.dash302)return;delete u.dash302;event(s,'dash-end',{actor:u.id,side:u.side,reason,position:point(u.x,u.y)});}
+function dashUnits302(s){
+ if(!s.dash302)return;
+ for(const u of living(s)){const a=u.dash302;if(!a)continue;const len=Math.hypot(a.x-a.originX,a.y-a.originY),dx=(a.x-a.originX)/len,dy=(a.y-a.originY)/len;let budget=DASH302_SPEED*STEP/1000;
+  while(budget>.001&&u.dash302){const left=dist(u,a);if(left<=.002){u.x=a.x;u.y=a.y;dashEnd302(s,u,'arrived');break;}
+   const projection=(u.x-a.originX)*dx+(u.y-a.originY)*dy,nextProjection=Math.min(len,projection+Math.min(.25,budget,left)),next=point(a.originX+dx*nextProjection,a.originY+dy*nextProjection),travel=dist(u,next);
+   if(!inBoard(next)||travel<.001){dashEnd302(s,u,'boundary');break;}
+   if(obstructed(s,u,next,false)){dashEnd302(s,u,'collision');break;}u.x=next.x;u.y=next.y;budget-=travel;
+   if(dist(u,a)<=.002){u.x=a.x;u.y=a.y;dashEnd302(s,u,'arrived');break;}
+  }
  }
 }
 function chargeEnd294(s,u,reason){const a=u.charge294;if(!a)return;delete u.charge294;event(s,'charge-end',{actor:u.id,side:u.side,attackId:a.id,reason,position:point(u.x,u.y),hits:a.hitIds.slice()});if(!a.hitIds.length)event(s,'miss',{actor:u.id,side:u.side,attackId:a.id,basic:false,x:u.x,y:u.y});}
@@ -264,9 +307,9 @@ function resetDummies(s){
  if(!s.practice293)return;
  for(const u of s.units){if(!u.dummy293||u.hp!==0||u.respawnAt293>s.time)continue;u.hp=u.maxHP;delete u.respawnAt293;event(s,'dummy-reset',{actor:u.id,target:u.id,side:u.side,hp:u.hp,position:point(u.x,u.y)});}
 }
-function checkWinner(s){if(s.practice293)return;const a=living(s,0).length,b=living(s,1).length;if(a&&b)return;s.winner=a?0:b?1:'draw';s.pendingAttacks=[];if(s.melee299)s.projectiles299=[];for(const u of s.units){u.moving=null;delete u.charge294;}event(s,'finish',{winner:s.winner});}
+function checkWinner(s){if(s.practice293)return;const a=living(s,0).length,b=living(s,1).length;if(a&&b)return;s.winner=a?0:b?1:'draw';s.pendingAttacks=[];if(s.melee299)s.projectiles299=[];for(const u of s.units){u.moving=null;delete u.charge294;delete u.dash302;}event(s,'finish',{winner:s.winner});}
 function basicFire(s){
- for(const u of living(s)){const b=skills(u.shape,s).basic;if(u.dummy293||u.moving||u.stunUntil294>s.time||charging294(s,u)||u.cooldowns.basic>s.time)continue;const enemy=living(s,1-u.side).filter(v=>dist(u,v)<=b.range+1e-6).sort((a,b)=>dist(u,a)-dist(u,b)||a.id-b.id)[0];if(!enemy)continue;
+ for(const u of living(s)){const b=skills(u.shape,s).basic;if(u.dummy293||u.moving||u.stunUntil294>s.time||u.dash302||charging294(s,u)||u.cooldowns.basic>s.time)continue;const enemy=living(s,1-u.side).filter(v=>dist(u,v)<=b.range+1e-6).sort((a,b)=>dist(u,a)-dist(u,b)||a.id-b.id)[0];if(!enemy)continue;
   u.cooldowns.basic=s.time+b.cadence;
   if(b.burst300){for(let shot=1;shot<=BURST300_COUNT;shot++)scheduleAttack(s,u,{kind:'line',originX:u.x,originY:u.y,x:enemy.x,y:enemy.y,width:MELEE299_WIDTH,impactAt:s.time+MELEE299_WINDUP+(shot-1)*BURST300_SPACING,melee299:true,target299:enemy.id,burst300:shot,burstCount300:BURST300_COUNT},BURST300_DAMAGE[shot],true);continue;}
   if(b.wedge300){scheduleAttack(s,u,{kind:'wedge',originX:u.x,originY:u.y,x:enemy.x,y:enemy.y,range:b.range,halfAngle:WEDGE300_ANGLE,impactAt:s.time+MELEE299_WINDUP,wedge300:true,target300:enemy.id},b.damage,true);continue;}
@@ -278,18 +321,27 @@ function noticed(s,a,u){
  const k=Math.imul(a.id,311)+Math.imul(u.id,79)+u.side*1597,profile=skills(a.shape,s)[a.basic?'basic':'attack'],castAt=a.melee299?(a.launchAt??a.impactAt)-MELEE299_WINDUP:a.impactAt-profile.delay,delay=1000+50*Math.floor(roll(s,k+71)*21);
  return s.time>=castAt+delay&&roll(s,k+17)<cpuDifficulties.beginner.dodgeChance;
 }
+function cpuDashEvade302(s,u,a){
+ if(!s.dash302||u.shape!==1||u.dash302||u.stunUntil294>s.time||beginner(s)&&decisionRoll(s,u.side,5321+u.id+Math.imul(a.id,7))>.2||a.damage<8&&u.hp>a.damage*2)return false;
+ const remaining=a.impactAt-s.time;if(remaining<=0)return false;const candidates=[];
+ for(let k=0;k<16;k++){const angle=k*Math.PI/8,action={type:'defend',id:u.id,x:clamp(u.x+Math.cos(angle)*DASH302_RANGE,0,100),y:clamp(u.y+Math.sin(angle)*DASH302_RANGE,0,100)},v=preview(s,u.side,action);if(!v.ok)continue;
+  const d=dist(u,v.destination),k2=Math.min(1,DASH302_SPEED*remaining/1000/d),p=point(u.x+(v.destination.x-u.x)*k2,u.y+(v.destination.y-u.y)*k2);if(obstructed(s,u,p,false)||attackContains(a,p))continue;
+  const nearest=Math.min(...living(s,1-u.side).map(x=>dist(v.destination,x)));candidates.push({action,score:-Math.abs(nearest-profiles[1].basic.range*.8)});}
+ candidates.sort((a,b)=>b.score-a.score||a.action.x-b.action.x||a.action.y-b.action.y);return candidates.length&&!!actMutable(s,u.side,candidates[0].action);
+}
 function cpuDodge(s,side){
  const threats=s.pendingAttacks.filter(a=>a.side!==side&&a.impactAt>s.time&&!a.melee299),melee=s.melee299?[...s.pendingAttacks.filter(a=>a.melee299),...s.projectiles299].filter(a=>a.side!==side):[];
  for(const u of living(s,side).sort((a,b)=>a.hp/a.maxHP-b.hp/b.maxHP||a.id-b.id)){
   const a=[...threats.filter(a=>noticed(s,a,u)&&attackContains(a,predictedPosition(u,a.impactAt-s.time,s))),...melee.filter(a=>noticed(s,a,u)).map(a=>projectileThreat299(s,a,u,800)).filter(Boolean)].sort((a,b)=>a.impactAt-b.impactAt||b.damage-a.damage)[0];if(!a)continue;
   const remaining=a.impactAt-s.time,moveDist=skills(u.shape,s).speed*remaining/1000;
-  if(a.basic&&u.shape===1&&u.hp<=a.damage*2&&actMutable(s,side,{type:'defend',id:u.id}))return true;
-  if(remaining<150||moveDist<3){if(a.basic&&u.shape===1&&actMutable(s,side,{type:'defend',id:u.id}))return true;continue;}
-  if(u.moving){if(actMutable(s,side,{type:'stop',id:u.id}))return true;continue;}
+  if(a.basic&&u.shape===1&&u.hp<=a.damage*2&&(s.dash302?cpuDashEvade302(s,u,a):actMutable(s,side,{type:'defend',id:u.id})))return true;
+  if(remaining<150||moveDist<3){if(s.dash302?cpuDashEvade302(s,u,a):a.basic&&u.shape===1&&actMutable(s,side,{type:'defend',id:u.id}))return true;continue;}
+  if(u.moving){if(s.dash302&&cpuDashEvade302(s,u,a))return true;if(actMutable(s,side,{type:'stop',id:u.id}))return true;continue;}
   const candidates=[];for(let k=0;k<16;k++){const angle=k*Math.PI/8,step=Math.min(moveDist*.9,14),p=point(clamp(u.x+Math.cos(angle)*step,MIN,MAX),clamp(u.y+Math.sin(angle)*step,MIN,MAX)),action={type:'move',id:u.id,...p},v=preview(s,side,action);if(v.ok&&!attackContains(a,v.reachableDestination||p))candidates.push({action,cost:v.cost,dist:dist(v.reachableDestination||p,u)});}
   candidates.sort((a,b)=>a.cost-b.cost||a.dist-b.dist||a.action.x-b.action.x||a.action.y-b.action.y);
   const pick=beginner(s)&&candidates.length>1&&decisionRoll(s,side,u.id+601)<.4?Math.min(2,candidates.length-1):0;
   if(candidates.length&&actMutable(s,side,candidates[pick].action))return true;
+  if(s.dash302&&cpuDashEvade302(s,u,a))return true;
   const defence={type:'defend',id:u.id,target:u.id};if(a.damage>=17&&actMutable(s,side,defence))return true;
  }
  return false;
@@ -331,7 +383,7 @@ function cpuAct(s,side){
 function step(s){
  s.time+=STEP;for(let i=0;i<2;i++)if(!drainRules(s)||!living(s,i).some(u=>u.moving))s.charges[i]=(drainRules(s)?r6:r3)(Math.min(100,s.charges[i]+(drainRules(s)?6:CHARGE_RATE)*STEP/1000));
  for(const u of s.units){if(u.stunUntil294!==undefined&&u.stunUntil294<=s.time){delete u.stunUntil294;event(s,'stun-expired',{actor:u.id,target:u.id,side:u.side});}if(u.guard&&u.guard.until<=s.time)u.guard=null;if(u.shield&&u.shield.until<=s.time)u.shield=null;}
- moveUnits(s);chargeUnits294(s);advanceMelee299(s);impacts(s);resetDummies(s);for(const u of s.units)if(u.parry&&u.parry.until<=s.time){u.parry=null;event(s,'parry-expired',{actor:u.id,side:u.side});}checkWinner(s);if(s.winner!==null)return;
+ moveUnits(s);dashUnits302(s);chargeUnits294(s);advanceMelee299(s);impacts(s);resetDummies(s);for(const u of s.units)if(u.parry&&u.parry.until<=s.time){u.parry=null;event(s,'parry-expired',{actor:u.id,side:u.side});}checkWinner(s);if(s.winner!==null)return;
  // Specials/dodges obey the same exact public preview rules. No hidden CPU speed.
  for(const side of s.cpuSides){if(s.nextCPU[side]<=s.time){s.nextCPU[side]=s.time+cpuDifficulties[difficulty(s)].decisionMs;cpuAct(s,side);}}
  basicFire(s);

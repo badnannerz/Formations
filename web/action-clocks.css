@@ -40,3 +40,5 @@
 .ac-effects{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none!important}.ac-effects *{pointer-events:none!important}
 
 .ac-pair-picks{display:grid;gap:6px}.ac-pair-picks button{display:flex;gap:9px;align-items:center;padding:6px 9px;min-height:66px}.ac-pair-picks button span{display:flex;gap:3px;flex:none}.ac-pair-picks img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+
+.ac-dash-line{stroke:#9fe9ff;stroke-width:.85;stroke-dasharray:2 1;fill:none;pointer-events:none}.ac-dash-end{stroke:#9fe9ff;stroke-width:.6;fill:none;pointer-events:none}.ac-dash-line.side1,.ac-dash-end.side1{stroke:#ff9d8d}.ac-unit.dashing img{transform:scaleX(1.3) scaleY(.85);filter:drop-shadow(0 0 3px #b8f6ff)}

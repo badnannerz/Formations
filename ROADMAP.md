@@ -436,3 +436,7 @@ Fresh Clock Duel Circle fires three real fixed nonhoming small projectiles at +1
 
 ### v0.15.301 — Clock Duel 2v2
 New 2v2 battle pair chooser, three distinct mirrored class pairs, Beginner/Hard, exact shared energy and combat rules, defeat both opposing recruits. Independent pair save/resume/rematch preserves 1v1, 3v3 and practice. Native six CPU mirrors and real 320/390 all three choices, two-KO finish, resume and other save isolation passed. No balance changes.
+
+
+### v0.15.302 — Circle directional Dash
+Fresh Clock Duel Circle defense is Dash in place of Parry: 32 board units at64/s (~.5s), 24 upfront energy and 5s cooldown, direction aim beyond reach clamps actual endpoint, no damage/stun/i-frames or normal travel fee. Actual continuous swept body/boundary stop, ordinary move can be replaced, enemy stun interrupts, launched basics remain independently committed. New ordinary travel is 50% faster (Circle10.5, Moon7.5, Triangle9), distance energy rate unchanged and special dash/charge unchanged. Older saved duels retain Parry and prior normal speed. Native and actual mobile tests in migration/v015302.
