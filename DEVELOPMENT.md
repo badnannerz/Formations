@@ -1607,3 +1607,6 @@ Fresh Bridge Siege sustain460: White-containing drain is12% pure,9% Pink/Astral/
 
 ### v0.15.461 — Staff normal class support hues
 Bridge Siege staffHue461: colors trigger only actual class ally heal/new shield or normal hero primary, not weapon actives. Red emergency +20% cap4 / Wing40% cap8, Blue ripple35% cap6 / Wing60% cap10, White self heal25% cap5 / Wing45% cap9 plus normal drain, Brown guard10% (Wing20%), Black and Yellow normal identity. Non-support shapes primary Mend fallback once/3s, Wing Red real class ally help primes next hero auto. Native canonical 21 + 6 Wings both owners, paired32, real mobile three cases. Ordinary/Bounties unchanged.
+
+### v0.15.462 — Paid weapon tracks without active-button dependency
+Bridge Siege paidKit462: Blade Riposte incoming hero HP loss arms next landed normal hero auto shield; Footwork fallback class cast primes next normal hero auto movement. Hammer first normal hero hit slow and incoming hero hit guard, Staff regular class defensive cooldown/Triage/Ward, Daggers class cast movement and root-duration reduction. All paid branches and finals function without weapon active, free weapon actives intrinsic unchanged. Native both owners, actual paired24, real mobile Staff regular Mend plus Rescue/Ward and Hammer auto slow. Normal/Bounties unchanged.
