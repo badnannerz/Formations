@@ -1659,3 +1659,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.478: ordinary Team Fight portrait controls moved clear of all spawn positions, auto-range dots removed and owned landed basic sounds enabled; both modes gain ~3 dB impact cues.
 
 - v0.15.479: fresh ordinary Team Fight adopts current Crown/Octagon/Ring/Lens/Diamond/Decagon regular class mechanics; Crown Royal Shield gives24 shield for4s to self and every nearby living allied recruit in both fresh modes. Native mode-specific baseline pacing and Bridge economy remain isolated.
+
+- v0.15.480: Crown Royal Pulse returns to 4 damage and 4 healing per 3s in fresh ordinary Team Fight and Bridge; shield, swap, existing gear scaling and historical replay unchanged.
