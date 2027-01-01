@@ -295,3 +295,6 @@
 #actionClocks290.ac-siege378 .ac-mini-markers401 i[data-owned=true]{outline:1px solid #fff2a6;z-index:2}
 #actionClocks290.ac-siege378 .ac-mini-markers401 i[data-dead=true]{opacity:.26}
 #actionClocks290.ac-siege378 .ac-mini-markers401 i[data-kind=hero][data-dead=true]{display:none}
+
+#actionClocks290.ac-siege378 .ac-farm-cue402{display:block;color:#ffe09b;font-size:9px;line-height:1.2;font-weight:700;white-space:nowrap;pointer-events:none}
+#actionClocks290.ac-siege378 .ac-farm-cue402[hidden]{display:none!important}
