@@ -15,3 +15,6 @@ Baseline: v0.15.491 / 28c97b7ebbcbddc41b7e24f7d5359906dd7de19f. Main and develop
 
 ## Verification
 The exact catalog factory and test function were executed in an isolated JavaScript environment: {"checks":142614,"base":36,"two":1296,"three":46656,"passives":36,"activeTemplates":6}. No browser, game simulation or deployment tests were run. Run the same checks locally with `node migration/weapon-fusion/test-catalog.cjs`.
+
+## Phase 2: opt-in native practice integration
+Added `weaponFusion492` only for explicit offline practice fixtures with .491 color rules and the catalog loaded. Native practice purchases, HP rescaling, actual basic attack stats and class heal/spell modifiers use ordered ingredients. Existing named hues work; unrepresented hue mixtures are intentionally unavailable pending general color integration. Legacy shop/ranks/actives are blocked in opt-in mode; greater actives and passive effects remain unimplemented. UI, live Bridge, gold/CPU/transport and versions remain unchanged. Verification in isolated JS: {"assertions":276,"legacyReplaySeconds":40}. This is not a release. Run `node migration/weapon-fusion/test-native.cjs` in a checkout with .491 history.
