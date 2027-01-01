@@ -27,3 +27,6 @@ Only the six established tertiary hues produce Greater Weapons and active templa
 
 ## Phase 4a: first four Greater active templates
 Actual Greater cleave, piercing volley, Bastion and Sanctuary execute natively, with targeting, cooldown validation and no Wing active. Directional damage is instantaneous in simulation, not rendered projectiles. Quickstep and Overcharge still pending. Five proposed new passive effects were withheld because their fixture validation failed; no unverified passive changes committed. All values provisional. {"assertions":245,"actual":{"cleave":10,"bastion":12,"piercing_volley":12,"sanctuary":12},"legacyReplaySeconds":40}. Experimental offline practice only; no browser, UI, deployment or live multiplayer validation.
+
+## Phase 4b: remaining Greater templates
+Quickstep uses the existing safe dash destination and primes one basic hit for +5 nominal damage within 4s; Overcharge primes one direct regular class damage impact for +50% nominal damage capped at 8 within 4s. Healing/shield Overcharge still pending, as are distinct per-recipe actives and visuals. Expiry, consumption, reset and KO clear prime state; normal practice cooldown and historical rules retained. {"assertions":330,"actual":{"dashDistance":10,"quickstepBonus":5,"overchargeBonus":3},"legacyReplaySeconds":40}. Offline opt-in only.
