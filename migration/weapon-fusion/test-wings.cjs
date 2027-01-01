@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs');
+const load=(c,k)=>{const w={};new Function("window","module",k)(w,undefined);new Function("window",c)(w);return [w.FormationsActionClocks290,w.FormationsWeaponFusion];};
+const wingTest=function wingTest(C){
+ const base={teamFight305:true,rules364:true,range425:true,rollRefresh432:true,regularKit479:true,crownPulse480:true,practiceUlt481:true,practiceShop482:true,royalMercy484:true,colorGrowth485:true,combatHue486:true,brownHP487:true,chainAP488:true,casterHue489:true,componentHue491:true,objective310:'elimination',worldWidth335:100,practice293:true,rules329:true,rules342:true,soloPractice329:true,practiceInstant483:true,weaponFusion492:true,teamRoster310:[8]};
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++;};const make=()=>{const s=C.create(19,base);check(s&&C.valid(s),"fixture");return s;};const idOf=s=>s.units.find(u=>u.side===0&&!u.dummy293).id;
+ const buy=(s,ingredient)=>{let id=idOf(s),r=C.act(s,0,{type:"fusion-buy492",id,ingredient});check(r&&C.valid(r.state),"buy "+ingredient+" "+JSON.stringify(C.preview(s,0,{type:"fusion-buy492",id,ingredient})));return r.state;};
+ let s=make(),id=idOf(s);s=buy(s,"lance:Red");s=buy(s,"staff:Blue");check(C.fusionOptions492(s,id).some(x=>x.ingredient==="@wing"&&x.ok),"wing choice");s=buy(s,"@wing");let f=C.fusionWeapon492(s,id);check(f.evolution==="wing"&&f.hue==="Purple"&&!f.active,"purple wing");check(!C.fusionOptions492(s,id).length,"locked final");check(!C.act(s,0,{type:"weapon-active390",id}),"no old active");
+ let u=C.find(s,id),t=s.units.filter(u=>u.side===1)[1];u.x=15;u.y=10;u.cooldowns.basic=1000000;t.x=70;t.y=10;let q=C.act(s,0,{type:"move",id,x:40,y:10});check(q,"move");s=q.state;for(let i=0;i<80;i++){s=C.tick(s,50);check(s&&C.valid(s),"walk "+i);}u=C.find(s,id);t=C.find(s,t.id);check(u.fusionPassive493.charge>=19,"charge");u.x=60;u.y=10;u.cooldowns.basic=0;q=C.act(s,0,{type:"basic-target",ids:[id],target:t.id});check(q,"attack");s=q.state;let e;for(let i=0;i<30;i++){s=C.tick(s,50);check(s&&C.valid(s),"attack tick "+i);e=e||s.events.find(v=>v.type==="fusion-passive493"&&v.skill==="moving_charge");}check(e&&e.amount===9,"wing actual charged hit "+JSON.stringify(e));
+ s=make();s=buy(s,"staff:Red");s=buy(s,"staff:Red");check(C.hue387(s,id).hue==="Red","same color");s=buy(s,"@wing");check(C.hue387(s,id).effects.abilityDamagePct===40,"old red wing effect");check(C.fusionWeapon492(s,id).evolution==="wing","red wing");
+ s=make();s=buy(s,"staff:Yellow");s=buy(s,"lance:Red");s=buy(s,"focus:Yellow");check(C.fusionWeapon492(s,id).evolution==="greater"&&C.fusionWeapon492(s,id).hue==="Amber"&&!!C.fusionWeapon492(s,id).active,"amber greater");
+ return {assertions:n,wingChargedDamage:e.amount,baseChargedDamage:6};
+};
+console.log(wingTest(load(fs.readFileSync('web/js/action-clocks-core.js','utf8'),fs.readFileSync('web/js/siege-weapon-fusion.js','utf8'))[0]));

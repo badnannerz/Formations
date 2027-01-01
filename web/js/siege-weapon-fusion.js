@@ -23,34 +23,41 @@ function createFusionCatalog(){
  {id:"overcharge",label:"Overcharge",target:"self",cooldownMs:30000,description:"Empower the next effective regular class ability."}
  ];
  const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
+ const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
+ const wingToken="@wing";
+ const validPath=ids=>Array.isArray(ids)&&ids.length<=3&&ids.every((id,i)=>validIngredient(id)||(i===2&&id===wingToken));
  const colorEffects={Red:"direct effectiveness",Yellow:"attack tempo or bounded spell echo",Blue:"splash",White:"sustain",Black:"wounds",Brown:"durability"};
  const key=(kind,color)=>kind+":"+color;
  const validIngredient=x=>typeof x==="string"&&x.split(":").length===2&&kinds.includes(x.split(":")[0])&&colors.includes(x.split(":")[1]);
  const baseWeapons=Object.freeze(kinds.flatMap(kind=>colors.map(color=>Object.freeze({id:key(kind,color),kind,color,label:color+" "+names[kind]}))));
  function resolve(ids){
-  if(!Array.isArray(ids)||ids.length<1||ids.length>3||!ids.every(validIngredient))return null;
-  const parts=ids.map(id=>{const [kind,color]=id.split(":");return {kind,color};}),primary=parts[0],secondary=parts[1],third=parts[2];
+  if(!validPath(ids)||ids.length<1)return null;
+  const wingFinish=ids[2]===wingToken;
+  const parts=ids.filter(validIngredient).map(id=>{const [kind,color]=id.split(":");return {kind,color};}),primary=parts[0],secondary=parts[1],third=parts[2];
   const components=Object.fromEntries(colors.map(c=>[c,parts.filter(x=>x.color===c).length]));
   const colorKey=colors.flatMap(c=>Array(components[c]).fill(c)).join("+");
-  const hue=named[colorKey]??colorKey; // retain every color rather than silently dropping unsupported mixtures
+  const distinct=colors.filter(c=>components[c]>0).join("+");
+  const hue=named[colorKey]??named[distinct]??colorKey;
+  const evolution=ids.length===3?(tertiary.includes(hue)?"greater":"wing"):ids.length===2?"specialized":"base";
   const pair=secondary?pairs[kinds.indexOf(primary.kind)][kinds.indexOf(secondary.kind)]:null;
-  const passive=pair?{id:pair[1],label:pair[0],description:pair[2],colorEffect:colorEffects[secondary.color]}:null;
+  const passive=pair?{id:pair[1],label:pair[0],description:pair[2],colorEffect:colorEffects[secondary.color],power:evolution==="wing"?1.5:1}:null;
   const bonuses={};for(let i=1;i<parts.length;i++)for(const [stat,v] of Object.entries(specialization[parts[i].kind]))bonuses[stat]=(bonuses[stat]||0)+v*(i===1?1:.5);
-  const active=third?{...greater[kinds.indexOf(third.kind)],colorEffect:colorEffects[third.color]}:null;
-  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,tier:ids.length,hue,components,label:hue+" "+(third?"Greater ":"")+(pair?pair[0]:names[primary.kind]),bonuses,passive,active};
+  const active=evolution==="greater"&&third?{...greater[kinds.indexOf(third.kind)],colorEffect:colorEffects[third.color]}:null;
+  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,tier:ids.length,evolution,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?"Wing "+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
  }
  function options(ids=[],gold=0,{available=true,practice=false}={}){
-  if(!Array.isArray(ids)||ids.length>=3||!ids.every(validIngredient)||!Number.isFinite(gold)||gold<0)return [];
+  if(!validPath(ids)||ids.length>=3||!Number.isFinite(gold)||gold<0)return [];
   const cost=practice?0:[15,50,100][ids.length];
-  return baseWeapons.map(w=>({ingredient:w.id,label:w.label,cost,ok:available&&gold>=cost,reason:!available?"Return to base to shop.":gold<cost?"Not enough gold.":"",result:resolve([...ids,w.id])}));
+  const choices=ids.length===2?[...baseWeapons,{id:wingToken,label:"Evolve to Wing"}]:baseWeapons;
+  return choices.map(w=>({ingredient:w.id,label:w.label,cost,ok:available&&gold>=cost,reason:!available?"Return to base to shop.":gold<cost?"Not enough gold.":"",result:resolve([...ids,w.id])}));
  }
  function buy(ids,gold,ingredient,context={}){
-  if(!validIngredient(ingredient))return null;
+  if(!validIngredient(ingredient)&&ingredient!==wingToken)return null;
   const option=options(ids,gold,context).find(o=>o.ingredient===ingredient);
   if(!option?.ok)return null;
   return {ingredients:option.result.ingredients,gold:gold-option.cost,weapon:option.result};
  }
- return Object.freeze({kinds,colors,baseWeapons,resolve,options,buy});
+ return Object.freeze({kinds,colors,tertiary,wingToken,baseWeapons,resolve,options,buy});
 }
 const catalog=createFusionCatalog();
 if(typeof module==='object'&&module.exports)module.exports=catalog;
