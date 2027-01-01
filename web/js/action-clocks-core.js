@@ -2063,7 +2063,7 @@ function fusionAfterDamage493(s,a,t,u,loss){
 
 /* Four Greater actives; Wings have no active. Experimental native practice. */
 const greaterImplemented495=Object.freeze(['cleave','bastion','piercing_volley','sanctuary','quickstep','overcharge']);
-function greaterActive495(s,id){const u=find(s,id),r=weaponActiveRecord390(s,id),f=fusionWeapon492(s,id),a=f?.active;if(!u||!r||f?.evolution!=='greater'||!a||!greaterImplemented495.includes(a.id))return null;const remaining=practiceCooldown483(s,u,'weapon'),range=reach344(s,a.id==='cleave'?12:a.id==='piercing_volley'?32:a.id==='sanctuary'?24:a.id==='quickstep'?10:0),duration=a.id==='bastion'||a.id==='sanctuary'?3000:a.id==='quickstep'||a.id==='overcharge'?4000:0,available=s.winner===null;return {...a,kind:a.id,range,duration,cooldown:a.cooldownMs,remaining,until:r.until,available,ready:available&&u.hp>0&&!remaining&&!activeCommitted391(s,u)&&!(a.id==='quickstep'&&u.rootUntil315>s.time),targets:a.id==='sanctuary'?living(s,u.side).filter(t=>t.id!==u.id&&t.hp<t.maxHP&&dist(t,u)<=range).map(t=>t.id):[]};}
+function greaterActive495(s,id){const u=find(s,id),r=weaponActiveRecord390(s,id),f=fusionWeapon492(s,id),a=f?.active;if(!u||!r||f?.evolution!=='greater'||!a||!greaterImplemented495.includes(a.id))return null;const remaining=practiceCooldown483(s,u,'weapon'),range=reach344(s,a.range),duration=a.id==='bastion'||a.id==='sanctuary'?3000:a.id==='quickstep'||a.id==='overcharge'?a.primeMs:0,available=s.winner===null;return {...a,kind:a.id,range,duration,cooldown:a.cooldownMs,remaining,until:r.until,available,ready:available&&u.hp>0&&!remaining&&!activeCommitted391(s,u)&&!(a.id==='quickstep'&&u.rootUntil315>s.time),targets:a.id==='sanctuary'?living(s,u.side).filter(t=>t.id!==u.id&&t.hp<t.maxHP&&dist(t,u)<=range).map(t=>t.id):[]};}
 function previewGreater495(s,u,a){const p=greaterActive495(s,u.id);if(!p)return fail('No Greater active equipped.');const extra={skill:p,cost:0,range:p.range,cooldownMs:p.remaining};if(!p.ready)return fail(p.remaining?'Weapon active is cooling down.':'Recruit is committed or controlled.',extra);
  if(p.id==='bastion'||p.id==='overcharge')return {ok:true,...extra,affected:[u.id],target:u.id,destination:point(u.x,u.y)};
  if(p.id==='sanctuary'){const t=find(s,a.target);if(!t||!p.targets.includes(t.id))return fail('Choose another injured living ally in range.',extra);return {ok:true,...extra,target:t.id,affected:[t.id],destination:point(t.x,t.y)};}
@@ -2074,15 +2074,15 @@ function previewGreater495(s,u,a){const p=greaterActive495(s,u.id);if(!p)return 
  return {ok:true,...extra,destination:end,affected:targets.map(t=>t.id)};
 }
 function castGreater495(s,u,v){const p=v.skill,r=weaponActiveRecord390(s,u.id),from=point(u.x,u.y);clearCast346(s,u,'Greater weapon');stopForSkill343(s,u);r.until=s.time+p.cooldown;
- if(p.id==='bastion'){capShield424(s,u,u,12,3000,'Bastion');familyGuard435(s,u,u,.2,3000,'Bastion');}
- else if(p.id==='quickstep'){cancelMotion319(s,u,'Greater Quickstep');Object.assign(u,v.destination);pruneTethers315(s);u.greaterPrime496={kind:p.id,until:s.time+4000};}
- else if(p.id==='overcharge'){u.greaterPrime496={kind:p.id,until:s.time+4000};}
- else if(p.id==='sanctuary'){const t=find(s,v.target);heal314(s,t,12,'Greater Sanctuary',u.id);capShield424(s,u,t,6,3000,'Greater Sanctuary');}
- else for(const id of v.affected){const t=find(s,id);if(t?.hp>0&&u.hp>0)applyDamage(s,{id:++s.attackSeq,actor:u.id,side:u.side,shape:0,basic:false,damage:p.id==='cleave'?10:12,weaponActive391:true,capstoneImpact424:true,fusionProc493:true},t);}
- return event(s,'weapon-active390',{actor:u.id,side:u.side,kind:p.id,skill:p.label,from,to:v.destination,affected:v.affected,cooldownUntil:r.until});}
+ if(p.id==='bastion'){capShield424(s,u,u,p.rider==='guard'?16:12,3000,'Bastion');familyGuard435(s,u,u,.2,3000,'Bastion');}
+ else if(p.id==='quickstep'){cancelMotion319(s,u,'Greater Quickstep');Object.assign(u,v.destination);pruneTethers315(s);u.greaterPrime496={kind:p.id,until:s.time+p.primeMs};}
+ else if(p.id==='overcharge'){u.greaterPrime496={kind:p.id,until:s.time+p.primeMs};}
+ else if(p.id==='sanctuary'){const t=find(s,v.target);heal314(s,t,r3(12*levelHealFactor490(s,u)),'Greater Sanctuary',u.id);capShield424(s,u,t,6,3000,'Greater Sanctuary');}
+ else for(const id of v.affected){const t=find(s,id);if(t?.hp>0&&u.hp>0)applyDamage(s,{id:++s.attackSeq,actor:u.id,side:u.side,shape:0,basic:false,damage:(p.id==='cleave'?10:12)+(p.rider==='rend'?3:0),weaponActive391:true,capstoneImpact424:true,fusionProc493:true},t);}
+ greaterRider505(s,u,p);return event(s,'weapon-active390',{actor:u.id,side:u.side,kind:p.id,skill:p.label,from,to:v.destination,affected:v.affected,cooldownUntil:r.until});}
 
 
-function validGreaterPrime496(s,u){const q=u.greaterPrime496;return q===undefined||!!s.weaponFusion492&&!!u.hp&&q&&Object.keys(q).length===2&&['quickstep','overcharge'].includes(q.kind)&&fusionWeapon492(s,u.id)?.active?.id===q.kind&&int(q.until,s.time+1,s.time+4000);}
+function validGreaterPrime496(s,u){const q=u.greaterPrime496;return q===undefined||!!s.weaponFusion492&&!!u.hp&&q&&Object.keys(q).length===2&&['quickstep','overcharge'].includes(q.kind)&&fusionWeapon492(s,u.id)?.active?.id===q.kind&&int(q.until,s.time+1,s.time+fusionWeapon492(s,u.id).active.primeMs);}
 function greaterDamageBonus496(s,a,t,u){if(npc378(t)||npc378(u))return 0;const q=u?.greaterPrime496;if(!s.weaponFusion492||!q||!u.hp||q.until<=s.time||t.side===u.side||a.damage<=0||a.fusionProc493)return 0;
  if(q.kind==='quickstep'&&!familyPrimary435(s,a,t,u)||q.kind==='overcharge'&&!fusionRegular493(s,a,u))return 0;
  const bonus=q.kind==='quickstep'?5:Math.min(8,a.damage*.5);delete u.greaterPrime496;event(s,'greater-prime496',{actor:u.id,target:t.id,side:u.side,skill:q.kind,amount:r3(bonus),attackId:a.id});return r3(bonus);
@@ -2150,5 +2150,15 @@ function cpuGreater503(s,u,p){const enemies=living(s,1-u.side).sort((a,b)=>dist(
 
 function mixedWingHue504(s,h){return !!s?.weaponFusion492&&!!(hueSecondary387[h]||hueHybrid387[h]);}
 function boostMixed504(f){const out={...f};for(const [k,v] of Object.entries(out)){if(!Number.isFinite(v)||!k.endsWith('Pct')||k.startsWith('blackVuln'))continue;const cap=/Wound|wound|Hex/.test(k)?25:/Guard|guard/.test(k)?25:150;out[k]=r3(Math.min(cap,v*1.5));}return out;}
+
+/* Primary-class riders on each of the six Greater templates. */
+function greaterRider505(s,u,p){if(!u.hp)return;
+ if(p.rider==='rend'&&!['cleave','piercing_volley'].includes(p.id)){const t=living(s,1-u.side).filter(t=>dist(t,u)<=reach344(s,8)).sort((a,b)=>dist(a,u)-dist(b,u)||a.id-b.id)[0];if(t)applyDamage(s,{id:++s.attackSeq,actor:u.id,side:u.side,shape:0,basic:false,damage:3,weaponActive391:true,capstoneImpact424:true,fusionProc493:true},t);}
+ if(p.rider==='guard'&&p.id!=='bastion')capShield424(s,u,u,4,2000,'Bulwark');
+ if(p.rider==='haste'&&moveBuff426(s,u,.2,1500))event(s,'greater-rider505',{actor:u.id,target:u.id,side:u.side,skill:p.label,amount:20});
+ if(p.rider==='mercy'){const t=fusionInjured497(s,u);if(t){const before=t.hp;heal314(s,t,r3(4*levelHealFactor490(s,u)),'Merciful Greater',u.id);event(s,'greater-rider505',{actor:u.id,target:t.id,side:u.side,skill:p.label,amount:r3(t.hp-before)});}}
+ if(p.rider==='tempo'){const k=u.cooldowns.attack>=u.cooldowns.defend?'attack':'defend',before=u.cooldowns[k];if(before>s.time){u.cooldowns[k]=Math.max(s.time,before-1000);event(s,'greater-rider505',{actor:u.id,target:u.id,side:u.side,skill:p.label,amount:before-u.cooldowns[k]});}}
+}
+
 window.FormationsActionClocks290=Object.freeze({create,valid,act,tick,greaterImplemented495,fusionImplemented493,fusionWeapon492,fusionOptions492,chainAPInfo488,colorParts491,redCap491,blueCap491,levelBaseHP487,levelHealFactor490,fixedHeal490,brownHpPct487,practiceCooldown483,scoreboard428,vanguardGuard473,abilityCooldown466,yellowRate458,blackVulnerability457,manualStarter444,passiveGoldPeriod443,wingShop440,bladePentagon437,hueWeaponEffects434,hueDescriptions435,bladeWeaveEligible433,preview:previewControlled376,controlled376,opposedRosters417,bridgeDraft377,bridgeOffers445,bridgeRosters445,longWidth380,longWidth400,waveCap380,waveMarchSpeed398,waveSpawnBlocked398,waveSlots398,waveOpeningDelay400,waveInterval407,prepStage400,cpuTowerDanger407,progress381,skillUnlocked381,quickSlot381,xpThresholds381,xpThresholds421,spec383,specPreview383,skillProfile383,ultimate384,ultProfiles384,heroicOptions413,teamPlan414,major385,majorPreview385,weapon386,weaponOptions386,weaponShop386,weaponKinds386,weaponFamilies386,weaponCapstones424,paidCapstone462,lateFinals426,lateStocks426,lateShop426,weaponRoles411,roleMeta489,buildRecommendation423,autoBuy405,hue387,hueOptions387,hueCatalog387,hueCatalog439,huePalette439,hueAllStandard440,hueEffects387,farmEstimate396,farmTarget396,weaponActive390,activeProfiles391,respawnDelay392,siegePressure392,crownPulse420,structureShield418,siegeEntities378,targetable378,target378,targets378,siegeBuff378,siegeRoles378,towerProfile404,fortressProfile406,towerAggro406,skills,difficulty,moveRate,unitSpeed,basicCadence,basicRange,chainCharge350,combatRate345,movementRate345,reachScale344,reach344,bodyRadius333,bodyRadius:bodyRadius333,basicReach,basicInRange333,inBasicRange:basicInRange333,boardWidth335,worldWidth:boardWidth335,boardHeight335,boardBounds,captureContains335,diamondShieldMax338,lastStand320,rosterForSide,effectiveConfig,config,profiles,find,living,distance:dist,predictedPosition,attackContains,winner:s=>s?.winner??null});
 })();

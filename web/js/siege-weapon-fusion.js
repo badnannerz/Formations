@@ -22,6 +22,19 @@ function createFusionCatalog(){
  {id:"sanctuary",label:"Sanctuary",target:"ally",cooldownMs:28000,description:"Heal and briefly shield a selected injured ally."},
  {id:"overcharge",label:"Overcharge",target:"self",cooldownMs:30000,description:"Empower the next effective regular class ability."}
  ];
+ const greaterStyles={
+ blade:{prefix:"Rending",rider:"rend",description:"Damaging actives gain 3 damage; other actives slash the nearest enemy hero within 8 reach for 3."},
+ hammer:{prefix:"Bulwark",rider:"guard",description:"Casting grants a 4 HP shield for 2s; Bastion instead grants 4 additional shield HP."},
+ lance:{prefix:"Farreach",rider:"reach",description:"Directional attacks and Sanctuary gain 25% reach; Quickstep travels 25% farther. Overcharge has a longer empowerment window."},
+ daggers:{prefix:"Fleet",rider:"haste",description:"Casting grants 20% movement speed for 1.5s."},
+ staff:{prefix:"Merciful",rider:"mercy",description:"Casting restores up to 4 HP to the lowest-health other injured ally within 24 reach."},
+ focus:{prefix:"Runic",rider:"tempo",description:"Casting refunds up to 1s of your longest remaining regular class cooldown."}
+ };
+ function greaterVariant(primary,third){
+  const a=greater[kinds.indexOf(third.kind)],style=greaterStyles[primary.kind];
+  const range={cleave:12,piercing_volley:32,sanctuary:24,quickstep:10}[a.id]||0;
+  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,description:a.description+" "+style.description,colorEffect:colorEffects[third.color]};
+ }
  const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
  const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
  const wingToken="@wing";
@@ -42,7 +55,7 @@ function createFusionCatalog(){
   const pair=secondary?pairs[kinds.indexOf(primary.kind)][kinds.indexOf(secondary.kind)]:null;
   const passive=pair?{id:pair[1],label:pair[0],description:pair[2],colorEffect:colorEffects[secondary.color],power:evolution==="wing"?1.5:1}:null;
   const bonuses={};for(let i=1;i<parts.length;i++)for(const [stat,v] of Object.entries(specialization[parts[i].kind]))bonuses[stat]=(bonuses[stat]||0)+v*(i===1?1:.5);
-  const active=evolution==="greater"&&third?{...greater[kinds.indexOf(third.kind)],colorEffect:colorEffects[third.color]}:null;
+  const active=evolution==="greater"&&third?greaterVariant(primary,third):null;
   return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,tier:ids.length,evolution,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?"Wing "+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
  }
  function options(ids=[],gold=0,{available=true,practice=false}={}){
