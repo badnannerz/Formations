@@ -21,14 +21,26 @@ function destroy(n){clearTimeout(n.timer);if(n.link)drop(n,n.link);const p=n.pee
 function failed(n,message){if(session!==n||n.closing)return;destroy(n);status(n,'error',message);}
 function disconnected(n,message='Friend disconnected. Start a new room to play again.'){if(session!==n||n.closing)return;destroy(n);status(n,'disconnected',message);}
 function close(){const n=session;if(!n)return;session=null;n.closing=true;clearTimeout(n.timer);const l=n.link;if(l?.ready){l.send({type:'leave',token:n.token},true);l.flush(true);setTimeout(()=>destroy(n),150);}else destroy(n);}
-function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&(c.long===undefined?c.width>=100&&c.width<=500:c.long===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&c.width===(c.prep===true?window.FormationsActionClocks290?.longWidth400:window.FormationsActionClocks290?.longWidth380))&&(c.hero===undefined||c.hero===true&&c.size===1)&&(c.bridge===undefined?c.bridgeSeed===undefined:c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&int(c.bridgeSeed,0,0xffffffff)&&window.FormationsActionClocks290?.bridgeDraft377?.(c.bridgeSeed)?.length===20)&&(c.siege===undefined||c.siege===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture')&&(c.progress===undefined||c.progress===true&&c.long===true&&c.siege===true)&&(c.spec===undefined||c.spec===true&&c.progress===true)&&(c.ult===undefined||c.ult===true&&c.spec===true)&&(c.major===undefined||c.major===true&&c.ult===true)&&(c.weapons===undefined||c.weapons===true&&c.major===true)&&(c.hues===undefined||c.hues===true&&c.weapons===true)&&(c.weaponActive===undefined||c.weaponActive===true&&c.hues===true)&&(c.weaponActives===undefined||c.weaponActives===true&&c.weaponActive===true)&&(c.pace===undefined||c.pace===true&&c.weaponActives===true)&&(c.farm===undefined||c.farm===true&&c.pace===true)&&(c.wave===undefined||c.wave===true&&c.farm===true)&&(c.prep===undefined||c.prep===true&&c.wave===true)&&(c.tower===undefined||c.tower===true&&c.prep===true)&&(c.autoBuy===undefined||c.autoBuy===true&&c.tower===true)&&(c.fortress===undefined||c.fortress===true&&c.autoBuy===true)&&(c.lane===undefined||c.lane===true&&c.fortress===true)&&(c.heroic===undefined||c.heroic===true&&c.lane===true)&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width','hero','bridge','bridgeSeed','siege','long','progress','spec','ult','major','weapons','hues','weaponActive','weaponActives','pace','farm','wave','prep','tower','autoBuy','fortress','lane','heroic'].includes(k));}
+function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&(c.long===undefined?c.width>=100&&c.width<=500:c.long===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&c.width===(c.prep===true?window.FormationsActionClocks290?.longWidth400:window.FormationsActionClocks290?.longWidth380))&&(c.hero===undefined||c.hero===true&&c.size===1)&&(c.bridge===undefined?c.bridgeSeed===undefined:c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&int(c.bridgeSeed,0,0xffffffff)&&window.FormationsActionClocks290?.bridgeDraft377?.(c.bridgeSeed)?.length===20)&&(c.siege===undefined||c.siege===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture')&&(c.progress===undefined||c.progress===true&&c.long===true&&c.siege===true)&&(c.spec===undefined||c.spec===true&&c.progress===true)&&(c.ult===undefined||c.ult===true&&c.spec===true)&&(c.major===undefined||c.major===true&&c.ult===true)&&(c.weapons===undefined||c.weapons===true&&c.major===true)&&(c.hues===undefined||c.hues===true&&c.weapons===true)&&(c.weaponActive===undefined||c.weaponActive===true&&c.hues===true)&&(c.weaponActives===undefined||c.weaponActives===true&&c.weaponActive===true)&&(c.pace===undefined||c.pace===true&&c.weaponActives===true)&&(c.farm===undefined||c.farm===true&&c.pace===true)&&(c.wave===undefined||c.wave===true&&c.farm===true)&&(c.prep===undefined||c.prep===true&&c.wave===true)&&(c.tower===undefined||c.tower===true&&c.prep===true)&&(c.autoBuy===undefined||c.autoBuy===true&&c.tower===true)&&(c.fortress===undefined||c.fortress===true&&c.autoBuy===true)&&(c.lane===undefined||c.lane===true&&c.fortress===true)&&(c.heroic===undefined||c.heroic===true&&c.lane===true)&&(c.opposed===undefined||c.opposed===true&&c.heroic===true&&c.siege===true&&c.hero===true&&c.size===1)&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width','hero','bridge','bridgeSeed','siege','long','progress','spec','ult','major','weapons','hues','weaponActive','weaponActives','pace','farm','wave','prep','tower','autoBuy','fortress','lane','heroic','opposed'].includes(k));}
 function safeReady(m,n,sender){if(!(obj(m)&&m.type==='ready'&&Array.isArray(m.roster)&&m.roster.length===n.config.size&&new Set(m.roster).size===m.roster.length&&m.roster.every(v=>int(v,1,20))&&Object.keys(m).every(k=>['type','roster'].includes(k))))return false;
  if(n.config.bridge){const draft=window.FormationsActionClocks290.bridgeDraft377(n.config.bridgeSeed),offers=sender==='host'?draft.slice(0,3):draft.slice(3,6);if(!offers.includes(m.roster[0]))return false;}
- if(n.config.hero&&sender==='guest'){const ownHost=n.role==='host',hostReady=ownHost?n.localReady:n.remoteReady,hostRoster=ownHost?n.localRoster:n.remoteRoster;if(!hostReady||!Array.isArray(hostRoster)||hostRoster.includes(m.roster[0]))return false;}return true;
+ if(n.config.hero&&!n.config.opposed&&sender==='guest'){const ownHost=n.role==='host',hostReady=ownHost?n.localReady:n.remoteReady,hostRoster=ownHost?n.localRoster:n.remoteRoster;if(!hostReady||!Array.isArray(hostRoster)||hostRoster.includes(m.roster[0]))return false;}return true;
 }
-function safeIntent(m){return obj(m)&&m.type==='intent'&&obj(m.action)&&typeof m.action.type==='string'&&m.action.type.length<=40&&(!Object.hasOwn(m.action,'redirect395')||m.action.type==='move'&&m.action.redirect395===true)&&size(m,4096);}
-function safeState(m,n){if(!(obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512)))return false;if(!n?.config?.long)return m.state.heroic416===undefined;
+function safeIntent(m,n){if(!(obj(m)&&m.type==='intent'&&obj(m.action)&&typeof m.action.type==='string'&&m.action.type.length<=40&&(!Object.hasOwn(m.action,'redirect395')||m.action.type==='move'&&m.action.redirect395===true)&&(m.action.type!=='heroic413'||[0,1].includes(m.action.choice))&&size(m,4096)))return false;
+ if(!n?.config?.opposed)return true;
+ // Bind the opposed guest to its authoritative side-one recruit after the first
+ // accepted native snapshot. Other targets (enemy, ally, minion) remain legal
+ // input fields; the host still validates every gameplay action natively.
+ const a=m.action,id=n.opposedGuestId417;if(!Number.isSafeInteger(id))return false;
+ return ['group-move','focus','basic-target'].includes(a.type)?Array.isArray(a.ids)&&a.ids.length===1&&a.ids[0]===id:a.id===id;
+}
+function safeState(m,n){if(!(obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512)))return false;if(!n?.config?.long)return m.state.heroic416===undefined&&m.state.opposed417===undefined;
  const c=n.config,s=m.state,C=window.FormationsActionClocks290,host=n.role==='host'?n.localRoster:n.remoteRoster,guest=n.role==='guest'?n.localRoster:n.remoteRoster;
+ if((s.opposed417===true)!==(c.opposed===true))return false;
+ if(c.opposed){if(!Array.isArray(host)||!Array.isArray(guest)||!C?.valid(s))return false;
+  const rosters=C?.opposedRosters417?.(c.bridgeSeed,[host[0],guest[0]]),same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&new Set(a).size===a.length&&b.every(x=>a.includes(x));
+  if(!rosters||!same(s.teamRoster310,rosters.team)||!same(s.enemyRoster321,rosters.enemy)||!Array.isArray(s.cpuSides)||s.cpuSides.length||C.find(s,s.heroOwners376?.host)?.side!==0||C.find(s,s.heroOwners376?.guest)?.side!==1)return false;
+ }
  return !!C?.valid(s)&&s.longBridge380===true&&s.bridge377===true&&s.hero376===true&&s.worldWidth335===c.width&&s.bridgeSeed377===c.bridgeSeed&&s.objective310==='capture'&&s.captureSeconds335===c.captureSeconds&&s.movePct345===c.movePct&&s.combatPct345===c.combatPct&&(s.siege378===true)===(c.siege===true)&&(s.progress381===true)===(c.progress===true)&&(s.spec383===true)===(c.spec===true)&&(s.ult384===true)===(c.ult===true)&&(s.major385===true)===(c.major===true)&&(s.weapons386===true)===(c.weapons===true)&&(s.hues387===true)===(c.hues===true)&&(s.weaponActive390===true)===(c.weaponActive===true)&&(s.weaponActives391===true)===(c.weaponActives===true)&&(s.pace392===true)===(c.pace===true)&&(s.farm396===true)===(c.farm===true)&&(s.wave398===true)===(c.wave===true)&&(s.prep400===true)===(c.prep===true)&&(s.tower404===true)===(c.tower===true)&&(s.autoBuy405===true)===(c.autoBuy===true)&&(s.fortress406===true)===(c.fortress===true)&&(s.lane407===true)===(c.lane===true)&&(s.heroic416===true)===(c.heroic===true)&&(!c.heroic||s.teamfight414===true)&&Array.isArray(host)&&Array.isArray(guest)&&C.find(s,s.heroOwners376.host)?.shape===host[0]&&C.find(s,s.heroOwners376.guest)?.shape===guest[0];
 }
 function receive(n,l,m){
@@ -49,8 +61,8 @@ function receive(n,l,m){
  if(m.type==='leave'){disconnected(n,'Friend left the room. Start a new room to play again.');return;}
  const clean={...m};delete clean.token;
  if(safeReady(clean,n,n.role==='host'?'guest':'host')&&!n.remoteReady){n.remoteReady=true;n.remoteRoster=clone(clean.roster);notify(n);packet(n,clean);return;}
- if(n.role==='host'&&safeIntent(clean)){packet(n,clean);return;}
- if(n.role==='guest'&&safeState(clean,n)){packet(n,clean);return;}
+ if(n.role==='host'&&safeIntent(clean,n)){packet(n,clean);return;}
+ if(n.role==='guest'&&safeState(clean,n)){if(n.config.opposed)n.opposedGuestId417=clean.state.heroOwners376.guest;packet(n,clean);return;}
 }
 function connectLink(n,c){
  if(n.link){try{c.close();}catch{}return;}
@@ -78,19 +90,44 @@ function launch(n,Peer){
  p.on('error',e=>{if(session!==n||n.peer!==p)return;if(n.role==='host'&&e?.type==='unavailable-id'&&n.retries++<4&&!n.link){n.peer=null;try{p.destroy();}catch{}n.code=randomCode();notify(n);launch(n,Peer);return;}if(n.link?.ready&&e?.type==='network')return;failed(n,e?.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Room connection failed. Check internet or TURN relay.');});
  p.on('disconnected',()=>{if(session!==n||n.peer!==p||n.closing)return;if(!n.link?.ready)try{p.reconnect();}catch{failed(n,'Lost signaling connection. Try again.');}});
 }
+// Team Fight prefers the version-pinned, same-origin dependency. Keep the shared
+// historical CDN loader as a fallback; other game modes retain their existing behavior.
+let teamPeerLoad417=null;
+function teamPeer417(){
+ if(typeof window.Peer==='function')return Promise.resolve(window.Peer);
+ if(teamPeerLoad417)return teamPeerLoad417;
+ const load=(async()=>{
+  try{
+   if(typeof document==='undefined'||!document.head)throw Error('Local PeerJS unavailable');
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');let done=false;
+    const finish=ok=>{if(done)return;done=true;clearTimeout(timer);script.onload=script.onerror=null;if(ok)resolve();else{script.remove();reject(Error('Local PeerJS unavailable'));}};
+    const timer=setTimeout(()=>finish(false),8000);
+    script.async=true;script.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
+    script.src=new URL('vendor/peerjs-1.5.5/peerjs.min.js',document.baseURI).href;
+    if(new URL(script.src).origin!==window.location.origin){finish(false);return;}
+    script.onload=()=>finish(typeof window.Peer==='function');script.onerror=()=>finish(false);
+    document.head.append(script);
+   });
+   return window.Peer;
+  }catch(error){if(typeof window.Peer==='function')return window.Peer;if(typeof roomLoadPeer74==='function')return roomLoadPeer74();throw error;}
+ })();
+ teamPeerLoad417=load;load.catch(()=>{if(teamPeerLoad417===load)teamPeerLoad417=null;});return load;
+}
 async function start(role,config,callbacks={}){
  const code=role==='host'?randomCode():normalize(config);if(!validCode(code)||role==='host'&&!validConfig(config))return false;
  close();
  const n={role,code,config:role==='host'?clone(config):null,callbacks:callbacks||{},status:'connecting',error:'',localReady:false,remoteReady:false,localRoster:null,remoteRoster:null,token:null,nonce:nonce(),timer:0,peer:null,link:null,closing:false,retries:0};
  session=n;notify(n);n.timer=setTimeout(()=>failed(n,'Connection timed out. Check your internet or TURN relay.'),45000);
- try{const Peer=typeof roomLoadPeer74==='function'?await roomLoadPeer74():window.Peer;if(session!==n)return false;if(typeof Peer!=='function')throw Error('Peer unavailable');launch(n,Peer);return true;}catch{failed(n,'Could not load multiplayer networking.');return false;}
+ try{const Peer=await teamPeer417();if(session!==n)return false;if(typeof Peer!=='function')throw Error('Peer unavailable');launch(n,Peer);return true;}catch{failed(n,'Could not load multiplayer networking.');return false;}
 }
 function send(m){
  const n=session,l=n?.link;if(!n||n.status!=='connected'||!l?.ready||!obj(m)||Object.hasOwn(m,'token'))return false;
- if(!(safeReady(m,n,n.role)&&!n.localReady||n.role==='host'&&safeState(m,n)||n.role==='guest'&&safeIntent(m)))return false;
+ if(!(safeReady(m,n,n.role)&&!n.localReady||n.role==='host'&&safeState(m,n)||n.role==='guest'&&safeIntent(m,n)))return false;
  // A fresh state supersedes a skipped update; never backlog large state packets.
  if(m.type==='state'&&(l.queue.length||(l.c.dataChannel?.bufferedAmount||0)>65536||(l.c.bufferSize||0)>=32))return false;
  if(!l.send({...clone(m),token:n.token}))return false;
+ if(m.type==='state'&&n.config.opposed)n.opposedGuestId417=m.state.heroOwners376.guest;
  if(m.type==='ready'){n.localReady=true;n.localRoster=clone(m.roster);notify(n);}
  return true;
 }
