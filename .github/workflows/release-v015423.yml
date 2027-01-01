@@ -1,0 +1,78 @@
+name: Verify and package Formations v0.15.423 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v015423.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formations-web-release-v015423
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='7af5cad843269a4fee1daae4e2e1c1c0fb43465e63ce8616f37915e34ac006ec'
+          assert 'Formations v0.15.423</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.423' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==287 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.423-Flipped-Arena.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==len(hashes)+1
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Archive exact-hash web backup (independent of cumulative test result)
+        run: |
+          cd release-output
+          sha256sum Formations-v0.15.423-Flipped-Arena.zip > SHA256SUMS-web.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.423-web
+          path: release-output/*
+          if-no-files-found: error
+      - name: Focused current Bridge native regression
+        run: |
+          git show HEAD^:web/js/action-clocks-core.js > /tmp/forms422-core-baseline.js
+          git show HEAD~3:web/js/action-clocks-core.js > /tmp/forms420-core-baseline.js
+          git show HEAD~4:web/js/action-clocks-core.js > /tmp/forms419-core-baseline.js
+          git show HEAD~6:web/js/action-clocks-core.js > /tmp/forms417-core-baseline.js
+          git show HEAD~7:web/js/action-clocks-core.js > /tmp/forms416-core-baseline.js
+          git show HEAD~8:web/js/action-clocks-core.js > /tmp/forms415-core-baseline.js
+          node migration/v015423/test-build.cjs web/js/action-clocks-core.js /tmp/forms422-core-baseline.js
+          node migration/v015423/test-build-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015421/test-xp.cjs web/js/action-clocks-core.js /tmp/forms420-core-baseline.js
+          node migration/v015421/test-xp-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015420/test-crown.cjs web/js/action-clocks-core.js /tmp/forms419-core-baseline.js
+          node migration/v015420/test-crown-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015418/test-shield.cjs web/js/action-clocks-core.js /tmp/forms417-core-baseline.js
+          node migration/v015418/test-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015417/test-opposed.cjs web/js/action-clocks-core.js /tmp/forms416-core-baseline.js
+          node migration/v015417/test-opposed-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015416/test-heroics.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-effects.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroic-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015415/test-globe.cjs web/js/action-clocks-core.js
