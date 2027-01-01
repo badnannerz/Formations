@@ -1665,3 +1665,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.481: solo and group Sandbag Practice can choose or switch either current Heroic for each owned recruit without progression or equipment. Actual shared cooldown and active-effect safety retained; passive dummy limitations remain. Normal matches and Bridge unchanged.
 
 - v0.15.482: Sandbag Practice starts unarmed and offers a free, per-recruit shop with all six real Bridge weapons, ranks/colors/Wings/finals and stocks; reset returns to vanilla and cancels pending normal basics while retaining cooldown/HP fraction. No economy/XP/Siege or normal-match changes.
+
+- v0.15.483: practice instant cooldowns default ON (Menu toggle OFF restores real remaining timing), committed ability effects cannot overlap; direct enemy taps chase and unit-target skills move into range and cast, manual movement/Stop cancels. Ground aim still clamps. No normal/Bridge changes.
