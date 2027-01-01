@@ -480,3 +480,21 @@
 #actionClocks290 .ac-fusion-card501[data-evolution501=wing]{border-color:#8ebfa9}
 #actionClocks290 .ac-fusion-ingredient501{color:#aabeb0;font-weight:700}
 #actionClocks290 .ac-fusion-card501 small{white-space:normal;line-height:1.3}
+
+/* Paid fusion shop shares the compact ingredient layout. */
+#actionClocks290.ac-fusion-shop503 .ac-practice-panel482{
+ position:fixed;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);z-index:38;
+ width:min(410px,calc(100vw - 24px));max-height:min(82dvh,660px);
+ overflow:auto;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;
+ padding:9px;display:block;background:#152720fa;border:1px solid #a8b69a;border-radius:8px;color:#f6ead3;font:12px/1.3 system-ui;
+}
+#actionClocks290.ac-fusion-shop503 [data-shop-backdrop395]{position:fixed;inset:0;z-index:37;background:#0a18167a;pointer-events:auto}
+#actionClocks290.ac-fusion-shop503 .ac-practice-panel482 header{display:flex;align-items:center;gap:5px;justify-content:space-between;position:sticky;top:0;background:#152720;z-index:1}
+#actionClocks290.ac-fusion-shop503 .ac-practice-panel482 button{min-height:40px;min-width:48px;border:1px solid #93ab8f;background:#314b3e;color:#fff1ce;border-radius:5px;padding:3px 7px;touch-action:manipulation}
+#actionClocks290.ac-fusion-shop503 .ac-practice-panel482 button:disabled{opacity:.47}
+#actionClocks290.ac-fusion-shop503 .ac-practice-panel482 [aria-selected=true]{border-color:#ffe3a1;color:#ffe3a1}
+#actionClocks290.ac-fusion-shop503 .ac-shop-tabs387{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+#actionClocks290.ac-fusion-shop503 .ac-practice-list482{display:grid;gap:5px;margin-top:6px}
+#actionClocks290.ac-fusion-shop503 .ac-practice-card482{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;border:1px solid #93ab8f55;padding:6px;border-radius:5px;background:#253a30}
+#actionClocks290.ac-fusion-shop503 .ac-practice-card482 small{display:block;color:#d3dac8;margin-top:2px}
+#actionClocks290.ac-fusion-shop503 .ac-practice-card482 .ac-practice-reason482{color:#e2d5ab}
