@@ -258,3 +258,27 @@
 .ac-regular-portrait388 #acActions button{min-height:40px;min-width:66px;font-size:11px;padding:3px 5px}
 .ac-regular-portrait388 #acActions:has(.ac-result){display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;background:#17232df5;border:1px solid #9c8b71;border-radius:6px;padding:12px;gap:8px;align-items:center}
 .ac-regular-portrait388 .ac-focus334,.ac-regular-portrait388 .ac-deselect{top:5px;min-height:32px}
+
+/* Original Team Fight grass tile: fixed square pixel scale in either layout.
+   Keep Bridge's water/stone deck scenery and archived game art untouched. */
+#actionClocks290.ac-play335:not(.ac-bridge377) #acBoard{
+ background-color:#344834;
+ background-image:linear-gradient(0deg,#1c2b2240,transparent 11%,transparent 89%,#1c2b2240),url("assets/team-fight/grass-field.png");
+ background-repeat:no-repeat,repeat;
+ background-size:100% 100%,256px 256px;
+ background-position:center,center;
+ image-rendering:pixelated;
+}
+
+/* Match the width/height to the short world axis, not the viewport's
+   orientation. Selection/group outlines and sprite+HP anchors are square. */
+#actionClocks290.ac-play335:not(.ac-bridge377) .ac-unit{
+ width:calc(12% / var(--world-ratio,1));
+ height:12%;
+ min-width:36px;
+ min-height:36px;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-unit{
+ width:12%;
+ height:calc(12% / var(--world-ratio,1));
+}
