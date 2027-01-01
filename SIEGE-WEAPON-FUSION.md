@@ -30,3 +30,6 @@ Actual Greater cleave, piercing volley, Bastion and Sanctuary execute natively, 
 
 ## Phase 4b: remaining Greater templates
 Quickstep uses the existing safe dash destination and primes one basic hit for +5 nominal damage within 4s; Overcharge primes one direct regular class damage impact for +50% nominal damage capped at 8 within 4s. Healing/shield Overcharge still pending, as are distinct per-recipe actives and visuals. Expiry, consumption, reset and KO clear prime state; normal practice cooldown and historical rules retained. {"assertions":330,"actual":{"dashDistance":10,"quickstepBonus":5,"overchargeBonus":3},"legacyReplaySeconds":40}. Offline opt-in only.
+
+## Phase 5a: eight more native pair passives
+Long-reach damage, third-hit follow-up, combo cooldown refund, combo ally healing, class-hit ally healing, class-hit shield, basic-hit defensive cooldown refund, third-hit regular skill cooldown refund. The earlier fixture failure was due to manually reducing the friendly dummy below its mandatory initial half-HP without setting the reset timer; now leave native dummy health intact. Native tests {"assertions":1128,"actual":{"followup":4,"rapid_combo":350,"renewal":5,"far_edge":2.31,"spell_renewal":3.105,"spell_guard":3,"healing_tempo":250,"spell_haste":900},"legacyReplaySeconds":40}. Offline opt-in; remaining passives, UI and Bridge integration pending.

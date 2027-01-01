@@ -2020,7 +2020,7 @@ function buyFusion492(s,u,v){const r=weaponRow482(s,u.id),h=hueRecord387(s,u.id)
 
 
 /* Native experimental pair passives. Values are provisional. */
-const fusionImplemented493=Object.freeze(['moving_charge','spellblade','cast_projectile','execute','detonation','chain_charge','duelist_guard','counter_strike','heavy_counter']);
+const fusionImplemented493=Object.freeze(['moving_charge','spellblade','cast_projectile','execute','detonation','chain_charge','duelist_guard','counter_strike','heavy_counter','far_edge','followup','rapid_combo','renewal','spell_renewal','spell_guard','healing_tempo','spell_haste']);
 function fusionPassiveId493(s,u){return s?.weaponFusion492&&u?.hp>0?fusionWeapon492(s,u.id)?.passive?.id:null;}
 function fusionState493(u){return u.fusionPassive493??={charge:0,armedUntil:0,mark:0,seen:[],castSeen:[],count:0,target:0};}
 function validFusionPassive493(s,u){const q=u.fusionPassive493;if(q===undefined)return true;return !!s.weaponFusion492&&u.hp>0&&fusionImplemented493.includes(fusionPassiveId493(s,u))&&q&&Object.keys(q).length===7&&finite(q.charge)&&q.charge>=0&&q.charge<=20&&int(q.armedUntil,0,s.time+4000)&&int(q.mark,0,1000000)&&(!q.mark||find(s,q.mark)?.side===1-u.side)&&Array.isArray(q.seen)&&q.seen.length<=24&&new Set(q.seen).size===q.seen.length&&q.seen.every(x=>int(x,1,s.attackSeq))&&Array.isArray(q.castSeen)&&q.castSeen.length<=24&&new Set(q.castSeen).size===q.castSeen.length&&q.castSeen.every(x=>typeof x==='string'&&x.length<=40)&&int(q.count,0,2)&&int(q.target,0,1000000)&&(!q.target||find(s,q.target)?.side===1-u.side);}
@@ -2028,11 +2028,12 @@ function fusionRemember493(arr,id){if(arr.includes(id))return false;arr.push(id)
 function fusionPassivePower494(s,u){return fusionWeapon492(s,u.id)?.passive?.power||1;}
 function fusionWalkGain493(s,u,d){if(d<=0||!u.hp)return;const q=fusionState493(u);q.charge=r3(Math.min(20,q.charge+d));}
 function fusionProc493(s,u,t,skill,amount,extra={}){return event(s,'fusion-passive493',{actor:u.id,target:t.id,side:u.side,skill,amount:r3(amount),...extra});}
-function fusionBasicBonus493(s,a,t,u){const k=fusionPassiveId493(s,u);if(!['moving_charge','spellblade','detonation','execute','counter_strike','heavy_counter'].includes(k)||!familyPrimary435(s,a,t,u)||a.fusionProc493)return 0;const q=fusionState493(u),seq=a.burst300?a.id-a.burst300+1:a.id;if(!fusionRemember493(q.seen,seq))return 0;let n=0;
+function fusionBasicBonus493(s,a,t,u){const k=fusionPassiveId493(s,u);if(!['moving_charge','spellblade','detonation','execute','counter_strike','heavy_counter','far_edge'].includes(k)||!familyPrimary435(s,a,t,u)||a.fusionProc493)return 0;const q=fusionState493(u),seq=a.burst300?a.id-a.burst300+1:a.id;if(!fusionRemember493(q.seen,seq))return 0;let n=0;
  if(k==='moving_charge'&&q.charge>0){n=6*q.charge/20;q.charge=0;}
  if(['spellblade','counter_strike','heavy_counter'].includes(k)&&q.armedUntil>s.time){n=5;q.armedUntil=0;}
  if(k==='detonation'&&q.armedUntil>s.time&&q.mark===t.id){n=6;q.armedUntil=0;q.mark=0;}
  if(k==='execute'&&t.hp<=t.maxHP*.35)n=Math.min(6,normalNominal486(s,a)*.25);
+ if(k==='far_edge'&&(a.spacing424===true||dist(t,u)>=.75*basicRange(s,u)))n=Math.min(5,normalNominal486(s,a)*.25);
  n*=fusionPassivePower494(s,u);if(n>0)fusionProc493(s,u,t,k,n,{attackId:a.id});return r3(n);}
 function fusionRegular493(s,a,u){return !!u?.hp&&a.basic===false&&direct319(a)&&!a.ultimate384&&!a.weaponActive391&&!a.hueSplash387&&!a.crownPulse325&&!a.fusionProc493&&!a.exposeTick326&&!a.zap323;}
 function fusionExtra493(s,u,t,amount,skill){if(!u.hp||!t.hp||amount<=0)return;const before=t.hp;applyDamage(s,{id:++s.attackSeq,actor:u.id,side:u.side,shape:0,basic:false,damage:r3(amount),capstoneImpact424:true,fusionProc493:true},t);fusionProc493(s,u,t,skill,before-t.hp);}
@@ -2040,15 +2041,18 @@ function fusionAfterDamage493(s,a,t,u,loss){
  if(!s.weaponFusion492||!u||u.side===t.side||loss<=0||a.fusionProc493)return;
  const defender=fusionPassiveId493(s,t);if(['counter_strike','heavy_counter'].includes(defender)&&direct319(a)&&!a.hueSplash387){const q=fusionState493(t);if(defender==='counter_strike'||t.guard?.until>s.time)q.armedUntil=s.time+4000;}
  const k=fusionPassiveId493(s,u);if(!fusionImplemented493.includes(k))return;
- if(fusionRegular493(s,a,u)&&['spellblade','detonation','cast_projectile'].includes(k)){
+ if(fusionRegular493(s,a,u)&&['spellblade','detonation','cast_projectile','spell_renewal','spell_guard'].includes(k)){
   const q=fusionState493(u);if(!fusionRemember493(q.castSeen,casterKey489(a)))return;
   if(k==='cast_projectile'){const target=living(s,1-u.side).filter(v=>dist(u,v)<=reach344(s,24)).sort((x,y)=>dist(u,x)-dist(u,y)||x.id-y.id)[0];if(target)fusionExtra493(s,u,target,Math.min(5,loss*.4)*fusionPassivePower494(s,u),k);}
+  else if(k==='spell_renewal'){const ally=fusionInjured497(s,u);if(ally){const before=ally.hp;heal314(s,ally,Math.min(4,loss*.3)*fusionPassivePower494(s,u),'Fusion Renewal',u.id);fusionProc493(s,u,ally,k,ally.hp-before);}}
+  else if(k==='spell_guard'){const amount=r3(Math.min(6,loss*.5)*fusionPassivePower494(s,u));capShield424(s,u,u,amount,2000,'Runic Guard');fusionProc493(s,u,u,k,amount);}
   else {q.armedUntil=s.time+4000;if(k==='detonation')q.mark=t.id;fusionProc493(s,u,t,k,0,{armed:true});}
  }
- if(familyPrimary435(s,a,t,u)&&['chain_charge','duelist_guard'].includes(k)){
+ if(familyPrimary435(s,a,t,u)&&['chain_charge','duelist_guard','followup','rapid_combo','renewal','healing_tempo','spell_haste'].includes(k)){
   const q=fusionState493(u),seq=a.burst300?a.id-a.burst300+1:a.id;if(!fusionRemember493(q.seen,seq))return;
   if(k==='chain_charge'){q.charge=r3(Math.min(20,q.charge+4));if(q.charge>=20){const target=living(s,t.side).filter(v=>v.id!==t.id&&dist(t,v)<=reach344(s,12)).sort((x,y)=>dist(t,x)-dist(t,y)||x.id-y.id)[0];if(target){q.charge=0;fusionExtra493(s,u,target,4*fusionPassivePower494(s,u),k);}}}
-  if(k==='duelist_guard'){q.count=q.target===t.id?q.count+1:1;q.target=t.id;if(q.count>=3){q.count=0;const amount=5*fusionPassivePower494(s,u);capShield424(s,u,u,amount,2000,'Duelist Guard');fusionProc493(s,u,u,k,amount);}}
+  if(k==='healing_tempo'){fusionRefund497(s,u,'defend',250,k);}
+  if(['duelist_guard','followup','rapid_combo','renewal','spell_haste'].includes(k)){q.count=q.target===t.id?q.count+1:1;q.target=t.id;if(q.count>=3){q.count=0;const power=fusionPassivePower494(s,u);if(k==='duelist_guard'){const amount=5*power;capShield424(s,u,u,amount,2000,'Duelist Guard');fusionProc493(s,u,u,k,amount);}if(k==='followup'&&t.hp>0)fusionExtra493(s,u,t,4*power,k);if(k==='rapid_combo')fusionRefund497(s,u,'basic',350,k);if(k==='spell_haste')fusionRefund497(s,u,u.cooldowns.attack>=u.cooldowns.defend?'attack':'defend',900,k);if(k==='renewal'){const ally=fusionInjured497(s,u);if(ally){const before=ally.hp;heal314(s,ally,5*power,'Fusion Mercy',u.id);fusionProc493(s,u,ally,k,ally.hp-before);}}}}
  }
 }
 
@@ -2080,5 +2084,7 @@ function greaterDamageBonus496(s,a,t,u){const q=u?.greaterPrime496;if(!s.weaponF
  const bonus=q.kind==='quickstep'?5:Math.min(8,a.damage*.5);delete u.greaterPrime496;event(s,'greater-prime496',{actor:u.id,target:t.id,side:u.side,skill:q.kind,amount:r3(bonus),attackId:a.id});return r3(bonus);
 }
 
+function fusionInjured497(s,u){return living(s,u.side).filter(v=>v.id!==u.id&&v.hp<v.maxHP&&dist(v,u)<=reach344(s,24)).sort((a,b)=>a.hp/a.maxHP-b.hp/b.maxHP||a.id-b.id)[0];}
+function fusionRefund497(s,u,key,amount,skill){const old=u.cooldowns[key];u.cooldowns[key]=Math.max(s.time,old-Math.round(amount*fusionPassivePower494(s,u)));if(old>u.cooldowns[key])fusionProc493(s,u,u,skill,old-u.cooldowns[key],{cooldown:key});}
 window.FormationsActionClocks290=Object.freeze({create,valid,act,tick,greaterImplemented495,fusionImplemented493,fusionWeapon492,fusionOptions492,chainAPInfo488,colorParts491,redCap491,blueCap491,levelBaseHP487,levelHealFactor490,fixedHeal490,brownHpPct487,practiceCooldown483,scoreboard428,vanguardGuard473,abilityCooldown466,yellowRate458,blackVulnerability457,manualStarter444,passiveGoldPeriod443,wingShop440,bladePentagon437,hueWeaponEffects434,hueDescriptions435,bladeWeaveEligible433,preview:previewControlled376,controlled376,opposedRosters417,bridgeDraft377,bridgeOffers445,bridgeRosters445,longWidth380,longWidth400,waveCap380,waveMarchSpeed398,waveSpawnBlocked398,waveSlots398,waveOpeningDelay400,waveInterval407,prepStage400,cpuTowerDanger407,progress381,skillUnlocked381,quickSlot381,xpThresholds381,xpThresholds421,spec383,specPreview383,skillProfile383,ultimate384,ultProfiles384,heroicOptions413,teamPlan414,major385,majorPreview385,weapon386,weaponOptions386,weaponShop386,weaponKinds386,weaponFamilies386,weaponCapstones424,paidCapstone462,lateFinals426,lateStocks426,lateShop426,weaponRoles411,roleMeta489,buildRecommendation423,autoBuy405,hue387,hueOptions387,hueCatalog387,hueCatalog439,huePalette439,hueAllStandard440,hueEffects387,farmEstimate396,farmTarget396,weaponActive390,activeProfiles391,respawnDelay392,siegePressure392,crownPulse420,structureShield418,siegeEntities378,targetable378,target378,targets378,siegeBuff378,siegeRoles378,towerProfile404,fortressProfile406,towerAggro406,skills,difficulty,moveRate,unitSpeed,basicCadence,basicRange,chainCharge350,combatRate345,movementRate345,reachScale344,reach344,bodyRadius333,bodyRadius:bodyRadius333,basicReach,basicInRange333,inBasicRange:basicInRange333,boardWidth335,worldWidth:boardWidth335,boardHeight335,boardBounds,captureContains335,diamondShieldMax338,lastStand320,rosterForSide,effectiveConfig,config,profiles,find,living,distance:dist,predictedPosition,attackContains,winner:s=>s?.winner??null});
 })();
