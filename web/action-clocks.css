@@ -298,3 +298,6 @@
 
 #actionClocks290.ac-siege378 .ac-farm-cue402{display:block;color:#ffe09b;font-size:9px;line-height:1.2;font-weight:700;white-space:nowrap;pointer-events:none}
 #actionClocks290.ac-siege378 .ac-farm-cue402[hidden]{display:none!important}
+
+/* Ring basic is a native target-area strike, not a projectile. */
+.ac-ring-auto446{fill:none!important;pointer-events:none;stroke-linecap:round;stroke-linejoin:round}.ac-ring-auto446.ring-shadow446{stroke:#152331;stroke-width:3.5;opacity:.95}.ac-ring-auto446.ring-windup446{stroke-width:1.9}.ac-ring-auto446.side0{stroke:#dcf8ff}.ac-ring-auto446.side1{stroke:#ffd0a9}.ac-ring-auto446.ring-target446{stroke-width:1.1;stroke-dasharray:1.4 .8}.ac-ring-auto446.ring-impact-shadow446{stroke:#17232b;stroke-width:2.6}.ac-ring-auto446.ring-impact446{stroke-width:1.5}.ac-ring-auto446.ring-inner446{stroke-width:.65;stroke:#fff2bb}
