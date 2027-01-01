@@ -327,3 +327,6 @@
 #actionClocks290.ac-bridge-portrait379.ac-weapon-active390 #acActions.ac-selected-skills341:has(.ac-weapon-skill390) [data-ac=ultimate384]{grid-area:1/4}
 #actionClocks290.ac-bridge-portrait379.ac-weapon-active390 #acActions.ac-selected-skills341:has(.ac-weapon-skill390) .ac-weapon-skill390{grid-area:1/5;gap:0;background:#17232dec}
 #actionClocks290.ac-bridge-portrait379.ac-weapon-active390 #acActions.ac-selected-skills341:has(.ac-weapon-skill390) [data-ac=stop]{grid-area:2/2/3/6;min-height:36px}
+
+/* Direct weapon aim captures the original pointer. */
+#actionClocks290.ac-bridge377 #acActions [data-ac=weapon-active390]{touch-action:none}
