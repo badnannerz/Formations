@@ -1662,3 +1662,6 @@ Fresh Bridge stormfield471 replaces alternate Chain Tempest, aimed anchored radi
 
 ### v0.15.472 — Returning Blade and Repulsion Dome
 Fresh Bridge heroicIdentity472 choice0 Circle directional boomerang reach18 base/width1.5,800ms outward then tracks caster return max2.4s,9 raw hero-only per distinct target per leg,25s sim cooldown. Ring stationary radius12 base 4s dome, each newly inward-crossing enemy hero pushed4 outward once, already inside unaffected, no damage/stun,27.5s cooldown. Source KO clears, other mode/regular/alternative unchanged. Both-owner native/paired, actual390/844 direct/R and visible out/back/dome crossing. Two small matched cases: Circle new14 contacts/96 actualHP vs old11/185, Ring one actual dome crossing among6 casts; reduced direct pressure, human playtest appropriate.
+
+### v0.15.473 — Crystal Shatter, Vanguard Standard, Guardian stun
+Fresh Bridge heroicGuard473 Diamond choice0 consumes only real innate shell, aimed60° cone range20 base,10+up to7.5 actual shell consumed, surviving hero slow20%2s, shell regen begins5s when consumed, no leap/stun. Triangle choice0 stationary radius12 base banner6s,18% strongest guard for friendly heroes inside, no shield/speed. Shield alt Guardian Charge actual1.5s promised stun. Both-owner native/paired and seven actual mobile R/direct cases, normal/old replay unchanged.
