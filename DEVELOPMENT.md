@@ -1663,3 +1663,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.480: Crown Royal Pulse returns to 4 damage and 4 healing per 3s in fresh ordinary Team Fight and Bridge; shield, swap, existing gear scaling and historical replay unchanged.
 
 - v0.15.481: solo and group Sandbag Practice can choose or switch either current Heroic for each owned recruit without progression or equipment. Actual shared cooldown and active-effect safety retained; passive dummy limitations remain. Normal matches and Bridge unchanged.
+
+- v0.15.482: Sandbag Practice starts unarmed and offers a free, per-recruit shop with all six real Bridge weapons, ranks/colors/Wings/finals and stocks; reset returns to vanilla and cancels pending normal basics while retaining cooldown/HP fraction. No economy/XP/Siege or normal-match changes.
