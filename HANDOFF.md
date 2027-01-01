@@ -1689,3 +1689,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.482: Sandbag Practice starts unarmed and offers a free, per-recruit shop with all six real Bridge weapons, ranks/colors/Wings/finals and stocks; reset returns to vanilla and cancels pending normal basics while retaining cooldown/HP fraction. No economy/XP/Siege or normal-match changes.
 
 - v0.15.483: practice instant cooldowns default ON (Menu toggle OFF restores real remaining timing), committed ability effects cannot overlap; direct enemy taps chase and unit-target skills move into range and cast, manual movement/Stop cancels. Ground aim still clamps. No normal/Bridge changes.
+
+- v0.15.484: Crown Royal Mercy now pushes nearby enemies away once, then channels for3s, healing self and allies 8/8/9 within a visible stationary field. Move/new action/CC/KO interrupts, ordinary damage does not; unchanged Heroic cooldown and alternate choice, Bridge and Practice only.
