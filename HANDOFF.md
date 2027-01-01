@@ -1638,3 +1638,6 @@ Bridge only quiet procedural 58ms triangle HP hit and 48ms sine shield impact, e
 
 ### v0.15.464 — Octagon Body Check
 Bridge Siege octBody464: replaces Bulwark with short directional charge, first hero contact base8/push5/no stun, successful Body Check or Overthrow gives self absorb10/3s. Miss, invalid, wall and interruption no shield; target-only legal living enemy derives finite direction, malformed rejected. Corrected exact native, paired and 5 actual mobile tests incl held aim, button, miss, ordinary Bulwark parity. Two seeded valid matches: 900s cap and 315.75s finish. Other modes unchanged.
+
+### v0.15.465 — Slow passive hero regeneration
+Bridge Siege passiveRegen465: living wounded heroes recover1% maxHP each global 5 simulation seconds, capped, antiheal respected, no gear amplification/procs/score or visual spam. Both owners/AI and death/respawn exact, actual paired and 390/844 HP display. Two corrected seeded matches 900s cap and 799.95s finish; actual passive healing across six heroes ~560/582 HP. Ordinary/Bounties unchanged.
