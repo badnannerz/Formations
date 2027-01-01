@@ -1369,3 +1369,7 @@ Siege only genuine 1280×100 lane with camera following owned hero (390×4992 bo
 
 ### v0.15.381 — Bridge Brawl match-local XP and gold
 Fresh long Siege only: authoritative per-hero XP/gold and kills/assists/last hits; actual nearby living allies XP radius45, direct killer even far/dead, minion12 XP/4 gold, hero32 XP/18 gold/8 assist gold actual recent HP damage within8s, tower30 XP and team12+killer8 gold; passive3 gold per5s including dead. Level1 left skill, real level2 right skill native/CPU/preview/queue gate; cumulative XP 0/20/80/160/270/420/600/820/1080/1380 capped10; responsive XP/gold HUD and reward/level floats. No spend, stats, ultimate, account or campaign progression yet. All20 gates actual native rewards, old parity and transport authority; actual portrait earned level2, co-op own gold/levels and no storage changes. Public WebRTC/physical handset unverified. Future persistent-lock pan, skill-spec/ult, match-only weapon/color.
+
+
+### v0.15.382 — Long Bridge persistent camera anchor
+Long Bridge only: two touches beginning on empty field pan the camera follow anchor, not the recruit; release retains shifted hero framing, still follows normal native movement, clamp keeps hero visible, menu Center camera restores midpoint. Two-finger recruit ability chord and single-touch movement/box gestures remain separate, no native combat change, no storage change. Actual portrait/landscape CDP multi-touch and rotation proof, no accidental movement/cast. Physical Android/external WebRTC unverified.
