@@ -616,7 +616,7 @@ function fusionDetail501(f){
  if(!f)return 'Choose a weapon family and color to begin.';
  const stats={damagePct:'basic damage',hpPct:'max HP',rangePct:'reach',ratePct:'attack rate',healPct:'healing',spellPct:'ability power'};
  const bonuses=Object.entries(f.bonuses||{}).map(([k,v])=>'+'+v+'% '+(stats[k]||k)).join(' · ');
- return [f.passive?f.passive.description:'Primary weapon sets your role.',bonuses,f.evolution==='wing'?'Wing: passive effects empowered; no active.':f.active?f.active.label+' · '+f.active.cooldownMs/1000+'s cooldown · '+f.active.description:'',f.passive?'Color emphasis: '+f.passive.colorEffect:''].filter(Boolean).join(' ');
+ return [f.passive?f.passive.description:'Primary weapon sets your role.',bonuses,f.evolution==='wing'?'Wing: passive effects +50%; mixed color effects strengthened; no active.':f.active?f.active.label+' · '+f.active.cooldownMs/1000+'s cooldown · '+f.active.description:'',f.passive?'Color emphasis: '+f.passive.colorEffect:''].filter(Boolean).join(' ');
 }
 function fusionChoices501(options,kind){
  return options.filter(o=>o.ingredient==='@wing'||o.ingredient.startsWith(kind+':')).sort((a,b)=>Number(b.ingredient==='@wing')-Number(a.ingredient==='@wing'));
