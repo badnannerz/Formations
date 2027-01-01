@@ -1,0 +1,358 @@
+name: Verify Formations v0.15.490 Bridge audit
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v015490.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 82
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native and asset checks
+        run: |
+          git show HEAD~18:web/js/action-clocks-core.js > /tmp/forms476-core-baseline.js
+          git show HEAD~14:web/js/action-clocks-core.js > /tmp/forms478-core-baseline.js
+          git show HEAD~12:web/js/action-clocks-core.js > /tmp/forms479-core-baseline.js
+          git show HEAD~11:web/js/action-clocks-core.js > /tmp/forms480-core-baseline.js
+          git show HEAD~10:web/js/action-clocks-core.js > /tmp/forms481-core-baseline.js
+          git show HEAD~9:web/js/action-clocks-core.js > /tmp/forms482-core-baseline.js
+          git show HEAD~8:web/js/action-clocks-core.js > /tmp/forms483-core-baseline.js
+          git show HEAD~6:web/js/action-clocks-core.js > /tmp/forms484-core-baseline.js
+          git show HEAD~5:web/js/action-clocks-core.js > /tmp/forms485-core-baseline.js
+          git show HEAD~4:web/js/action-clocks-core.js > /tmp/forms486-core-baseline.js
+          git show HEAD~3:web/js/action-clocks-core.js > /tmp/forms487-core-baseline.js
+          git show HEAD~2:web/js/action-clocks-core.js > /tmp/forms488-core-baseline.js
+          git show HEAD^:web/js/action-clocks-core.js > /tmp/forms489-core-baseline.js
+          node migration/v015490/test-level-heal490.cjs web/js/action-clocks-core.js /tmp/forms489-core-baseline.js
+          node migration/v015490/test-level-heal-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015489/test-caster-hue489.cjs web/js/action-clocks-core.js /tmp/forms488-core-baseline.js
+          node migration/v015489/test-caster-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015489/test-caster-colors.cjs web/js/action-clocks-core.js
+          node migration/v015489/audit-advancing-edges.cjs web/js/action-clocks-core.js
+          node migration/v015488/test-chain-ap488.cjs web/js/action-clocks-core.js /tmp/forms487-core-baseline.js
+          node migration/v015488/test-practice-chain.cjs web/js/action-clocks-core.js
+          node migration/v015488/test-chain-ap-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015487/test-level-hp487.cjs web/js/action-clocks-core.js /tmp/forms486-core-baseline.js
+          node migration/v015487/test-practice-brown.cjs web/js/action-clocks-core.js
+          node migration/v015487/audit-advancing-edges.cjs web/js/action-clocks-core.js
+          node migration/v015487/test-level-hp-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015486/test-combat-hue486.cjs web/js/action-clocks-core.js /tmp/forms485-core-baseline.js
+          node migration/v015486/test-all-colors486.cjs web/js/action-clocks-core.js
+          node migration/v015486/test-combat-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015485/test-color-growth485.cjs web/js/action-clocks-core.js /tmp/forms484-core-baseline.js
+          node migration/v015485/test-all-colors485.cjs web/js/action-clocks-core.js
+          node migration/v015485/test-color-growth-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015484/test-mercy484.cjs web/js/action-clocks-core.js /tmp/forms483-core-baseline.js
+          node migration/v015484/test-royal-mercy-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015483/test-instant483.cjs web/js/action-clocks-core.js /tmp/forms482-core-baseline.js
+          node migration/v015483/test-chase483.cjs web/js/action-clocks-core.js
+          node migration/v015483/test-chase-instant483.cjs web/js/action-clocks-core.js
+          node migration/v015482/test-practice-shop482.cjs web/js/action-clocks-core.js /tmp/forms481-core-baseline.js
+          node migration/v015482/test-build-matrix482.cjs web/js/action-clocks-core.js
+          node migration/v015481/test-practice481.cjs web/js/action-clocks-core.js /tmp/forms480-core-baseline.js
+          node migration/v015480/test-crown480.cjs web/js/action-clocks-core.js /tmp/forms479-core-baseline.js
+          node migration/v015480/test-crown480-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015479/test-regular479.cjs web/js/action-clocks-core.js /tmp/forms478-core-baseline.js
+          node migration/v015479/test-regular-kit-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015478/test-team-audio-native.cjs web/js/action-clocks-core.js web/js/action-clocks.js
+          node migration/v015477/test-ai477.cjs web/js/action-clocks-core.js /tmp/forms476-core-baseline.js
+          node migration/v015477/test-heroic-ai-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~19:web/js/action-clocks-core.js > /tmp/forms475-core-baseline.js
+          node migration/v015476/test-bank476.cjs web/js/action-clocks-core.js /tmp/forms475-core-baseline.js
+          node migration/v015476/test-bank-tempo-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~20:web/js/action-clocks-core.js > /tmp/forms474-core-baseline.js
+          node migration/v015475/test-counter475.cjs web/js/action-clocks-core.js /tmp/forms474-core-baseline.js
+          node migration/v015475/test-heroic-counter-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~21:web/js/action-clocks-core.js > /tmp/forms473-core-baseline.js
+          node migration/v015474/test-sustain474.cjs web/js/action-clocks-core.js /tmp/forms473-core-baseline.js
+          node migration/v015474/test-heroic-sustain-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~22:web/js/action-clocks-core.js > /tmp/forms472-core-baseline.js
+          node migration/v015473/test-guard473.cjs web/js/action-clocks-core.js /tmp/forms472-core-baseline.js
+          node migration/v015473/test-heroic-guard-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~23:web/js/action-clocks-core.js > /tmp/forms471-core-baseline.js
+          node migration/v015472/test-identity472.cjs web/js/action-clocks-core.js /tmp/forms471-core-baseline.js
+          node migration/v015472/test-heroic-identity-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~24:web/js/action-clocks-core.js > /tmp/forms470-core-baseline.js
+          node migration/v015471/test-stormfield471.cjs web/js/action-clocks-core.js /tmp/forms470-core-baseline.js
+          node migration/v015471/test-stormfield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~25:web/js/action-clocks-core.js > /tmp/forms469-core-baseline.js
+          node migration/v015470/test-orbit470.cjs web/js/action-clocks-core.js /tmp/forms469-core-baseline.js
+          node migration/v015470/test-orbit-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~26:web/js/action-clocks-core.js > /tmp/forms468-core-baseline.js
+          node migration/v015469/test-shadow469.cjs web/js/action-clocks-core.js /tmp/forms468-core-baseline.js
+          node migration/v015469/test-heroic-tempo-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~27:web/js/action-clocks-core.js > /tmp/forms467-core-baseline.js
+          node migration/v015468/test-rupture468.cjs web/js/action-clocks-core.js /tmp/forms467-core-baseline.js
+          node migration/v015468/test-oct-rupture-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~16:web/js/action-clocks.js > /tmp/forms477-audio-ui.js
+          node migration/v015467/test-audio-contacts467.cjs web/js/action-clocks-core.js /tmp/forms477-audio-ui.js
+          git show HEAD~30:web/js/action-clocks-core.js > /tmp/forms465-core-baseline.js
+          node migration/v015466/test-cooldown466.cjs web/js/action-clocks-core.js /tmp/forms465-core-baseline.js
+          node migration/v015466/test-cooldowns-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~31:web/js/action-clocks-core.js > /tmp/forms464-core-baseline.js
+          node migration/v015465/test-regen465.cjs web/js/action-clocks-core.js /tmp/forms464-core-baseline.js
+          node migration/v015465/test-passive-regen-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~32:web/js/action-clocks-core.js > /tmp/forms463-core-baseline.js
+          node migration/v015464/test-oct464.cjs web/js/action-clocks-core.js /tmp/forms463-core-baseline.js
+          node migration/v015464/test-oct-body-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~34:web/js/action-clocks-core.js > /tmp/forms461-core-baseline.js
+          node migration/v015462/test-paid462.cjs web/js/action-clocks-core.js /tmp/forms461-core-baseline.js
+          node migration/v015462/test-paid-kit-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~35:web/js/action-clocks-core.js > /tmp/forms460-core-baseline.js
+          node migration/v015461/test-staff461.cjs web/js/action-clocks-core.js /tmp/forms460-core-baseline.js
+          node migration/v015461/test-staff-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~36:web/js/action-clocks-core.js > /tmp/forms459-core-baseline.js
+          node migration/v015460/test-sustain460.cjs web/js/action-clocks-core.js /tmp/forms459-core-baseline.js
+          node migration/v015460/test-sustain-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~37:web/js/action-clocks-core.js > /tmp/forms458-core-baseline.js
+          node migration/v015459/test-normal459.cjs web/js/action-clocks-core.js /tmp/forms458-core-baseline.js
+          node migration/v015459/test-normal-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~38:web/js/action-clocks-core.js > /tmp/forms457-core-baseline.js
+          node migration/v015458/test-yellow458.cjs web/js/action-clocks-core.js /tmp/forms457-core-baseline.js
+          node migration/v015458/test-yellow-rate-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~39:web/js/action-clocks-core.js > /tmp/forms456-core-baseline.js
+          node migration/v015457/test-black457.cjs web/js/action-clocks-core.js /tmp/forms456-core-baseline.js
+          node migration/v015457/test-black-vuln-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~41:web/js/action-clocks-core.js > /tmp/forms454-core-baseline.js
+          node migration/v015455/test-crown455.cjs web/js/action-clocks-core.js /tmp/forms454-core-baseline.js
+          node migration/v015455/test-crown-enemy-swap-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~43:web/js/action-clocks-core.js > /tmp/forms452-core-baseline.js
+          node migration/v015453/test-tower453.cjs web/js/action-clocks-core.js /tmp/forms452-core-baseline.js
+          node migration/v015453/test-tower-no-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~44:web/js/action-clocks-core.js > /tmp/forms451-core-baseline.js
+          node migration/v015452/test-decagon452.cjs web/js/action-clocks-core.js /tmp/forms451-core-baseline.js
+          node migration/v015452/test-decagon-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~45:web/js/action-clocks-core.js > /tmp/forms450-core-baseline.js
+          node migration/v015451/test-respawn451.cjs web/js/action-clocks-core.js /tmp/forms450-core-baseline.js
+          node migration/v015451/test-respawn-pace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~47:web/js/action-clocks-core.js > /tmp/forms448-core-baseline.js
+          node migration/v015449/test-pink449.cjs web/js/action-clocks-core.js /tmp/forms448-core-baseline.js
+          node migration/v015449/test-pink-hammer-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~49:web/js/action-clocks-core.js > /tmp/forms446-core-baseline.js
+          node migration/v015447/test-ring447.cjs web/js/action-clocks-core.js /tmp/forms446-core-baseline.js
+          node migration/v015447/test-ring-bounce-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~51:web/js/action-clocks-core.js > /tmp/forms444-core-baseline.js
+          node migration/v015445/test-choose-any445.cjs web/js/action-clocks-core.js /tmp/forms444-core-baseline.js
+          node migration/v015445/test-choose-any-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~52:web/js/action-clocks-core.js > /tmp/forms443-core-baseline.js
+          node migration/v015444/test-starter444.cjs web/js/action-clocks-core.js /tmp/forms443-core-baseline.js
+          node migration/v015444/test-manual-starter-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~53:web/js/action-clocks-core.js > /tmp/forms442-core-baseline.js
+          node migration/v015443/test-gold443.cjs web/js/action-clocks-core.js /tmp/forms442-core-baseline.js
+          node migration/v015443/test-gold-pace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~54:web/js/action-clocks-core.js > /tmp/forms441-core-baseline.js
+          node migration/v015442/test-wing442.cjs web/js/action-clocks-core.js /tmp/forms441-core-baseline.js
+          node migration/v015442/test-wing-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~55:web/js/action-clocks-core.js > /tmp/forms440-core-baseline.js
+          node migration/v015441/test-universal-martial441.cjs web/js/action-clocks-core.js /tmp/forms440-core-baseline.js
+          node migration/v015441/test-universal-martial-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~56:web/js/action-clocks-core.js > /tmp/forms439-core-baseline.js
+          node migration/v015440/test-universal-support440.cjs web/js/action-clocks-core.js /tmp/forms439-core-baseline.js
+          node migration/v015440/test-universal-support-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~57:web/js/action-clocks-core.js > /tmp/forms438-core-baseline.js
+          node migration/v015439/test-hybrid439.cjs web/js/action-clocks-core.js /tmp/forms438-core-baseline.js
+          node migration/v015439/test-selfish-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~59:web/js/action-clocks-core.js > /tmp/forms436-core-baseline.js
+          node migration/v015437/test-pentagon437.cjs web/js/action-clocks-core.js /tmp/forms436-core-baseline.js
+          node migration/v015437/test-pentagon-blade-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~61:web/js/action-clocks-core.js > /tmp/forms435-core-baseline.js
+          node migration/v015436/test-martial436.cjs web/js/action-clocks-core.js /tmp/forms435-core-baseline.js
+          node migration/v015436/test-martial-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~62:web/js/action-clocks-core.js > /tmp/forms434-core-baseline.js
+          node migration/v015435/test-family-hue435.cjs web/js/action-clocks-core.js /tmp/forms434-core-baseline.js
+          node migration/v015435/test-focus-with-family435.cjs web/js/action-clocks-core.js
+          node migration/v015435/test-family-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~63:web/js/action-clocks-core.js > /tmp/forms433-core-baseline.js
+          node migration/v015434/test-focus434.cjs web/js/action-clocks-core.js /tmp/forms433-core-baseline.js
+          node migration/v015434/test-focus-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~64:web/js/action-clocks-core.js > /tmp/forms432-core-baseline.js
+          node migration/v015433/test-weave433.cjs web/js/action-clocks-core.js /tmp/forms432-core-baseline.js
+          node migration/v015433/test-weave-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~65:web/js/action-clocks-core.js > /tmp/forms431-core-baseline.js
+          node migration/v015432/test-ring432.cjs web/js/action-clocks-core.js /tmp/forms431-core-baseline.js
+          node migration/v015432/test-roll432.cjs web/js/action-clocks-core.js /tmp/forms431-core-baseline.js
+          node migration/v015432/test-ring-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015432/test-roll-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~66:web/js/action-clocks-core.js > /tmp/forms430-core-baseline.js
+          node migration/v015431/test-wave431.cjs web/js/action-clocks-core.js /tmp/forms430-core-baseline.js
+          node migration/v015431/test-minion-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~67:web/js/action-clocks-core.js > /tmp/forms429-core-baseline.js
+          node migration/v015430/test-diamond430.cjs web/js/action-clocks-core.js /tmp/forms429-core-baseline.js
+          node migration/v015430/test-diamond-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~68:web/js/action-clocks-core.js > /tmp/forms428-core-baseline.js
+          node migration/v015429/test-lens429.cjs web/js/action-clocks-core.js /tmp/forms428-core-baseline.js
+          node migration/v015429/test-lens-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~69:web/js/action-clocks-core.js > /tmp/forms427-core-baseline.js
+          git show HEAD~71:web/js/action-clocks-core.js > /tmp/forms425-core-baseline.js
+          git show HEAD~72:web/js/action-clocks-core.js > /tmp/forms424-core-baseline.js
+          git show HEAD~73:web/js/action-clocks-core.js > /tmp/forms423-core-baseline.js
+          git show HEAD~74:web/js/action-clocks-core.js > /tmp/forms422-core-baseline.js
+          git show HEAD~76:web/js/action-clocks-core.js > /tmp/forms420-core-baseline.js
+          git show HEAD~77:web/js/action-clocks-core.js > /tmp/forms419-core-baseline.js
+          git show HEAD~79:web/js/action-clocks-core.js > /tmp/forms417-core-baseline.js
+          git show HEAD~80:web/js/action-clocks-core.js > /tmp/forms416-core-baseline.js
+          git show HEAD~81:web/js/action-clocks-core.js > /tmp/forms415-core-baseline.js
+          node migration/v015428/test-stats428.cjs web/js/action-clocks-core.js /tmp/forms427-core-baseline.js
+          node migration/v015428/test-stats-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015426/test-late.cjs web/js/action-clocks-core.js /tmp/forms425-core-baseline.js
+          node migration/v015426/test-late-active426.cjs web/js/action-clocks-core.js
+          node migration/v015426/test-late-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015425/test-range.cjs web/js/action-clocks-core.js /tmp/forms424-core-baseline.js
+          node migration/v015425/test-range-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015424/test-passive.cjs web/js/action-clocks-core.js /tmp/forms423-core-baseline.js
+          node migration/v015424/test-active424.cjs web/js/action-clocks-core.js
+          node migration/v015424/test-shopdepth-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015423/test-build.cjs web/js/action-clocks-core.js /tmp/forms422-core-baseline.js
+          node migration/v015423/test-build-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015421/test-xp.cjs web/js/action-clocks-core.js /tmp/forms420-core-baseline.js
+          node migration/v015421/test-xp-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015420/test-crown.cjs web/js/action-clocks-core.js /tmp/forms419-core-baseline.js
+          node migration/v015420/test-crown-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015418/test-shield.cjs web/js/action-clocks-core.js /tmp/forms417-core-baseline.js
+          node migration/v015418/test-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015417/test-opposed.cjs web/js/action-clocks-core.js /tmp/forms416-core-baseline.js
+          node migration/v015417/test-opposed-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015416/test-heroics.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-effects.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroic-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015415/test-globe.cjs web/js/action-clocks-core.js
+          python3 mobile/prepare.py web /tmp/forms490-mobile
+      - name: Actual mobile browser
+        env:
+          OUTPUT450: /tmp/forms450-evidence
+          OUTPUT454: /tmp/forms454-evidence
+          OUTPUT456: /tmp/forms456-evidence
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node migration/v015490/test-level-heal-browser.cjs web web
+          mkdir -p /tmp/forms489-web
+          git archive HEAD^:web | tar -x -C /tmp/forms489-web
+          node migration/v015489/test-caster-hue-browser.cjs /tmp/forms489-web /tmp/forms489-web
+          mkdir -p /tmp/forms488-web
+          git archive HEAD~2:web | tar -x -C /tmp/forms488-web
+          node migration/v015488/test-chain-ap-browser.cjs /tmp/forms488-web /tmp/forms488-web
+          node migration/v015487/test-level-hp-browser.cjs web web
+          mkdir -p /tmp/forms486-web
+          git archive HEAD~4:web | tar -x -C /tmp/forms486-web
+          node migration/v015486/test-combat-hue-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          mkdir -p /tmp/forms485-web
+          git archive HEAD~5:web | tar -x -C /tmp/forms485-web
+          node migration/v015485/test-color-growth-browser.cjs /tmp/forms485-web /tmp/forms485-web
+          node migration/v015484/test-mercy-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015483/test-practice-controls-browser.cjs web web
+          node migration/v015482/test-practice-shop-browser.cjs web web
+          mkdir -p /tmp/forms481-web
+          git archive HEAD~10:web | tar -x -C /tmp/forms481-web
+          node migration/v015481/test-practice-heroic-browser.cjs /tmp/forms481-web /tmp/forms481-web
+          node migration/v015480/test-crown480-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          mkdir -p /tmp/forms479-web
+          git archive HEAD~12:web | tar -x -C /tmp/forms479-web
+          node migration/v015479/test-regular-kit-browser.cjs /tmp/forms479-web /tmp/forms479-web
+          mkdir -p /tmp/forms482-web
+          git archive HEAD~9:web | tar -x -C /tmp/forms482-web
+          node migration/v015478/test-hud478-browser.cjs /tmp/forms482-web /tmp/forms482-web
+          node migration/v015478/test-team-audio-browser.cjs web web
+          node migration/v015478/test-team-audio-guest.cjs web web
+          node migration/v015477/test-ai-heroic-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015476/test-bank-tempo-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015475/test-counter-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015474/test-sustain-heroic-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015473/test-guard-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015472/test-identity-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015471/test-stormfield-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015470/test-orbit-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015469/test-shadow-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015468/test-rupture-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015467/test-audio-browser467.cjs web web
+          node migration/v015466/test-cooldowns-browser.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015465/test-regen-browser.cjs web web
+          mkdir -p /tmp/forms478-web
+          git archive HEAD~14:web | tar -x -C /tmp/forms478-web
+          node migration/v015464/test-oct-body-browser.cjs /tmp/forms478-web /tmp/forms478-web
+          mkdir -p /tmp/forms463-web
+          git archive HEAD~32:web | tar -x -C /tmp/forms463-web
+          node migration/v015463/test-bridge-sfx-browser.cjs /tmp/forms463-web /tmp/forms463-web
+          node migration/v015463/test-bridge-sfx-guest.cjs /tmp/forms463-web /tmp/forms463-web
+          mkdir -p /tmp/forms462-web
+          git archive HEAD~33:web | tar -x -C /tmp/forms462-web
+          node migration/v015462/test-paid-kit-browser.cjs /tmp/forms462-web /tmp/forms462-web
+          mkdir -p /tmp/forms484-web
+          git archive HEAD~6:web | tar -x -C /tmp/forms484-web
+          node migration/v015461/test-staff-hue-browser.cjs /tmp/forms484-web /tmp/forms484-web
+          node migration/v015460/test-sustain-browser.cjs /tmp/forms484-web /tmp/forms484-web
+          node migration/v015459/test-normal-hue-browser.cjs /tmp/forms484-web /tmp/forms484-web
+          node migration/v015458/test-yellow-browser.cjs /tmp/forms484-web /tmp/forms484-web
+          node migration/v015457/test-black-browser.cjs /tmp/forms484-web /tmp/forms484-web
+          node migration/v015456/test-drag456.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015456/test-drag-relay456.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015455/test-crown-swap-browser.cjs /tmp/forms478-web /tmp/forms478-web
+          node migration/v015454/test-weapon-row454.cjs /tmp/forms486-web /tmp/forms486-web
+          COMPACT448=1 node migration/v015454/test-spec-major454.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015459/test-weapon-relay454.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015453/test-tower-no-shield-browser.cjs web web
+          node migration/v015452/test-decagon-browser.cjs /tmp/forms478-web /tmp/forms478-web
+          node migration/v015451/test-respawn-pace-browser.cjs web web
+          node migration/v015450/test-white450.cjs /tmp/forms478-web /tmp/forms478-web
+          node migration/v015450/test-white-relay450.cjs /tmp/forms486-web /tmp/forms486-web
+          mkdir -p /tmp/forms449-web
+          git archive HEAD~46:web | tar -x -C /tmp/forms449-web
+          node migration/v015449/test-pink-hammer-browser.cjs /tmp/forms449-web /tmp/forms449-web
+          node migration/v015448/test-spec-major448.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015448/test-spec-major-relay448.cjs /tmp/forms486-web /tmp/forms486-web
+          node migration/v015447/test-roll-browser.cjs /tmp/forms478-web /tmp/forms478-web
+          mkdir -p /tmp/forms477-web
+          git archive HEAD~16:web | tar -x -C /tmp/forms477-web
+          node migration/v015446/test-ring-fx446.cjs /tmp/forms477-web /tmp/forms477-web
+          node migration/v015446/test-ring-relay446.cjs web web
+          node migration/v015445/test-choose-any-browser.cjs web web
+          node migration/v015445/test-choose-any-relay.cjs web web
+          node migration/v015444/test-starter-browser.cjs web web
+          node migration/v015444/test-starter-relay.cjs web web
+          node migration/v015427/test-respawn-regular.cjs web web
+          mkdir -p /tmp/forms443-web
+          git archive HEAD~52:web | tar -x -C /tmp/forms443-web
+          node migration/v015443/test-gold-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015442/test-wing-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015441/test-universal-martial-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015441/test-universal-support-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015439/test-hybrid-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015441/test-compact-colors.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015437/test-pentagon-blade-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015438/test-martial-hue-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015438/test-family-hue-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015438/test-focus-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015433/test-weave-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015432/test-ring-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015432/test-roll-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015431/test-minion-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015430/test-diamond-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015429/test-lens-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015428/test-scoreboard-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015428/test-scoreboard-relay.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015427/test-respawn-regular.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015427/test-respawn-relay.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015426/test-late-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015426/test-late-relay.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015425/test-range-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015425/test-ultimate425-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015438/test-shop-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015438/test-build-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015421/test-xp-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015420/test-crown-browser.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015418/test-shields-hploss.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015417/test-local-peer417-browser.cjs /tmp/forms443-web
+          node migration/v015421/test-gear-ui.cjs /tmp/forms443-web /tmp/forms443-web
+          HEROIC417=1 node migration/v015425/test-opposed-ui.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015421/test-combat-respawn.cjs /tmp/forms443-web /tmp/forms443-web
+          node migration/v015421/test-heroics-browser.cjs /tmp/forms443-web
+          node migration/v015476/test-pwa476-browser.cjs web
