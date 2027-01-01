@@ -1,0 +1,63 @@
+name: Verify and package Formations v0.15.416 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v015416.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formations-web-release-v015416
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='30f5c5276c9839fa38a910e28a63a6f4856d342b4597c39b2e9f22f4e64fbdd7'
+          assert 'Formations v0.15.416</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.416' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==285 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.416-Flipped-Arena.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==len(hashes)+1
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Archive exact-hash web backup (independent of cumulative test result)
+        run: |
+          cd release-output
+          sha256sum Formations-v0.15.416-Flipped-Arena.zip > SHA256SUMS-web.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.416-web
+          path: release-output/*
+          if-no-files-found: error
+      - name: Focused current Bridge native regression
+        run: |
+          git show HEAD^:web/js/action-clocks-core.js > /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroics.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-effects.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroic-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015415/test-globe.cjs web/js/action-clocks-core.js
