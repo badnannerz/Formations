@@ -101,7 +101,7 @@ function bridgeSoundContacts463(s){
   const e=es[i];if(e.actor!==owner||!Number.isSafeInteger(e.attackId))continue;
   if(e.type==='telegraph'&&e.basic===true||e.type==='moon-bolt-launch355'){
    const g=e.geometry||{},target=e.type==='moon-bolt-launch355'?e.target:g.target299??g.target300??g.target;
-   if(Number.isSafeInteger(target)||g.kind==='circle'&&[4,5].includes(g.shape)){const burst=e.burst300||g.burst300||1;q.launches.set(e.attackId,{target:Number.isSafeInteger(target)?target:null,seq:e.attackId-burst+1,time:e.time});}
+   if(Number.isSafeInteger(target)||g.kind==='circle'){const burst=e.burst300||g.burst300||1;q.launches.set(e.attackId,{target:Number.isSafeInteger(target)?target:null,seq:e.attackId-burst+1,time:e.time});}
   }else if(e.type==='miss'||e.type==='interrupt'||e.type==='moon-bolt-end355'){q.launches.delete(e.attackId);}
   else if((e.type==='hit'||e.type==='siege-hit378')&&e.basic===true){
    const launch=q.launches.get(e.attackId);if(!launch||launch.target!==null&&launch.target!==e.target||e.collateral300||e.bounce312||e.intercept317||e.reflected319||e.crownPulse325||e.exposeTick326||e.support328)continue;

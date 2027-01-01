@@ -43,10 +43,10 @@
  // Uses the existing shared SFX bus; never creates/resumes an AudioContext by itself.
  function bridgeImpact(shield=false){
   if(!running())return false;
-  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),duration=shield?.045:.055;
-  o.type=shield?'sine':'triangle';o.frequency.setValueAtTime(shield?1120:180,t);
-  o.frequency.exponentialRampToValueAtTime(shield?760:85,t+duration-.005);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(shield?.04:.05,t+.006);
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),duration=shield?.065:.075;
+  o.type=shield?'sine':'triangle';o.frequency.setValueAtTime(shield?1450:780,t);
+  o.frequency.exponentialRampToValueAtTime(shield?850:380,t+duration-.005);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(shield?.19:.22,t+.006);
   g.gain.exponentialRampToValueAtTime(.0001,t+duration);
   o.connect(g);g.connect(sfxBus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+duration+.003);
   const key=shield?'bridge-shield':'bridge-hit';counters[key]=(counters[key]||0)+1;return true;

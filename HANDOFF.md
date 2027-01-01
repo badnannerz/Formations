@@ -1644,3 +1644,6 @@ Bridge Siege passiveRegen465: living wounded heroes recover1% maxHP each global 
 
 ### v0.15.466 — Longer Bridge ability cooldowns
 Bridge Siege cooldown466: regular class and weapon active cooldowns ×1.35, heroics ×1.25, existing mastery/spec/gear modifiers retained; auto cadence, movement, active duration and respawn unchanged. Native80 actual class casts/80 heroics, both owners and all4 weapon actives, paired exact timers and actual 390/844 HUD/shop/heroic touch. Pentagon Surge10→13.5s, Blade/Daggers/Staff12→16.2s, Hammer14→18.9s, heroic30→37.5s. Representative corrected two seeds one900s cap, other503s finish; ability frequency reduced. Ordinary/Bounties unchanged.
+
+### v0.15.467 — Audible Bridge normal-hit sounds
+User reported sound effects enabled but previous quiet bass hit inaudible. HP cue 780→380Hz triangle gain.22/75ms, shield1450→850Hz sine gain.19/65ms, existing shared bus/mute/dedup. Actual rendered default peaks HP −45.13→−31.19dBFS, shield −45.85→−32.28; Watchful Span unchanged average default mix −32.61dBFS. All20 both owners actual native hero contact, actual minion/tower/core (6), four actual 390/844 browser fresh default volume45/music ON, shared context resumed by touch and mute/effects0 silent. No native/transport/music changes; physical handset audibility unverified.
