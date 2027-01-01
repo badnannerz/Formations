@@ -1,0 +1,92 @@
+/* Team Fight private PeerJS room. Transport only; the host validates all gameplay intents. */
+(()=>{
+'use strict';
+const WIRE='formations-teamfight-375', ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', LIMIT=240000, PART=8000, MAX_PARTS=30, MAX_QUEUE=64;
+let session=null;
+const normalize=v=>String(v||'').trim().toUpperCase().replace(/[\s-]/g,''), validCode=v=>typeof v==='string'&&/^[A-HJ-NP-Z2-9]{6}$/.test(v);
+const roomId=c=>WIRE+'-'+c.toLowerCase();
+const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>ALPHABET[v&31]).join('');
+const nonce=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+const isNonce=v=>typeof v==='string'&&/^[0-9a-f]{32}$/.test(v);
+const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const int=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+function size(v,max){try{return JSON.stringify(v).length<=max;}catch{return false;}}
+function snapshot(n=session){return n?clone({role:n.role,side:n.role==='host'?0:1,code:n.code,status:n.status,connected:n.status==='connected',config:n.config,localReady:n.localReady,remoteReady:n.remoteReady,localRoster:n.localRoster,remoteRoster:n.remoteRoster,error:n.error}):null;}
+function notify(n){if(session===n)try{n.callbacks.onUpdate?.(snapshot(n));}catch(e){console.warn('Team Fight room UI',e);}}
+function status(n,s,error=''){if(session!==n)return;n.status=s;n.error=error;notify(n);}
+function packet(n,m){if(session===n)try{n.callbacks.onPacket?.(clone(m),snapshot(n));}catch(e){console.warn('Team Fight room packet',e);}}
+function drop(n,l){if(n.link===l)n.link=null;clearTimeout(l.timer);clearTimeout(l.handshake);l.queue.length=0;l.incoming=null;try{l.c.close();}catch{}}
+function destroy(n){clearTimeout(n.timer);if(n.link)drop(n,n.link);const p=n.peer;n.peer=null;try{p?.destroy();}catch{}}
+function failed(n,message){if(session!==n||n.closing)return;destroy(n);status(n,'error',message);}
+function disconnected(n,message='Friend disconnected. Start a new room to play again.'){if(session!==n||n.closing)return;destroy(n);status(n,'disconnected',message);}
+function close(){const n=session;if(!n)return;session=null;n.closing=true;clearTimeout(n.timer);const l=n.link;if(l?.ready){l.send({type:'leave',token:n.token},true);l.flush(true);setTimeout(()=>destroy(n),150);}else destroy(n);}
+function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&c.width>=100&&c.width<=500&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width'].includes(k));}
+function safeReady(m,n){return obj(m)&&m.type==='ready'&&Array.isArray(m.roster)&&m.roster.length===n.config.size&&new Set(m.roster).size===m.roster.length&&m.roster.every(v=>int(v,1,20))&&Object.keys(m).every(k=>['type','roster'].includes(k));}
+function safeIntent(m){return obj(m)&&m.type==='intent'&&obj(m.action)&&typeof m.action.type==='string'&&m.action.type.length<=40&&size(m,4096);}
+function safeState(m){return obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512);}
+function receive(n,l,m){
+ if(session!==n||n.link!==l||!obj(m)||typeof m.type!=='string')return;
+ if(!l.ready){
+  if(n.role==='host'){
+   if(m.type!=='hello'||m.wire!==WIRE||m.code!==n.code||!isNonce(m.nonce)){drop(n,l);status(n,'waiting');return;}
+   l.ready=true;n.token=nonce();clearTimeout(l.handshake);clearTimeout(n.timer);
+   if(!l.send({type:'welcome',wire:WIRE,code:n.code,nonce:m.nonce,token:n.token,config:n.config})){disconnected(n);return;}
+   status(n,'connected');
+  }else{
+   if(m.type!=='welcome'||m.wire!==WIRE||m.code!==n.code||m.nonce!==n.nonce||!isNonce(m.token)||!validConfig(m.config)){failed(n,'Room handshake failed. Update Formations and try again.');return;}
+   n.token=m.token;n.config=clone(m.config);l.ready=true;clearTimeout(l.handshake);clearTimeout(n.timer);status(n,'connected');
+  }
+  return;
+ }
+ if(m.token!==n.token)return;
+ if(m.type==='leave'){disconnected(n,'Friend left the room. Start a new room to play again.');return;}
+ const clean={...m};delete clean.token;
+ if(safeReady(clean,n)&&!n.remoteReady){n.remoteReady=true;n.remoteRoster=clone(clean.roster);notify(n);packet(n,clean);return;}
+ if(n.role==='host'&&safeIntent(clean)){packet(n,clean);return;}
+ if(n.role==='guest'&&safeState(clean)){packet(n,clean);return;}
+}
+function connectLink(n,c){
+ if(n.link){try{c.close();}catch{}return;}
+ const l={c,open:false,ready:false,tx:0,rx:0,incoming:null,queue:[],timer:0,handshake:0};n.link=l;
+ l.flush=(force=false)=>{clearTimeout(l.timer);l.timer=0;if((session!==n&&!force)||!l.open)return;try{let sent=0;while(l.queue.length&&sent++<32&&(c.dataChannel?.bufferedAmount||0)<65536&&(c.bufferSize||0)<32)c.send(l.queue.shift());if(l.queue.length&&session===n)l.timer=setTimeout(l.flush,20);}catch{disconnected(n);}};
+ l.send=(m,force=false)=>{if(!l.open||(session!==n&&!force))return false;let raw;try{raw=JSON.stringify(m);}catch{return false;}if(!raw||raw.length>LIMIT)return false;const total=Math.ceil(raw.length/PART);if(total>MAX_PARTS||l.queue.length+total>MAX_QUEUE)return false;const seq=++l.tx;for(let i=0;i<total;i++)l.queue.push(JSON.stringify({wire:WIRE,seq,total,i,part:raw.slice(i*PART,(i+1)*PART)}));l.flush(force);return true;};
+ const ended=()=>{if(session!==n||n.link!==l)return;const was=l.ready;drop(n,l);if(n.role==='host'&&!was){status(n,'waiting');return;}disconnected(n);};
+ c.on('data',raw=>{
+  if(session!==n||n.link!==l||!l.open||typeof raw!=='string'||raw.length>50000)return;
+  let f;try{f=JSON.parse(raw);}catch{return;}
+  if(f?.wire!==WIRE||!int(f.seq,1,Number.MAX_SAFE_INTEGER)||f.seq<=l.rx||!int(f.total,1,MAX_PARTS)||!int(f.i,0,f.total-1)||typeof f.part!=='string'||f.part.length>PART)return;
+  if(f.i===0){if(l.incoming&&f.seq<=l.incoming.seq)return;l.incoming={seq:f.seq,total:f.total,parts:[]};}
+  const a=l.incoming;if(!a||a.seq!==f.seq||a.total!==f.total||a.parts.length!==f.i)return;a.parts.push(f.part);
+  if(a.parts.length!==a.total)return;l.incoming=null;l.rx=a.seq;let m;try{m=JSON.parse(a.parts.join(''));}catch{return;}receive(n,l,m);
+ });
+ c.on('open',()=>{if(session!==n||n.link!==l)return;l.open=true;if(n.role==='guest'&&!l.send({type:'hello',wire:WIRE,code:n.code,nonce:n.nonce}))failed(n,'Could not open room handshake.');});
+ c.on('close',ended);c.on('error',ended);l.handshake=setTimeout(ended,20000);
+}
+function launch(n,Peer){
+ const opts={host:'0.peerjs.com',port:443,path:'/',secure:true,key:'peerjs',config:{iceServers:typeof roomIce74==='function'?roomIce74():[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],iceTransportPolicy:'all',sdpSemantics:'unified-plan'},debug:0};
+ if(session!==n)return;
+ const p=n.role==='host'?new Peer(roomId(n.code),opts):new Peer(opts);n.peer=p;
+ p.on('open',()=>{if(session!==n||n.peer!==p)return;if(n.role==='host'){clearTimeout(n.timer);status(n,'waiting');}else{try{const c=p.connect(roomId(n.code),{label:WIRE,serialization:'json',reliable:true,metadata:{wire:WIRE}});if(!c)throw Error('No connection');connectLink(n,c);}catch{failed(n,'Could not open room. Check the code.');}}});
+ p.on('connection',c=>{if(session!==n||n.peer!==p||n.role!=='host'||n.status!=='waiting'||c.label!==WIRE||c.metadata?.wire!==WIRE){try{c.close();}catch{}return;}connectLink(n,c);});
+ p.on('error',e=>{if(session!==n||n.peer!==p)return;if(n.role==='host'&&e?.type==='unavailable-id'&&n.retries++<4&&!n.link){n.peer=null;try{p.destroy();}catch{}n.code=randomCode();notify(n);launch(n,Peer);return;}if(n.link?.ready&&e?.type==='network')return;failed(n,e?.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Room connection failed. Check internet or TURN relay.');});
+ p.on('disconnected',()=>{if(session!==n||n.peer!==p||n.closing)return;if(!n.link?.ready)try{p.reconnect();}catch{failed(n,'Lost signaling connection. Try again.');}});
+}
+async function start(role,config,callbacks={}){
+ const code=role==='host'?randomCode():normalize(config);if(!validCode(code)||role==='host'&&!validConfig(config))return false;
+ close();
+ const n={role,code,config:role==='host'?clone(config):null,callbacks:callbacks||{},status:'connecting',error:'',localReady:false,remoteReady:false,localRoster:null,remoteRoster:null,token:null,nonce:nonce(),timer:0,peer:null,link:null,closing:false,retries:0};
+ session=n;notify(n);n.timer=setTimeout(()=>failed(n,'Connection timed out. Check your internet or TURN relay.'),45000);
+ try{const Peer=typeof roomLoadPeer74==='function'?await roomLoadPeer74():window.Peer;if(session!==n)return false;if(typeof Peer!=='function')throw Error('Peer unavailable');launch(n,Peer);return true;}catch{failed(n,'Could not load multiplayer networking.');return false;}
+}
+function send(m){
+ const n=session,l=n?.link;if(!n||n.status!=='connected'||!l?.ready||!obj(m)||Object.hasOwn(m,'token'))return false;
+ if(!(safeReady(m,n)&&!n.localReady||n.role==='host'&&safeState(m)||n.role==='guest'&&safeIntent(m)))return false;
+ // A fresh state supersedes a skipped update; never backlog large state packets.
+ if(m.type==='state'&&(l.queue.length||(l.c.dataChannel?.bufferedAmount||0)>65536||(l.c.bufferSize||0)>=32))return false;
+ if(!l.send({...clone(m),token:n.token}))return false;
+ if(m.type==='ready'){n.localReady=true;n.localRoster=clone(m.roster);notify(n);}
+ return true;
+}
+window.FormationsTeamFightOnline375=Object.freeze({host:(config,callbacks)=>start('host',config,callbacks),join:(code,callbacks)=>start('guest',code,callbacks),send,close,snapshot,active:()=>!!session,roomId});
+})();
