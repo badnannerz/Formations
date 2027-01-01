@@ -455,3 +455,15 @@
 @media(orientation:landscape){
  #actionClocks290.ac-practice-shop482 #acActions.ac-selected-skills341{max-width:min(470px,62vw);gap:3px}
 }
+
+/* Advancing hue cards stay short; repeat base recolors require explicit disclosure. */
+#actionClocks290 .ac-hue-toggle485 {
+ width:100%;min-height:32px!important;padding:3px 6px!important;
+ background:#293930!important;color:#dbeac9!important;border-color:#849d80!important;
+ font:700 11px/1.2 system-ui!important;text-align:center
+}
+#actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] small{font-size:11px;line-height:1.2}
+#actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] details{font-size:10px;color:#d8e9c9;margin-top:3px}
+#actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] summary{cursor:pointer;min-height:22px}
+#actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] details p{margin:4px 0 0}
+#actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] .ac-hue-swatch387{display:inline-block;width:11px;height:11px;vertical-align:-1px;background:var(--hue387);border:1px solid #d0d9ba;border-radius:50%}
