@@ -1656,3 +1656,6 @@ Fresh Bridge heroicTempo469, alternative Shadowstep has two max charges,16 base 
 
 ### v0.15.470 — Pentagon Orbit Barrage
 Fresh Bridge orbit470 replaces Precision Barrage heroic0 with targeted living enemy hero orbit for3s, dynamic basic range (approach first when out of range), one full360 nominal, smooth max3 world units/tick, fixed target ordinary basic cadence/actual projectiles, no bonus/reset/evade/invuln, Stop/move/CC/KO/target escape terminates. Base20→25s cooldown. Native/paired both owners, actual390 direct and844 R target/approach+Stop; normal unchanged. Two matched seeds15/21 completed full orbit, 36 hero hits/48 launches, one cap→win, other loss faster; not balance proof.
+
+### v0.15.471 — Lightning Stormfield
+Fresh Bridge stormfield471 replaces alternate Chain Tempest, aimed anchored radius10 base/range30 base (13.5/40.5 wide), duration5s, independent hero-only ticks3/5/7/9/11 each1s, exit immediately resets, source KO clears, no CC/minion/structure. Cooldown20 base→25s effective. Native both-side actual repeated ticks, leave/reentry, paired and actual390 direct/844 R+touch clamp and visible field. 42 casts 145 hero ticks,11 full-ramp ticks,7 completely dodged fields in two matched samples; not blanket balance proof. Other modes unchanged.
