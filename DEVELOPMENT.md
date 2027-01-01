@@ -1673,3 +1673,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.485: fresh Bridge and practice colors now cumulative; Yellow11→22→33% normal AS, Yellow Wing40%, Red/Blue 1.5× secondary/2.25× dominant tertiary with retained minor, stronger hybrids and capped procs; Circle full nominal sequence Red burst once. Compact direct hue branches, optional recolor and details. No Arena/Bounties changes.
 
 - v0.15.486: fresh Bridge/Practice offensive Red burst50/70/90% nominal sequence (Pink60/Wing100), bounded caps8/10/12/14; Yellow attack rate30/60/90%, Olive40/Wing105; Black5×3 global vulnerability15% cap, strongest exposure only. Blue and Focus/Staff role effects unchanged.
+
+- v0.15.487: Bridge base HP grows5% per level (+45% Lv10), Brown base15%, all Brown hybrids25%, Wing35% total added to existing weapon HP%; HP fraction preserved across real level/gear/hue changes, KO stays dead. Practice Brown works without level growth; regular/Bounties/Arena unchanged. Actual numeric advancement audit all180 edges no decreases.
