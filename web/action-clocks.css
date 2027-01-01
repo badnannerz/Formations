@@ -239,3 +239,22 @@
 .ac-star-zap351.spark.side1{fill:#ffe3c9;stroke:#e17989}
 
 .ac-unit[data-basic-priority354]:not(.enemy-target){outline:1px dashed #ffd88a;outline-offset:1px;border-radius:50%}
+
+/* Regular Team Fight: one fixed canonical horizontal world, rotated into a
+   full portrait field with non-stretched viewBox and independent HUD. */
+#actionClocks290.ac-regular-portrait388{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;overflow:hidden;padding:0;position:fixed;inset:0}
+.ac-regular-portrait388>.ac-header{display:none}
+.ac-regular-portrait388 .ac-main{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0;gap:0;overflow:hidden}
+.ac-regular-portrait388 #acBoard{max-height:none;max-width:none;flex:none;margin:0;border:0;position:relative;touch-action:none}
+.ac-regular-portrait388 #acMeters{position:absolute;left:max(5px,env(safe-area-inset-left));bottom:calc(max(5px,env(safe-area-inset-bottom)) + 56px);z-index:12;width:auto;display:flex;gap:3px;background:#17232ddc;padding:3px;border-radius:5px;pointer-events:none}
+.ac-regular-portrait388 #acMeters .ac-roster button{pointer-events:auto;min-height:34px}
+.ac-regular-portrait388 #acObjective{position:absolute;left:50%;top:max(5px,env(safe-area-inset-top));transform:translateX(-50%);min-width:150px;max-width:56vw;z-index:12;background:#17232dde;padding:4px;border-radius:5px;pointer-events:none}
+.ac-regular-portrait388 #acDetails,.ac-regular-portrait388 #acActions{display:none}
+.ac-regular-portrait388 #acNotice{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:12;max-width:85vw;margin:0;background:#17232dd0;font-size:11px;padding:2px 5px;pointer-events:none}
+.ac-regular-portrait388 #acNotice:empty{display:none}
+.ac-regular-portrait388 .ac-land-menu335{display:block;position:absolute;left:max(5px,env(safe-area-inset-left));top:max(5px,env(safe-area-inset-top));z-index:18;background:#17232ddc;color:#f7eddb;border:1px solid #907c60;border-radius:5px;min-height:36px;min-width:36px;font-size:20px}
+.ac-regular-portrait388 .ac-land-panel335:not([hidden]){position:absolute;display:grid;gap:4px;left:max(5px,env(safe-area-inset-left));top:44px;z-index:19;padding:7px;background:#17232df5;color:#f7eddb;border:1px solid #9c8b71;border-radius:5px;width:160px}
+.ac-regular-portrait388 #acActions.ac-selected-skills341,.ac-regular-portrait388.ac-land-controls335 #acActions,.ac-regular-portrait388 #acActions:has([data-ac=group-stop]){display:flex;position:absolute;right:max(5px,env(safe-area-inset-right));bottom:max(5px,env(safe-area-inset-bottom));z-index:14;max-width:calc(100vw - 12px);background:#17232dec;padding:3px;border-radius:5px;gap:3px;align-items:stretch}
+.ac-regular-portrait388 #acActions button{min-height:40px;min-width:66px;font-size:11px;padding:3px 5px}
+.ac-regular-portrait388 #acActions:has(.ac-result){display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;background:#17232df5;border:1px solid #9c8b71;border-radius:6px;padding:12px;gap:8px;align-items:center}
+.ac-regular-portrait388 .ac-focus334,.ac-regular-portrait388 .ac-deselect{top:5px;min-height:32px}
