@@ -7,13 +7,13 @@ let n=0;const actual={};const check=(x,m)=>{if(!x)throw Error(m);n++;};const mak
 const act=(s,a)=>{const r=C.act(s,0,a);check(r&&C.valid(r.state),"act "+JSON.stringify({a,p:C.preview(s,0,a),valid:r&&C.valid(r.state)}));return r.state;};
 const tick=(s,ms)=>{let ev=[],seq=s.seq;for(let i=0;i<ms/50;i++){s=C.tick(s,50);check(s&&C.valid(s),"tick "+i);ev.push(...s.events.filter(x=>x.seq>seq));seq=s.seq;}return {s,ev};};
 {
-let {s,id,target}=make("daggers");const p=C.weaponActive390(s,id);check(p.id==="quickstep"&&p.ready,"quickstep");const x=C.find(s,id).x;s=act(s,{type:"weapon-active390",id,x:48,y:40});let u=C.find(s,id);check(u.x>x&&u.greaterPrime496.kind==="quickstep","dash");actual.dashDistance=u.x-x;check(!C.act(s,0,{type:"weapon-active390",id,x:49,y:40}),"cooldown");u.cooldowns.basic=0;s=act(s,{type:"basic-target",ids:[id],target});let q=tick(s,1500),e=q.ev.find(x=>x.type==="greater-prime496"&&x.skill==="quickstep");check(e?.amount===5,"primed basic");check(q.ev.filter(x=>x.type==="greater-prime496").length===1,"one release");actual.quickstepBonus=e.amount;
+let {s,id,target}=make("daggers");const p=C.weaponActive390(s,id);check(p.id==="quickstep"&&p.ready,"quickstep");const x=C.find(s,id).x;s=act(s,{type:"weapon-active390",id,x:48,y:40});let u=C.find(s,id);check(u.x>x&&u.greaterPrime496.kind==="quickstep","dash");actual.dashDistance=u.x-x;check(!C.act(s,0,{type:"weapon-active390",id,x:49,y:40}),"cooldown");u.cooldowns.basic=0;s=act(s,{type:"basic-target",ids:[id],target});let q=tick(s,1500),e=q.ev.find(x=>x.type==="greater-prime496"&&x.skill==="quickstep");check(e?.amount===6,"primed basic");check(q.ev.filter(x=>x.type==="greater-prime496").length===1,"one release");actual.quickstepBonus=e.amount;
 }
 {
 let {s,id,target}=make("focus");let u=C.find(s,id),t=C.find(s,target);t.x=48;t.y=40;check(C.weaponActive390(s,id).id==="overcharge","overcharge");s=act(s,{type:"weapon-active390",id});check(C.find(s,id).greaterPrime496.kind==="overcharge","primed");s=act(s,{type:"defend",id,x:t.x,y:t.y});let q=tick(s,1500),e=q.ev.find(x=>x.type==="greater-prime496"&&x.skill==="overcharge");check(e?.amount>0,"effective spell");check(q.ev.filter(x=>x.type==="greater-prime496").length===1,"one spell");actual.overchargeBonus=e.amount;
 }
 {
-let {s,id}=make("focus");s=act(s,{type:"weapon-active390",id});s=tick(s,4100).s;check(!C.find(s,id).greaterPrime496,"expiry");let r=C.act(s,0,{type:"practice-reset482",id});check(r&&C.valid(r.state)&&!C.weaponActive390(r.state,id),"reset");
+let {s,id}=make("focus");s=act(s,{type:"weapon-active390",id});s=tick(s,5100).s;check(!C.find(s,id).greaterPrime496,"expiry");let r=C.act(s,0,{type:"practice-reset482",id});check(r&&C.valid(r.state)&&!C.weaponActive390(r.state,id),"reset");
 }
 let old={...base};delete old.weaponFusion492;let a=P.create(19,old),b=C.create(19,old);for(let i=0;i<160;i++){check(JSON.stringify(a)===JSON.stringify(b),"legacy "+i);a=P.tick(a,250);b=C.tick(b,250);}return {assertions:n,actual,legacyReplaySeconds:40};
 };

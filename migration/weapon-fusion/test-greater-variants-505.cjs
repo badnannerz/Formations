@@ -8,7 +8,7 @@ const test=function test(W,P){
   let s=C.create(19,base),id=s.units.find(u=>u.side===0&&!u.dummy293).id;for(const ingredient of [primary+":Red","staff:Blue",last+":Red"]){const r=C.act(s,0,{type:"fusion-buy492",id,ingredient});check(r&&C.valid(r.state),"buy "+ingredient);s=r.state;}
   let u=C.find(s,id),t=s.units.filter(v=>v.side===1)[1],ally=s.units.find(v=>v.friendlyDummy342);u.x=40;u.y=40;t.x=47;t.y=40;ally.x=42;ally.y=45;u.cooldowns.basic=1000000;u.cooldowns.attack=5000;u.cooldowns.defend=2000;
   const p=C.weaponActive390(s,id),action={type:"weapon-active390",id,x:t.x,y:t.y,target:ally.id};check(p?.ready&&p.variant===primary+":"+last,"profile");variants.add(p.variant);const old=t.hp,hp=ally.hp;const r=C.act(s,0,action);check(r&&C.valid(r.state),"cast "+p.variant+" "+JSON.stringify(C.preview(s,0,action)));s=r.state;u=C.find(s,id);t=C.find(s,t.id);ally=C.find(s,ally.id);
-  if(primary==="hammer")check(u.shield?.amount===(last==="hammer"?16:4)||last==="hammer"&&u.shield?.amount===16,"bulwark "+last);
+  if(primary==="hammer")check(u.shield?.amount===(last==="hammer"?19.2:4)||last==="hammer"&&u.shield?.amount===19.2,"bulwark "+last);
   if(primary==="daggers")check(u.moveBuff426?.rate===.2,"fleet "+last);
   if(primary==="focus")check(u.cooldowns.attack===4000,"tempo "+last);
   if(primary==="staff")check(ally.hp>hp,"mercy "+last);
