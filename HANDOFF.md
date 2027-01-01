@@ -1693,3 +1693,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.484: Crown Royal Mercy now pushes nearby enemies away once, then channels for3s, healing self and allies 8/8/9 within a visible stationary field. Move/new action/CC/KO interrupts, ordinary damage does not; unchanged Heroic cooldown and alternate choice, Bridge and Practice only.
 
 - v0.15.485: fresh Bridge and practice colors now cumulative; Yellow11→22→33% normal AS, Yellow Wing40%, Red/Blue 1.5× secondary/2.25× dominant tertiary with retained minor, stronger hybrids and capped procs; Circle full nominal sequence Red burst once. Compact direct hue branches, optional recolor and details. No Arena/Bounties changes.
+
+- v0.15.486: fresh Bridge/Practice offensive Red burst50/70/90% nominal sequence (Pink60/Wing100), bounded caps8/10/12/14; Yellow attack rate30/60/90%, Olive40/Wing105; Black5×3 global vulnerability15% cap, strongest exposure only. Blue and Focus/Staff role effects unchanged.
