@@ -1,0 +1,192 @@
+name: Verify and package Formations v0.15.468 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v015468.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formations-web-release-v015468
+  cancel-in-progress: false
+jobs:
+  web:
+    if: github.repository == 'badnannerz/Formations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 56
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify recovered release and package itch-ready ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          root=Path('web')
+          sw=(root/'sw.js').read_text()
+          assert hashlib.sha256((root/'sw.js').read_bytes()).hexdigest()=='b6f600aa5266f3290245060d64e62afcc4105ff3dcb2f057b65e257b76e9cbf5'
+          assert 'Formations v0.15.468</title>' in (root/'index.html').read_text()
+          assert 'formations-offline-v0.15.468' in sw
+          hashes=json.loads(re.search(r'^const HASHES=(.*);$',sw,re.M).group(1))
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p!=root/'sw.js'}
+          assert len(hashes)==287 and hashes==actual
+          out=Path('release-output')
+          out.mkdir()
+          target=out/'Formations-v0.15.468-Flipped-Arena.zip'
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None and len(z.namelist())==len(hashes)+1
+          PY
+          find web -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Archive exact-hash web backup (independent of cumulative test result)
+        run: |
+          cd release-output
+          sha256sum Formations-v0.15.468-Flipped-Arena.zip > SHA256SUMS-web.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.468-web
+          path: release-output/*
+          if-no-files-found: error
+      - name: Focused current Bridge native regression
+        run: |
+          git show HEAD^:web/js/action-clocks-core.js > /tmp/forms467-core-baseline.js
+          node migration/v015468/test-rupture468.cjs web/js/action-clocks-core.js /tmp/forms467-core-baseline.js
+          node migration/v015468/test-oct-rupture-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015467/test-audio-contacts467.cjs web/js/action-clocks-core.js web/js/action-clocks.js
+          git show HEAD~4:web/js/action-clocks-core.js > /tmp/forms465-core-baseline.js
+          node migration/v015466/test-cooldown466.cjs web/js/action-clocks-core.js /tmp/forms465-core-baseline.js
+          node migration/v015466/test-cooldowns-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~5:web/js/action-clocks-core.js > /tmp/forms464-core-baseline.js
+          node migration/v015465/test-regen465.cjs web/js/action-clocks-core.js /tmp/forms464-core-baseline.js
+          node migration/v015465/test-passive-regen-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~6:web/js/action-clocks-core.js > /tmp/forms463-core-baseline.js
+          node migration/v015464/test-oct464.cjs web/js/action-clocks-core.js /tmp/forms463-core-baseline.js
+          node migration/v015464/test-oct-body-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~8:web/js/action-clocks-core.js > /tmp/forms461-core-baseline.js
+          node migration/v015462/test-paid462.cjs web/js/action-clocks-core.js /tmp/forms461-core-baseline.js
+          node migration/v015462/test-paid-kit-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~9:web/js/action-clocks-core.js > /tmp/forms460-core-baseline.js
+          node migration/v015461/test-staff461.cjs web/js/action-clocks-core.js /tmp/forms460-core-baseline.js
+          node migration/v015461/test-staff-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~10:web/js/action-clocks-core.js > /tmp/forms459-core-baseline.js
+          node migration/v015460/test-sustain460.cjs web/js/action-clocks-core.js /tmp/forms459-core-baseline.js
+          node migration/v015460/test-sustain-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~11:web/js/action-clocks-core.js > /tmp/forms458-core-baseline.js
+          node migration/v015459/test-normal459.cjs web/js/action-clocks-core.js /tmp/forms458-core-baseline.js
+          node migration/v015459/test-normal-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~12:web/js/action-clocks-core.js > /tmp/forms457-core-baseline.js
+          node migration/v015458/test-yellow458.cjs web/js/action-clocks-core.js /tmp/forms457-core-baseline.js
+          node migration/v015458/test-yellow-rate-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~13:web/js/action-clocks-core.js > /tmp/forms456-core-baseline.js
+          node migration/v015457/test-black457.cjs web/js/action-clocks-core.js /tmp/forms456-core-baseline.js
+          node migration/v015457/test-black-vuln-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~15:web/js/action-clocks-core.js > /tmp/forms454-core-baseline.js
+          node migration/v015455/test-crown455.cjs web/js/action-clocks-core.js /tmp/forms454-core-baseline.js
+          node migration/v015455/test-crown-enemy-swap-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~17:web/js/action-clocks-core.js > /tmp/forms452-core-baseline.js
+          node migration/v015453/test-tower453.cjs web/js/action-clocks-core.js /tmp/forms452-core-baseline.js
+          node migration/v015453/test-tower-no-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~18:web/js/action-clocks-core.js > /tmp/forms451-core-baseline.js
+          node migration/v015452/test-decagon452.cjs web/js/action-clocks-core.js /tmp/forms451-core-baseline.js
+          node migration/v015452/test-decagon-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~19:web/js/action-clocks-core.js > /tmp/forms450-core-baseline.js
+          node migration/v015451/test-respawn451.cjs web/js/action-clocks-core.js /tmp/forms450-core-baseline.js
+          node migration/v015451/test-respawn-pace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~21:web/js/action-clocks-core.js > /tmp/forms448-core-baseline.js
+          node migration/v015449/test-pink449.cjs web/js/action-clocks-core.js /tmp/forms448-core-baseline.js
+          node migration/v015449/test-pink-hammer-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~23:web/js/action-clocks-core.js > /tmp/forms446-core-baseline.js
+          node migration/v015447/test-ring447.cjs web/js/action-clocks-core.js /tmp/forms446-core-baseline.js
+          node migration/v015447/test-ring-bounce-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~25:web/js/action-clocks-core.js > /tmp/forms444-core-baseline.js
+          node migration/v015445/test-choose-any445.cjs web/js/action-clocks-core.js /tmp/forms444-core-baseline.js
+          node migration/v015445/test-choose-any-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~26:web/js/action-clocks-core.js > /tmp/forms443-core-baseline.js
+          node migration/v015444/test-starter444.cjs web/js/action-clocks-core.js /tmp/forms443-core-baseline.js
+          node migration/v015444/test-manual-starter-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~27:web/js/action-clocks-core.js > /tmp/forms442-core-baseline.js
+          node migration/v015443/test-gold443.cjs web/js/action-clocks-core.js /tmp/forms442-core-baseline.js
+          node migration/v015443/test-gold-pace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~28:web/js/action-clocks-core.js > /tmp/forms441-core-baseline.js
+          node migration/v015442/test-wing442.cjs web/js/action-clocks-core.js /tmp/forms441-core-baseline.js
+          node migration/v015442/test-wing-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~29:web/js/action-clocks-core.js > /tmp/forms440-core-baseline.js
+          node migration/v015441/test-universal-martial441.cjs web/js/action-clocks-core.js /tmp/forms440-core-baseline.js
+          node migration/v015441/test-universal-martial-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~30:web/js/action-clocks-core.js > /tmp/forms439-core-baseline.js
+          node migration/v015440/test-universal-support440.cjs web/js/action-clocks-core.js /tmp/forms439-core-baseline.js
+          node migration/v015440/test-universal-support-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~31:web/js/action-clocks-core.js > /tmp/forms438-core-baseline.js
+          node migration/v015439/test-hybrid439.cjs web/js/action-clocks-core.js /tmp/forms438-core-baseline.js
+          node migration/v015439/test-selfish-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~33:web/js/action-clocks-core.js > /tmp/forms436-core-baseline.js
+          node migration/v015437/test-pentagon437.cjs web/js/action-clocks-core.js /tmp/forms436-core-baseline.js
+          node migration/v015437/test-pentagon-blade-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~35:web/js/action-clocks-core.js > /tmp/forms435-core-baseline.js
+          node migration/v015436/test-martial436.cjs web/js/action-clocks-core.js /tmp/forms435-core-baseline.js
+          node migration/v015436/test-martial-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~36:web/js/action-clocks-core.js > /tmp/forms434-core-baseline.js
+          node migration/v015435/test-family-hue435.cjs web/js/action-clocks-core.js /tmp/forms434-core-baseline.js
+          node migration/v015435/test-focus-with-family435.cjs web/js/action-clocks-core.js
+          node migration/v015435/test-family-hue-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~37:web/js/action-clocks-core.js > /tmp/forms433-core-baseline.js
+          node migration/v015434/test-focus434.cjs web/js/action-clocks-core.js /tmp/forms433-core-baseline.js
+          node migration/v015434/test-focus-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~38:web/js/action-clocks-core.js > /tmp/forms432-core-baseline.js
+          node migration/v015433/test-weave433.cjs web/js/action-clocks-core.js /tmp/forms432-core-baseline.js
+          node migration/v015433/test-weave-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~39:web/js/action-clocks-core.js > /tmp/forms431-core-baseline.js
+          node migration/v015432/test-ring432.cjs web/js/action-clocks-core.js /tmp/forms431-core-baseline.js
+          node migration/v015432/test-roll432.cjs web/js/action-clocks-core.js /tmp/forms431-core-baseline.js
+          node migration/v015432/test-ring-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015432/test-roll-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~40:web/js/action-clocks-core.js > /tmp/forms430-core-baseline.js
+          node migration/v015431/test-wave431.cjs web/js/action-clocks-core.js /tmp/forms430-core-baseline.js
+          node migration/v015431/test-minion-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~41:web/js/action-clocks-core.js > /tmp/forms429-core-baseline.js
+          node migration/v015430/test-diamond430.cjs web/js/action-clocks-core.js /tmp/forms429-core-baseline.js
+          node migration/v015430/test-diamond-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~42:web/js/action-clocks-core.js > /tmp/forms428-core-baseline.js
+          node migration/v015429/test-lens429.cjs web/js/action-clocks-core.js /tmp/forms428-core-baseline.js
+          node migration/v015429/test-lens-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          git show HEAD~43:web/js/action-clocks-core.js > /tmp/forms427-core-baseline.js
+          git show HEAD~45:web/js/action-clocks-core.js > /tmp/forms425-core-baseline.js
+          git show HEAD~46:web/js/action-clocks-core.js > /tmp/forms424-core-baseline.js
+          git show HEAD~47:web/js/action-clocks-core.js > /tmp/forms423-core-baseline.js
+          git show HEAD~48:web/js/action-clocks-core.js > /tmp/forms422-core-baseline.js
+          git show HEAD~50:web/js/action-clocks-core.js > /tmp/forms420-core-baseline.js
+          git show HEAD~51:web/js/action-clocks-core.js > /tmp/forms419-core-baseline.js
+          git show HEAD~53:web/js/action-clocks-core.js > /tmp/forms417-core-baseline.js
+          git show HEAD~54:web/js/action-clocks-core.js > /tmp/forms416-core-baseline.js
+          git show HEAD~55:web/js/action-clocks-core.js > /tmp/forms415-core-baseline.js
+          node migration/v015428/test-stats428.cjs web/js/action-clocks-core.js /tmp/forms427-core-baseline.js
+          node migration/v015428/test-stats-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015426/test-late.cjs web/js/action-clocks-core.js /tmp/forms425-core-baseline.js
+          node migration/v015426/test-late-active426.cjs web/js/action-clocks-core.js
+          node migration/v015426/test-late-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015425/test-range.cjs web/js/action-clocks-core.js /tmp/forms424-core-baseline.js
+          node migration/v015425/test-range-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015424/test-passive.cjs web/js/action-clocks-core.js /tmp/forms423-core-baseline.js
+          node migration/v015424/test-active424.cjs web/js/action-clocks-core.js
+          node migration/v015424/test-shopdepth-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015423/test-build.cjs web/js/action-clocks-core.js /tmp/forms422-core-baseline.js
+          node migration/v015423/test-build-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015421/test-xp.cjs web/js/action-clocks-core.js /tmp/forms420-core-baseline.js
+          node migration/v015421/test-xp-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015420/test-crown.cjs web/js/action-clocks-core.js /tmp/forms419-core-baseline.js
+          node migration/v015420/test-crown-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015418/test-shield.cjs web/js/action-clocks-core.js /tmp/forms417-core-baseline.js
+          node migration/v015418/test-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015417/test-opposed.cjs web/js/action-clocks-core.js /tmp/forms416-core-baseline.js
+          node migration/v015417/test-opposed-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015416/test-heroics.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-effects.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroic-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015415/test-globe.cjs web/js/action-clocks-core.js
