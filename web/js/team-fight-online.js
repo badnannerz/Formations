@@ -21,8 +21,10 @@ function destroy(n){clearTimeout(n.timer);if(n.link)drop(n,n.link);const p=n.pee
 function failed(n,message){if(session!==n||n.closing)return;destroy(n);status(n,'error',message);}
 function disconnected(n,message='Friend disconnected. Start a new room to play again.'){if(session!==n||n.closing)return;destroy(n);status(n,'disconnected',message);}
 function close(){const n=session;if(!n)return;session=null;n.closing=true;clearTimeout(n.timer);const l=n.link;if(l?.ready){l.send({type:'leave',token:n.token},true);l.flush(true);setTimeout(()=>destroy(n),150);}else destroy(n);}
-function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&c.width>=100&&c.width<=500&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width'].includes(k));}
-function safeReady(m,n){return obj(m)&&m.type==='ready'&&Array.isArray(m.roster)&&m.roster.length===n.config.size&&new Set(m.roster).size===m.roster.length&&m.roster.every(v=>int(v,1,20))&&Object.keys(m).every(k=>['type','roster'].includes(k));}
+function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&c.width>=100&&c.width<=500&&(c.hero===undefined||c.hero===true&&c.size===1)&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width','hero'].includes(k));}
+function safeReady(m,n,sender){if(!(obj(m)&&m.type==='ready'&&Array.isArray(m.roster)&&m.roster.length===n.config.size&&new Set(m.roster).size===m.roster.length&&m.roster.every(v=>int(v,1,20))&&Object.keys(m).every(k=>['type','roster'].includes(k))))return false;
+ if(n.config.hero&&sender==='guest'){const ownHost=n.role==='host',hostReady=ownHost?n.localReady:n.remoteReady,hostRoster=ownHost?n.localRoster:n.remoteRoster;if(!hostReady||!Array.isArray(hostRoster)||hostRoster.includes(m.roster[0]))return false;}return true;
+}
 function safeIntent(m){return obj(m)&&m.type==='intent'&&obj(m.action)&&typeof m.action.type==='string'&&m.action.type.length<=40&&size(m,4096);}
 function safeState(m){return obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512);}
 function receive(n,l,m){
@@ -42,7 +44,7 @@ function receive(n,l,m){
  if(m.token!==n.token)return;
  if(m.type==='leave'){disconnected(n,'Friend left the room. Start a new room to play again.');return;}
  const clean={...m};delete clean.token;
- if(safeReady(clean,n)&&!n.remoteReady){n.remoteReady=true;n.remoteRoster=clone(clean.roster);notify(n);packet(n,clean);return;}
+ if(safeReady(clean,n,n.role==='host'?'guest':'host')&&!n.remoteReady){n.remoteReady=true;n.remoteRoster=clone(clean.roster);notify(n);packet(n,clean);return;}
  if(n.role==='host'&&safeIntent(clean)){packet(n,clean);return;}
  if(n.role==='guest'&&safeState(clean)){packet(n,clean);return;}
 }
@@ -81,7 +83,7 @@ async function start(role,config,callbacks={}){
 }
 function send(m){
  const n=session,l=n?.link;if(!n||n.status!=='connected'||!l?.ready||!obj(m)||Object.hasOwn(m,'token'))return false;
- if(!(safeReady(m,n)&&!n.localReady||n.role==='host'&&safeState(m)||n.role==='guest'&&safeIntent(m)))return false;
+ if(!(safeReady(m,n,n.role)&&!n.localReady||n.role==='host'&&safeState(m)||n.role==='guest'&&safeIntent(m)))return false;
  // A fresh state supersedes a skipped update; never backlog large state packets.
  if(m.type==='state'&&(l.queue.length||(l.c.dataChannel?.bufferedAmount||0)>65536||(l.c.bufferSize||0)>=32))return false;
  if(!l.send({...clone(m),token:n.token}))return false;
