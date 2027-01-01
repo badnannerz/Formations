@@ -1631,3 +1631,6 @@ Fresh Bridge octRupture468 alternate heroic projects a 34-base directional groun
 
 ### v0.15.469 — Ninja Star Shadowstep charges
 Fresh Bridge heroicTempo469, alternative Shadowstep has two max charges,16 base damage/1.5s basic evade per cast, sequential each42.5 sim seconds (major36.125) next recharge not postponed by second spend. Refill and cooldown persist death/respawn, invalid no spend, other heroics unchanged incl old Pentagon pending actual Orbit. Native both owners, paired both and actual390 direct drag /844 R+touch,2→1→0 with timer and 1/2 at42500,2/2 at85000; old replay and normal unchanged.
+
+### v0.15.470 — Pentagon Orbit Barrage
+Fresh Bridge orbit470 replaces Precision Barrage heroic0 with targeted living enemy hero orbit for3s, dynamic basic range (approach first when out of range), one full360 nominal, smooth max3 world units/tick, fixed target ordinary basic cadence/actual projectiles, no bonus/reset/evade/invuln, Stop/move/CC/KO/target escape terminates. Base20→25s cooldown. Native/paired both owners, actual390 direct and844 R target/approach+Stop; normal unchanged. Two matched seeds15/21 completed full orbit, 36 hero hits/48 launches, one cap→win, other loss faster; not balance proof.
