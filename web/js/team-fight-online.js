@@ -21,13 +21,16 @@ function destroy(n){clearTimeout(n.timer);if(n.link)drop(n,n.link);const p=n.pee
 function failed(n,message){if(session!==n||n.closing)return;destroy(n);status(n,'error',message);}
 function disconnected(n,message='Friend disconnected. Start a new room to play again.'){if(session!==n||n.closing)return;destroy(n);status(n,'disconnected',message);}
 function close(){const n=session;if(!n)return;session=null;n.closing=true;clearTimeout(n.timer);const l=n.link;if(l?.ready){l.send({type:'leave',token:n.token},true);l.flush(true);setTimeout(()=>destroy(n),150);}else destroy(n);}
-function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&c.width>=100&&c.width<=500&&(c.hero===undefined||c.hero===true&&c.size===1)&&(c.bridge===undefined?c.bridgeSeed===undefined:c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&int(c.bridgeSeed,0,0xffffffff)&&window.FormationsActionClocks290?.bridgeDraft377?.(c.bridgeSeed)?.length===20)&&(c.siege===undefined||c.siege===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture')&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width','hero','bridge','bridgeSeed','siege'].includes(k));}
+function validConfig(c){return obj(c)&&[1,2,3].includes(c.size)&&['elimination','capture'].includes(c.objective)&&int(c.captureSeconds,10,120)&&c.captureSeconds%5===0&&int(c.movePct,50,200)&&c.movePct%5===0&&int(c.combatPct,50,200)&&c.combatPct%5===0&&Number.isFinite(c.width)&&(c.long===undefined?c.width>=100&&c.width<=500:c.long===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&c.width===window.FormationsActionClocks290?.longWidth380)&&(c.hero===undefined||c.hero===true&&c.size===1)&&(c.bridge===undefined?c.bridgeSeed===undefined:c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture'&&int(c.bridgeSeed,0,0xffffffff)&&window.FormationsActionClocks290?.bridgeDraft377?.(c.bridgeSeed)?.length===20)&&(c.siege===undefined||c.siege===true&&c.bridge===true&&c.hero===true&&c.size===1&&c.objective==='capture')&&Object.keys(c).every(k=>['size','objective','captureSeconds','movePct','combatPct','width','hero','bridge','bridgeSeed','siege','long'].includes(k));}
 function safeReady(m,n,sender){if(!(obj(m)&&m.type==='ready'&&Array.isArray(m.roster)&&m.roster.length===n.config.size&&new Set(m.roster).size===m.roster.length&&m.roster.every(v=>int(v,1,20))&&Object.keys(m).every(k=>['type','roster'].includes(k))))return false;
  if(n.config.bridge){const draft=window.FormationsActionClocks290.bridgeDraft377(n.config.bridgeSeed),offers=sender==='host'?draft.slice(0,3):draft.slice(3,6);if(!offers.includes(m.roster[0]))return false;}
  if(n.config.hero&&sender==='guest'){const ownHost=n.role==='host',hostReady=ownHost?n.localReady:n.remoteReady,hostRoster=ownHost?n.localRoster:n.remoteRoster;if(!hostReady||!Array.isArray(hostRoster)||hostRoster.includes(m.roster[0]))return false;}return true;
 }
 function safeIntent(m){return obj(m)&&m.type==='intent'&&obj(m.action)&&typeof m.action.type==='string'&&m.action.type.length<=40&&size(m,4096);}
-function safeState(m){return obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512);}
+function safeState(m,n){if(!(obj(m)&&m.type==='state'&&obj(m.state)&&size(m,LIMIT-512)))return false;if(!n?.config?.long)return true;
+ const c=n.config,s=m.state,C=window.FormationsActionClocks290,host=n.role==='host'?n.localRoster:n.remoteRoster,guest=n.role==='guest'?n.localRoster:n.remoteRoster;
+ return !!C?.valid(s)&&s.longBridge380===true&&s.bridge377===true&&s.hero376===true&&s.worldWidth335===c.width&&s.bridgeSeed377===c.bridgeSeed&&s.objective310==='capture'&&s.captureSeconds335===c.captureSeconds&&s.movePct345===c.movePct&&s.combatPct345===c.combatPct&&(s.siege378===true)===(c.siege===true)&&Array.isArray(host)&&Array.isArray(guest)&&C.find(s,s.heroOwners376.host)?.shape===host[0]&&C.find(s,s.heroOwners376.guest)?.shape===guest[0];
+}
 function receive(n,l,m){
  if(session!==n||n.link!==l||!obj(m)||typeof m.type!=='string')return;
  if(!l.ready){
@@ -47,7 +50,7 @@ function receive(n,l,m){
  const clean={...m};delete clean.token;
  if(safeReady(clean,n,n.role==='host'?'guest':'host')&&!n.remoteReady){n.remoteReady=true;n.remoteRoster=clone(clean.roster);notify(n);packet(n,clean);return;}
  if(n.role==='host'&&safeIntent(clean)){packet(n,clean);return;}
- if(n.role==='guest'&&safeState(clean)){packet(n,clean);return;}
+ if(n.role==='guest'&&safeState(clean,n)){packet(n,clean);return;}
 }
 function connectLink(n,c){
  if(n.link){try{c.close();}catch{}return;}
@@ -84,7 +87,7 @@ async function start(role,config,callbacks={}){
 }
 function send(m){
  const n=session,l=n?.link;if(!n||n.status!=='connected'||!l?.ready||!obj(m)||Object.hasOwn(m,'token'))return false;
- if(!(safeReady(m,n,n.role)&&!n.localReady||n.role==='host'&&safeState(m)||n.role==='guest'&&safeIntent(m)))return false;
+ if(!(safeReady(m,n,n.role)&&!n.localReady||n.role==='host'&&safeState(m,n)||n.role==='guest'&&safeIntent(m)))return false;
  // A fresh state supersedes a skipped update; never backlog large state packets.
  if(m.type==='state'&&(l.queue.length||(l.c.dataChannel?.bufferedAmount||0)>65536||(l.c.bufferSize||0)>=32))return false;
  if(!l.send({...clone(m),token:n.token}))return false;
