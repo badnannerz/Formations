@@ -33,7 +33,7 @@ function createFusionCatalog(){
  function greaterVariant(primary,third){
   const a=greater[kinds.indexOf(third.kind)],style=greaterStyles[primary.kind];
   const range={cleave:12,piercing_volley:32,sanctuary:24,quickstep:10}[a.id]||0;
-  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,description:a.description+" "+style.description,colorEffect:colorEffects[third.color]};
+  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: main active potency +20%.",Yellow:"Yellow: first effective result echoes 30% after 0.5s, capped at 6, shared 8s cooldown.",Blue:"Blue: first effective result splashes 25% to one nearby hero, capped at 5."}[third.color]||""),colorEffect:colorEffects[third.color]};
  }
  const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
  const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
