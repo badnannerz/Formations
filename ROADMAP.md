@@ -1042,3 +1042,6 @@ User reported sound effects enabled but previous quiet bass hit inaudible. HP cu
 
 ### v0.15.468 — Octagon Break the Line ground rupture
 Fresh Bridge octRupture468 alternate heroic projects a 34-base directional ground fissure (45.9 wide) with 0.6s committed windup,16 base hero damage, 1.5s stun, perpendicular nearest-side push6, wall-clamped. Caster stationary; misses/CC cancel, no minion/structure/allied damage. Existing regular Overthrow/Body Check and other heroics unchanged. Both owners all actual native and paired tests; actual 390 direct Ult drag and844 R then touch preview plus visible fissure, two enemy hits and third outside unaffected. Historic old marker replay passed. Focused browser timeout raised25m to accommodate accumulated historical suite.
+
+### v0.15.469 — Ninja Star Shadowstep charges
+Fresh Bridge heroicTempo469, alternative Shadowstep has two max charges,16 base damage/1.5s basic evade per cast, sequential each42.5 sim seconds (major36.125) next recharge not postponed by second spend. Refill and cooldown persist death/respawn, invalid no spend, other heroics unchanged incl old Pentagon pending actual Orbit. Native both owners, paired both and actual390 direct drag /844 R+touch,2→1→0 with timer and 1/2 at42500,2/2 at85000; old replay and normal unchanged.
