@@ -1655,3 +1655,5 @@ Fresh Bridge bankTempo476 Bank stores50% actual direct hero HP loss dealt +30% r
 
 ### v0.15.477 — CPU uses new heroics intelligently
 Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rupture aim, relevant Orbit/Stormfield/Dome score, Thorn Counter when real imminent own-target attack rather than range only, Bank early useful stored heal release, Sever release on target retreat/lethal or meaningful escrow. No damage or human gameplay changes. Actual both-side CPU scenarios, eight markerless active CPU40s exact replay, paired human states byte-identical excluding marker. Fresh actual390 browser CPU Returning Blade autonomous cast2050ms, actual hit2150; human manual Bank release and ordinary844 untouched. Android and PWA prep.
+
+- v0.15.478: ordinary Team Fight portrait controls moved clear of all spawn positions, auto-range dots removed and owned landed basic sounds enabled; both modes gain ~3 dB impact cues.

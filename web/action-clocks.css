@@ -330,3 +330,86 @@
 
 /* Direct weapon aim captures the original pointer. */
 #actionClocks290.ac-bridge377 #acActions [data-ac=weapon-active390]{touch-action:none}
+
+/* Regular portrait only: keep native full-viewport board and its exact scale.
+   Compact edge rails clear both spawn lines; no wide panel over the field. */
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters{
+ left:max(3px,env(safe-area-inset-left));bottom:env(safe-area-inset-bottom);top:auto;z-index:13;
+ width:auto;min-height:0;padding:0;gap:0;background:transparent;pointer-events:none;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster{gap:3px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster button{
+ box-sizing:border-box;min-height:30px;height:30px;min-width:33px;width:33px;padding:1px 2px;
+ grid-template-columns:23px;grid-template-rows:19px 6px;gap:1px;pointer-events:auto;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster button img{width:19px;height:19px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster-leds343 i{width:6px;height:6px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-combat-count.side1{
+ position:fixed;left:max(39px,calc(env(safe-area-inset-left) + 35px));top:env(safe-area-inset-top);
+ width:51px;height:28px;padding:2px;box-sizing:border-box;display:grid;align-content:center;gap:0;
+ font-size:8px;line-height:1.08;text-align:center;white-space:normal;background:#17232dd6;border-radius:4px;
+ pointer-events:none;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-combat-count.side1 small{font-size:8px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-land-menu335{
+ top:env(safe-area-inset-top);left:max(3px,env(safe-area-inset-left));
+ box-sizing:border-box;width:33px;min-width:33px;min-height:28px;height:28px;padding:0;font-size:18px;line-height:1;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-land-panel335:not([hidden]){top:calc(env(safe-area-inset-top) + 31px)}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-focus334,
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-deselect{
+ top:env(safe-area-inset-top);height:28px;min-height:28px;box-sizing:border-box;padding:0 4px;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-focus334{right:calc(max(3px,env(safe-area-inset-right)) + 58px);width:30px;min-width:30px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) .ac-deselect{right:max(3px,env(safe-area-inset-right));width:55px;font-size:9px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acObjective:not([hidden]){
+ left:max(93px,calc(env(safe-area-inset-left) + 90px));right:calc(max(3px,env(safe-area-inset-right)) + 92px);
+ top:env(safe-area-inset-top);bottom:auto;width:auto;max-width:none;min-width:0;transform:none;
+ height:28px;box-sizing:border-box;padding:2px 3px;display:grid;align-content:center;gap:1px;
+ font-size:9px;line-height:1.1;overflow:hidden;pointer-events:none;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acObjective>div{gap:2px;font-size:8px;grid-template-columns:auto minmax(2px,1fr) minmax(2px,1fr) auto}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acObjective i{height:5px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)){
+ right:max(3px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);top:auto;left:auto;
+ max-width:calc(100vw - max(119px,calc(env(safe-area-inset-left) + 116px)));width:auto;
+ min-height:0;padding:0;background:transparent;gap:3px;pointer-events:none;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) .ac-selected-portrait341{display:none}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button{
+ box-sizing:border-box;flex:0 1 60px;width:60px;min-width:0;min-height:30px;height:30px;
+ padding:1px 3px;line-height:1.02;font-size:9px;white-space:normal;overflow-wrap:normal;pointer-events:auto;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button small{font-size:8px;line-height:1}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) .ac-charge-label{font-size:10px;max-width:62px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acNotice:not(:empty){
+ bottom:calc(env(safe-area-inset-bottom) + 33px);max-width:70vw;font-size:10px;pointer-events:none;
+}
+/* Landscape-like left/right skill identity in portrait; use only the empty side
+   gutters near spawn. Individual buttons remain touchable, not the rail. */
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters{
+ bottom:calc(env(safe-area-inset-bottom) + 50px);
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster{
+ flex-direction:column;align-items:flex-start;gap:3px
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster button{
+ min-height:38px;height:38px;min-width:36px;width:36px;grid-template-columns:24px;grid-template-rows:24px 7px;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acMeters .ac-roster button img{width:23px;height:23px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)){
+ inset:0;max-width:none;width:auto;height:auto;min-height:0;pointer-events:none;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button{
+ position:absolute;box-sizing:border-box;width:56px;min-width:56px;height:44px;min-height:44px;
+ bottom:calc(env(safe-area-inset-bottom) + 3px);padding:2px 3px;font-size:10px;
+ pointer-events:auto;
+}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button small{font-size:9px}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button:nth-of-type(1){left:max(3px,env(safe-area-inset-left));right:auto}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button:nth-of-type(2){right:max(3px,env(safe-area-inset-right));left:auto}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button:nth-of-type(3){right:max(3px,env(safe-area-inset-right));left:auto;bottom:calc(env(safe-area-inset-bottom) + 50px)}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) button:nth-of-type(4){right:max(3px,env(safe-area-inset-right));left:auto;bottom:calc(env(safe-area-inset-bottom) + 97px)}
+#actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) .ac-charge-label{
+ position:absolute;bottom:3px;left:50%;transform:translateX(-50%);max-width:132px;white-space:normal;text-align:center;
+}

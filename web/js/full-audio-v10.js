@@ -39,14 +39,14 @@
   s.connect(g);g.connect(sfxBus);voices.add(q);s.onended=()=>{voices.delete(q);s.disconnect();g.disconnect()};
   s.start(t);s.stop(t+duration+.008);return true;
  }
- // A tiny original nonmusical tactile cue for committed local Bridge basics only.
+ // A tiny original nonmusical tactile cue for committed local Team Fight basics only.
  // Uses the existing shared SFX bus; never creates/resumes an AudioContext by itself.
  function bridgeImpact(shield=false){
   if(!running())return false;
   const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),duration=shield?.065:.075;
   o.type=shield?'sine':'triangle';o.frequency.setValueAtTime(shield?1450:780,t);
   o.frequency.exponentialRampToValueAtTime(shield?850:380,t+duration-.005);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(shield?.19:.22,t+.006);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(shield?.27:.31,t+.006);
   g.gain.exponentialRampToValueAtTime(.0001,t+duration);
   o.connect(g);g.connect(sfxBus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+duration+.003);
   const key=shield?'bridge-shield':'bridge-hit';counters[key]=(counters[key]||0)+1;return true;
