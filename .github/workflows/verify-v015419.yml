@@ -1,0 +1,46 @@
+name: Verify Formations v0.15.419 Bridge audit
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/verify-v015419.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native and asset checks
+        run: |
+          git show HEAD~2:web/js/action-clocks-core.js > /tmp/forms417-core-baseline.js
+          git show HEAD~3:web/js/action-clocks-core.js > /tmp/forms416-core-baseline.js
+          git show HEAD~4:web/js/action-clocks-core.js > /tmp/forms415-core-baseline.js
+          node migration/v015418/test-shield.cjs web/js/action-clocks-core.js /tmp/forms417-core-baseline.js
+          node migration/v015418/test-shield-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015417/test-opposed.cjs web/js/action-clocks-core.js /tmp/forms416-core-baseline.js
+          node migration/v015417/test-opposed-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015416/test-heroics.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-effects.cjs web/js/action-clocks-core.js /tmp/forms415-core-baseline.js
+          node migration/v015416/test-heroic-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/v015415/test-globe.cjs web/js/action-clocks-core.js
+          python3 mobile/prepare.py web /tmp/forms419-mobile
+      - name: Actual mobile browser
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node migration/v015419/test-ultimate419-browser.cjs web web
+          node migration/v015419/test-guest-ultimate419-browser.cjs web web
+          node migration/v015418/test-shields-hploss.cjs web web
+          node migration/v015417/test-local-peer417-browser.cjs web
+          node migration/v015415/test-gear-ui.cjs web web
+          HEROIC417=1 node migration/v015417/test-opposed-ui.cjs web web
+          node migration/v015417/test-combat-respawn.cjs web web
+          node migration/v015416/test-heroics-browser.cjs web
+          node migration/v015366/test-pwa366-browser.cjs web
