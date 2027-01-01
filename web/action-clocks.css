@@ -282,3 +282,16 @@
  width:12%;
  height:calc(12% / var(--world-ratio,1));
 }
+
+/* Bridge Siege schematic map is fixed outside the moving world. */
+#actionClocks290.ac-siege378 .ac-minimap401{position:absolute;right:max(5px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:42px;height:min(40dvh,210px);min-height:114px;z-index:20;overflow:hidden;box-sizing:border-box;border:1px solid #94b8b5;border-radius:5px;background:#173d50e8;box-shadow:0 1px 5px #17232d99;pointer-events:auto;touch-action:none;cursor:crosshair;outline-offset:2px}
+#actionClocks290.ac-siege378 .ac-mini-lane401{position:absolute;inset:0 17%;background:#777465;border-inline:1px solid #9c9b80;pointer-events:none}
+#actionClocks290.ac-siege378 .ac-mini-view401{position:absolute;left:0;right:0;border:1px solid #fff4b4;background:#fff0a422;box-sizing:border-box;pointer-events:none;z-index:1}
+#actionClocks290.ac-siege378 .ac-mini-markers401{position:absolute;inset:0;pointer-events:none;z-index:2}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i{--mark:#91e1fc;position:absolute;transform:translate(-50%,-50%);width:6px;height:6px;border:1px solid #14252d;background:var(--mark);box-sizing:border-box;border-radius:50%}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-side=enemy]{--mark:#ff9b87}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-kind=tower]{border-radius:1px;width:6px;height:5px}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-kind=core]{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg);width:7px;height:7px}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-owned=true]{outline:1px solid #fff2a6;z-index:2}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-dead=true]{opacity:.26}
+#actionClocks290.ac-siege378 .ac-mini-markers401 i[data-kind=hero][data-dead=true]{display:none}
