@@ -467,3 +467,16 @@
 #actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] summary{cursor:pointer;min-height:22px}
 #actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] details p{margin:4px 0 0}
 #actionClocks290.ac-practice-shop482 .ac-practice-card482[data-hue-card485] .ac-hue-swatch387{display:inline-block;width:11px;height:11px;vertical-align:-1px;background:var(--hue387);border:1px solid #d0d9ba;border-radius:50%}
+
+/* Experimental fusion lab: fixed class filters and readable recipe previews. */
+#actionClocks290 .ac-fusion-panel501 .ac-fusion-summary501{display:grid;gap:4px;padding:8px;border:1px solid #66867b;border-radius:7px;background:#20342e}
+#actionClocks290 .ac-fusion-panel501 .ac-fusion-summary501 b{font-size:14px;color:#f8e7b8}
+#actionClocks290 .ac-fusion-panel501 .ac-fusion-summary501 small{font-size:11px;line-height:1.35}
+#actionClocks290 .ac-fusion-kinds501{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#actionClocks290 .ac-fusion-kinds501[hidden]{display:none}
+#actionClocks290 .ac-fusion-kinds501 button[aria-pressed=true]{border-color:#f9d78d;background:#4d4933;color:#ffe9b7}
+#actionClocks290 .ac-fusion-card501{align-items:center;min-height:58px}
+#actionClocks290 .ac-fusion-card501[data-evolution501=greater]{border-color:#b99bdc}
+#actionClocks290 .ac-fusion-card501[data-evolution501=wing]{border-color:#8ebfa9}
+#actionClocks290 .ac-fusion-ingredient501{color:#aabeb0;font-weight:700}
+#actionClocks290 .ac-fusion-card501 small{white-space:normal;line-height:1.3}
