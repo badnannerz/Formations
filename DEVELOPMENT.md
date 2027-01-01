@@ -1610,3 +1610,6 @@ Bridge Siege staffHue461: colors trigger only actual class ally heal/new shield 
 
 ### v0.15.462 — Paid weapon tracks without active-button dependency
 Bridge Siege paidKit462: Blade Riposte incoming hero HP loss arms next landed normal hero auto shield; Footwork fallback class cast primes next normal hero auto movement. Hammer first normal hero hit slow and incoming hero hit guard, Staff regular class defensive cooldown/Triage/Ward, Daggers class cast movement and root-duration reduction. All paid branches and finals function without weapon active, free weapon actives intrinsic unchanged. Native both owners, actual paired24, real mobile Staff regular Mend plus Rescue/Ward and Hammer auto slow. Normal/Bounties unchanged.
+
+### v0.15.463 — Quiet owned normal-auto impact SFX
+Bridge only quiet procedural 58ms triangle HP hit and 48ms sine shield impact, existing AudioContext/SFX bus, owned primary hit only, dedup and 90ms throttle. Four actual solo browser contexts plus guest native snapshot UI passed, mute/volume correct, no music/asset/native change. Real guest relay/physical listening unverified.

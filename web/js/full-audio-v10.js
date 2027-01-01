@@ -39,6 +39,18 @@
   s.connect(g);g.connect(sfxBus);voices.add(q);s.onended=()=>{voices.delete(q);s.disconnect();g.disconnect()};
   s.start(t);s.stop(t+duration+.008);return true;
  }
+ // A tiny original nonmusical tactile cue for committed local Bridge basics only.
+ // Uses the existing shared SFX bus; never creates/resumes an AudioContext by itself.
+ function bridgeImpact(shield=false){
+  if(!running())return false;
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),duration=shield?.045:.055;
+  o.type=shield?'sine':'triangle';o.frequency.setValueAtTime(shield?1120:180,t);
+  o.frequency.exponentialRampToValueAtTime(shield?760:85,t+duration-.005);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(shield?.04:.05,t+.006);
+  g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g);g.connect(sfxBus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+duration+.003);
+  const key=shield?'bridge-shield':'bridge-hit';counters[key]=(counters[key]||0)+1;return true;
+ }
  function cue(name,pitch=1,gesture=false){
   if(!enabled()||!Object.hasOwn(specs,name))return;
   const now=performance.now(),min=['attack','defend','block','counter','splash','heal','buff','ko'].includes(name)?42:85;
@@ -82,5 +94,5 @@
  f78BattleFX=function(el,e,delay){const r=fx.apply(this,arguments);battle(e);return r;};
  document.addEventListener('pointerdown',()=>{if(enabled()){unlockAudio();warm();}},{capture:true,passive:true});
  document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||!b.closest('#panel,dialog')||b.matches('.f86tile,[data-command],#f12-sound-preview,.f12-preview-grid button,.f16-preview-grid button')||b.closest('.f86dialog'))return;cue('click',1,true);},true);
- window.FormationsFullAudio=Object.freeze({battle,cue,warm,preview:name=>['attack','defend','block','counter','splash','ko','heavy','multihit'].includes(name)&&window.FormationsBattle108?(unlockAudio(),window.FormationsBattle108.preview(name)):cue(name,1,true),names:Object.freeze([...Object.keys(specs),'heavy','multihit']),diagnostics:()=>({counts:{...counters},...stats,decoded:buffers.size,running:!!running()})});
+ window.FormationsFullAudio=Object.freeze({battle,cue,warm,bridgeImpact,preview:name=>['attack','defend','block','counter','splash','ko','heavy','multihit'].includes(name)&&window.FormationsBattle108?(unlockAudio(),window.FormationsBattle108.preview(name)):cue(name,1,true),names:Object.freeze([...Object.keys(specs),'heavy','multihit']),diagnostics:()=>({counts:{...counters},...stats,decoded:buffers.size,running:!!running()})});
 })();
