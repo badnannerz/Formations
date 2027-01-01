@@ -1033,3 +1033,6 @@ Bridge Siege octBody464: replaces Bulwark with short directional charge, first h
 
 ### v0.15.465 — Slow passive hero regeneration
 Bridge Siege passiveRegen465: living wounded heroes recover1% maxHP each global 5 simulation seconds, capped, antiheal respected, no gear amplification/procs/score or visual spam. Both owners/AI and death/respawn exact, actual paired and 390/844 HP display. Two corrected seeded matches 900s cap and 799.95s finish; actual passive healing across six heroes ~560/582 HP. Ordinary/Bounties unchanged.
+
+### v0.15.466 — Longer Bridge ability cooldowns
+Bridge Siege cooldown466: regular class and weapon active cooldowns ×1.35, heroics ×1.25, existing mastery/spec/gear modifiers retained; auto cadence, movement, active duration and respawn unchanged. Native80 actual class casts/80 heroics, both owners and all4 weapon actives, paired exact timers and actual 390/844 HUD/shop/heroic touch. Pentagon Surge10→13.5s, Blade/Daggers/Staff12→16.2s, Hammer14→18.9s, heroic30→37.5s. Representative corrected two seeds one900s cap, other503s finish; ability frequency reduced. Ordinary/Bounties unchanged.
