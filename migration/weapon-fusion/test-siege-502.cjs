@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs');
+const load=(core,cat)=>{const w={};new Function("window","module",cat)(w,undefined);new Function("window",core)(w);return w.FormationsActionClocks290;};
+const test=function test(C,P,ui){
+const cfg=new Function("C", "bridgeRoom377","bridgeSolo377","siegeRoom378","siegeSolo378","heroRoom376","opposedRoom417","bridgeSeed377","roomSize375","objectiveChoice","captureChoice335","moveChoice345","combatChoice345","bridgeWidth379","worldWidth339",ui.match(/function onlineConfig375\(\).*?\n/)[0]+"return onlineConfig375();")(()=>C,false,true,false,true,false,false,19,3,"capture",20,100,100,()=>100,()=>100);
+const make=new Function("C","autoBuyPref405","teamDifficulty","crypto",ui.match(/function createNative375\(.*?\n/)[0].replace("objective310:c.objective","...(c.fusion?{weaponFusion492:true}:{}),objective310:c.objective")+"return createNative375;")(()=>C,true,"beginner",{});
+const roster=C.bridgeRosters445(19,[8],false,true);if(!roster)throw Error("roster");let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++;};let s=make({...cfg,fusion:true},roster.team,roster.enemy,[8]);check(s&&C.valid(s),"initial match");
+const id=C.controlled376(s)[0],wallet=()=>s.progressState381.heroes.find(p=>p.id===id);check(C.fusionOptions492(s,id).every(x=>!x.ok),"no starting gold");wallet().gold=165;const buy=ingredient=>{const a={type:"fusion-buy492",id,ingredient},r=C.act(s,0,a);check(r&&C.valid(r.state),"buy "+ingredient+" "+JSON.stringify(C.preview(s,0,a)));s=r.state;};buy("lance:Red");check(wallet().gold===150,"first cost");buy("staff:Blue");check(wallet().gold===100,"second cost");C.find(s,id).x=100;s.weaponState386.heroes.find(r=>r.id===id).departed=true;check(C.valid(s),"away state");check(!C.act(s,0,{type:"fusion-buy492",id,ingredient:"focus:Red"}),"away blocked");C.find(s,id).x=20;buy("focus:Red");check(wallet().gold===0,"final cost");check(C.fusionWeapon492(s,id).evolution==="greater"&&C.weaponActive390(s,id)?.id==="overcharge","greater");check(!C.act(s,0,{type:"weapon386",id,branch:"A"}),"old rank blocked");check(!C.act(s,0,{type:"fusion-buy492",id:id+1,ingredient:"staff:Red"}),"ownership");
+let baseline=make(cfg,roster.team,roster.enemy,[8]);check(baseline&&P.valid(baseline),"baseline");for(let i=0;i<120;i++){s=C.tick(s,250);check(s&&C.valid(s),"siege tick "+i+" "+JSON.stringify(s?.units.map(u=>[u.id,u.hp,u.fusionPassive493])));const a=P.tick(baseline,250),b=C.tick(baseline,250);check(JSON.stringify(a)===JSON.stringify(b),"baseline "+i);baseline=a;}
+return {assertions:n,seconds:30,cpuWeapons:s.units.filter(v=>v.id!==id).map(v=>({id:v.id,recipe:C.fusionWeapon492(s,v.id)?.label||null})),player:C.fusionWeapon492(s,id).label,gold:wallet().gold};
+};
+const cat=fs.readFileSync('web/js/siege-weapon-fusion.js','utf8');
+const current=fs.readFileSync('web/js/action-clocks-core.js','utf8');
+const prior=require('node:child_process').execFileSync('git',['show','5af8232c0b44033b067b0bd80f739b0a09978ed9:web/js/action-clocks-core.js'],{encoding:'utf8',maxBuffer:2e6});
+console.log(test(load(current,cat),load(prior,cat),fs.readFileSync('web/js/action-clocks.js','utf8')));
