@@ -1643,3 +1643,6 @@ Fresh Bridge heroicIdentity472 choice0 Circle directional boomerang reach18 base
 
 ### v0.15.473 — Crystal Shatter, Vanguard Standard, Guardian stun
 Fresh Bridge heroicGuard473 Diamond choice0 consumes only real innate shell, aimed60° cone range20 base,10+up to7.5 actual shell consumed, surviving hero slow20%2s, shell regen begins5s when consumed, no leap/stun. Triangle choice0 stationary radius12 base banner6s,18% strongest guard for friendly heroes inside, no shield/speed. Shield alt Guardian Charge actual1.5s promised stun. Both-owner native/paired and seven actual mobile R/direct cases, normal/old replay unchanged.
+
+### v0.15.474 — Soul Bind and Blood Bank
+Fresh Bridge heroicSustain474 Hex choice0 Soul Bind marks living enemy hero4s,25% actual allied direct HP loss heals weakest other nearby ally, cap5/sequence18 total. Hept choice0 Blood Bank5s stores30% actual own direct hero HP loss cap24, manual early recast or expiry distributes to weakest other nearby living allies, original cooldown retained. Both30s sim cooldown, no self/structure/minion/shield-only/DoT/recursive. Native actual both owners/caps/KO/expiry, paired and five actual mobile cases including visible recast during cooldown. Normal/Bounties unchanged.
