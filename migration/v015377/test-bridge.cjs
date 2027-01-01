@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+function load(f){const window={};vm.runInNewContext(fs.readFileSync(f,'utf8'),{window,console});return window.FormationsActionClocks290;}
+const C=load(process.argv[2]||'web/js/action-clocks-core.js'),P=process.argv[3]?load(process.argv[3]):null,plain=x=>JSON.parse(JSON.stringify(x));
+const base={teamFight305:true,rules364:true,teamRoster310:[2,6,11],enemyRoster321:[1,8,12],objective310:'capture',worldWidth335:216.41,captureSeconds335:10,movePct345:100,combatPct345:100,difficulty:'hard'};
+if(P)for(const opts of [base,{...base,hero376:true,heroShapes376:[11,2]}]){let a=C.create(312,opts),b=P.create(312,opts);assert.equal(JSON.stringify(a),JSON.stringify(b));for(let i=0;i<150;i++){a=C.tick(a,100);b=P.tick(b,100);assert(a&&b);assert.equal(JSON.stringify(a),JSON.stringify(b));}}
+const seedFor=shape=>{for(let seed=0;seed<10000;seed++)if(C.bridgeDraft377(seed).slice(0,3).includes(shape))return seed;throw Error('no seed '+shape);};
+for(const seed of [0,1,2,123456,0xffffffff]){const d=C.bridgeDraft377(seed);assert.equal(d.length,20);assert.equal(new Set(d).size,20);assert.deepEqual(plain(d),plain(C.bridgeDraft377(seed)));}assert.equal(C.bridgeDraft377(-1).length,0);
+function make(shape,sideEdge=20,co=false,width=216.41){const seed=seedFor(shape),d=C.bridgeDraft377(seed),guest=d.slice(3,6).find(x=>x!==shape),allies=[shape,...(co?[guest]:[]),...d.filter(x=>x!==shape&&(!co||x!==guest)).slice(0,co?1:2)],enemy=d.slice(12,15),s=C.create(37619,{...base,worldWidth335:width,teamRoster310:allies,enemyRoster321:enemy,hero376:true,heroShapes376:co?[shape,guest]:[shape],bridge377:true,bridgeSeed377:seed});assert(s&&C.valid(s),'create '+shape);const h=C.find(s,s.heroOwners376.host),dir=sideEdge===20?1:-1,mid=width/2;h.x=mid;h.y=sideEdge;for(const [i,u] of s.units.filter(u=>u.side===0&&u.id!==h.id).entries()){u.x=mid-6-i*4;u.y=sideEdge+dir*(5+i*4);u.hp=u.maxHP-20;}for(const [i,u] of s.units.filter(u=>u.side===1).entries()){u.x=mid+8+i*4;u.y=sideEdge+dir*(4+i*5);}assert(C.valid(s));return s;}
+function check(s,label){assert(C.valid(s),label+' invalid @'+s.time);for(const u of s.units){assert(u.y>=20&&u.y<=80,label+' unit out');if(u.moving)assert(u.moving.y>=20&&u.moving.y<=80,label+' move out');}for(const a of [...s.pendingAttacks,...s.projectiles299]){assert(a.y>=20&&a.y<=80,label+' projectile target out');assert(a.originY>=20&&a.originY<=80,label+' projectile origin out');if(a.py!==undefined)assert(a.py>=20&&a.py<=80,label+' projectile out');}}
+const coverage=[];
+for(const width of [100,216.41])for(let shape=1;shape<=20;shape++)for(const edge of [20,80])for(const type of ['attack','defend']){
+ const s=make(shape,edge,false,width),h=C.find(s,s.heroOwners376.host),dir=edge===20?1:-1,foes=s.units.filter(u=>u.side===1),allies=s.units.filter(u=>u.side===0&&u.id!==h.id);
+ const outside=edge===20?0:100,actions=[{type,id:h.id,x:h.x+8,y:outside},{type,id:h.id,x:h.x+12,y:edge},{type,id:h.id,x:h.x+8,y:edge+dir*4},...foes.map(u=>({type,id:h.id,target:u.id})),...allies.map(u=>({type,id:h.id,target:u.id})),{type,id:h.id}];
+ const a=actions.find(a=>C.preview(s,0,a).ok);assert(a,'no legal '+shape+' '+type+' '+edge);
+ const v=C.preview(s,0,a);if(v.destination)assert(v.destination.y>=20&&v.destination.y<=80,'preview destination');if(v.geometry)assert(v.geometry.y>=20&&v.geometry.y<=80,'preview impact');const out=C.act(s,0,a);assert(out&&C.valid(out.state),'act '+shape+' '+type+' '+edge);let n=out.state;
+ for(let k=0;k<120&&n.winner===null;k++){n=C.tick(n,50);assert(n,'tick null '+shape+' '+type+' '+edge);check(n,'shape '+shape+' '+type+' edge '+edge);}
+ coverage.push([width,shape,type,edge]);
+}
+console.log('PASS',coverage.length,'actual native class skill activations at both lane edges in portrait/wide, 6 seconds each; positions/queued movement/projectile bounds valid.');
+for(const shape of [1,5,6,11,12,15,19,20]){
+ let s=make(shape,20,true),h=C.find(s,s.heroOwners376.host),guest=C.find(s,s.heroOwners376.guest),bounds=C.boardBounds(s);assert.deepEqual(plain([bounds.minY,bounds.maxY,s.capture310.y,s.capture310.width,s.capture310.height]),[20,80,50,64,26]);assert(!C.preview(s,0,{type:'move',id:h.id,x:110,y:10}).ok);assert(!C.preview(s,0,{type:'move',id:guest.id,x:110,y:90},'guest').ok);assert.equal(C.act(s,0,{type:'move',id:h.id,x:110,y:10}),null);
+ const move=C.act(s,0,{type:'move',id:h.id,x:110,y:80});assert(move);s=move.state;const forged=plain(s);forged.units[0].y=19.99;assert(!C.valid(forged));const bad=plain(s);bad.bridgeSeed377=-1;assert(!C.valid(bad));
+ const seen=new Set();let seq=s.seq;for(let k=0;k<2400&&s.winner===null;k++){s=C.tick(s,50);assert(s);check(s,'co-op '+shape);for(const e of s.events.filter(x=>x.seq>seq))seen.add(e.type);seq=s.seq;}assert(seen.has('move'));assert(s.winner!==null||s.time>=120000);console.log('co-op native',shape,'time',s.time,'winner',s.winner,'respawn',seen.has('respawn'));
+}
+console.log('PASS '+(P?'ordinary/Hero 150 tick parity, ':'')+'disjoint deterministic offers, forged states, bounds and native co-op Capture outcomes.');
