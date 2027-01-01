@@ -1373,3 +1373,7 @@ Fresh long Siege only: authoritative per-hero XP/gold and kills/assists/last hit
 
 ### v0.15.382 — Long Bridge persistent camera anchor
 Long Bridge only: two touches beginning on empty field pan the camera follow anchor, not the recruit; release retains shifted hero framing, still follows normal native movement, clamp keeps hero visible, menu Center camera restores midpoint. Two-finger recruit ability chord and single-touch movement/box gestures remain separate, no native combat change, no storage change. Actual portrait/landscape CDP multi-touch and rotation proof, no accidental movement/cast. Physical Android/external WebRTC unverified.
+
+
+### v0.15.383 — Match-only per-skill specialization
+Fresh Bridge long Siege: earn one freely spendable ability-specific point per Lv3/4/5/7/8/9, independently choose left/right skill up to rank5, no gold or running timer reset. Circle Quick Slash damage, Moon Lunar Mend healing, Square Steel duration, Hex Death Coil damage +4% per rank; remaining36 skills cooldown −5% per rank, all actual native effects/preview, no fake ultimate. Actual all40 rank5 native casts and owner validation, original progression parity; portrait and mixed co-op actual UI using valid native Lv3 fixture, own spends/forged guest reject, no storage writes. Natural XP engine validated; full natural UI Lv3 route not reproduced this release. Physical Android/external WebRTC unverified. Next real ultimate stage.
