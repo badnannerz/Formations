@@ -1,0 +1,28 @@
+name: Fusion preview package
+on:
+  push:
+    branches: [siege-weapon-fusion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/siege-weapon-fusion'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify Sandbag fusion
+        run: node migration/weapon-fusion/test-sandbag-508.cjs
+      - name: Package verified standalone preview
+        run: python3 migration/weapon-fusion/package-preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formations-v0.15.508-fusion-preview
+          path: |
+            Formations-v0.15.508-fusion-preview.zip
+            Formations-v0.15.508-fusion-preview.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
