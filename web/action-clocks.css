@@ -413,3 +413,21 @@
 #actionClocks290.ac-regular-portrait388:not(.ac-bridge377) #acActions:not(:has(.ac-result)) .ac-charge-label{
  position:absolute;bottom:3px;left:50%;transform:translateX(-50%);max-width:132px;white-space:normal;text-align:center;
 }
+
+/* Sandbag-only Heroic controls, never on regular elimination/capture or Siege.
+   Reuse native left/right skill rail; extra buttons occupy only right edge. */
+#actionClocks290.ac-practice-ult481 #acActions .ac-practice-switch481{
+ border-color:#bda5e4;background:#40354f;color:#f5e6ff;
+}
+#actionClocks290.ac-practice-ult481 #acActions .ac-ultimate384{border-color:#d6baed;background:#49395e;color:#fff2d2}
+#actionClocks290.ac-practice-ult481 .ac-heroic-panel415 [aria-pressed=true]{
+ border-color:#ffe3a1!important;opacity:.8;color:#ffe3a1!important;
+}
+#actionClocks290.ac-practice-ult481 .ac-heroic-panel415 button:disabled:not([aria-pressed=true]){opacity:.45}
+#actionClocks290.ac-regular-portrait388.ac-practice-ult481 #acActions:not(:has(.ac-result)) button:nth-of-type(5){
+ right:max(3px,env(safe-area-inset-right));left:auto;bottom:calc(env(safe-area-inset-bottom) + 144px)
+}
+@media(orientation:landscape){
+ #actionClocks290.ac-practice-ult481 #acActions.ac-selected-skills341{max-width:min(360px,56vw);gap:3px}
+ #actionClocks290.ac-practice-ult481 #acActions.ac-selected-skills341 button{min-width:56px;max-width:72px}
+}

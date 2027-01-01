@@ -1683,3 +1683,5 @@ Fresh Bridge heroicAI477 only: actual native directional Returning Blade/Oct rup
 - v0.15.479: fresh ordinary Team Fight adopts current Crown/Octagon/Ring/Lens/Diamond/Decagon regular class mechanics; Crown Royal Shield gives24 shield for4s to self and every nearby living allied recruit in both fresh modes. Native mode-specific baseline pacing and Bridge economy remain isolated.
 
 - v0.15.480: Crown Royal Pulse returns to 4 damage and 4 healing per 3s in fresh ordinary Team Fight and Bridge; shield, swap, existing gear scaling and historical replay unchanged.
+
+- v0.15.481: solo and group Sandbag Practice can choose or switch either current Heroic for each owned recruit without progression or equipment. Actual shared cooldown and active-effect safety retained; passive dummy limitations remain. Normal matches and Bridge unchanged.
