@@ -1027,3 +1027,6 @@ Bridge Siege paidKit462: Blade Riposte incoming hero HP loss arms next landed no
 
 ### v0.15.463 — Quiet owned normal-auto impact SFX
 Bridge only quiet procedural 58ms triangle HP hit and 48ms sine shield impact, existing AudioContext/SFX bus, owned primary hit only, dedup and 90ms throttle. Four actual solo browser contexts plus guest native snapshot UI passed, mute/volume correct, no music/asset/native change. Real guest relay/physical listening unverified.
+
+### v0.15.464 — Octagon Body Check
+Bridge Siege octBody464: replaces Bulwark with short directional charge, first hero contact base8/push5/no stun, successful Body Check or Overthrow gives self absorb10/3s. Miss, invalid, wall and interruption no shield; target-only legal living enemy derives finite direction, malformed rejected. Corrected exact native, paired and 5 actual mobile tests incl held aim, button, miss, ordinary Bulwark parity. Two seeded valid matches: 900s cap and 315.75s finish. Other modes unchanged.
