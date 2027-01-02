@@ -24,13 +24,15 @@ jobs:
         run: node migration/weapon-fusion/test-black-eclipse-511.cjs
       - name: Verify earlier actives and final paths
         run: node migration/weapon-fusion/test-active-paths-512.cjs
+      - name: Verify natural role tradeoffs
+        run: node migration/weapon-fusion/test-role-synergy-513.cjs
       - name: Package verified standalone preview
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.512-fusion-preview
+          name: Formations-v0.15.513-fusion-preview
           path: |
-            Formations-v0.15.512-fusion-preview.zip
-            Formations-v0.15.512-fusion-preview.zip.sha256
+            Formations-v0.15.513-fusion-preview.zip
+            Formations-v0.15.513-fusion-preview.zip.sha256
           if-no-files-found: error
           retention-days: 14

@@ -5,12 +5,12 @@ function createFusionCatalog(){
  const kinds=Object.freeze(["blade","hammer","lance","daggers","staff","focus"]),colors=Object.freeze(["Red","Yellow","Blue","White","Black","Brown"]);
  const names={blade:"Blade",hammer:"Hammer",lance:"Lance",daggers:"Daggers",staff:"Staff",focus:"Focus"};
  const primaryStats={
- blade:"+32% basic damage · −5% HP · −15% ability damage · −20% healing",
- hammer:"+28% HP, +3 HP · −15% attack speed & ability damage",
+ blade:"+32% basic damage · −5% HP · −15% ability damage · −20% healing · −15% shields",
+ hammer:"+28% HP, +3 HP · −15% attack speed & ability damage · +25% self-shields",
  lance:"+32% basic reach · +12% movement · −12% basic damage",
- daggers:"+65% attack speed (up to +30% more on hits) · +18% movement · −12% HP · −5% basic damage · −20% ability damage · −65% healing",
- staff:"+50% healing · +25% ability damage · −20% defense cooldown · +3 HP · −25% basic damage · −10% attack speed",
- focus:"+50% ability damage · −20% class cooldowns · +8% basic reach · −20% basic damage"
+ daggers:"+65% attack speed (up to +30% more on hits) · +18% movement · −12% HP · −5% basic damage · −20% ability damage · −65% healing · −35% shields",
+ staff:"+65% healing · +10% ability damage · −20% defense cooldown · +3 HP · −25% basic damage · −10% attack speed · +25% ally shields (+10% self)",
+ focus:"+50% ability damage · −20% class cooldowns · +8% basic reach · −20% basic damage · +10% shields"
  };
  function passiveText(id,p){
  const v=n=>Math.round(n*p*1000)/1000;
@@ -19,7 +19,7 @@ function createFusionCatalog(){
  counter_strike:"Taking a direct hero hit primes +"+v(5)+" damage on your next basic within 4s.",
  far_edge:"Long-range basics: +"+v(25)+"% damage (max "+v(5)+").",
  followup:"Every 3rd basic on the same hero: "+v(4)+" extra damage.",
- combat_medic:"Store 35% of basic HP damage (max 8); next ally heal adds up to "+v(8)+" HP.",
+ combat_medic:"Store 35% of basic HP damage (max 8); next ally heal adds up to "+v(8)+" base HP (healing-scaled).",
  spellblade:"Damaging class cast primes +"+v(5)+" basic damage for 4s.",
  heavy_counter:"Taking a hero hit while guarded primes +"+v(5)+" basic damage for 4s.",
  brace:"Every 3rd direct hero hit taken: "+v(6)+" HP shield for 2s.",
@@ -37,7 +37,7 @@ function createFusionCatalog(){
  duelist_guard:"Every 3rd basic on the same hero: "+v(5)+" HP shield for 2s.",
  skirmish:"Connected hero basics grant +"+v(3)+" reach for 1.5s.",
  rapid_combo:"Every 3rd basic on the same hero: refund "+v(.35)+"s of basic cooldown.",
- renewal:"Every 3rd basic on the same hero: heal a nearby injured ally for "+v(5)+" HP.",
+ renewal:"Every 3rd basic on the same hero: heal a nearby injured ally for "+v(5)+" base HP (healing-scaled).",
  chain_charge:"Move 20 units or land 5 basics (combined charge): "+v(4)+" chain damage to a nearby second hero.",
  battle_mend:"Effective ally heal primes +"+v(5)+" basic damage for 4s.",
  ward_mend:"Effective ally heal gives that ally "+v(15)+"% damage reduction for 2s.",
@@ -49,7 +49,7 @@ function createFusionCatalog(){
  reactive_cast:"After a direct hero hit, damage a hero with a class cast within 4s: "+v(15)+"% damage reduction for 2s.",
  long_cast:"Class hit from 12+ reach: +"+v(25)+"% damage (max "+v(5)+").",
  spell_haste:"Every 3rd basic on the same hero: refund "+v(.9)+"s of longest class cooldown.",
- spell_renewal:"Damaging class cast heals a nearby injured ally for "+v(30)+"% of HP damage (max "+v(4)+").",
+ spell_renewal:"Damaging class cast heals a nearby injured ally for "+v(30)+"% of HP damage (max "+v(4)+", healing-scaled).",
  spell_resonance:"Alternate attack/defense casts: next damaging class hit within 4s gains "+v(30)+"% damage (max "+v(5)+")."
  };return text[id];
  }
@@ -65,10 +65,10 @@ function createFusionCatalog(){
  ];
  const greater=[
  {id:"cleave",label:"Crescent Release",target:"direction",cooldownMs:24000,description:"Cleave up to 3 heroes for 10 damage."},
- {id:"bastion",label:"Bastion",target:"self",cooldownMs:30000,description:"12 HP shield + 20% damage reduction for 3s."},
+ {id:"bastion",label:"Bastion",target:"self",cooldownMs:30000,description:"12 base HP shield + 20% damage reduction for 3s (shield scales)."},
  {id:"piercing_volley",label:"Piercing Volley",target:"direction",cooldownMs:24000,description:"Pierce up to 2 heroes for 12 damage."},
  {id:"quickstep",label:"Quickstep",target:"direction",cooldownMs:22000,description:"Dash 10 reach; next basic +5 damage."},
- {id:"sanctuary",label:"Sanctuary",target:"ally",cooldownMs:28000,description:"Heal an injured ally 12 HP; shield 6 HP for 3s."},
+ {id:"sanctuary",label:"Sanctuary",target:"ally",cooldownMs:28000,description:"Heal 12 base HP; shield 6 base HP for 3s (weapon-scaled)."},
  {id:"overcharge",label:"Overcharge",target:"self",cooldownMs:30000,description:"Next class damage/heal/new shield +50% (max 8)."}
  ];
  const greaterStyles={
@@ -76,12 +76,12 @@ function createFusionCatalog(){
  hammer:{prefix:"Bulwark",rider:"guard",description:"+4 HP self-shield (2s, added to Bastion)."},
  lance:{prefix:"Farreach",rider:"reach",description:"+25% reach/dash; Overcharge lasts 5s."},
  daggers:{prefix:"Fleet",rider:"haste",description:"+20% movement for 1.5s."},
- staff:{prefix:"Merciful",rider:"mercy",description:"Heal weakest nearby injured ally 4 HP."},
+ staff:{prefix:"Merciful",rider:"mercy",description:"Heal weakest nearby injured ally 4 base HP (healing-scaled)."},
  focus:{prefix:"Runic",rider:"tempo",description:"Refund up to 1s of longest class cooldown."}
  };
  function basicActive512(secondary){
   const a=greater[kinds.indexOf(secondary.kind)],range={cleave:9,piercing_volley:24,sanctuary:18,quickstep:7.5}[a.id]||0;
-  const description={cleave:"Cleave up to 3 heroes for 6 damage.",bastion:"7.2 HP shield + 12% damage reduction for 3s.",piercing_volley:"Pierce up to 2 heroes for 7.2 damage.",quickstep:"Dash 7.5 reach; next basic +3 damage within 4s.",sanctuary:"Heal an injured ally 7.2 HP; shield 3.6 HP for 3s.",overcharge:"Next class damage/heal/new shield +30% (max 4.8) within 4s."}[a.id];
+  const description={cleave:"Cleave up to 3 heroes for 6 damage.",bastion:"7.2 base HP shield + 12% damage reduction for 3s (shield scales).",piercing_volley:"Pierce up to 2 heroes for 7.2 damage.",quickstep:"Dash 7.5 reach; next basic +3 damage within 4s.",sanctuary:"Heal 7.2 base HP; shield 3.6 base HP for 3s (weapon-scaled).",overcharge:"Next class damage/heal/new shield +30% (max 4.8) within 4s."}[a.id];
   return {...a,label:a.label,range,primeMs:4000,potency:.6,grade:"basic",description};
  }
  function greaterVariant(primary,third){
