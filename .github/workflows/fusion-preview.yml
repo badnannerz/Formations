@@ -44,13 +44,19 @@ jobs:
           git show 5b234ee907ccebb2c6ef0d6faafa5db9fee89365:web/js/action-clocks-core.js > /tmp/grace518.js
           node migration/weapon-fusion/test-last-grace519.cjs web/js/action-clocks-core.js /tmp/grace518.js
           node migration/weapon-fusion/test-last-grace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+      - name: Verify caster Black and Brown outcomes
+        run: |
+          git show 92f8d71baae3641a30c5f687c0acbb3d4bfd29e0:web/js/action-clocks-core.js > /tmp/caster519.js
+          node migration/weapon-fusion/test-caster-black520.cjs web/js/action-clocks-core.js /tmp/caster519.js
+          node migration/weapon-fusion/test-olive-vuln-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+          node migration/weapon-fusion/test-caster-mixed520.cjs web/js/action-clocks-core.js
       - name: Package verified standalone web release
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.519
+          name: Formations-v0.15.520
           path: |
-            Formations-v0.15.519.zip
-            Formations-v0.15.519.zip.sha256
+            Formations-v0.15.520.zip
+            Formations-v0.15.520.zip.sha256
           if-no-files-found: error
           retention-days: 14
