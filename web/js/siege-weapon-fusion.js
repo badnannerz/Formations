@@ -9,8 +9,8 @@ function createFusionCatalog(){
  hammer:"+28% HP, +3 HP · −15% attack speed & ability damage · +25% self-shields",
  lance:"+32% basic reach · +12% movement · −12% basic damage",
  daggers:"+65% attack speed (up to +30% more on hits) · +18% movement · −12% HP · −5% basic damage · −20% ability damage · −65% healing · −35% shields",
- staff:"+65% healing · +10% ability damage · −20% defense cooldown · +3 HP · −25% basic damage · −10% attack speed · +25% ally shields (+10% self)",
- focus:"+50% ability damage · −20% class cooldowns · +8% basic reach · −20% basic damage · +10% shields"
+ staff:"+60% healing · +5% ability damage · −20% defense cooldown · +3 HP · −25% basic damage · −10% attack speed · +25% ally shields (+10% self)",
+ focus:"+55% ability damage · −20% class cooldowns · +8% basic reach · −20% basic damage · +10% shields"
  };
  function passiveText(id,p){
  const v=n=>Math.round(n*p*1000)/1000;
