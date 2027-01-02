@@ -11,7 +11,7 @@ for name in files:
     p = web / name
     assert p.is_file(), f"Missing {name}"
     assert hashlib.sha256(p.read_bytes()).hexdigest() == hashes[name], f"Hash mismatch: {name}"
-out = root / "Formations-v0.15.510-fusion-preview.zip"
+out = root / "Formations-v0.15.511-fusion-preview.zip"
 with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for name in sorted(set(files) | {"sw.js"}):
         z.write(web / name, name)

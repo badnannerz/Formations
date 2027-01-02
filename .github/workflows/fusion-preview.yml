@@ -1,13 +1,13 @@
 name: Fusion preview package
 on:
   push:
-    branches: [siege-weapon-fusion]
+    branches: [siege-weapon-fusion, main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   package:
-    if: github.ref == 'refs/heads/siege-weapon-fusion'
+    if: github.ref == 'refs/heads/siege-weapon-fusion' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,13 +20,15 @@ jobs:
         run: node migration/weapon-fusion/test-shop-text-509.cjs
       - name: Verify color stacking and grouped shop
         run: node migration/weapon-fusion/test-color-stack-510.cjs
+      - name: Verify Black vulnerability and Eclipse
+        run: node migration/weapon-fusion/test-black-eclipse-511.cjs
       - name: Package verified standalone preview
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.510-fusion-preview
+          name: Formations-v0.15.511-fusion-preview
           path: |
-            Formations-v0.15.510-fusion-preview.zip
-            Formations-v0.15.510-fusion-preview.zip.sha256
+            Formations-v0.15.511-fusion-preview.zip
+            Formations-v0.15.511-fusion-preview.zip.sha256
           if-no-files-found: error
           retention-days: 14

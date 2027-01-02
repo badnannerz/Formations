@@ -84,11 +84,11 @@ function createFusionCatalog(){
   const range={cleave:12,piercing_volley:32,sanctuary:24,quickstep:10}[a.id]||0;
   return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: +20% main potency.",Yellow:"Yellow: 30% echo (max 6, 0.5s delay, 8s shared cooldown).",Blue:"Blue: 25% splash to one hero (max 5)."}[third.color]||""),colorEffect:colorEffects[third.color]};
  }
- const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
+ const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","White+Black+Brown":"Eclipse","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
  const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
  const wingToken="@wing";
  const validPath=ids=>Array.isArray(ids)&&ids.length<=3&&ids.every((id,i)=>validIngredient(id)||(i===2&&id===wingToken));
- const colorEffects={Red:"direct effectiveness",Yellow:"attack tempo or bounded spell echo",Blue:"splash",White:"sustain",Black:"wounds",Brown:"durability"};
+ const colorEffects={Red:"direct effectiveness",Yellow:"attack tempo or bounded spell echo",Blue:"splash",White:"sustain",Black:"vulnerability and wounds",Brown:"durability"};
  const key=(kind,color)=>kind+":"+color;
  const validIngredient=x=>typeof x==="string"&&x.split(":").length===2&&kinds.includes(x.split(":")[0])&&colors.includes(x.split(":")[1]);
  const baseWeapons=Object.freeze(kinds.flatMap(kind=>colors.map(color=>Object.freeze({id:key(kind,color),kind,color,label:color+" "+names[kind]}))));
