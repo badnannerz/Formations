@@ -55,13 +55,18 @@ jobs:
           git show 9c02550fd4a72cb40a33dfe3c317815fb4f64b61:web/js/action-clocks-core.js > /tmp/hammer520.js
           node migration/weapon-fusion/test-hammer-black521.cjs web/js/action-clocks-core.js /tmp/hammer520.js
           node migration/weapon-fusion/test-hammer-black-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+      - name: Verify Hammer Yellow triple attack
+        run: |
+          git show 88b94d549645b6cd03b2e9dc4324023f3827d2ed:web/js/action-clocks-core.js > /tmp/yellow521.js
+          node migration/weapon-fusion/test-hammer-yellow522.cjs web/js/action-clocks-core.js /tmp/yellow521.js
+          node migration/weapon-fusion/test-hammer-yellow-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
       - name: Package verified standalone web release
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.521
+          name: Formations-v0.15.522
           path: |
-            Formations-v0.15.521.zip
-            Formations-v0.15.521.zip.sha256
+            Formations-v0.15.522.zip
+            Formations-v0.15.522.zip.sha256
           if-no-files-found: error
           retention-days: 14
