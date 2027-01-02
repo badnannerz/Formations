@@ -498,3 +498,6 @@
 #actionClocks290.ac-fusion-shop503 .ac-practice-card482{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;border:1px solid #93ab8f55;padding:6px;border-radius:5px;background:#253a30}
 #actionClocks290.ac-fusion-shop503 .ac-practice-card482 small{display:block;color:#d3dac8;margin-top:2px}
 #actionClocks290.ac-fusion-shop503 .ac-practice-card482 .ac-practice-reason482{color:#e2d5ab}
+
+/* 515: thumb-accessible attack-move above the ability tray. */
+#actionClocks290 .ac-focus334.ac-attackmove515{position:fixed;top:auto!important;left:auto!important;right:max(8px,env(safe-area-inset-right))!important;bottom:var(--attack-bottom515,80px)!important;z-index:19;width:54px;min-width:54px;height:48px;min-height:48px;display:grid;place-content:center;gap:1px;padding:3px;line-height:1;touch-action:none;pointer-events:auto;border-radius:8px}#actionClocks290 .ac-focus334.ac-attackmove515[hidden]{display:none}#actionClocks290 .ac-attackmove515 span{font-size:24px}#actionClocks290 .ac-attackmove515 small{font-size:10px;font-weight:700}#actionClocks290 .ac-attackmove515[aria-pressed=true]{background:#b78444;color:#17252d}
