@@ -2112,8 +2112,8 @@ function previewGreater495(s,u,a){const p=greaterActive495(s,u.id);if(!p)return 
  if(!finite(a.x)||!finite(a.y)||dist(u,a)<.001)return fail('Choose a direction.',extra);
  if(p.id==='quickstep'){const destination=dashDestination302(u,a.x,a.y,p.range,s);return destination&&dist(u,destination)>.001?{ok:true,...extra,affected:[u.id],target:u.id,destination}:fail('No space in that direction.',extra);}
  const d=dist(u,a),dx=(a.x-u.x)/d,dy=(a.y-u.y)/d,range=Math.min(p.range,wallDist310(u,dx,dy,s)),end=point(u.x+dx*range,u.y+dy*range),width=reach344(s,p.id==='cleave'?6:2.5);
- const targets=living(s,1-u.side).filter(t=>dist(t,u)<=p.range+1e-6&&(t.x-u.x)*dx+(t.y-u.y)*dy>0&&segmentDistance(t,u,end)<=width).sort((a,b)=>dist(a,u)-dist(b,u)||a.id-b.id).slice(0,p.id==='cleave'?3:2);
- return {ok:true,...extra,destination:end,affected:targets.map(t=>t.id)};
+ const targets=living(s,1-u.side).filter(t=>dist(t,u)<=p.range+1e-6&&(p.id==='cleave'?(t.x-u.x)*dx+(t.y-u.y)*dy>=-1e-6:(t.x-u.x)*dx+(t.y-u.y)*dy>0&&segmentDistance(t,u,end)<=width)).sort((a,b)=>dist(a,u)-dist(b,u)||a.id-b.id).slice(0,p.id==='cleave'?3:2);
+ return {ok:true,...extra,destination:end,affected:targets.map(t=>t.id),...(p.id==='cleave'?{cleaveAim517:point(u.x+dx*p.range,u.y+dy*p.range)}:{})};
 }
 function castGreater495(s,u,v){const p=v.skill,r=weaponActiveRecord390(s,u.id),from=point(u.x,u.y),power=greaterPotency506(s,u);let outcome=null;clearCast346(s,u,'Greater weapon');stopForSkill343(s,u);r.until=s.time+p.cooldown;
  if(p.id==='bastion'){const old=u.shield?.until>s.time?u.shield.amount:0;capShield424(s,u,u,fusionShield513(s,u,u,(p.rider==='guard'?16:12)*power),3000,'Bastion');familyGuard435(s,u,u,p.grade==='basic'?.12:.2,3000,'Bastion');outcome={t:u,kind:'shield',amount:Math.max(0,(u.shield?.amount||0)-old),until:u.shield?.until||0};}
@@ -2122,7 +2122,7 @@ function castGreater495(s,u,v){const p=v.skill,r=weaponActiveRecord390(s,u.id),f
  else if(p.id==='sanctuary'){const t=find(s,v.target),before=t.hp;heal314(s,t,fixedHeal490(s,u,12*power),'Greater Sanctuary',u.id);capShield424(s,u,t,fusionShield513(s,u,t,6*power),3000,'Greater Sanctuary');outcome={t,kind:'heal',amount:t.hp-before,until:0};}
  else for(const id of v.affected){const t=find(s,id);if(t?.hp>0&&u.hp>0){const before=t.hp;applyDamage(s,{id:++s.attackSeq,actor:u.id,side:u.side,shape:0,basic:false,damage:r3(((p.id==='cleave'?10:12)+(p.rider==='rend'?3:0))*power),weaponActive391:true,capstoneImpact424:true,fusionProc493:true},t);if(!outcome&&before>t.hp)outcome={t,kind:'damage',amount:before-t.hp,until:0};}}
  if(outcome)greaterColorOutcome506(s,u,outcome.t,outcome.kind,outcome.amount,outcome.until);
- greaterRider505(s,u,p);return event(s,'weapon-active390',{actor:u.id,side:u.side,kind:p.id,skill:p.label,from,to:v.destination,affected:v.affected,cooldownUntil:r.until});}
+ greaterRider505(s,u,p);return event(s,'weapon-active390',{actor:u.id,side:u.side,kind:p.id,skill:p.label,from,to:v.destination,affected:v.affected,cooldownUntil:r.until,...(p.id==='cleave'?{cleaveRange517:p.range,cleaveAim517:v.cleaveAim517}:{} )});}
 
 function validGreaterPrime496(s,u){const q=u.greaterPrime496;return q===undefined||!!s.weaponFusion492&&!!u.hp&&q&&Object.keys(q).length===2&&['quickstep','overcharge'].includes(q.kind)&&fusionWeapon492(s,u.id)?.active?.id===q.kind&&int(q.until,s.time+1,s.time+fusionWeapon492(s,u.id).active.primeMs);}
 function greaterDamageBonus496(s,a,t,u){if(npc378(t)||npc378(u))return 0;const q=u?.greaterPrime496;if(!s.weaponFusion492||!q||!u.hp||q.until<=s.time||t.side===u.side||a.damage<=0||a.fusionProc493)return 0;

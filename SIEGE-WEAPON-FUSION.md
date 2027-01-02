@@ -96,3 +96,5 @@ Fusion Siege/Sandbag reticle now a 54x48 touch control above ability tray. Tap s
 
 ## v0.15.516-preview — portrait attack-move placement
 The regular portrait Sandbag action container spans the full screen. Old tray-top measurement placed the reticle beyond the top edge. Mount the button directly under the dialog and measure the visible right-side ability buttons; clamp to viewport. Preserve 54x48 touch area. 52 synthetic rectangle/placement checks passed; no real-device browser verification. No combat changes.
+
+- v0.15.517-preview: Crescent Release now hits the full aimed 180-degree front semicircle, including perpendicular targets at maximum range. Original damage, cooldown and target cap retained; aim preview and release arc share the actual radius/direction.

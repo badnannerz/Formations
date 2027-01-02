@@ -64,7 +64,7 @@ function createFusionCatalog(){
  [["Burst Focus","detonation","A class hit marks a hero for your next direct basic to detonate."],["Aegis Focus","reactive_cast","After taking hero damage, the next effective class cast grants guard."],["Prism Focus","long_cast","An effective class hit at long range gains a bounded bonus."],["Tempo Focus","spell_haste","Consecutive connected basics refund part of a regular class cooldown."],["Renewal Focus","spell_renewal","Effective class damage restores a small amount to the weakest injured ally."],["Arch Focus","spell_resonance","Alternating effective attack and defense class casts primes bonus effectiveness."]]
  ];
  const greater=[
- {id:"cleave",label:"Crescent Release",target:"direction",cooldownMs:24000,description:"Cleave up to 3 heroes for 10 damage."},
+ {id:"cleave",label:"Crescent Release",target:"direction",cooldownMs:24000,description:"Cleave a 180° semicircle in the aimed direction, up to 3 heroes for 10 damage."},
  {id:"bastion",label:"Bastion",target:"self",cooldownMs:30000,description:"12 base HP shield + 20% damage reduction for 3s (shield scales)."},
  {id:"piercing_volley",label:"Piercing Volley",target:"direction",cooldownMs:24000,description:"Pierce up to 2 heroes for 12 damage."},
  {id:"quickstep",label:"Quickstep",target:"direction",cooldownMs:22000,description:"Dash 10 reach; next basic +5 damage."},
@@ -81,7 +81,7 @@ function createFusionCatalog(){
  };
  function basicActive512(secondary){
   const a=greater[kinds.indexOf(secondary.kind)],range={cleave:9,piercing_volley:24,sanctuary:18,quickstep:7.5}[a.id]||0;
-  const description={cleave:"Cleave up to 3 heroes for 6 damage.",bastion:"7.2 base HP shield + 12% damage reduction for 3s (shield scales).",piercing_volley:"Pierce up to 2 heroes for 7.2 damage.",quickstep:"Dash 7.5 reach; next basic +3 damage within 4s.",sanctuary:"Heal 7.2 base HP; shield 3.6 base HP for 3s (weapon-scaled).",overcharge:"Next class damage/heal/new shield +30% (max 4.8) within 4s."}[a.id];
+  const description={cleave:"Cleave a 180° semicircle in the aimed direction, up to 3 heroes for 6 damage.",bastion:"7.2 base HP shield + 12% damage reduction for 3s (shield scales).",piercing_volley:"Pierce up to 2 heroes for 7.2 damage.",quickstep:"Dash 7.5 reach; next basic +3 damage within 4s.",sanctuary:"Heal 7.2 base HP; shield 3.6 base HP for 3s (weapon-scaled).",overcharge:"Next class damage/heal/new shield +30% (max 4.8) within 4s."}[a.id];
   return {...a,label:a.label,range,primeMs:4000,potency:.6,grade:"basic",description};
  }
  function greaterVariant(primary,third){
