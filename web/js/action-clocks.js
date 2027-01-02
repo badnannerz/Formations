@@ -612,18 +612,28 @@ function paintHueNav485(s,id,h,q,wing,panel,before){
 }
 
 /* Experimental ingredient-based practice shop. Authoritative purchases stay in the core. */
-function fusionDetail501(f){
- if(!f)return 'Choose a weapon family and color to begin.';
- const stats={damagePct:'basic damage',hpPct:'max HP',rangePct:'reach',ratePct:'attack rate',healPct:'healing',spellPct:'ability power'};
+function fusionColorDetail509(f,s){
+ if(!s||f.evolution==='wing')return '';
+ const h=C().hueWeaponEffects434(s,f.primary,f.hue),bits=[];
+ const add=(key,label)=>{if(h?.[key])bits.push(label.replace('@',String(h[key])));};
+ const caster=['staff','focus'].includes(f.primary);
+ if(caster){add('abilityDamagePct','+@% class potency');add('abilityEchoPct','@% echo (8s CD)');add('abilitySplashPct','@% class splash');if(f.primary==='staff')add('abilitySupportRipplePct','@% support ripple');add('abilityLifestealPct','@% class lifesteal');add('abilityRenewPct','@% support self-heal');add('abilityWoundPct','@% healing reduction');add('abilityGuardPct','@% damage reduction');}
+ else{add('normalBurstPct','+@% basic burst (3s CD)');add('lanceLongDamagePct','+@% long-shot damage');add('daggerComboDamagePct','+@% third-hit damage');add('normalAttackRatePct','+@% attack speed');add('normalCleavePct','@% basic splash');add('lancePiercePct','@% long-shot pierce');add('daggerComboSplashPct','@% third-hit splash');add('normalDrainPct','@% basic lifesteal');add('lanceDrainPct','@% long-shot lifesteal');add('daggerPrimaryDrainPct','@% basic lifesteal');add('bladeReadyWoundPct','@% healing reduction');add('hammerWoundPct','@% healing reduction');add('lanceWoundPct','@% long-shot healing reduction');add('daggerComboWoundPct','@% third-hit healing reduction');add('normalGuardPct','@% damage reduction');add('lanceGuardPct','@% close-hit damage reduction');add('daggerComboGuardPct','@% third-hit damage reduction');}
+ add('maxHpPct487','+@% max HP');if(h?.blackVulnPerProcPct)bits.push('up to +'+h.blackVulnMaxPct+'% damage taken');
+ return bits.length?f.hue+': '+bits.join(' · '):'';
+}
+function fusionDetail501(f,s){
+ if(!f)return 'Choose a weapon class and color.';
+ const stats={damagePct:'basic damage',hpPct:'max HP',rangePct:'reach',ratePct:'attack speed',healPct:'healing',spellPct:'ability damage'};
  const bonuses=Object.entries(f.bonuses||{}).map(([k,v])=>'+'+v+'% '+(stats[k]||k)).join(' · ');
- return [f.passive?f.passive.description:'Primary weapon sets your role.',bonuses,f.evolution==='wing'?'Wing: passive effects +50%; mixed color effects strengthened; no active.':f.active?f.active.label+' · '+f.active.cooldownMs/1000+'s cooldown · '+f.active.description:'',f.passive?'Color emphasis: '+f.passive.colorEffect:''].filter(Boolean).join(' ');
+ return [f.tier===1?f.primaryDescription:bonuses,f.passive?f.passive.description:'',fusionColorDetail509(f,s),f.evolution==='wing'?'Wing: +50% passive power, stronger hue. No active.':f.active?f.active.label+' ('+f.active.cooldownMs/1000+'s): '+f.active.description:''].filter(Boolean).join(' | ');
 }
 function fusionChoices501(options,kind){
  return options.filter(o=>o.ingredient==='@wing'||o.ingredient.startsWith(kind+':')).sort((a,b)=>Number(b.ingredient==='@wing')-Number(a.ingredient==='@wing'));
 }
-function fusionMarkup501(options,kind,f,practice=true){
+function fusionMarkup501(options,kind,f,practice=true,s=null){
  if(!options.length)return '<p class="ac-fusion-empty501">'+(f?.tier===3?(practice?'Final weapon complete. Reset to try another build.':'Final weapon complete for this match.'):'No ingredients available.')+'</p>';
- return fusionChoices501(options,kind).map(o=>{const r=o.result,wing=o.ingredient==='@wing',label=wing?'Keep '+r.hue+' · Wing evolution':o.label,detail=fusionDetail501(r);return '<article class="ac-practice-card482 ac-fusion-card501" data-evolution501="'+esc(r.evolution)+'"><div><small class="ac-fusion-ingredient501">'+esc(label)+'</small><b><i class="ac-hue-swatch387" style="--hue387:'+hueColor387(r.hue)+'"></i> '+esc(r.label)+'</b><small>'+esc(detail)+'</small>'+(!o.ok?'<small class="ac-practice-reason482">'+esc(o.reason||'Unavailable')+'</small>':'')+'</div><button data-ac="fusion-buy501" data-ingredient501="'+esc(o.ingredient)+'"'+(o.ok?'':' disabled')+'>'+ (wing?'Evolve':r.tier===1?'Equip':r.tier===2?'Fuse':'Finalize')+(o.cost?' · '+o.cost+'g':'')+'</button></article>';}).join('');
+ return fusionChoices501(options,kind).map(o=>{const r=o.result,wing=o.ingredient==='@wing',label=wing?'Keep '+r.hue+' · Wing evolution':o.label,detail=fusionDetail501(r,s);return '<article class="ac-practice-card482 ac-fusion-card501" data-evolution501="'+esc(r.evolution)+'"><div><small class="ac-fusion-ingredient501">'+esc(label)+'</small><b><i class="ac-hue-swatch387" style="--hue387:'+hueColor387(r.hue)+'"></i> '+esc(r.label)+'</b><small>'+esc(detail)+'</small>'+(!o.ok?'<small class="ac-practice-reason482">'+esc(o.reason||'Unavailable')+'</small>':'')+'</div><button data-ac="fusion-buy501" data-ingredient501="'+esc(o.ingredient)+'"'+(o.ok?'':' disabled')+'>'+ (wing?'Evolve':r.tier===1?'Equip':r.tier===2?'Fuse':'Finalize')+(o.cost?' · '+o.cost+'g':'')+'</button></article>';}).join('');
 }
 function paintFusionShop501(s,u){
  let panel=root.querySelector('.ac-practice-panel482'),backdrop=root.querySelector('[data-shop-backdrop395]');const id=u?.id;
@@ -635,11 +645,11 @@ function paintFusionShop501(s,u){
  panel.querySelector('header b').textContent=names[u.shape]+(s.practiceShop482?' · Fusion lab':' · '+(C().progress381(s,id)?.gold||0)+'g');
  panel.querySelector('[data-stage501]').textContent=['1 / 3 · Choose primary','2 / 3 · Add specialization','3 / 3 · Choose final evolution','Final weapon · '+(f?.evolution==='greater'?'Greater':'Wing')][tier];
  panel.querySelector('[data-equipped501]').textContent=f?f.label+' · '+f.ingredients.map(i=>i==='@wing'?'Wing':i.split(':').reverse().join(' ')).join(' + '):(s.practiceShop482?'No weapon equipped':'Unbound starter weapon');
- panel.querySelector('[data-detail501]').textContent=fusionDetail501(f);
+ panel.querySelector('[data-detail501]').textContent=fusionDetail501(f,s);
  const reset=panel.querySelector('[data-ac=practice-shop-reset482]');reset.hidden=!s.practiceShop482;reset.disabled=!s.practiceShop482||!f||!previewHero376(s,{type:'practice-reset482',id}).ok;
  const tabs=panel.querySelector('.ac-fusion-kinds501');if(!tabs.children.length)tabs.innerHTML=kinds.map(k=>'<button data-ac="fusion-class501" data-kind501="'+k+'">'+weaponName386(k)+'</button>').join('');
  tabs.hidden=tier===3;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.kind501===kind));
- const list=panel.querySelector('.ac-practice-list482'),key=JSON.stringify([f?.id,kind,options.map(o=>[o.ingredient,o.ok,o.reason])]);if(list.dataset.key482!==key){list.dataset.key482=key;list.innerHTML=fusionMarkup501(options,kind,f,!!s.practiceShop482);list.scrollTop=0;}
+ const list=panel.querySelector('.ac-practice-list482'),key=JSON.stringify([f?.id,kind,options.map(o=>[o.ingredient,o.ok,o.reason])]);if(list.dataset.key482!==key){list.dataset.key482=key;list.innerHTML=fusionMarkup501(options,kind,f,!!s.practiceShop482,s);list.scrollTop=0;}
 }
 
 function paintPracticeShop482(s,u){if(s.weaponFusion492)return paintFusionShop501(s,u);

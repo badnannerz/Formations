@@ -4,6 +4,55 @@
 function createFusionCatalog(){
  const kinds=Object.freeze(["blade","hammer","lance","daggers","staff","focus"]),colors=Object.freeze(["Red","Yellow","Blue","White","Black","Brown"]);
  const names={blade:"Blade",hammer:"Hammer",lance:"Lance",daggers:"Daggers",staff:"Staff",focus:"Focus"};
+ const primaryStats={
+ blade:"+32% basic damage · −5% HP · −15% ability damage · −20% healing",
+ hammer:"+28% HP, +3 HP · −15% attack speed & ability damage",
+ lance:"+32% basic reach · +12% movement · −12% basic damage",
+ daggers:"+65% attack speed (up to +30% more on hits) · +18% movement · −12% HP · −5% basic damage · −20% ability damage · −65% healing",
+ staff:"+50% healing · +25% ability damage · −20% defense cooldown · +3 HP · −25% basic damage · −10% attack speed",
+ focus:"+50% ability damage · −20% class cooldowns · +8% basic reach · −20% basic damage"
+ };
+ function passiveText(id,p){
+ const v=n=>Math.round(n*p*1000)/1000;
+ const text={
+ execute:"Basics vs heroes at ≤35% HP: +"+v(25)+"% damage (max "+v(6)+").",
+ counter_strike:"Taking a direct hero hit primes +"+v(5)+" damage on your next basic within 4s.",
+ far_edge:"Long-range basics: +"+v(25)+"% damage (max "+v(5)+").",
+ followup:"Every 3rd basic on the same hero: "+v(4)+" extra damage.",
+ combat_medic:"Store 35% of basic HP damage (max 8); next ally heal adds up to "+v(8)+" HP.",
+ spellblade:"Damaging class cast primes +"+v(5)+" basic damage for 4s.",
+ heavy_counter:"Taking a hero hit while guarded primes +"+v(5)+" basic damage for 4s.",
+ brace:"Every 3rd direct hero hit taken: "+v(6)+" HP shield for 2s.",
+ intercept:"Long hit on an enemy approaching an ally: "+v(15)+"% damage reduction for that ally, 2s (3s cooldown).",
+ stagger:"Every 3rd basic on the same hero slows for "+v(1)+"s.",
+ overheal:"Convert "+v(50)+"% excess direct healing into a shield (max "+v(6)+", 3s).",
+ spell_guard:"Damaging class casts grant a 2s shield: "+v(50)+"% of HP damage, max "+v(6)+".",
+ piercing_thrust:"Long basic hits a hero behind your target for "+v(4)+" extra damage.",
+ keep_away:"Taking a close hero hit grants "+(p>1?25:20)+"% movement for 1.5s (3s cooldown).",
+ range_master:"Long basic hit: +"+v(3)+" reach for 3s.",
+ ranged_salvo:"Every 3rd long basic on the same hero: "+v(5)+" extra damage.",
+ moving_charge:"Move up to 20 units to charge your next basic for up to "+v(6)+" extra damage.",
+ arcane_tip:"Damaging class cast primes +"+v(5)+" damage on your next long basic within 4s.",
+ bleed:"Every 3rd basic on the same hero: "+v(4)+" delayed damage after 1s.",
+ duelist_guard:"Every 3rd basic on the same hero: "+v(5)+" HP shield for 2s.",
+ skirmish:"Connected hero basics grant +"+v(3)+" reach for 1.5s.",
+ rapid_combo:"Every 3rd basic on the same hero: refund "+v(.35)+"s of basic cooldown.",
+ renewal:"Every 3rd basic on the same hero: heal a nearby injured ally for "+v(5)+" HP.",
+ chain_charge:"Move 20 units or land 5 basics (combined charge): "+v(4)+" chain damage to a nearby second hero.",
+ battle_mend:"Effective ally heal primes +"+v(5)+" basic damage for 4s.",
+ ward_mend:"Effective ally heal gives that ally "+v(15)+"% damage reduction for 2s.",
+ cast_projectile:"Damaging class cast: deal "+v(40)+"% of HP damage to a nearby hero (max "+v(5)+").",
+ healing_tempo:"Each connected hero basic refunds "+v(.25)+"s of defense cooldown.",
+ triage:"Heal an ally below 50% HP: +"+v(40)+"% healing (max "+v(5)+" HP).",
+ support_echo:"Effective ally heal repeats "+v(40)+"% after 0.5s (max "+v(4)+" HP).",
+ detonation:"Damaging class cast marks hero for 4s; next basic on them adds "+v(6)+" damage.",
+ reactive_cast:"After a direct hero hit, damage a hero with a class cast within 4s: "+v(15)+"% damage reduction for 2s.",
+ long_cast:"Class hit from 12+ reach: +"+v(25)+"% damage (max "+v(5)+").",
+ spell_haste:"Every 3rd basic on the same hero: refund "+v(.9)+"s of longest class cooldown.",
+ spell_renewal:"Damaging class cast heals a nearby injured ally for "+v(30)+"% of HP damage (max "+v(4)+").",
+ spell_resonance:"Alternate attack/defense casts: next damaging class hit within 4s gains "+v(30)+"% damage (max "+v(5)+")."
+ };return text[id];
+ }
  const specialization={blade:{damagePct:12},hammer:{hpPct:12},lance:{rangePct:12},daggers:{ratePct:15},staff:{healPct:15},focus:{spellPct:15}};
  // Each row is a different primary; columns follow kinds, including same-class specialization.
  const pairs=[
@@ -15,25 +64,25 @@ function createFusionCatalog(){
  [["Burst Focus","detonation","A class hit marks a hero for your next direct basic to detonate."],["Aegis Focus","reactive_cast","After taking hero damage, the next effective class cast grants guard."],["Prism Focus","long_cast","An effective class hit at long range gains a bounded bonus."],["Tempo Focus","spell_haste","Consecutive connected basics refund part of a regular class cooldown."],["Renewal Focus","spell_renewal","Effective class damage restores a small amount to the weakest injured ally."],["Arch Focus","spell_resonance","Alternating effective attack and defense class casts primes bonus effectiveness."]]
  ];
  const greater=[
- {id:"cleave",label:"Crescent Release",target:"direction",cooldownMs:24000,description:"Release a short directional cleave against enemy heroes."},
- {id:"bastion",label:"Bastion",target:"self",cooldownMs:30000,description:"Gain a brief shield and guard."},
- {id:"piercing_volley",label:"Piercing Volley",target:"direction",cooldownMs:24000,description:"Launch a long piercing projectile."},
- {id:"quickstep",label:"Quickstep",target:"direction",cooldownMs:22000,description:"Dash a short distance and prime the next direct basic."},
- {id:"sanctuary",label:"Sanctuary",target:"ally",cooldownMs:28000,description:"Heal and briefly shield a selected injured ally."},
- {id:"overcharge",label:"Overcharge",target:"self",cooldownMs:30000,description:"Empower the next effective regular class ability."}
+ {id:"cleave",label:"Crescent Release",target:"direction",cooldownMs:24000,description:"Cleave up to 3 heroes for 10 damage."},
+ {id:"bastion",label:"Bastion",target:"self",cooldownMs:30000,description:"12 HP shield + 20% damage reduction for 3s."},
+ {id:"piercing_volley",label:"Piercing Volley",target:"direction",cooldownMs:24000,description:"Pierce up to 2 heroes for 12 damage."},
+ {id:"quickstep",label:"Quickstep",target:"direction",cooldownMs:22000,description:"Dash 10 reach; next basic +5 damage."},
+ {id:"sanctuary",label:"Sanctuary",target:"ally",cooldownMs:28000,description:"Heal an injured ally 12 HP; shield 6 HP for 3s."},
+ {id:"overcharge",label:"Overcharge",target:"self",cooldownMs:30000,description:"Next class damage/heal/new shield +50% (max 8)."}
  ];
  const greaterStyles={
- blade:{prefix:"Rending",rider:"rend",description:"Damaging actives gain 3 damage; other actives slash the nearest enemy hero within 8 reach for 3."},
- hammer:{prefix:"Bulwark",rider:"guard",description:"Casting grants a 4 HP shield for 2s; Bastion instead grants 4 additional shield HP."},
- lance:{prefix:"Farreach",rider:"reach",description:"Directional attacks and Sanctuary gain 25% reach; Quickstep travels 25% farther. Overcharge has a longer empowerment window."},
- daggers:{prefix:"Fleet",rider:"haste",description:"Casting grants 20% movement speed for 1.5s."},
- staff:{prefix:"Merciful",rider:"mercy",description:"Casting restores up to 4 HP to the lowest-health other injured ally within 24 reach."},
- focus:{prefix:"Runic",rider:"tempo",description:"Casting refunds up to 1s of your longest remaining regular class cooldown."}
+ blade:{prefix:"Rending",rider:"rend",description:"+3 active damage, or slash nearby hero for 3."},
+ hammer:{prefix:"Bulwark",rider:"guard",description:"+4 HP self-shield (2s, added to Bastion)."},
+ lance:{prefix:"Farreach",rider:"reach",description:"+25% reach/dash; Overcharge lasts 5s."},
+ daggers:{prefix:"Fleet",rider:"haste",description:"+20% movement for 1.5s."},
+ staff:{prefix:"Merciful",rider:"mercy",description:"Heal weakest nearby injured ally 4 HP."},
+ focus:{prefix:"Runic",rider:"tempo",description:"Refund up to 1s of longest class cooldown."}
  };
  function greaterVariant(primary,third){
   const a=greater[kinds.indexOf(third.kind)],style=greaterStyles[primary.kind];
   const range={cleave:12,piercing_volley:32,sanctuary:24,quickstep:10}[a.id]||0;
-  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: main active potency +20%.",Yellow:"Yellow: first effective result echoes 30% after 0.5s, capped at 6, shared 8s cooldown.",Blue:"Blue: first effective result splashes 25% to one nearby hero, capped at 5."}[third.color]||""),colorEffect:colorEffects[third.color]};
+  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: +20% main potency.",Yellow:"Yellow: 30% echo (max 6, 0.5s delay, 8s shared cooldown).",Blue:"Blue: 25% splash to one hero (max 5)."}[third.color]||""),colorEffect:colorEffects[third.color]};
  }
  const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
  const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
@@ -53,10 +102,10 @@ function createFusionCatalog(){
   const hue=named[colorKey]??named[distinct]??colorKey;
   const evolution=ids.length===3?(tertiary.includes(hue)?"greater":"wing"):ids.length===2?"specialized":"base";
   const pair=secondary?pairs[kinds.indexOf(primary.kind)][kinds.indexOf(secondary.kind)]:null;
-  const passive=pair?{id:pair[1],label:pair[0],description:pair[2],colorEffect:colorEffects[secondary.color],power:evolution==="wing"?1.5:1}:null;
+  const passive=pair?{id:pair[1],label:pair[0],description:passiveText(pair[1],evolution==="wing"?1.5:1),colorEffect:colorEffects[secondary.color],power:evolution==="wing"?1.5:1}:null;
   const bonuses={};for(let i=1;i<parts.length;i++)for(const [stat,v] of Object.entries(specialization[parts[i].kind]))bonuses[stat]=(bonuses[stat]||0)+v*(i===1?1:.5);
   const active=evolution==="greater"&&third?greaterVariant(primary,third):null;
-  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,tier:ids.length,evolution,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?"Wing "+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
+  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,primaryDescription:primaryStats[primary.kind],tier:ids.length,evolution,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?"Wing "+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
  }
  function options(ids=[],gold=0,{available=true,practice=false}={}){
   if(!validPath(ids)||ids.length>=3||!Number.isFinite(gold)||gold<0)return [];

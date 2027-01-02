@@ -16,13 +16,15 @@ jobs:
           persist-credentials: false
       - name: Verify Sandbag fusion
         run: node migration/weapon-fusion/test-sandbag-508.cjs
+      - name: Verify weapon descriptions
+        run: node migration/weapon-fusion/test-shop-text-509.cjs
       - name: Package verified standalone preview
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.508-fusion-preview
+          name: Formations-v0.15.509-fusion-preview
           path: |
-            Formations-v0.15.508-fusion-preview.zip
-            Formations-v0.15.508-fusion-preview.zip.sha256
+            Formations-v0.15.509-fusion-preview.zip
+            Formations-v0.15.509-fusion-preview.zip.sha256
           if-no-files-found: error
           retention-days: 14
