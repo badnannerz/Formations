@@ -28,7 +28,7 @@ function createFusionCatalog(){
  overheal:"Convert "+v(50)+"% excess direct healing into a shield (max "+v(6)+", 3s).",
  spell_guard:"Damaging class casts grant a 2s shield: "+v(50)+"% of HP damage, max "+v(6)+".",
  piercing_thrust:"Long basic hits a hero behind your target for "+v(4)+" extra damage.",
- keep_away:"Taking a close hero hit grants "+(p>1?25:20)+"% movement for 1.5s (3s cooldown).",
+ keep_away:"Taking a close hero hit grants "+(p===2?40:p>1?25:20)+"% movement for 1.5s (3s cooldown).",
  range_master:"Long basic hit: +"+v(3)+" reach for 3s.",
  ranged_salvo:"Every 3rd long basic on the same hero: "+v(5)+" extra damage.",
  moving_charge:"Move up to 20 units to charge your next basic for up to "+v(6)+" extra damage.",
@@ -79,10 +79,15 @@ function createFusionCatalog(){
  staff:{prefix:"Merciful",rider:"mercy",description:"Heal weakest nearby injured ally 4 HP."},
  focus:{prefix:"Runic",rider:"tempo",description:"Refund up to 1s of longest class cooldown."}
  };
+ function basicActive512(secondary){
+  const a=greater[kinds.indexOf(secondary.kind)],range={cleave:9,piercing_volley:24,sanctuary:18,quickstep:7.5}[a.id]||0;
+  const description={cleave:"Cleave up to 3 heroes for 6 damage.",bastion:"7.2 HP shield + 12% damage reduction for 3s.",piercing_volley:"Pierce up to 2 heroes for 7.2 damage.",quickstep:"Dash 7.5 reach; next basic +3 damage within 4s.",sanctuary:"Heal an injured ally 7.2 HP; shield 3.6 HP for 3s.",overcharge:"Next class damage/heal/new shield +30% (max 4.8) within 4s."}[a.id];
+  return {...a,label:a.label,range,primeMs:4000,potency:.6,grade:"basic",description};
+ }
  function greaterVariant(primary,third){
   const a=greater[kinds.indexOf(third.kind)],style=greaterStyles[primary.kind];
   const range={cleave:12,piercing_volley:32,sanctuary:24,quickstep:10}[a.id]||0;
-  return {...a,label:style.prefix+" "+a.label,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: +20% main potency.",Yellow:"Yellow: 30% echo (max 6, 0.5s delay, 8s shared cooldown).",Blue:"Blue: 25% splash to one hero (max 5)."}[third.color]||""),colorEffect:colorEffects[third.color]};
+  return {...a,label:style.prefix+" "+a.label,grade:"greater",potency:1,variant:primary.kind+":"+third.kind,rider:style.rider,range:range*(style.rider==="reach"?1.25:1),primeMs:style.rider==="reach"&&a.id==="overcharge"?5000:4000,color:third.color,description:a.description+" "+style.description+" "+({Red:"Red: +20% main potency.",Yellow:"Yellow: 30% echo (max 6, 0.5s delay, 8s shared cooldown).",Blue:"Blue: 25% splash to one hero (max 5)."}[third.color]||""),colorEffect:colorEffects[third.color]};
  }
  const named={Red:"Red",Yellow:"Yellow",Blue:"Blue",White:"White",Black:"Black",Brown:"Brown","Red+Yellow":"Orange","Yellow+Blue":"Green","Red+Blue":"Purple","White+Brown":"Spectral","White+Black":"Astral","Black+Brown":"Umbral","Red+White":"Pink","Yellow+Black":"Olive","Blue+Brown":"Casal","White+Black+Brown":"Eclipse","Red+Yellow+Yellow":"Amber","Yellow+Yellow+Blue":"Chartreuse","Yellow+Blue+Blue":"Cyan","Red+Red+Yellow":"Vermillion","Red+Red+Blue":"Magenta","Red+Blue+Blue":"Indigo"};
  const tertiary=Object.freeze(["Amber","Chartreuse","Cyan","Vermillion","Magenta","Indigo"]);
@@ -102,15 +107,16 @@ function createFusionCatalog(){
   const hue=named[colorKey]??named[distinct]??colorKey;
   const evolution=ids.length===3?(tertiary.includes(hue)?"greater":"wing"):ids.length===2?"specialized":"base";
   const pair=secondary?pairs[kinds.indexOf(primary.kind)][kinds.indexOf(secondary.kind)]:null;
-  const passive=pair?{id:pair[1],label:pair[0],description:passiveText(pair[1],evolution==="wing"?1.5:1),colorEffect:colorEffects[secondary.color],power:evolution==="wing"?1.5:1}:null;
+  const finalPath=evolution==="greater"?"greater":evolution==="wing"?(wingFinish?"pure-wing":"fusion-wing"):null,power=finalPath==="pure-wing"?2:finalPath==="fusion-wing"?1.5:1;
+  const passive=pair?{id:pair[1],label:pair[0],description:passiveText(pair[1],power),colorEffect:colorEffects[secondary.color],power}:null;
   const bonuses={};for(let i=1;i<parts.length;i++)for(const [stat,v] of Object.entries(specialization[parts[i].kind]))bonuses[stat]=(bonuses[stat]||0)+v*(i===1?1:.5);
-  const active=evolution==="greater"&&third?greaterVariant(primary,third):null;
-  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,primaryDescription:primaryStats[primary.kind],tier:ids.length,evolution,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?"Wing "+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
+  const active=evolution==="greater"&&third?greaterVariant(primary,third):secondary?basicActive512(secondary):null;
+  return {id:ids.join(">"),ingredients:[...ids],primary:primary.kind,primaryDescription:primaryStats[primary.kind],tier:ids.length,evolution,finalPath,hue,components,label:hue+" "+(evolution==="greater"?"Greater "+names[primary.kind]:evolution==="wing"?(wingFinish?"Pure Wing ":"Fusion Wing ")+names[primary.kind]:pair?pair[0]:names[primary.kind]),bonuses,passive,active};
  }
  function options(ids=[],gold=0,{available=true,practice=false}={}){
   if(!validPath(ids)||ids.length>=3||!Number.isFinite(gold)||gold<0)return [];
   const cost=practice?0:[15,50,100][ids.length];
-  const choices=ids.length===2?[...baseWeapons,{id:wingToken,label:"Evolve to Wing"}]:baseWeapons;
+  const choices=ids.length===2?[...baseWeapons,{id:wingToken,label:"Pure Wing · keep colors"}]:baseWeapons;
   return choices.map(w=>({ingredient:w.id,label:w.label,cost,ok:available&&gold>=cost,reason:!available?"Return to base to shop.":gold<cost?"Not enough gold.":"",result:resolve([...ids,w.id])}));
  }
  function buy(ids,gold,ingredient,context={}){

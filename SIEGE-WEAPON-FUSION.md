@@ -80,3 +80,7 @@ Stephen approved promotion of the tested weapon-fusion preview to main. Exact ap
 ## v0.15.511-preview — Black vulnerability and Eclipse Wing
 Black components now apply +5/10/15% vulnerability per qualifying stack, 3 stacks, 3s; maximum +15/30/40% per single-color strength, global +40% cap for mixed attackers. Healing reduction unchanged. Eclipse White+Black+Brown is a supported Wing in any order, native component effects with +50% Wing power. Shop displays stack strength, maximum and duration; dummy status shows vulnerability. Existing non-fusion rules unchanged. 1184 focused native checks, prior Sandbag/shop/stack regressions passed. User approved web change; live deployment and ZIP CI pending. No Android or network changes.
 
+
+## v0.15.512-preview — earlier weapon actives and three final paths
+Second ingredient unlocks its basic active (60% main potency, 75% reach, no Greater riders, same cooldown). Pure Wing preserves colors, doubles pair passive and retains basic active; Fusion Wing adds third ingredient, 1.5× passive and retains basic active; Greater uses third class empowered active with existing primary rider and color. Existing Wing hue boosts preserved. All final purchases labeled Finalize. 1229 focused native checks plus Sandbag/shop regressions. No Android/network changes; live deployment not verified. Older historical tests asserting Wings have no active need revision; current release workflow uses updated tests.
+
