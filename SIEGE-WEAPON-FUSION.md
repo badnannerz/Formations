@@ -93,3 +93,6 @@ Fusion Siege only: power-play CPUs push when at least two allies remain and at m
 
 ## v0.15.515-preview — accessible attack move
 Fusion Siege/Sandbag reticle now a 54x48 touch control above ability tray. Tap stops and enables nearby hero-first autos (nearest within reach, then minion, then eligible structure); drag sets a destination and pauses for targets then resumes. Explicit move, target, ability, stop, purchase/reset and KO clear order. Direct enemy tap remains chase. Native state/target checks 46 passed. Browser layout and Cloudflare live deployment not verified; legacy non-fusion unchanged.
+
+## v0.15.516-preview — portrait attack-move placement
+The regular portrait Sandbag action container spans the full screen. Old tray-top measurement placed the reticle beyond the top edge. Mount the button directly under the dialog and measure the visible right-side ability buttons; clamp to viewport. Preserve 54x48 touch area. 52 synthetic rectangle/placement checks passed; no real-device browser verification. No combat changes.
