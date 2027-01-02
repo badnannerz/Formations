@@ -1,4 +1,4 @@
-"""Build a standalone experimental web ZIP from a checked-out fusion preview."""
+"""Build a standalone verified web release ZIP."""
 import hashlib, json, re, zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parents[2]
@@ -11,7 +11,7 @@ for name in files:
     p = web / name
     assert p.is_file(), f"Missing {name}"
     assert hashlib.sha256(p.read_bytes()).hexdigest() == hashes[name], f"Hash mismatch: {name}"
-out = root / "Formations-v0.15.518-fusion-preview.zip"
+out = root / "Formations-v0.15.519.zip"
 with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for name in sorted(set(files) | {"sw.js"}):
         z.write(web / name, name)

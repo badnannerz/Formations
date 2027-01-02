@@ -1,4 +1,4 @@
-name: Fusion preview package
+name: Formations release package
 on:
   push:
     branches: [siege-weapon-fusion, main]
@@ -36,16 +36,21 @@ jobs:
         run: node migration/weapon-fusion/test-crescent-517.cjs
       - name: Verify one-second class echo recast
         run: |
-          git show HEAD^:web/js/action-clocks-core.js > /tmp/echo517.js
+          git show 84c824d9a2e77c94213628a10c2059b961f1e087:web/js/action-clocks-core.js > /tmp/echo517.js
           node migration/weapon-fusion/test-class-echo518.cjs web/js/action-clocks-core.js /tmp/echo517.js
           node migration/weapon-fusion/test-class-echo-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
-      - name: Package verified standalone preview
+      - name: Verify Last Grace heroic
+        run: |
+          git show 5b234ee907ccebb2c6ef0d6faafa5db9fee89365:web/js/action-clocks-core.js > /tmp/grace518.js
+          node migration/weapon-fusion/test-last-grace519.cjs web/js/action-clocks-core.js /tmp/grace518.js
+          node migration/weapon-fusion/test-last-grace-transport.cjs web/js/team-fight-online.js web/js/action-clocks-core.js
+      - name: Package verified standalone web release
         run: python3 migration/weapon-fusion/package-preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Formations-v0.15.518-fusion-preview
+          name: Formations-v0.15.519
           path: |
-            Formations-v0.15.518-fusion-preview.zip
-            Formations-v0.15.518-fusion-preview.zip.sha256
+            Formations-v0.15.519.zip
+            Formations-v0.15.519.zip.sha256
           if-no-files-found: error
           retention-days: 14
